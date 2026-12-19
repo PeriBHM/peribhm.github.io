@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T19:07:44Z",
+  "generated_at": "2026-12-19T19:28:03Z",
   "base_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung",
   "counts": {
     "people": 56,
@@ -19,8 +19,10 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/rosa-parks.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/rosa-parks.png",
       "related_events": [
-        "montgomery-bus-boycott",
         "gruendung-der-naacp",
+        "montgomery-bus-boycott",
+        "little-rock-nine",
+        "march-on-washington",
         "civil-rights-und-voting-rights-act"
       ],
       "sources_count": 6
@@ -52,8 +54,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/02-toussaint-louverture.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/02-toussaint-louverture.png",
       "related_events": [
-        "haitianische-revolution",
-        "widerstand-der-maroons"
+        "widerstand-der-maroons",
+        "haitianische-revolution"
       ],
       "sources_count": 6
     },
@@ -84,9 +86,10 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/04-web-du-bois.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/04-web-du-bois.png",
       "related_events": [
-        "gruendung-der-naacp",
         "reconstruction-und-schwarze-demokratie",
-        "harlem-renaissance"
+        "gruendung-der-naacp",
+        "harlem-renaissance",
+        "entstehung-black-history-month"
       ],
       "sources_count": 6
     },
@@ -101,8 +104,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/05-nelson-mandela.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/05-nelson-mandela.png",
       "related_events": [
-        "ende-der-apartheid-suedafrika",
-        "soweto-aufstand"
+        "soweto-aufstand",
+        "ende-der-apartheid-suedafrika"
       ],
       "sources_count": 6
     },
@@ -133,8 +136,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/07-claudia-jones.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/07-claudia-jones.png",
       "related_events": [
-        "windrush-generation",
-        "harlem-renaissance"
+        "harlem-renaissance",
+        "windrush-generation"
       ],
       "sources_count": 6
     },
@@ -165,8 +168,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/09-wangari-maathai.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/09-wangari-maathai.png",
       "related_events": [
-        "ende-der-apartheid-suedafrika",
-        "entstehung-black-history-month"
+        "entstehung-black-history-month",
+        "ende-der-apartheid-suedafrika"
       ],
       "sources_count": 6
     },
@@ -181,8 +184,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/10-angelo-soliman.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/10-angelo-soliman.png",
       "related_events": [
-        "black-lives-matter-und-schwarze-geschichte-dach",
-        "afrodeutsche-bewegung-isd-farbe-bekennen"
+        "afrodeutsche-bewegung-isd-farbe-bekennen",
+        "black-lives-matter-und-schwarze-geschichte-dach"
       ],
       "sources_count": 6
     },
@@ -197,8 +200,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/11-lonnie-johnson.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/11-lonnie-johnson.png",
       "related_events": [
-        "civil-rights-und-voting-rights-act",
-        "entstehung-black-history-month"
+        "entstehung-black-history-month",
+        "civil-rights-und-voting-rights-act"
       ],
       "sources_count": 6
     },
@@ -213,8 +216,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/12-jerry-lawson.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/12-jerry-lawson.png",
       "related_events": [
-        "civil-rights-und-voting-rights-act",
-        "entstehung-black-history-month"
+        "entstehung-black-history-month",
+        "civil-rights-und-voting-rights-act"
       ],
       "sources_count": 6
     },
@@ -229,8 +232,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/13-marie-und-albert-brown.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/13-marie-und-albert-brown.png",
       "related_events": [
-        "civil-rights-und-voting-rights-act",
-        "entstehung-black-history-month"
+        "entstehung-black-history-month",
+        "civil-rights-und-voting-rights-act"
       ],
       "sources_count": 6
     },
@@ -245,8 +248,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/14-james-e-west.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/14-james-e-west.png",
       "related_events": [
-        "civil-rights-und-voting-rights-act",
-        "sit-ins-und-freedom-rides"
+        "sit-ins-und-freedom-rides",
+        "civil-rights-und-voting-rights-act"
       ],
       "sources_count": 6
     },
@@ -277,8 +280,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/16-marian-croak.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/16-marian-croak.png",
       "related_events": [
-        "civil-rights-und-voting-rights-act",
-        "entstehung-black-history-month"
+        "entstehung-black-history-month",
+        "civil-rights-und-voting-rights-act"
       ],
       "sources_count": 6
     },
@@ -325,8 +328,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/19-patricia-bath.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/19-patricia-bath.png",
       "related_events": [
-        "civil-rights-und-voting-rights-act",
-        "harlem-renaissance"
+        "harlem-renaissance",
+        "civil-rights-und-voting-rights-act"
       ],
       "sources_count": 6
     },
@@ -357,8 +360,9 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/21-bayard-rustin.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/21-bayard-rustin.png",
       "related_events": [
-        "march-on-washington",
+        "montgomery-bus-boycott",
         "sit-ins-und-freedom-rides",
+        "march-on-washington",
         "stonewall-und-schwarze-queer-befreiung"
       ],
       "sources_count": 6
@@ -374,6 +378,7 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/22-may-ayim.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/22-may-ayim.png",
       "related_events": [
+        "entstehung-black-history-month",
         "afrodeutsche-bewegung-isd-farbe-bekennen",
         "black-lives-matter-und-schwarze-geschichte-dach"
       ],
@@ -422,8 +427,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/25-mark-dean.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/25-mark-dean.png",
       "related_events": [
-        "civil-rights-und-voting-rights-act",
-        "entstehung-black-history-month"
+        "entstehung-black-history-month",
+        "civil-rights-und-voting-rights-act"
       ],
       "sources_count": 6
     },
@@ -437,9 +442,9 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/carter-g-woodson/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/carter-g-woodson.jpg",
       "related_events": [
-        "entstehung-black-history-month",
+        "reconstruction-und-schwarze-demokratie",
         "harlem-renaissance",
-        "reconstruction-und-schwarze-demokratie"
+        "entstehung-black-history-month"
       ],
       "sources_count": 5
     },
@@ -454,6 +459,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/martin-luther-king-jr.jpg",
       "related_events": [
         "montgomery-bus-boycott",
+        "little-rock-nine",
+        "sit-ins-und-freedom-rides",
         "march-on-washington",
         "civil-rights-und-voting-rights-act"
       ],
@@ -469,8 +476,8 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/malcolm-x/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/malcolm-x.jpg",
       "related_events": [
-        "civil-rights-und-voting-rights-act",
         "march-on-washington",
+        "civil-rights-und-voting-rights-act",
         "black-lives-matter-und-schwarze-geschichte-dach"
       ],
       "sources_count": 5
@@ -500,8 +507,8 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/audre-lorde/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/audre-lorde.jpg",
       "related_events": [
-        "afrodeutsche-bewegung-isd-farbe-bekennen",
         "stonewall-und-schwarze-queer-befreiung",
+        "afrodeutsche-bewegung-isd-farbe-bekennen",
         "black-lives-matter-und-schwarze-geschichte-dach"
       ],
       "sources_count": 5
@@ -518,6 +525,7 @@
       "related_events": [
         "march-on-washington",
         "civil-rights-und-voting-rights-act",
+        "stonewall-und-schwarze-queer-befreiung",
         "black-lives-matter-und-schwarze-geschichte-dach"
       ],
       "sources_count": 5
@@ -532,8 +540,8 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/toni-morrison/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/toni-morrison.jpg",
       "related_events": [
-        "juneteenth-und-abschaffung-sklaverei",
         "underground-railroad",
+        "juneteenth-und-abschaffung-sklaverei",
         "black-lives-matter-und-schwarze-geschichte-dach"
       ],
       "sources_count": 5
@@ -548,8 +556,8 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/maya-angelou/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/maya-angelou.jpg",
       "related_events": [
-        "civil-rights-und-voting-rights-act",
-        "march-on-washington"
+        "march-on-washington",
+        "civil-rights-und-voting-rights-act"
       ],
       "sources_count": 5
     },
@@ -565,7 +573,8 @@
       "related_events": [
         "underground-railroad",
         "juneteenth-und-abschaffung-sklaverei",
-        "reconstruction-und-schwarze-demokratie"
+        "reconstruction-und-schwarze-demokratie",
+        "entstehung-black-history-month"
       ],
       "sources_count": 5
     },
@@ -579,8 +588,8 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/sojourner-truth/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/sojourner-truth.jpg",
       "related_events": [
-        "juneteenth-und-abschaffung-sklaverei",
         "underground-railroad",
+        "juneteenth-und-abschaffung-sklaverei",
         "reconstruction-und-schwarze-demokratie"
       ],
       "sources_count": 5
@@ -595,8 +604,8 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/ida-b-wells/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/ida-b-wells.jpg",
       "related_events": [
-        "gruendung-der-naacp",
-        "reconstruction-und-schwarze-demokratie"
+        "reconstruction-und-schwarze-demokratie",
+        "gruendung-der-naacp"
       ],
       "sources_count": 5
     },
@@ -610,8 +619,8 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/fannie-lou-hamer/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/fannie-lou-hamer.jpg",
       "related_events": [
-        "civil-rights-und-voting-rights-act",
-        "sit-ins-und-freedom-rides"
+        "sit-ins-und-freedom-rides",
+        "civil-rights-und-voting-rights-act"
       ],
       "sources_count": 5
     },
@@ -671,8 +680,8 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/katherine-johnson/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/katherine-johnson.jpg",
       "related_events": [
-        "civil-rights-und-voting-rights-act",
-        "entstehung-black-history-month"
+        "entstehung-black-history-month",
+        "civil-rights-und-voting-rights-act"
       ],
       "sources_count": 5
     },
@@ -701,8 +710,8 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/george-washington-carver/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/george-washington-carver.jpg",
       "related_events": [
-        "reconstruction-und-schwarze-demokratie",
-        "juneteenth-und-abschaffung-sklaverei"
+        "juneteenth-und-abschaffung-sklaverei",
+        "reconstruction-und-schwarze-demokratie"
       ],
       "sources_count": 5
     },
@@ -762,8 +771,8 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/thomas-sankara/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/thomas-sankara.jpg",
       "related_events": [
-        "ende-der-apartheid-suedafrika",
-        "haitianische-revolution"
+        "haitianische-revolution",
+        "ende-der-apartheid-suedafrika"
       ],
       "sources_count": 5
     },
@@ -777,8 +786,8 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/patrice-lumumba/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/patrice-lumumba.jpg",
       "related_events": [
-        "ende-der-apartheid-suedafrika",
-        "haitianische-revolution"
+        "haitianische-revolution",
+        "ende-der-apartheid-suedafrika"
       ],
       "sources_count": 5
     },
@@ -822,8 +831,8 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/mary-seacole/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/mary-seacole.jpg",
       "related_events": [
-        "windrush-generation",
-        "widerstand-der-maroons"
+        "widerstand-der-maroons",
+        "windrush-generation"
       ],
       "sources_count": 5
     },
@@ -837,8 +846,8 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/nina-simone/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/nina-simone.jpg",
       "related_events": [
-        "civil-rights-und-voting-rights-act",
         "march-on-washington",
+        "civil-rights-und-voting-rights-act",
         "black-lives-matter-und-schwarze-geschichte-dach"
       ],
       "sources_count": 5

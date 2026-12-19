@@ -242,8 +242,8 @@ def clean_text(text: str) -> str:
     s = s.replace(" ... ", " … ").replace("...", "…")
     # Gedankenstriche mit Leerzeichen
     s = re.sub(r" - ", " – ", s)
-    # Jahreszahlen-Spannen (z. B. 1913-2005 -> 1913–2005)
-    s = re.sub(r"\b(\d{4})-(\d{4})\b", r"\1–\2", s)
+    # Jahreszahlen-Spannen ohne Leerzeichen (DIN 5008 / Duden Bis-Strich, z. B. 1913 – 2005 -> 1913–2005)
+    s = re.sub(r"\b(\d{4})\s*[–-]\s*(\d{4})\b", r"\1–\2", s)
     # Gerade doppelte Anführungszeichen -> deutsche typografische „…“
     s = re.sub(r'"([^"]+)"', r"„\1“", s)
     # Apostrophe in engl./frz. Wörtern (I'm, don't, people's, n'a, l'arbre, Women's, Parks')
@@ -469,8 +469,22 @@ def load_all_data():
     events_by_slug = {e["slug"]: e for e in events}
 
     # Auch related_events bei allen 56 Personen gegen existierende 20 Event-Slugs absichern
+    # sowie jede Verknüpfung Event -> Person bidirektional auf Person -> Event spiegeln
     for p in people:
-        p["related_events"] = [es for es in p["related_events"] if es in events_by_slug]
+        seen = []
+        for es in p["related_events"]:
+            if es in events_by_slug and es not in seen:
+                seen.append(es)
+        p["related_events"] = seen
+
+    for ev in events:
+        for ps in ev["related_people"]:
+            if ev["slug"] not in people_by_slug[ps]["related_events"]:
+                people_by_slug[ps]["related_events"].append(ev["slug"])
+
+    # Verknüpfte Ereignisse je Person chronologisch nach sort_year ordnen
+    for p in people:
+        p["related_events"].sort(key=lambda es: (events_by_slug[es]["sort_year"], es))
 
     return people, people_by_slug, events, events_by_slug
 
@@ -478,8 +492,20 @@ def load_all_data():
 # ---------------------------------------------------------------------------
 # Gemeinsame Layout-Komponenten
 # ---------------------------------------------------------------------------
-def render_head(title: str, description: str, asset_prefix: str) -> str:
+def render_head(
+    title: str,
+    description: str,
+    asset_prefix: str,
+    canonical_url: str,
+    og_type: str = "website",
+    og_image: str | None = None,
+) -> str:
     esc = html.escape
+    og_image_tag = (
+        f'\n  <meta property="og:image" content="{esc(og_image)}">'
+        if og_image
+        else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="de-AT">
 <head>
@@ -488,6 +514,13 @@ def render_head(title: str, description: str, asset_prefix: str) -> str:
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <meta name="theme-color" content="#FDF7E7">
+  <link rel="canonical" href="{esc(canonical_url)}">
+  <meta property="og:type" content="{esc(og_type)}">
+  <meta property="og:locale" content="de_AT">
+  <meta property="og:site_name" content="Black History Month – Digitale Ausstellung">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(description)}">
+  <meta property="og:url" content="{esc(canonical_url)}">{og_image_tag}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&family=Source+Serif+4:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
@@ -586,9 +619,10 @@ def render_timeline_items(timeline: list, highlight_idx: int = 2) -> str:
     items = []
     for idx, (year, desc) in enumerate(timeline):
         hl = " timeline-item--highlight" if idx == highlight_idx else ""
+        dt_attr = f' datetime="{html.escape(year)}"' if re.fullmatch(r"\d{4}", year) else ""
         items.append(f"""          <li class="timeline-item{hl}">
             <span class="timeline-dot" aria-hidden="true"></span>
-            <time class="timeline-year">{html.escape(year)}</time>
+            <time class="timeline-year"{dt_attr}>{html.escape(year)}</time>
             <span class="timeline-desc">{render_inline_html(desc)}</span>
           </li>""")
     return "\n".join(items)
@@ -663,6 +697,9 @@ def render_index_page(people: list, events: list) -> str:
         title="Black History Month – 56 Persönlichkeiten & 20 historische Momente",
         description="Informationen zum Black History Month, Porträts von 56 bedeutenden Schwarzen Persönlichkeiten sowie 20 zentrale historische Momente & Ereignisse mit geprüften Quellen.",
         asset_prefix="",
+        canonical_url=f"{BASE_URL}/",
+        og_type="website",
+        og_image=f"{BASE_URL}/assets/portraits/rosa-parks.jpg",
     )
     header = render_header("", "people", n_people, n_events, narrow=False, show_detail_actions=False)
     footer = render_footer("", n_people, n_events, narrow=False)
@@ -712,8 +749,11 @@ def render_index_page(people: list, events: list) -> str:
       <button type="button" id="reset-filters-btn" class="btn">Filter zurücksetzen</button>
     </div>
 
-    <section class="card-grid" data-filter-grid data-item-plural="Persönlichkeiten" aria-label="Alle {n_people} Persönlichkeiten des Black History Month">
+    <section aria-labelledby="people-grid-heading">
+      <h2 id="people-grid-heading" class="visually-hidden">Alle {n_people} Persönlichkeiten des Black History Month</h2>
+      <div class="card-grid" data-filter-grid data-item-plural="Persönlichkeiten" data-item-of="Persönlichkeiten">
 {chr(10).join(cards)}
+      </div>
     </section>
 
     <section class="events-teaser" aria-labelledby="events-teaser-heading">
@@ -780,6 +820,9 @@ def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict
         title=f"{p['name']} – Black History Month",
         description=f"{p['name']}: {p['subtitle']}. Porträt, vertiefte Biografie, Zeitstrahl, Fakten und geprüfte Quellen zum Black History Month.",
         asset_prefix="../../",
+        canonical_url=p["url"],
+        og_type="article",
+        og_image=f"{BASE_URL}/{p['portrait_rel']}",
     )
     header = render_header("../../", "people", n_people, n_events, narrow=True, show_detail_actions=True)
     footer = render_footer("../../", n_people, n_events, narrow=True)
@@ -956,6 +999,8 @@ def render_events_index_page(events: list, people_by_slug: dict, n_people: int) 
         title="Historische Momente & Ereignisse (20) – Black History Month",
         description="Chronologische Übersicht über 20 zentrale historische Ereignisse, Widerstandsbewegungen und Wendepunkte in der Geschichte Schwarzer Menschen von 1235 bis heute.",
         asset_prefix="../",
+        canonical_url=f"{BASE_URL}/ereignisse/",
+        og_type="website",
     )
     header = render_header("../", "events", n_people, n_events, narrow=False, show_detail_actions=False)
     footer = render_footer("../", n_people, n_events, narrow=False)
@@ -997,8 +1042,11 @@ def render_events_index_page(events: list, people_by_slug: dict, n_people: int) 
       <button type="button" id="reset-filters-btn" class="btn">Filter zurücksetzen</button>
     </div>
 
-    <section class="events-grid" data-filter-grid data-item-plural="historischen Ereignisse" aria-label="Alle {n_events} historischen Momente und Ereignisse">
+    <section aria-labelledby="events-grid-heading">
+      <h2 id="events-grid-heading" class="visually-hidden">Alle {n_events} historischen Momente und Ereignisse</h2>
+      <div class="events-grid" data-filter-grid data-item-plural="historischen Ereignisse" data-item-of="historischen Ereignissen">
 {chr(10).join(cards)}
+      </div>
     </section>
   </main>
 
@@ -1058,10 +1106,31 @@ def render_event_detail_page(
         </ul>
       </section>"""
 
+    period_years = re.findall(r"\b\d{4}\b", ev["period"])
+    years_already_in_title = bool(period_years) and all(y in ev["title"] for y in period_years)
+    page_title = (
+        f"{ev['title']} – Black History Month"
+        if years_already_in_title
+        else f"{ev['title']} ({ev['period']}) – Black History Month"
+    )
+    meta_desc = (
+        f"{ev['title']} ({ev['location']}): {ev['summary']}"
+        if years_already_in_title
+        else f"{ev['title']} ({ev['period']}, {ev['location']}): {ev['summary']}"
+    )
+    og_img = (
+        f"{BASE_URL}/{people_by_slug[ev['related_people'][0]]['portrait_rel']}"
+        if ev["related_people"]
+        else None
+    )
+
     head = render_head(
-        title=f"{ev['title']} ({ev['period']}) – Black History Month",
-        description=f"{ev['title']} ({ev['period']}, {ev['location']}): {ev['summary']}",
+        title=page_title,
+        description=meta_desc,
         asset_prefix="../../",
+        canonical_url=ev["url"],
+        og_type="article",
+        og_image=og_img,
     )
     header = render_header("../../", "events", n_people, n_events, narrow=True, show_detail_actions=True)
     footer = render_footer("../../", n_people, n_events, narrow=True)
@@ -1259,7 +1328,7 @@ def build_site():
 
 
 def verify_site(people: list, events: list):
-    """Prüft alle generierten HTML-Dateien auf tote interne Links, fehlende Portraits, verbotene Inhalte & Markdown-Reste."""
+    """Prüft alle generierten HTML-Dateien auf tote interne Links, fehlende Portraits, verbotene Inhalte, Rückverlinkungen & Heading-Hierarchie."""
     html_files = [
         REPO_DIR / "index.html",
         REPO_DIR / "ereignisse" / "index.html",
@@ -1273,9 +1342,11 @@ def verify_site(people: list, events: list):
     missing_assets = []
     forbidden_hits = []
     markdown_leaks = []
+    heading_skips = []
 
     href_re = re.compile(r'href="([^"]+)"')
     src_re = re.compile(r'src="([^"]+)"')
+    heading_re = re.compile(r"<h([1-6])\b", re.I)
     forbidden_re = re.compile(
         r"qr-uebersicht\.html|Plakat\s+\d+|Sonderplakat|\b0\d/25\b|\b1\d/25\b|\b2[0-5]/25\b|Alle 26 QR-Codes"
     )
@@ -1312,6 +1383,21 @@ def verify_site(people: list, events: list):
         for m in md_italic_re.findall(body):
             markdown_leaks.append((str(hf.relative_to(REPO_DIR)), m))
 
+        # Überschriften-Hierarchie prüfen (keine Sprünge wie h1 -> h3)
+        levels = [int(x) for x in heading_re.findall(body)]
+        for prev_l, cur_l in zip(levels, levels[1:]):
+            if cur_l > prev_l + 1:
+                heading_skips.append((str(hf.relative_to(REPO_DIR)), f"h{prev_l}->h{cur_l}"))
+
+    # Rückverlinkungs-Invariante: Jede Event -> Person Verknüpfung existiert auch als Person -> Event
+    people_map = {p["slug"]: set(p["related_events"]) for p in people}
+    missing_backlinks = [
+        (ev["slug"], ps)
+        for ev in events
+        for ps in ev["related_people"]
+        if ev["slug"] not in people_map.get(ps, set())
+    ]
+
     # Prüfe, dass alle 26 QR-Codes noch vorhanden sind
     qr_files = list((REPO_DIR / "qr").glob("*.png"))
     assert len(qr_files) == 26, f"Erwartet 26 QR-PNGs, gefunden {len(qr_files)}"
@@ -1325,6 +1411,8 @@ def verify_site(people: list, events: list):
     print(f"  Missing local assets  : {len(missing_assets)}")
     print(f"  Forbidden string hits : {len(forbidden_hits)}")
     print(f"  Markdown italic leaks : {len(markdown_leaks)}")
+    print(f"  Heading level skips   : {len(heading_skips)}")
+    print(f"  Missing E->P backlinks: {len(missing_backlinks)}")
     print(f"  QR PNGs intact        : {len(qr_files)}/26")
     print(f"  Portrait JPGs intact  : {len(portrait_files)}/56")
 
@@ -1336,6 +1424,10 @@ def verify_site(people: list, events: list):
         raise RuntimeError(f"Forbidden hits found: {forbidden_hits[:10]}")
     if markdown_leaks:
         raise RuntimeError(f"Markdown italic leaks found: {markdown_leaks[:10]}")
+    if heading_skips:
+        raise RuntimeError(f"Heading level skips found: {heading_skips[:10]}")
+    if missing_backlinks:
+        raise RuntimeError(f"Missing Event->Person backlinks: {missing_backlinks[:10]}")
 
 
 if __name__ == "__main__":

@@ -30,17 +30,23 @@ function initOverviewFilters() {
   if (!cards.length) return;
 
   const itemPlural = grid.dataset.itemPlural || "Einträge";
+  const itemOf = grid.dataset.itemOf || itemPlural;
   let activeCategory = "alle";
 
   function applyFilter() {
-    const q = (searchInput?.value || "").trim().toLowerCase();
+    const tokens = (searchInput?.value || "")
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
     let visibleCount = 0;
 
     for (const card of cards) {
       const cat = card.dataset.category || "";
       const hay = (card.dataset.search || "").toLowerCase();
       const matchesCat = activeCategory === "alle" || cat === activeCategory;
-      const matchesQuery = !q || hay.includes(q);
+      const matchesQuery =
+        tokens.length === 0 || tokens.every((tok) => hay.includes(tok));
       const show = matchesCat && matchesQuery;
       card.hidden = !show;
       if (show) visibleCount++;
@@ -50,7 +56,7 @@ function initOverviewFilters() {
       statusEl.textContent =
         visibleCount === cards.length
           ? `Alle ${cards.length} ${itemPlural} im Überblick`
-          : `${visibleCount} von ${cards.length} ${itemPlural} angezeigt`;
+          : `${visibleCount} von ${cards.length} ${itemOf} angezeigt`;
     }
 
     if (emptyEl) {
@@ -144,11 +150,15 @@ function initReadAloud() {
   });
 
   window.addEventListener("pagehide", stopSpeech);
+  window.addEventListener("beforeunload", stopSpeech);
 }
 
 function initShareButton() {
   const btn = document.getElementById("share-btn");
   if (!btn) return;
+
+  const defaultLabel = btn.textContent.trim() || "Teilen";
+  let resetTimer = null;
 
   btn.addEventListener("click", async () => {
     const title = document.title;
@@ -157,20 +167,21 @@ function initShareButton() {
       try {
         await navigator.share({ title, url });
         return;
-      } catch {
-        // Nutzer hat Teilen abgebrochen
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
       }
     }
     if (navigator.clipboard) {
       try {
         await navigator.clipboard.writeText(url);
-        const orig = btn.textContent;
         btn.textContent = "Link kopiert";
-        setTimeout(() => {
-          btn.textContent = orig;
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          btn.textContent = defaultLabel;
+          resetTimer = null;
         }, 2000);
       } catch {
-        // Ignorieren
+        // Zwischenablage nicht verfügbar
       }
     }
   });

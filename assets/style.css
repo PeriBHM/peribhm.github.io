@@ -1539,6 +1539,15 @@ details.info-disclosure:not([open])::details-content {
   color: var(--washi);
 }
 
+/* Touch-Zielgrößen (WCAG 2.5.8 / Mobile A11y) */
+@media (pointer: coarse) {
+  .site-nav__link,
+  .btn,
+  .filter-pill {
+    min-height: 44px;
+  }
+}
+
 /* Druckoptimierung */
 @media print {
   .site-header,
