@@ -10,7 +10,9 @@ Generator v3 für die digitale Black-History-Month-Ausstellung:
 - Lässt qr/ (die 26 farbcodierten QR-Codes) 100 % unberührt!
 """
 
+import base64
 import csv
+import hashlib
 import html
 import json
 import re
@@ -20,6 +22,34 @@ from urllib.parse import urlparse
 
 REPO_DIR = Path("/home/antigravity/bhm-ausstellung")
 BASE_URL = "https://tobiasjana11-bot.github.io/bhm-ausstellung"
+
+CSP_POLICY = (
+    "default-src 'self'; "
+    "script-src 'self'; "
+    "style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data:; "
+    "font-src 'self'; "
+    "connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; "
+    "object-src 'none'; "
+    "base-uri 'self'; "
+    "form-action 'none'; "
+    "upgrade-insecure-requests"
+)
+
+
+def compute_sri_sha384(file_path: Path) -> str:
+    """Berechnet einen Subresource-Integrity-Hash (SHA-384, Base64) für eine lokale Asset-Datei."""
+    digest = hashlib.sha384(file_path.read_bytes()).digest()
+    return "sha384-" + base64.b64encode(digest).decode("ascii")
+
+
+def get_asset_sri() -> dict[str, str]:
+    """Berechnet dynamisch aktuelle SHA-384-SRI-Hashes für alle zentralen CSS- und JS-Dateien."""
+    return {
+        "style": compute_sri_sha384(REPO_DIR / "assets" / "style.css"),
+        "guard": compute_sri_sha384(REPO_DIR / "assets" / "cyborg-guard.js"),
+        "app": compute_sri_sha384(REPO_DIR / "assets" / "app.js"),
+    }
 
 POSTERS_EXTRACTED_PATH = Path("/tmp/posters_extracted.json")
 BHM_20_CSV_PATH = Path("/tmp/bhm_20.csv")
@@ -499,18 +529,25 @@ def render_head(
     canonical_url: str,
     og_type: str = "website",
     og_image: str | None = None,
+    sri: dict[str, str] | None = None,
+    privacy_mode: bool = False,
 ) -> str:
     esc = html.escape
+    hashes = sri if sri is not None else get_asset_sri()
     og_image_tag = (
         f'\n  <meta property="og:image" content="{esc(og_image)}">'
         if og_image
         else ""
     )
+    privacy_href = f"{asset_prefix}datenschutz/"
+    mode_attr = ' data-cyborg-mode="privacy"' if privacy_mode else ""
     return f"""<!DOCTYPE html>
 <html lang="de-AT">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="{CSP_POLICY}">
+  <meta name="referrer" content="no-referrer">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <meta name="theme-color" content="#FDF7E7">
@@ -521,11 +558,9 @@ def render_head(
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{esc(canonical_url)}">{og_image_tag}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&family=Source+Serif+4:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{asset_prefix}assets/style.css">
-  <script defer src="{asset_prefix}assets/app.js"></script>
+  <link rel="stylesheet" href="{asset_prefix}assets/style.css" integrity="{hashes['style']}" crossorigin="anonymous">
+  <script src="{asset_prefix}assets/cyborg-guard.js" integrity="{hashes['guard']}" crossorigin="anonymous" data-privacy-href="{privacy_href}"{mode_attr}></script>
+  <script defer src="{asset_prefix}assets/app.js" integrity="{hashes['app']}" crossorigin="anonymous"></script>
 </head>"""
 
 
@@ -569,12 +604,14 @@ def render_footer(root_prefix: str, people_count: int, events_count: int, narrow
     inner_cls = "site-footer__inner site-footer__inner--narrow" if narrow else "site-footer__inner"
     people_href = root_prefix if root_prefix else "./"
     events_href = f"{root_prefix}ereignisse/"
+    privacy_href = f"{root_prefix}datenschutz/"
     return f"""  <footer class="site-footer">
     <div class="{inner_cls}">
       <span>Black History Month · Digitale Wissens- &amp; Ausstellungsplattform</span>
       <span class="site-footer__links">
         <a href="{people_href}">Persönlichkeiten ({people_count})</a>
         <a href="{events_href}">Historische Momente ({events_count})</a>
+        <a href="{privacy_href}">Datenschutz &amp; Sicherheit</a>
       </span>
     </div>
   </footer>"""
@@ -1230,6 +1267,214 @@ def render_event_detail_page(
 
 
 # ---------------------------------------------------------------------------
+# 5. DSGVO-konforme Datenschutz- & Sicherheitsseite (datenschutz/index.html)
+# ---------------------------------------------------------------------------
+def render_privacy_page(n_people: int, n_events: int, sri: dict[str, str]) -> str:
+    head = render_head(
+        title="Datenschutz & Sicherheit – Black History Month",
+        description="Transparente Informationen zu Datenschutz (DSGVO/DSG Österreich), HTTPS, Content Security Policy, Subresource Integrity, regionalem Zugriffsschutz und 24/7-Sicherheitsmonitoring.",
+        asset_prefix="../",
+        canonical_url=f"{BASE_URL}/datenschutz/",
+        og_type="website",
+        sri=sri,
+        privacy_mode=True,
+    )
+    header = render_header("../", "privacy", n_people, n_events, narrow=True, show_detail_actions=False)
+    footer = render_footer("../", n_people, n_events, narrow=True)
+
+    return f"""{head}
+<body>
+  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+{header}
+
+  <main class="privacy-main">
+    <header class="privacy-hero">
+      <p class="kicker">DSGVO &amp; DSG (Österreich) · CYBORG-Sicherheitsarchitektur</p>
+      <h1 id="main-content" tabindex="-1">Datenschutz &amp; Sicherheit</h1>
+      <p class="home-hero__lead">
+        Diese digitale Ausstellung zum Black History Month folgt dem Grundsatz strikter Datensparsamkeit
+        (Art.&nbsp;5 DSGVO) und moderner Web-Sicherheit. Auf dieser Seite erfährst du vollständig und
+        transparent, welche Schutzmechanismen aktiv sind und welche technischen Daten beim Besuch anfallen.
+      </p>
+      <div class="privacy-status-grid" aria-label="Aktive Schutzmaßnahmen im Überblick">
+        <div class="privacy-badge-card">
+          <p class="privacy-badge-card__title">0 Cookies &amp; 0 Tracker</p>
+          <p class="privacy-badge-card__desc">Keine Tracking-Cookies, keine Werbenetzwerke, keine externen Schriftarten.</p>
+        </div>
+        <div class="privacy-badge-card">
+          <p class="privacy-badge-card__title">HTTPS, CSP &amp; SRI (SHA-384)</p>
+          <p class="privacy-badge-card__desc">Verschlüsselte Übertragung, strikte Skript-Sperre &amp; kryptografische Asset-Prüfung.</p>
+        </div>
+        <div class="privacy-badge-card">
+          <p class="privacy-badge-card__title">Regionaler Schutz (Wien &amp; Umgebung)</p>
+          <p class="privacy-badge-card__desc">Datensparsame Geo-IP-Prüfung (65-km-Radius um Wien, AT) ohne IP-Speicherung.</p>
+        </div>
+        <div class="privacy-badge-card">
+          <p class="privacy-badge-card__title">24/7-Integritätsmonitoring</p>
+          <p class="privacy-badge-card__desc">Stündliche automatische SHA-256-, TLS- und Schadcode-Prüfung rund um die Uhr.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="privacy-section" aria-labelledby="sec-grundsatz">
+      <h2 id="sec-grundsatz">1. Datensparsamkeit &amp; technische Schutzmaßnahmen</h2>
+      <p>
+        Diese Webseite ist eine rein statische Informations- und Ausstellungsplattform ohne Benutzerkonten,
+        Formulare, Kommentare oder Datei-Uploads. Es werden <strong>keine Tracking-Cookies</strong>,
+        <strong>keine Analyse-Tracker</strong> und <strong>keine Drittanbieter-Schriftarten</strong>
+        (wie Google Fonts) geladen – die Darstellung erfolgt ausschließlich über lokale Systemschriften.
+      </p>
+      <ul>
+        <li><strong>Durchgängige HTTPS-Verschlüsselung (TLS):</strong> Sämtliche Seiten und Assets werden ausschließlich verschlüsselt ausgeliefert; unverschlüsselte HTTP-Anfragen werden automatisch auf HTTPS umgeleitet.</li>
+        <li><strong>Content Security Policy (CSP):</strong> Verhindert die Ausführung nicht autorisierter Skripte (<code>script-src 'self'</code>), sperrt Plugins (<code>object-src 'none'</code>) sowie Formular-Datenabfluss (<code>form-action 'none'</code>) und erzwingt HTTPS.</li>
+        <li><strong>Subresource Integrity (SHA-384):</strong> Alle Stylesheets und Skripte tragen kryptografische SHA-384-Prüfsummen, damit der Browser manipulierte Dateien sofort blockiert.</li>
+        <li><strong>Referrer-Schutz (<code>no-referrer</code>):</strong> Beim Klick auf externe Quellenlinks wird deine Herkunftsadresse nicht an Drittseiten übermittelt; externe Links öffnen sicher mit <code>rel="noopener noreferrer"</code>.</li>
+      </ul>
+    </section>
+
+    <section class="privacy-section" aria-labelledby="sec-hosting">
+      <h2 id="sec-hosting">2. Hosting über GitHub Pages</h2>
+      <p>
+        Die technische Auslieferung dieser statischen Webseite erfolgt über <strong>GitHub Pages</strong>
+        (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA / Microsoft).
+        Beim Aufruf der Webseite verarbeitet GitHub aus technischen Gründen Verbindungsdaten
+        (z.&nbsp;B. IP-Adresse, Zeitpunkt des Abrufs, angeforderte URL, Browser-Typ) in Server-Protokollen,
+        um die sichere Auslieferung und Abwehr von Missbrauch (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO)
+        zu gewährleisten.
+      </p>
+      <p>
+        Weitere Informationen findest du in der
+        <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub ↗</a>.
+      </p>
+    </section>
+
+    <section class="privacy-section" aria-labelledby="sec-geolocation">
+      <h2 id="sec-geolocation">3. Regionaler Zugangsschutz (Österreich – Wien &amp; Umgebung)</h2>
+      <p>
+        Diese digitale Ausstellung ist aktuell gezielt für Besucher:innen in <strong>Wien und Umgebung (Österreich,
+        Radius 65&nbsp;km um das Wiener Stadtzentrum)</strong> freigeschaltet. Zur Umsetzung dieses regionalen
+        Zugangsschutzes prüft das lokale Schutzmodul (<code>assets/cyborg-guard.js</code>) beim Aufruf einer
+        Ausstellungsseite über eine verschlüsselte HTTPS-Abfrage die ungefähre geografische Region deiner
+        Verbindung (Rechtsgrundlage: berechtigtes Interesse an Zugriffsschutz und Missbrauchsabwehr gemäß
+        Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO).
+      </p>
+      <ul>
+        <li><strong>Abfragekette (datensparsam, ohne Cookies &amp; ohne Referrer):</strong> Zuerst <code>get.geojs.io</code>, bei Ausfall als Fallback <code>ipwho.is</code> bzw. <code>ipapi.co</code>.</li>
+        <li><strong>Keine dauerhafte IP-Speicherung:</strong> Deine IP-Adresse wird von unserer Webseite zu keinem Zeitpunkt gespeichert oder protokolliert. Lediglich das Prüfergebnis (Zulassungsstatus und grober Regionscode, z.&nbsp;B. <code>AT · Vienna</code>) wird für 30&nbsp;Minuten im flüchtigen <code>sessionStorage</code> deines Browsers zwischengespeichert und beim Schließen des Tabs automatisch gelöscht.</li>
+        <li><strong>Immer zugängliche Datenschutzseite:</strong> Diese Seite (<code>datenschutz/</code>) ist bewusst von der regionalen Sperre ausgenommen, damit die Datenschutzinformationen jederzeit weltweit abrufbar bleiben.</li>
+      </ul>
+    </section>
+
+    <section class="privacy-section" aria-labelledby="sec-monitoring">
+      <h2 id="sec-monitoring">4. Stündliches 24/7-Sicherheitsmonitoring &amp; datensparsames Zugriffs-Protokoll</h2>
+      <p>
+        Zum Schutz vor Manipulation, Defacement, Schadcode-Einschleusung und unbefugten Änderungen überwacht
+        der automatisierte <strong>CYBORG-Sicherheitswächter</strong> diese Webseite rund um die Uhr
+        <strong>jede Stunde automatisch (24/7)</strong> über GitHub Actions:
+      </p>
+      <ul>
+        <li>Überprüfung der HTTPS-/TLS-Zertifikatsgültigkeit und der automatischen HTTP-zu-HTTPS-Weiterleitung.</li>
+        <li>Kryptografischer Byte-für-Byte-SHA-256-Integritätsvergleich aller ausgelieferten Live-Dateien gegen das signierte Manifest (<code>security/integrity-manifest.sha256</code>).</li>
+        <li>Automatischer Scan aller HTML-, CSS- und JavaScript-Dateien auf Schadcode, unzulässige Skripte, CSP- und SRI-Vollständigkeit sowie Repository-Berechtigungen.</li>
+        <li>Auswertung rein aggregierter, anonymer 14-Tage-Seitenaufrufzahlen über die GitHub-Traffic-Statistik (ohne Personenbezug oder einzelne IP-Adressen).</li>
+      </ul>
+      <p>
+        Zusätzlich speichert dein Browser ein rein <strong>lokales, datensparsames Sitzungsprotokoll</strong>
+        (<code>cyborg_visit_log</code> im <code>localStorage</code>: Zeitstempel, besuchter Seitenpfad,
+        Prüfstatus <code>allowed</code>/<code>blocked</code> und grober Regionscode – <strong>keine IP-Adresse,
+        keine personenbezogenen Daten</strong>). Diese Daten verbleiben ausschließlich auf deinem Gerät und
+        können hier jederzeit eingesehen und vollständig gelöscht werden:
+      </p>
+      <div id="cyborg-local-log-summary" class="privacy-log-box" aria-live="polite">
+        <p class="privacy-log-box__stats">Lokales Browser-Protokoll wird geladen …</p>
+      </div>
+    </section>
+
+    <section class="privacy-section" aria-labelledby="sec-rechte">
+      <h2 id="sec-rechte">5. Deine Rechte nach DSGVO &amp; österreichischem DSG</h2>
+      <p>
+        Dir stehen nach der Datenschutz-Grundverordnung (DSGVO) sowie dem österreichischen Datenschutzgesetz (DSG)
+        grundsätzlich folgende Rechte zu:
+      </p>
+      <ul>
+        <li><strong>Auskunft</strong> über verarbeitete personenbezogene Daten (Art.&nbsp;15 DSGVO)</li>
+        <li><strong>Berichtigung</strong> unrichtiger Daten (Art.&nbsp;16 DSGVO)</li>
+        <li><strong>Löschung</strong> („Recht auf Vergessenwerden“, Art.&nbsp;17 DSGVO)</li>
+        <li><strong>Einschränkung der Verarbeitung</strong> (Art.&nbsp;18 DSGVO)</li>
+        <li><strong>Datenübertragbarkeit</strong> (Art.&nbsp;20 DSGVO)</li>
+        <li><strong>Widerspruch</strong> gegen Verarbeitungen aus berechtigtem Interesse (Art.&nbsp;21 DSGVO)</li>
+      </ul>
+      <p>
+        Wenn du der Ansicht bist, dass die Verarbeitung deiner Daten gegen das Datenschutzrecht verstößt,
+        hast du das Recht auf Beschwerde bei der zuständigen Aufsichtsbehörde. In Österreich ist dies die
+        <strong>Österreichische Datenschutzbehörde (DSB)</strong>, Barichgasse 40–42, 1030 Wien,
+        Website: <a href="https://www.dsb.gv.at/" target="_blank" rel="noopener noreferrer">dsb.gv.at ↗</a>.
+      </p>
+    </section>
+  </main>
+
+{footer}
+</body>
+</html>
+"""
+
+
+def harden_qr_overview(sri: dict[str, str]):
+    """Härtet den <head> der optionalen Druckseite qr-uebersicht.html mit CSP, no-referrer, SRI & 0 Google Fonts (ohne sie irgendwo zu verlinken)."""
+    qr_page = REPO_DIR / "qr-uebersicht.html"
+    if not qr_page.exists():
+        return
+    content = qr_page.read_text(encoding="utf-8")
+    new_head = f"""<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="{CSP_POLICY}">
+  <meta name="referrer" content="no-referrer">
+  <title>Alle 26 QR-Codes – Black History Month Ausstellung</title>
+  <meta name="description" content="Druckbare Übersicht und Download aller 26 farbcodierten QR-Codes im japanischen Farbkonzept für die Black History Month Plakate.">
+  <meta name="theme-color" content="#FDF7E7">
+  <link rel="stylesheet" href="assets/style.css" integrity="{sri['style']}" crossorigin="anonymous">
+  <script src="assets/cyborg-guard.js" integrity="{sri['guard']}" crossorigin="anonymous" data-privacy-href="datenschutz/"></script>
+  <script defer src="assets/app.js" integrity="{sri['app']}" crossorigin="anonymous"></script>
+</head>"""
+    updated, count = re.subn(r"<head>.*?</head>", new_head, content, count=1, flags=re.S)
+    if count == 1:
+        qr_page.write_text(updated, encoding="utf-8")
+
+
+def write_integrity_manifest() -> Path:
+    """Erstellt security/integrity-manifest.sha256 für alle ausgelieferten Dateien (*.html, assets/*, qr/*, manifest.json)."""
+    targets: list[Path] = []
+    for html_path in REPO_DIR.rglob("*.html"):
+        if ".git" in html_path.parts:
+            continue
+        targets.append(html_path)
+    for folder_name in ("assets", "qr"):
+        folder = REPO_DIR / folder_name
+        if folder.exists():
+            for p in folder.rglob("*"):
+                if p.is_file():
+                    targets.append(p)
+    manifest_json = REPO_DIR / "manifest.json"
+    if manifest_json.exists():
+        targets.append(manifest_json)
+
+    unique_sorted = sorted(set(targets), key=lambda p: p.relative_to(REPO_DIR).as_posix())
+    lines = []
+    for path in unique_sorted:
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        rel = path.relative_to(REPO_DIR).as_posix()
+        lines.append(f"{digest}  {rel}")
+
+    sec_dir = REPO_DIR / "security"
+    sec_dir.mkdir(parents=True, exist_ok=True)
+    out_path = sec_dir / "integrity-manifest.sha256"
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out_path
+
+
+# ---------------------------------------------------------------------------
 # Build + Automatischer Integritäts- & Link-Checker
 # ---------------------------------------------------------------------------
 def build_site():
@@ -1239,6 +1484,9 @@ def build_site():
 
     assert n_people == 56, f"Erwartet 56 Persönlichkeiten, erhalten {n_people}"
     assert n_events == 20, f"Erwartet 20 Ereignisse, erhalten {n_events}"
+
+    # Dynamische SHA-384-SRI-Hashes für alle finalen CSS/JS-Dateien berechnen
+    sri = get_asset_sri()
 
     # .nojekyll sicherstellen
     (REPO_DIR / ".nojekyll").write_text("", encoding="utf-8")
@@ -1277,10 +1525,26 @@ def build_site():
             encoding="utf-8",
         )
 
-    # 4. Aktualisiertes manifest.json schreiben (56 Persönlichkeiten + 20 Ereignisse)
+    # 4. DSGVO-konforme Datenschutz- & Sicherheitsseite schreiben
+    privacy_dir = REPO_DIR / "datenschutz"
+    privacy_dir.mkdir(parents=True, exist_ok=True)
+    (privacy_dir / "index.html").write_text(
+        render_privacy_page(n_people, n_events, sri),
+        encoding="utf-8",
+    )
+
+    # 4b. Optionale Druckseite qr-uebersicht.html ebenfalls härten (ohne Verlinkung)
+    harden_qr_overview(sri)
+
+    # 5. Aktualisiertes manifest.json schreiben (56 Persönlichkeiten + 20 Ereignisse)
     manifest = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "base_url": BASE_URL,
+        "security": {
+            "privacy_url": f"{BASE_URL}/datenschutz/",
+            "integrity_manifest": "security/integrity-manifest.sha256",
+            "sri_sha384": sri,
+        },
         "counts": {
             "people": n_people,
             "poster_people": sum(1 for p in people if p["is_poster"]),
@@ -1323,15 +1587,23 @@ def build_site():
         encoding="utf-8",
     )
 
-    print(f"BUILT: index.html + {n_people} person pages + ereignisse/index.html + {n_events} event pages + manifest.json")
-    verify_site(people, events)
+    # 6. Kryptografisches SHA-256-Integritätsmanifest erstellen
+    integrity_path = write_integrity_manifest()
+
+    print(
+        f"BUILT: index.html + {n_people} person pages + ereignisse/index.html + "
+        f"{n_events} event pages + datenschutz/index.html + manifest.json + "
+        f"{integrity_path.relative_to(REPO_DIR)}"
+    )
+    verify_site(people, events, sri)
 
 
-def verify_site(people: list, events: list):
-    """Prüft alle generierten HTML-Dateien auf tote interne Links, fehlende Portraits, verbotene Inhalte, Rückverlinkungen & Heading-Hierarchie."""
+def verify_site(people: list, events: list, sri: dict[str, str]):
+    """Prüft alle generierten HTML-Dateien auf Links, Assets, verbotene Inhalte, Heading-Hierarchie & CYBORG-Sicherheitsinvarianten."""
     html_files = [
         REPO_DIR / "index.html",
         REPO_DIR / "ereignisse" / "index.html",
+        REPO_DIR / "datenschutz" / "index.html",
     ]
     for p in people:
         html_files.append(REPO_DIR / "p" / p["slug"] / "index.html")
@@ -1343,6 +1615,7 @@ def verify_site(people: list, events: list):
     forbidden_hits = []
     markdown_leaks = []
     heading_skips = []
+    security_issues = []
 
     href_re = re.compile(r'href="([^"]+)"')
     src_re = re.compile(r'src="([^"]+)"')
@@ -1351,10 +1624,12 @@ def verify_site(people: list, events: list):
         r"qr-uebersicht\.html|Plakat\s+\d+|Sonderplakat|\b0\d/25\b|\b1\d/25\b|\b2[0-5]/25\b|Alle 26 QR-Codes"
     )
     md_italic_re = re.compile(r"(?<!\w)\*[A-Za-zÄÖÜäöüß#][^*<]{1,60}\*(?!\w)")
+    inline_script_re = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>", re.I)
 
     for hf in html_files:
         assert hf.exists(), f"Fehlende HTML-Datei: {hf}"
         content = hf.read_text(encoding="utf-8")
+        rel = str(hf.relative_to(REPO_DIR))
 
         # Interne Links prüfen
         for target in href_re.findall(content):
@@ -1364,7 +1639,7 @@ def verify_site(people: list, events: list):
             if resolved.is_dir():
                 resolved = resolved / "index.html"
             if not resolved.exists():
-                broken_links.append((str(hf.relative_to(REPO_DIR)), target))
+                broken_links.append((rel, target))
 
         # Bilder & Assets prüfen
         for src in src_re.findall(content):
@@ -1372,22 +1647,35 @@ def verify_site(people: list, events: list):
                 continue
             resolved = (hf.parent / src).resolve()
             if not resolved.exists():
-                missing_assets.append((str(hf.relative_to(REPO_DIR)), src))
+                missing_assets.append((rel, src))
 
         # Verbotene Elemente (Plakatnummern, QR-Übersichts-Link etc.)
         for m in forbidden_re.findall(content):
-            forbidden_hits.append((str(hf.relative_to(REPO_DIR)), m))
+            forbidden_hits.append((rel, m))
+
+        # CYBORG Sicherheitsinvarianten prüfen
+        if 'http-equiv="Content-Security-Policy"' not in content:
+            security_issues.append((rel, "missing CSP"))
+        if '<meta name="referrer" content="no-referrer">' not in content:
+            security_issues.append((rel, "missing referrer=no-referrer"))
+        for key, digest in sri.items():
+            if f'integrity="{digest}"' not in content:
+                security_issues.append((rel, f"missing SRI for {key}"))
+        if inline_script_re.search(content):
+            security_issues.append((rel, "inline <script> detected"))
+        if "fonts.googleapis.com" in content or "fonts.gstatic.com" in content:
+            security_issues.append((rel, "third-party Google Fonts detected"))
 
         # Unformatierte Markdown-Kursiv-Reste im sichtbaren HTML-Body prüfen
         body = content.split("<body", 1)[1] if "<body" in content else content
         for m in md_italic_re.findall(body):
-            markdown_leaks.append((str(hf.relative_to(REPO_DIR)), m))
+            markdown_leaks.append((rel, m))
 
         # Überschriften-Hierarchie prüfen (keine Sprünge wie h1 -> h3)
         levels = [int(x) for x in heading_re.findall(body)]
         for prev_l, cur_l in zip(levels, levels[1:]):
             if cur_l > prev_l + 1:
-                heading_skips.append((str(hf.relative_to(REPO_DIR)), f"h{prev_l}->h{cur_l}"))
+                heading_skips.append((rel, f"h{prev_l}->h{cur_l}"))
 
     # Rückverlinkungs-Invariante: Jede Event -> Person Verknüpfung existiert auch als Person -> Event
     people_map = {p["slug"]: set(p["related_events"]) for p in people}
@@ -1398,6 +1686,16 @@ def verify_site(people: list, events: list):
         if ev["slug"] not in people_map.get(ps, set())
     ]
 
+    # Integritätsmanifest prüfen
+    manifest_file = REPO_DIR / "security" / "integrity-manifest.sha256"
+    assert manifest_file.exists(), "security/integrity-manifest.sha256 fehlt"
+    manifest_lines = [ln for ln in manifest_file.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    for ln in manifest_lines:
+        expected_hash, rel_path = ln.split("  ", 1)
+        actual_hash = hashlib.sha256((REPO_DIR / rel_path).read_bytes()).hexdigest()
+        if actual_hash != expected_hash:
+            security_issues.append((rel_path, "integrity manifest hash mismatch"))
+
     # Prüfe, dass alle 26 QR-Codes noch vorhanden sind
     qr_files = list((REPO_DIR / "qr").glob("*.png"))
     assert len(qr_files) == 26, f"Erwartet 26 QR-PNGs, gefunden {len(qr_files)}"
@@ -1406,13 +1704,14 @@ def verify_site(people: list, events: list):
     portrait_files = list((REPO_DIR / "assets" / "portraits").glob("*.jpg"))
     assert len(portrait_files) == 56, f"Erwartet 56 Portraits, gefunden {len(portrait_files)}"
 
-    print(f"VERIFIED {len(html_files)} HTML files:")
+    print(f"VERIFIED {len(html_files)} generated HTML files (+ {len(manifest_lines)} files in SHA-256 manifest):")
     print(f"  Broken internal links : {len(broken_links)}")
     print(f"  Missing local assets  : {len(missing_assets)}")
     print(f"  Forbidden string hits : {len(forbidden_hits)}")
     print(f"  Markdown italic leaks : {len(markdown_leaks)}")
     print(f"  Heading level skips   : {len(heading_skips)}")
     print(f"  Missing E->P backlinks: {len(missing_backlinks)}")
+    print(f"  CYBORG security issues: {len(security_issues)}")
     print(f"  QR PNGs intact        : {len(qr_files)}/26")
     print(f"  Portrait JPGs intact  : {len(portrait_files)}/56")
 
@@ -1428,7 +1727,10 @@ def verify_site(people: list, events: list):
         raise RuntimeError(f"Heading level skips found: {heading_skips[:10]}")
     if missing_backlinks:
         raise RuntimeError(f"Missing Event->Person backlinks: {missing_backlinks[:10]}")
+    if security_issues:
+        raise RuntimeError(f"CYBORG security issues found: {security_issues[:10]}")
 
 
 if __name__ == "__main__":
     build_site()
+

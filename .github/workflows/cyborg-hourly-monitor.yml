@@ -1,0 +1,96 @@
+name: CYBORG 24/7 Hourly Security Monitor
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: cyborg-hourly-monitor
+  cancel-in-progress: false
+
+jobs:
+  cyborg-security-audit:
+    name: CYBORG Integrity, TLS, Malware & Intrusion Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run CYBORG 24/7 Security Monitor
+        id: monitor
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          RETRY_SECS=15
+          if [ "$EVENT_NAME" = "push" ]; then
+            RETRY_SECS=150
+          fi
+          python3 scripts/cyborg_monitor.py \
+            --json-out cyborg-hourly-report.json \
+            --summary-md "$GITHUB_STEP_SUMMARY" \
+            --live-retry-seconds "$RETRY_SECS"
+
+      - name: Upload 90-day CYBORG hourly audit log artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyborg-hourly-report-${{ github.run_id }}
+          path: cyborg-hourly-report.json
+          retention-days: 90
+          if-no-files-found: warn
+
+      - name: Create automated [CYBORG SECURITY ALERT] issue on failure
+        if: steps.monitor.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          report_path = Path("cyborg-hourly-report.json")
+          report_text = report_path.read_text(encoding="utf-8") if report_path.exists() else "{}"
+          try:
+              data = json.loads(report_text)
+          except Exception:
+              data = {}
+
+          ts = data.get("timestamp_utc", "unknown")
+          alerts = data.get("all_alerts") or ["Unbekannter Fehler im CYBORG-Monitor"]
+          bullet_alerts = "\n".join(f"- {a}" for a in alerts)
+          body = (
+              f"## 🚨 CYBORG 24/7 Sicherheitsalarm\n\n"
+              f"- **Zeitpunkt (UTC):** `{ts}`\n"
+              f"- **Workflow-Run:** {os.environ.get('RUN_URL', '')}\n\n"
+              f"### Erkannte Alarme\n{bullet_alerts}\n\n"
+              f"### Vollständiger Forensik-Bericht (JSON)\n"
+              f"```json\n{report_text[:55000]}\n```\n"
+          )
+          title = f"[CYBORG SECURITY ALERT] Sicherheitsabweichung erkannt ({ts})"
+          subprocess.run(
+              ["gh", "issue", "create", "--title", title, "--body", body],
+              check=True,
+          )
+          PY
+
+      - name: Fail workflow on security alert
+        if: steps.monitor.outcome == 'failure'
+        run: |
+          echo "CYBORG SECURITY ALERT: Mindestens eine Sicherheitsprüfung ist fehlgeschlagen!"
+          exit 1

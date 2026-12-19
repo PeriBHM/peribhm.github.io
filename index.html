@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
   <title>Black History Month – 56 Persönlichkeiten &amp; 20 historische Momente</title>
   <meta name="description" content="Informationen zum Black History Month, Porträts von 56 bedeutenden Schwarzen Persönlichkeiten sowie 20 zentrale historische Momente &amp; Ereignisse mit geprüften Quellen.">
   <meta name="theme-color" content="#FDF7E7">
@@ -14,11 +16,9 @@
   <meta property="og:description" content="Informationen zum Black History Month, Porträts von 56 bedeutenden Schwarzen Persönlichkeiten sowie 20 zentrale historische Momente &amp; Ereignisse mit geprüften Quellen.">
   <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/">
   <meta property="og:image" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/rosa-parks.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&family=Source+Serif+4:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css">
-  <script defer src="assets/app.js"></script>
+  <link rel="stylesheet" href="assets/style.css" integrity="sha384-QwlUFdNEkAl8n7PsMeUbMAcSAgK2nVdiyc9BOQ0pS6bR/wLBqcCdgdbrWiy7aaCv" crossorigin="anonymous">
+  <script src="assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="datenschutz/"></script>
+  <script defer src="assets/app.js" integrity="sha384-NvqIC+WAz4ZtZrr0mSF0HJek6qGp7fWt/SQIlAiwDjTHq8IwftVvUZBewqahkOqD" crossorigin="anonymous"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -589,6 +589,7 @@
       <span class="site-footer__links">
         <a href="./">Persönlichkeiten (56)</a>
         <a href="ereignisse/">Historische Momente (20)</a>
+        <a href="datenschutz/">Datenschutz &amp; Sicherheit</a>
       </span>
     </div>
   </footer>
