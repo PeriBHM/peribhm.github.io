@@ -94,7 +94,7 @@ function initReadAloud() {
     const selectors = [
       "h1",
       ".person-subtitle",
-      ".merksatz-figure blockquote",
+      ".quote-figure blockquote",
       ".story-panel p",
       ".facts-list li",
     ];
