@@ -1,6 +1,6 @@
-/* Interaktive Museums-Erlebnismodule (Progressive Enhancement, 100 % lokal & CYBORG-CSP-sicher):
-   - Feature A: Interaktive SVG-Weltkarte & kombinierter Gesamt-Zeitstrahl (76 Stationen)
-   - Feature B: Interaktives Ausstellungs-Quiz (12 faktengeprüfte Fragen, 0 Cookies, 0 Tracking)
+/* Interaktive Museums-Erlebnismodule (Progressive Enhancement & CSP-sicher):
+   - Feature A: Zeitreise – Gesamt-Zeitstrahl mit gemeinsamem Epoche×Ort-Filter (76 Stationen)
+   - Feature B: Interaktives Ausstellungs-Quiz (12 Fragen)
 */
 
 (function initBhmInteractive() {

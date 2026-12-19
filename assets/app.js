@@ -190,7 +190,7 @@ function initReadAloud() {
       } else if (state === "paused") {
         statusEl.textContent = "Audio-Guide pausiert.";
       } else {
-        statusEl.textContent = "Bereit · Vorlesen lokal im Browser (de-AT / de-DE).";
+        statusEl.textContent = "Bereit zum Vorlesen.";
       }
     }
   }

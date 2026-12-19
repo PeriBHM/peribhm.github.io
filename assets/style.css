@@ -4400,3 +4400,11 @@ main.map3d-main {
     height: 74px;
   }
 }
+
+/* Zeitreise: reine Filterkarte (2D-Karte entfernt, 3D-Weltkarte unter /weltkarte/) */
+.worldmap-card--filter-only .map-filter-bar {
+  margin-block-end: 0;
+}
+.worldmap-card .btn[hidden] {
+  display: none;
+}

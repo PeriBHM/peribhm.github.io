@@ -260,7 +260,7 @@ EVENT_CATEGORY_PALETTES = {
 }
 
 # ---------------------------------------------------------------------------
-# Feature A & B: 6 Schwerpunktregionen, Epochen & 4 kuratierte Themen-Touren
+# Feature A & B: 6 Schwerpunktregionen, Epochen & kuratierte Themen-Touren
 # ---------------------------------------------------------------------------
 REGIONS = [
     {
@@ -418,7 +418,7 @@ EPOCHS = [
     ("ab-1970", "ab 1970"),
 ]
 
-# 4 kuratierte Museums-Themen-Touren
+# Kuratierte Museums-Themen-Touren (Tour 1–4 unverändert, Tour 5–7 ergänzt)
 TOURS = [
     {
         "id": "tour-alltagserfindungen",
@@ -494,6 +494,65 @@ TOURS = [
             ("event", "haitianische-revolution"),
             ("event", "soweto-aufstand"),
             ("event", "ende-der-apartheid-suedafrika"),
+        ],
+    },
+    {
+        "id": "tour-weg-zur-gleichberechtigung",
+        "num": "Tour 5",
+        "title": "Der lange Weg zur Gleichberechtigung in den USA",
+        "description": "Von der Underground Railroad über den 381 Tage langen Busboykott von Montgomery bis zum Marsch auf Washington mit rund 250.000 Menschen: Diese Route zeigt, wie Mut, kluge Organisation und entschlossener Protest den Civil Rights Act (1964) und den Voting Rights Act (1965) erkämpften – und wie Shirley Chisholm 1968 als erste Schwarze Frau ins US-Repräsentantenhaus gewählt wurde.",
+        "primary": "#4E2F63",
+        "accent": "#E9A7B5",
+        "stations": [
+            ("event", "underground-railroad"),
+            ("person", "sojourner-truth"),
+            ("person", "frederick-douglass"),
+            ("person", "04-web-du-bois"),
+            ("event", "montgomery-bus-boycott"),
+            ("person", "martin-luther-king-jr"),
+            ("person", "21-bayard-rustin"),
+            ("person", "malcolm-x"),
+            ("person", "john-lewis"),
+            ("person", "fannie-lou-hamer"),
+            ("event", "march-on-washington"),
+            ("event", "civil-rights-und-voting-rights-act"),
+            ("person", "shirley-chisholm"),
+        ],
+    },
+    {
+        "id": "tour-stimmen-klaenge-worte",
+        "num": "Tour 6",
+        "title": "Stimmen, Klänge & Worte: Musik und Literatur",
+        "description": "Von der Harlem Renaissance über Sister Rosetta Tharpes frühen Rock ’n’ Roll bis zu Nina Simones Protestsongs, Miriam Makebas Stimme gegen die Apartheid und Toni Morrisons Literaturnobelpreis (1993): Hier wird Kunst zur Kraft für Würde und Freiheit.",
+        "primary": "#2D2833",
+        "accent": "#EE7A4D",
+        "stations": [
+            ("event", "harlem-renaissance"),
+            ("person", "20-sister-rosetta-tharpe"),
+            ("person", "james-baldwin"),
+            ("person", "maya-angelou"),
+            ("person", "toni-morrison"),
+            ("person", "miriam-makeba"),
+            ("person", "nina-simone"),
+        ],
+    },
+    {
+        "id": "tour-forschen-heilen-erfinden",
+        "num": "Tour 7",
+        "title": "Forschen, heilen, erfinden – bis ins All",
+        "description": "Von Mary Seacoles Krankenpflege im Krimkrieg über Alice Balls Lepra-Therapie, Charles R. Drews Blutbanken und Patricia Baths Laser-Behandlung des Grauen Stars bis zu Mae Jemisons Flug ins All (1992): Stationen über Forschung, Medizin und Erfindungen, die Leben verbessern.",
+        "primary": "#1A5872",
+        "accent": "#A9CB80",
+        "stations": [
+            ("person", "mary-seacole"),
+            ("person", "george-washington-carver"),
+            ("person", "08-alice-ball"),
+            ("person", "charles-r-drew"),
+            ("person", "24-mary-beatrice-davidson-kenner"),
+            ("person", "13-marie-und-albert-brown"),
+            ("person", "19-patricia-bath"),
+            ("person", "11-lonnie-johnson"),
+            ("person", "mae-jemison"),
         ],
     },
 ]
@@ -1064,7 +1123,7 @@ def render_header(
       <nav class="site-nav" aria-label="Hauptnavigation">
         <a href="{people_href}" class="site-nav__link"{people_current}>Persönlichkeiten <span class="site-nav__count">{people_count}</span></a>
         <a href="{events_href}" class="site-nav__link"{events_current}>Momente <span class="site-nav__count">{events_count}</span></a>
-        <a href="{explore_href}" class="site-nav__link"{explore_current}>Zeitreise &amp; Karte</a>
+        <a href="{explore_href}" class="site-nav__link"{explore_current}>Zeitreise</a>
         <a href="{world3d_href}" class="site-nav__link site-nav__link--3d"{world3d_current}>3D-Weltkarte</a>
         <a href="{tours_href}" class="site-nav__link"{tours_current}>Touren &amp; Quiz</a>
       </nav>
@@ -1087,7 +1146,7 @@ def render_footer(root_prefix: str, people_count: int, events_count: int, narrow
       <span class="site-footer__links">
         <a href="{people_href}">Persönlichkeiten ({people_count})</a>
         <a href="{events_href}">Momente ({events_count})</a>
-        <a href="{explore_href}">Zeitreise &amp; Karte</a>
+        <a href="{explore_href}">Zeitreise</a>
         <a href="{world3d_href}">3D-Weltkarte</a>
         <a href="{tours_href}">Touren &amp; Quiz</a>
         <a href="{privacy_href}">Datenschutz &amp; Sicherheit</a>
@@ -1398,7 +1457,7 @@ def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict
             </span>
             <div>
               <p class="audioguide-bar__label">Audio-Guide · ca. 60 Sek.</p>
-              <p id="audioguide-status" class="audioguide-status" aria-live="polite">Bereit · Vorlesen lokal im Browser (de-AT / de-DE).</p>
+              <p id="audioguide-status" class="audioguide-status" aria-live="polite">Bereit zum Vorlesen.</p>
             </div>
           </div>
           <div class="audioguide-bar__controls">
@@ -1968,179 +2027,13 @@ def render_privacy_page(n_people: int, n_events: int, sri: dict[str, str]) -> st
 
 
 # ---------------------------------------------------------------------------
-# 6. Feature A: Interaktive SVG-Weltkarte & Gesamt-Zeitstrahl (entdecken/index.html)
+# 6. Feature A: Zeitreise – Gesamt-Zeitstrahl mit Epoche×Ort-Filter (entdecken/index.html)
 # ---------------------------------------------------------------------------
-def render_world_map_svg(region_counts: dict[str, int]) -> str:
-    """100 % lokales Inline-SVG im Washi-/Ukiyo-e-Stil (0 externe APIs, CYBORG-CSP-sicher)."""
-    esc = html.escape
-
-    def style_vars(rid: str) -> str:
-        r = REGION_BY_ID[rid]
-        return (
-            f"--region-fill: {r['fill']}; "
-            f"--region-hover: {r['hover']}; "
-            f"--region-active: {r['active']}; "
-            f"--region-accent: {r['accent']};"
-        )
-
-    def aria_lbl(rid: str) -> str:
-        r = REGION_BY_ID[rid]
-        c = region_counts[rid]
-        return esc(f"{r['label']}: {c} Stationen filtern")
-
-    return f"""        <svg class="worldmap-svg" viewBox="0 0 1000 500" role="group" aria-labelledby="worldmap-title worldmap-desc" xmlns="http://www.w3.org/2000/svg">
-          <title id="worldmap-title">Interaktive Weltkarte der 6 Schwerpunktregionen</title>
-          <desc id="worldmap-desc">Stilisierte Weltkarte im japanischen Washi-Stil mit sechs anklickbaren Regionen: Nordamerika, Karibik, Großbritannien und Westeuropa, Österreich und Deutschland (DACH), West- und Zentralafrika sowie Ost- und Südafrika.</desc>
-
-          <!-- Washi-Ozean & feines Ukiyo-e-Gradnetz -->
-          <rect x="0" y="0" width="1000" height="500" fill="#F5EEDB"/>
-          <g aria-hidden="true" stroke="#E4D6B5" stroke-width="1" fill="none">
-            <line x1="0" y1="100" x2="1000" y2="100" stroke-dasharray="4 6"/>
-            <line x1="0" y1="185" x2="1000" y2="185"/>
-            <line x1="0" y1="258" x2="1000" y2="258" stroke="#D8C8A2" stroke-width="1.4" stroke-dasharray="8 6"/>
-            <line x1="0" y1="335" x2="1000" y2="335" stroke-dasharray="4 6"/>
-            <line x1="0" y1="410" x2="1000" y2="410" stroke-dasharray="4 6"/>
-            <line x1="250" y1="0" x2="250" y2="500" stroke-dasharray="4 8"/>
-            <line x1="500" y1="0" x2="500" y2="500" stroke-dasharray="4 8"/>
-            <line x1="750" y1="0" x2="750" y2="500" stroke-dasharray="4 8"/>
-            <!-- Dezente Seigaiha-Wellenornamente im Pazifik -->
-            <path d="M40 435a24 24 0 0 1 48 0M52 435a12 12 0 0 1 24 0M88 435a24 24 0 0 1 48 0M100 435a12 12 0 0 1 24 0M64 450a24 24 0 0 1 48 0M76 450a12 12 0 0 1 24 0" stroke="#D8C8A2" stroke-width="1.2"/>
-            <!-- Dezente Wellenlinien im Indischen Ozean -->
-            <path d="M685 385a20 20 0 0 1 40 0M725 385a20 20 0 0 1 40 0M705 398a20 20 0 0 1 40 0" stroke="#D8C8A2" stroke-width="1.2"/>
-          </g>
-
-          <!-- Äußerer Holzblock-Rahmen -->
-          <rect x="6" y="6" width="988" height="488" rx="8" fill="none" stroke="#1C2440" stroke-width="2" aria-hidden="true"/>
-
-          <!-- Nicht-interaktive Kontinente als geografischer Kontext (#E8DCBE) -->
-          <g aria-hidden="true" fill="#E8DCBE" stroke="#B7A57E" stroke-width="1.3" stroke-linejoin="round">
-            <!-- Grönland -->
-            <path d="M312 36 L388 30 L405 64 L368 102 L328 96 L304 68 Z"/>
-            <!-- Südamerika -->
-            <path d="M276 286 L318 282 L356 308 L378 338 L360 374 L334 404 L318 446 L298 468 L284 446 L282 400 L264 366 L258 326 Z"/>
-            <!-- Nordafrika (Kontext nördlich von West-/Zentralafrika) -->
-            <path d="M442 204 L486 192 L528 198 L560 198 L586 212 L592 238 L536 244 L482 246 L438 238 Z"/>
-            <!-- Skandinavien & Nord-/Osteuropa -->
-            <path d="M492 52 L530 46 L556 64 L544 92 L524 102 L502 96 L488 78 Z"/>
-            <path d="M524 102 L566 96 L596 108 L602 152 L572 178 L544 176 L530 156 L530 124 Z"/>
-            <!-- Russland, Asien & Arabische Halbinsel -->
-            <path d="M594 106 L644 74 L728 56 L826 60 L908 82 L944 104 L916 124 L868 128 L848 158 L830 184 L808 214 L782 236 L758 260 L740 242 L724 268 L704 264 L688 228 L664 218 L644 252 L614 256 L594 226 L584 200 L562 186 L572 162 L596 142 Z"/>
-            <!-- Japan (Washi-Hommage) -->
-            <path d="M858 148 L868 156 L864 176 L852 192 L846 184 L854 166 Z"/>
-            <!-- Philippinen & Südostasien-Inseln -->
-            <path d="M778 268 L802 264 L816 278 L786 286 Z"/>
-            <path d="M824 274 L868 282 L878 296 L830 292 Z"/>
-            <!-- Australien & Neuseeland -->
-            <path d="M806 332 L862 324 L908 352 L916 394 L886 420 L832 414 L794 390 L792 358 Z"/>
-            <path d="M936 422 L950 418 L948 442 L930 454 L924 442 Z"/>
-            <!-- Madagaskar -->
-            <path d="M614 336 L628 334 L624 374 L608 378 L606 352 Z"/>
-            <!-- Kleine Inseln / Island -->
-            <path d="M418 76 L440 72 L446 84 L424 88 Z"/>
-          </g>
-
-          <!-- 1. Nordamerika -->
-          <g class="map-region" role="button" tabindex="0" aria-pressed="false" data-region-select="nordamerika" aria-label="{aria_lbl('nordamerika')}" style="{style_vars('nordamerika')}">
-            <path class="map-region__shape" d="M66 96 L128 74 L214 68 L286 76 L312 106 L292 128 L296 156 L264 188 L244 218 L224 234 L216 254 L236 272 L224 278 L194 252 L170 226 L138 206 L124 176 L112 146 L78 134 Z"/>
-            <circle class="map-region__ring" cx="196" cy="148" r="15"/>
-            <text class="map-region__count" x="196" y="152" text-anchor="middle">{region_counts['nordamerika']}</text>
-            <rect class="map-region__pill" x="136" y="172" width="120" height="26" rx="13"/>
-            <text class="map-region__text" x="196" y="189" text-anchor="middle">Nordamerika</text>
-          </g>
-
-          <!-- 2. Karibik -->
-          <g class="map-region" role="button" tabindex="0" aria-pressed="false" data-region-select="karibik" aria-label="{aria_lbl('karibik')}" style="{style_vars('karibik')}">
-            <ellipse class="map-region__shape" cx="270" cy="248" rx="34" ry="18" fill-opacity="0.72"/>
-            <circle class="map-region__shape" cx="248" cy="246" r="4.2"/>
-            <circle class="map-region__shape" cx="294" cy="242" r="3.6"/>
-            <circle class="map-region__shape" cx="297" cy="254" r="3.2"/>
-            <line x1="286" y1="248" x2="310" y2="248" stroke="#1C2440" stroke-width="1.5"/>
-            <circle class="map-region__ring" cx="270" cy="248" r="14"/>
-            <text class="map-region__count" x="270" y="252" text-anchor="middle">{region_counts['karibik']}</text>
-            <rect class="map-region__pill" x="308" y="235" width="84" height="26" rx="13"/>
-            <text class="map-region__text" x="350" y="252" text-anchor="middle">Karibik</text>
-          </g>
-
-          <!-- 3. Großbritannien & Westeuropa -->
-          <g class="map-region" role="button" tabindex="0" aria-pressed="false" data-region-select="europa-uk" aria-label="{aria_lbl('europa-uk')}" style="{style_vars('europa-uk')}">
-            <path class="map-region__shape" d="M454 102 L468 98 L474 116 L464 128 L450 124 Z M440 112 L450 112 L449 124 L438 122 Z M442 138 L474 130 L492 136 L496 164 L474 176 L444 180 L432 162 Z"/>
-            <line x1="464" y1="130" x2="438" y2="112" stroke="#1C2440" stroke-width="1.5"/>
-            <circle class="map-region__ring" cx="464" cy="136" r="14"/>
-            <text class="map-region__count" x="464" y="140" text-anchor="middle">{region_counts['europa-uk']}</text>
-            <rect class="map-region__pill" x="308" y="96" width="136" height="26" rx="13"/>
-            <text class="map-region__text" x="376" y="113" text-anchor="middle">UK &amp; Westeuropa</text>
-          </g>
-
-          <!-- 4. Österreich & Deutschland (DACH) -->
-          <g class="map-region" role="button" tabindex="0" aria-pressed="false" data-region-select="dach" aria-label="{aria_lbl('dach')}" style="{style_vars('dach')}">
-            <path class="map-region__shape" d="M494 114 L526 112 L538 134 L532 154 L518 164 L496 160 L492 138 Z"/>
-            <line x1="528" y1="126" x2="556" y2="114" stroke="#1C2440" stroke-width="1.5"/>
-            <circle class="map-region__ring" cx="516" cy="134" r="14"/>
-            <text class="map-region__count" x="516" y="138" text-anchor="middle">{region_counts['dach']}</text>
-            <rect class="map-region__pill" x="548" y="100" width="144" height="26" rx="13"/>
-            <text class="map-region__text" x="620" y="117" text-anchor="middle">Österreich &amp; DACH</text>
-          </g>
-
-          <!-- 5. West- & Zentralafrika -->
-          <g class="map-region" role="button" tabindex="0" aria-pressed="false" data-region-select="west-zentralafrika" aria-label="{aria_lbl('west-zentralafrika')}" style="{style_vars('west-zentralafrika')}">
-            <path class="map-region__shape" d="M428 238 L482 246 L536 244 L548 274 L544 318 L516 336 L496 318 L484 288 L452 288 L428 274 L418 256 Z"/>
-            <line x1="482" y1="286" x2="452" y2="308" stroke="#1C2440" stroke-width="1.5"/>
-            <circle class="map-region__ring" cx="486" cy="278" r="15"/>
-            <text class="map-region__count" x="486" y="282" text-anchor="middle">{region_counts['west-zentralafrika']}</text>
-            <rect class="map-region__pill" x="308" y="302" width="154" height="26" rx="13"/>
-            <text class="map-region__text" x="385" y="319" text-anchor="middle">West- &amp; Zentralafrika</text>
-          </g>
-
-          <!-- 6. Ost- & Südafrika -->
-          <g class="map-region" role="button" tabindex="0" aria-pressed="false" data-region-select="ost-suedafrika" aria-label="{aria_lbl('ost-suedafrika')}" style="{style_vars('ost-suedafrika')}">
-            <path class="map-region__shape" d="M538 242 L592 238 L618 264 L608 296 L596 332 L582 372 L560 402 L530 402 L512 372 L516 336 L544 318 L548 274 Z"/>
-            <line x1="580" y1="342" x2="612" y2="342" stroke="#1C2440" stroke-width="1.5"/>
-            <circle class="map-region__ring" cx="566" cy="342" r="14"/>
-            <text class="map-region__count" x="566" y="346" text-anchor="middle">{region_counts['ost-suedafrika']}</text>
-            <rect class="map-region__pill" x="608" y="329" width="136" height="26" rx="13"/>
-            <text class="map-region__text" x="676" y="346" text-anchor="middle">Ost- &amp; Südafrika</text>
-          </g>
-
-          <!-- Dezente Kompassrose unten links -->
-          <g aria-hidden="true" transform="translate(86, 392)" stroke="#1C2440" fill="none">
-            <circle cx="0" cy="0" r="19" stroke-width="1.4" fill="#FFFDF7" fill-opacity="0.8"/>
-            <polygon points="0,-15 4,0 0,-3 -4,0" fill="#8F2D36" stroke="none"/>
-            <polygon points="0,15 4,0 0,3 -4,0" fill="#1C2440" stroke="none"/>
-            <text x="0" y="-23" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="900" fill="#1C2440" stroke="none">N</text>
-          </g>
-        </svg>"""
-
-
 def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
     esc = html.escape
     n_people = len(people)
     n_events = len(events)
     n_total = n_people + n_events
-
-    # Kompakte Regionenzähler über alle 76 Stationen
-    region_counts = {r["id"]: 0 for r in REGIONS}
-    for p in people:
-        for rid in p["regions"]:
-            region_counts[rid] += 1
-    for ev in events:
-        for rid in ev["regions"]:
-            region_counts[rid] += 1
-
-    region_pills = [
-        f'          <button type="button" class="filter-pill region-pill" data-region="alle" aria-pressed="true">Alle Regionen ({n_total})</button>'
-    ]
-    for r in REGIONS:
-        region_pills.append(
-            f'          <button type="button" class="filter-pill region-pill" data-region="{esc(r["id"])}" aria-pressed="false">{esc(r["label"])} ({region_counts[r["id"]]})</button>'
-        )
-
-    epoch_pills = [
-        '            <button type="button" class="filter-pill epoch-pill" data-epoch="alle" aria-pressed="true">Alle Epochen</button>'
-    ]
-    for eid, elabel in EPOCHS:
-        epoch_pills.append(
-            f'            <button type="button" class="filter-pill epoch-pill" data-epoch="{esc(eid)}" aria-pressed="false">{esc(elabel)}</button>'
-        )
 
     # Alle 76 Stationen chronologisch nach sort_year vereinen
     combined = []
@@ -2228,10 +2121,9 @@ def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
           </article>
         </li>""")
 
-    map_svg = render_world_map_svg(region_counts)
     head = render_head(
-        title="Zeitreise & Weltkarte (76 Stationen) – Black History Month",
-        description="Interaktive SVG-Weltkarte und chronologischer Gesamt-Zeitstrahl von 1235 bis heute: alle 56 Persönlichkeiten und 20 historischen Momente nach Region, Epoche und Stichwort entdecken.",
+        title="Zeitreise (76 Stationen) – Black History Month",
+        description="Chronologischer Gesamt-Zeitstrahl von 1235 bis heute: alle 56 Persönlichkeiten und 20 historischen Momente nach Epoche, Ort, Typ und Stichwort entdecken – plus interaktive 3D-Relief-Weltkarte.",
         asset_prefix="../",
         canonical_url=f"{BASE_URL}/entdecken/",
         og_type="website",
@@ -2250,12 +2142,12 @@ def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
   <main class="main--wide">
     <section class="home-hero">
       <div class="home-hero__main">
-        <p class="kicker kicker--bengara">Interaktives Entdecken · 1235 bis heute</p>
-        <h1 id="main-content" tabindex="-1">Zeitreise &amp; Weltkarte</h1>
+        <p class="kicker kicker--bengara">1235 bis heute</p>
+        <h1 id="main-content" tabindex="-1">Zeitreise</h1>
         <p class="home-hero__lead">
-          Schwarze Geschichte verbindet Kontinente und Jahrhunderte: Kombiniere <strong>Epoche &amp; Ort</strong> gemeinsam direkt auf
-          der Weltkarte, wechsle in die <strong>interaktive 3D-Relief-Weltkarte</strong> mit Porträtfotos &amp; Zoom oder filtere den
-          Gesamt-Zeitstrahl über alle {n_total} Stationen – 100 % lokal &amp; trackerfrei.
+          Schwarze Geschichte verbindet Kontinente und Jahrhunderte: Kombiniere <strong>Epoche &amp; Ort</strong>, um den
+          Zeitstrahl über alle {n_total} Stationen zu filtern – oder entdecke alles auf der <strong>3D-Relief-Weltkarte</strong>
+          mit Porträtfotos &amp; Zoom.
         </p>
       </div>
       <div class="dates-medallion" aria-label="{n_total} vereinte Ausstellungsstationen">
@@ -2263,11 +2155,11 @@ def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
       </div>
     </section>
 
-    <section class="worldmap-card" aria-labelledby="map-heading">
+    <section class="worldmap-card worldmap-card--filter-only" aria-labelledby="map-heading">
       <div class="worldmap-card__head">
         <div>
-          <p class="kicker">Gemeinsamer Filter: Epoche × Ort · 100 % lokal</p>
-          <h2 id="map-heading">Interaktive Weltkarte</h2>
+          <p class="kicker">Epoche × Ort</p>
+          <h2 id="map-heading">Zeitstrahl filtern</h2>
         </div>
         <div class="worldmap-card__actions">
           <a href="../weltkarte/" id="launch-3d-map-btn" class="btn btn--primary">3D-Relief-Weltkarte öffnen →</a>
@@ -2275,7 +2167,7 @@ def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
         </div>
       </div>
 
-      <div class="map-filter-bar" role="region" aria-label="Karte und Zeitstrahl gemeinsam nach Epoche, Ort, Typ und Stichwort filtern">
+      <div class="map-filter-bar" role="region" aria-label="Zeitstrahl gemeinsam nach Epoche, Ort, Typ und Stichwort filtern">
         <button type="button" id="explore-search-toggle" class="icon-search-btn" aria-label="Suche öffnen oder schließen" aria-expanded="false" aria-controls="explore-search-popover">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
         </button>
@@ -2322,13 +2214,6 @@ def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
         <button type="button" id="explore-search-close" class="map3d-search-panel__close" aria-label="Suche schließen">✕</button>
       </div>
 
-      <div class="worldmap-frame">
-{map_svg}
-      </div>
-      <p id="map-region-status" class="map-region-status" aria-live="polite">Alle Regionen &amp; Epochen aktiv · Kombiniere Epoche + Ort oder tippe direkt auf eine Region.</p>
-      <div class="region-pills" role="group" aria-label="Region auswählen">
-{chr(10).join(region_pills)}
-      </div>
     </section>
 
     <section aria-labelledby="combined-timeline-heading">
@@ -2841,6 +2726,7 @@ def render_tours_page(
     sri: dict[str, str],
 ) -> str:
     esc = html.escape
+    n_tours = len(TOURS)
 
     jump_links = []
     tour_cards = []
@@ -2905,7 +2791,7 @@ def render_tours_page(
 
     head = render_head(
         title="Themen-Touren & Ausstellungs-Quiz – Black History Month",
-        description="Vier kuratierte Themen-Touren durch die digitale Black-History-Month-Ausstellung (Alltagserfindungen, Starke Frauen, Wien & DACH, Globale Freiheit) sowie ein interaktives 12-Fragen-Quiz ohne Cookies und Tracking.",
+        description=f"{len(TOURS)} kuratierte Themen-Touren durch die digitale Black-History-Month-Ausstellung (Alltagserfindungen, Starke Frauen, Wien & DACH, Globale Freiheit, Bürgerrechte USA, Musik & Literatur, Wissenschaft & Medizin) sowie ein interaktives 12-Fragen-Quiz.",
         asset_prefix="../",
         canonical_url=f"{BASE_URL}/touren/",
         og_type="website",
@@ -2927,13 +2813,13 @@ def render_tours_page(
         <p class="kicker kicker--bengara">Kuratierte Rundgänge &amp; Wissenstest</p>
         <h1 id="main-content" tabindex="-1">Themen-Touren &amp; Ausstellungs-Quiz</h1>
         <p class="home-hero__lead">
-          Erkunde die Ausstellung auf vier kuratierten Themen-Routen – von Erfindungen in deinem Alltag über starke Frauen
-          des Widerstands bis zu Schwarzer Geschichte in Wien, Österreich und Deutschland. Teste anschließend dein Wissen in
-          unserem 12-Fragen-Quiz: respektvoll, faktengeprüft und 100&nbsp;% ohne Cookies oder Tracking.
+          Erkunde die Ausstellung auf {n_tours} kuratierten Themen-Routen – von Erfindungen in deinem Alltag über starke Frauen,
+          Schwarze Geschichte in Wien und die US-Bürgerrechtsbewegung bis zu Musik, Literatur und Forschung.
+          Teste anschließend dein Wissen in unserem Quiz mit 12 Fragen.
         </p>
       </div>
       <a href="#ausstellungs-quiz" class="home-hero__medallion" aria-label="Direkt zum Ausstellungs-Quiz mit 12 Fragen">
-        <strong>4 / 12</strong>
+        <strong>{n_tours} / 12</strong>
         <span>Touren<br>&amp; Quiz</span>
       </a>
     </section>
@@ -2944,17 +2830,16 @@ def render_tours_page(
     </nav>
 
     <section aria-labelledby="tours-heading">
-      <h2 id="tours-heading" class="poster-section-heading">4 kuratierte Museums-Themen-Touren</h2>
+      <h2 id="tours-heading" class="poster-section-heading">{n_tours} kuratierte Themen-Touren</h2>
       <div class="tours-grid">
 {chr(10).join(tour_cards)}
       </div>
     </section>
 
     <section id="ausstellungs-quiz" class="quiz-section" aria-labelledby="quiz-heading">
-      <p class="kicker">12 faktengeprüfte Fragen · 0 Cookies · 0 Tracking</p>
       <h2 id="quiz-heading" class="poster-section-heading">Interaktives Ausstellungs-Quiz</h2>
       <div id="quiz-app" class="quiz-card">
-        <p>Das interaktive Quiz benötigt JavaScript. Entdecke alternativ oben alle vier kuratierten Themen-Touren sowie unsere 56 Persönlichkeiten und 20 historischen Momente direkt.</p>
+        <p>Das interaktive Quiz benötigt JavaScript. Entdecke alternativ oben alle {n_tours} kuratierten Themen-Touren sowie unsere 56 Persönlichkeiten und 20 historischen Momente direkt.</p>
       </div>
     </section>
   </main>
