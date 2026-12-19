@@ -3183,13 +3183,88 @@ details.audioguide-transcript[open] summary::after {
   color: var(--tokiwa-dark);
 }
 
+/* Teen-Quiz Hilfen (Tipp, 50:50-Joker, 2. Chance & Streak) */
+.quiz-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: var(--bengara);
+  color: var(--washi);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.quiz-helpers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: -0.35rem 0 0.95rem;
+}
+
+.quiz-helper-btn {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.85rem;
+  min-block-size: 38px;
+}
+
+.quiz-helper-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+
+.quiz-hint-box {
+  background: var(--torinoko);
+  border: 2px solid var(--kachi);
+  border-inline-start: 6px solid var(--karashi);
+  border-radius: var(--radius-sm);
+  padding: 0.72rem 0.95rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: var(--kachi);
+}
+
+.quiz-hint-box[hidden] {
+  display: none;
+}
+
+.quiz-option.is-eliminated {
+  opacity: 0.38;
+  text-decoration: line-through;
+  background: var(--washi);
+}
+
+.quiz-option.is-wrong-retry {
+  opacity: 0.62;
+  border-style: dashed;
+  border-color: var(--bengara);
+  background: #fbf1e8;
+}
+
+.quiz-feedback--retry {
+  background: #fdf2dc;
+  border-inline-start: 7px solid var(--karashi);
+}
+
+.quiz-results-stats {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--tokiwa-dark);
+  margin: 0 0 0.55rem;
+}
+
 /* Zusätzliche Coarse-Pointer & Forced-Colors Regeln */
 @media (pointer: coarse) {
   .audioguide-btn,
   .region-pill,
   .type-pill,
   .epoch-pill,
-  .quiz-option {
+  .quiz-option,
+  .quiz-helper-btn {
     min-block-size: 44px;
   }
 }

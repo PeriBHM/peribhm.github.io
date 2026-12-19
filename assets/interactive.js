@@ -8,184 +8,196 @@
 
   const QUIZ_QUESTIONS = [
     {
-      category: "Erfindungen im Alltag",
-      question: "Welche Mathematikerin berechnete bei der US-Marine präzise Modelle der Erdform (Geoid) und schuf damit eine wesentliche Grundlage für GPS?",
+      category: "Zivilcourage",
+      question: "1955 blieb Rosa Parks im Bus einfach sitzen, statt ihren Platz wegen ihrer Hautfarbe zu räumen. Was löste ihr Mut direkt aus?",
+      hint: "In der Stadt Montgomery ließen Zehntausende Schwarze Menschen über ein Jahr lang ein bestimmtes Verkehrsmittel stehen.",
       options: [
-        "Dr. Gladys West",
-        "Dr. Marian Croak",
-        "Dr. Patricia Bath",
-        "Mary Beatrice Davidson Kenner",
+        "Den 381-tägigen Bus-Boykott von Montgomery gegen Rassentrennung",
+        "Die Erfindung des ersten Elektrobusses",
+        "Die Gründung einer eigenen Fluglinie",
+        "Ein neues Tempolimit auf US-Autobahnen",
       ],
       correctIndex: 0,
       explanation:
-        "Dr. Gladys West wertete ab den 1960er-Jahren Satellitendaten aus und berücksichtigte Schwerkraft, Gezeiten und die unregelmäßige Erdform. Jede moderne Navigations-App baut auf diesen mathematischen Modellen auf.",
-      linkLabel: "Mehr erfahren: Dr. Gladys West",
-      linkHref: "../p/15-gladys-west/",
+        "Rosa Parks war eine erfahrene Aktivistin der Bürgerrechtsorganisation NAACP. Der 381-tägige Bus-Boykott führte dazu, dass der Oberste US-Gerichtshof die Rassentrennung in Bussen für verfassungswidrig erklärte.",
+      linkLabel: "Mehr erfahren: Rosa Parks",
+      linkHref: "../p/rosa-parks/",
     },
     {
-      category: "Wien & DACH",
-      question: "Welcher US-amerikanische Chemiker promovierte 1931 an der Universität Wien, nachdem ihm in Harvard aus rassistischen Gründen eine Promotionsstelle verwehrt worden war?",
+      category: "Gaming & Alltag",
+      question: "Ohne die Erfindung von Ingenieur Jerry Lawson (1976) wäre Gaming heute kaum vorstellbar. Was hat sein Team revolutioniert?",
+      hint: "Denk an Konsolen wie Game Boy, Nintendo oder PlayStation: Früher war ein Spiel fest eingebaut – was konnte man ab 1976 plötzlich wechseln?",
       options: [
-        "Dr. Charles R. Drew",
-        "Dr. Percy Lavon Julian",
-        "George Washington Carver",
-        "Lewis Latimer",
+        "Die erste VR-Brille für Handys",
+        "Austauschbare Videospiel-Steckmodule (Cartridges)",
+        "Gaming-Stühle mit LED-Beleuchtung",
+        "Kabellose Bluetooth-Kopfhörer",
       ],
       correctIndex: 1,
       explanation:
-        "Dr. Percy Lavon Julian schloss sein Doktorat in organischer Chemie 1931 bei Ernst Späth an der Universität Wien ab. Später entwickelte er bahnbrechende Verfahren zur Synthese von Physostigmin, Cortison und anderen lebenswichtigen Medikamenten.",
-      linkLabel: "Mehr erfahren: Dr. Percy Lavon Julian",
-      linkHref: "../p/percy-lavon-julian/",
-    },
-    {
-      category: "Erfindungen & Gaming",
-      question: "Was revolutionierte Jerry Lawson 1976 mit dem Team der Heimkonsole „Fairchild Channel F“?",
-      options: [
-        "Die erste optische Computermaus",
-        "Das erste Farb-Monitor-System für Großrechner",
-        "Austauschbare Videospiel-Steckmodule (Cartridges)",
-        "Digitale Sprachübertragung über das Internet (VoIP)",
-      ],
-      correctIndex: 2,
-      explanation:
-        "Vor 1976 waren Videospiele meist fest in den Konsolen verlötet. Jerry Lawsons Cartridge-Prinzip machte es erstmals möglich, Spiele einfach zu wechseln – ein Grundprinzip für Atari, Nintendo, Game Boy und moderne Konsolen.",
+        "Vor 1976 waren Videospiele meist fest in den Konsolen verlötet. Jerry Lawsons Cartridge-Prinzip machte Spiele erstmals austauschbar – die Grundlage für die gesamte moderne Gaming-Welt.",
       linkLabel: "Mehr erfahren: Jerry Lawson",
       linkHref: "../p/12-jerry-lawson/",
     },
     {
-      category: "Wien & Geschichte",
-      question: "Wessen Tochter Josefine setzte sich nach 1796 mutig mit Bittgesuchen gegen die unwürdige Zurschaustellung ihres Vaters im Wiener Naturalienkabinett ein?",
+      category: "Sommer & Technik",
+      question: "NASA-Ingenieur Lonnie Johnson forschte an Raumschiff-Antrieben und Batterien – und erfand nebenbei ein legendäres Sommer-Spielzeug. Welches?",
+      hint: "Er experimentierte im Badezimmer mit Wasserdruck und einem starken Strahl – im Sommer kennt es fast jede:r!",
       options: [
-        "Die Tochter von Anton Wilhelm Amo",
-        "Die Tochter von Toussaint Louverture",
-        "Die Tochter von W. E. B. Du Bois",
-        "Die Tochter von Angelo Soliman",
-      ],
-      correctIndex: 3,
-      explanation:
-        "Angelo Soliman war im 18. Jahrhundert ein hochgebildetes Mitglied der Wiener Freimaurerloge „Zur wahren Eintracht“. Nach seinem Tod 1796 wurde er gegen den Willen seiner Familie präpariert und ausgestellt – Josefines Proteste gelten als frühe Stimmen Schwarzen Widerstands in Wien.",
-      linkLabel: "Mehr erfahren: Angelo Soliman",
-      linkHref: "../p/10-angelo-soliman/",
-    },
-    {
-      category: "Afrika & Wissen",
-      question: "Welche westafrikanische Stadt entwickelte sich ab dem 13./14. Jahrhundert im Mali-Reich zu einem weltberühmten Zentrum für Handel, Astronomie, Recht und Manuskripte?",
-      options: [
-        "Timbuktu",
-        "Soweto",
-        "Nairobi",
-        "Luanda",
-      ],
-      correctIndex: 0,
-      explanation:
-        "Unter Herrschern wie Mansa Musa blühte Timbuktu als Handels- und Gelehrtenmetropole mit Universitäten, Bibliotheken und zehntausenden erhaltenen Handschriften. Die Stadt widerlegt koloniale Mythen einer angeblich geschichtslosen Vergangenheit Afrikas.",
-      linkLabel: "Mehr erfahren: Mali-Reich & Timbuktu",
-      linkHref: "../ereignisse/mali-reich-und-timbuktu/",
-    },
-    {
-      category: "Karibik & Freiheit",
-      question: "Welches Land ging 1804 aus dem einzigen dauerhaft erfolgreichen Aufstand versklavter Menschen der modernen Weltgeschichte als erste unabhängige Schwarze Republik hervor?",
-      options: [
-        "Jamaika",
-        "Haiti",
-        "Trinidad",
-        "Barbados",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Während der Haitianischen Revolution (1791–1804) besiegten vormals Versklavte – darunter Toussaint Louverture – das französische Kolonialsystem. Am 1. Jänner 1804 wurde die Republik Haiti als Symbol globaler Freiheit ausgerufen.",
-      linkLabel: "Mehr erfahren: Haitianische Revolution",
-      linkHref: "../ereignisse/haitianische-revolution/",
-    },
-    {
-      category: "Bürgerrechte",
-      question: "Welche Journalistin weigerte sich bereits 1884 – 71 Jahre vor Rosa Parks –, ihren bezahlten Erste-Klasse-Sitzplatz im Zug zu räumen, und verklagte später erfolgreich die Bahngesellschaft?",
-      options: [
-        "Fannie Lou Hamer",
-        "Shirley Chisholm",
-        "Ida B. Wells-Barnett",
-        "Sojourner Truth",
+        "Das erste elektrische Skateboard",
+        "Das aufblasbare Stand-Up-Paddle",
+        "Die Super-Soaker-Wasserpistole",
+        "Den solarbetriebenen Bluetooth-Lautsprecher",
       ],
       correctIndex: 2,
       explanation:
-        "Die damals 21-jährige Ida B. Wells-Barnett klagte in erster Instanz erfolgreich gegen die Eisenbahngesellschaft in Tennessee. Mit datengestützten Recherchen wie „Southern Horrors“ begründete sie zudem den modernen investigativen Journalismus gegen Lynchmorde.",
-      linkLabel: "Mehr erfahren: Ida B. Wells-Barnett",
-      linkHref: "../p/ida-b-wells/",
+        "Bei Experimenten mit einer Wärmepumpe entdeckte Lonnie Johnson das Druckluft-Wasserprinzip der Super Soaker. Mit dem Erfolg finanzierte er seine eigene Forschung an sauberer Batterietechnologie.",
+      linkLabel: "Mehr erfahren: Lonnie Johnson",
+      linkHref: "../p/11-lonnie-johnson/",
     },
     {
-      category: "Wissenschaft & Raumfahrt",
-      question: "Vor welchem historischen Meilenstein 1962 verlangte Astronaut John Glenn ausdrücklich, dass Katherine Johnson die Computerberechnungen der Flugbahn von Hand nachrechnete?",
+      category: "Handy & Navigation",
+      question: "Wenn dich dein Handy-Navi heute metergenau ans Ziel führt, steckt dahinter die Mathematik von Dr. Gladys West. Welche Technik hat sie mit möglich gemacht?",
+      hint: "Es geht um Satelliten im All, die deine Position auf der Erde berechnen – drei bekannte Buchstaben!",
       options: [
-        "Vor der Apollo-11-Mondlandung",
-        "Vor dem Start des Space Shuttles Endeavour",
-        "Vor der Inbetriebnahme der ISS",
-        "Vor dem ersten bemannten US-Orbitalflug",
+        "WLAN-Router für Zuhause",
+        "Touchscreen-Displays",
+        "Handy-Kameras mit Nachtmodus",
+        "GPS-Satellitennavigation",
       ],
       correctIndex: 3,
       explanation:
-        "John Glenn misstraute den damals noch neuen elektronischen IBM-Großrechnern und vertraute Katherine Johnsons Präzision. Ihre Handrechnungen sicherten den erfolgreichen Orbitalflug – und später auch die Bahnen von Apollo 11.",
-      linkLabel: "Mehr erfahren: Katherine Johnson",
-      linkHref: "../p/katherine-johnson/",
+        "Dr. Gladys West berechnete ab den 1960er-Jahren extrem genaue mathematische Modelle der Erdform (Geoid). Jede moderne Navigations-App nutzt heute diese Grundlagen.",
+      linkLabel: "Mehr erfahren: Dr. Gladys West",
+      linkHref: "../p/15-gladys-west/",
     },
     {
-      category: "DACH & Bewegung",
-      question: "Welches bahnbrechende Buch aus dem Jahr 1986 – mit herausgegeben von May Ayim – gilt als Gründungsdokument der modernen afrodeutschen Bewegung?",
+      category: "Alltag & Sicherheit",
+      question: "Erfinder Garrett Morgan machte 1923 den Straßenverkehr für Millionen Menschen sicherer. Welche Erfindung kennen wir von fast jeder Kreuzung?",
+      hint: "Früher gab es oft nur ‚Stopp‘ und ‚Fahren‘ – Garrett Morgan fügte eine wichtige Warnphase dazwischen ein!",
       options: [
-        "Farbe bekennen",
-        "The Souls of Black Folk",
-        "Sister Outsider",
-        "Die Verdammten dieser Erde",
+        "Die dreiphasige Verkehrsampel mit Warnphase (Gelb)",
+        "Den Fahrradhelm mit Blinklicht",
+        "Die automatische Waschanlage",
+        "Den Tempomat für Rennautos",
       ],
       correctIndex: 0,
       explanation:
-        "In „Farbe bekennen“ schrieben afrodeutsche Frauen erstmals ihre eigenen Geschichten, Analysen und Lebensrealitäten in Deutschland auf. Gemeinsam mit der Gründung der Initiative Schwarze Deutsche (ISD, 1985/1986) prägte das Werk die Selbstbezeichnung „afrodeutsch“.",
-      linkLabel: "Mehr erfahren: ISD & „Farbe bekennen“",
-      linkHref: "../ereignisse/afrodeutsche-bewegung-isd-farbe-bekennen/",
+        "Nach einem schweren Unfall an einer Kreuzung entwickelte Garrett Morgan eine verbesserte Ampel mit Warnphase, damit alle rechtzeitig anhalten können. Außerdem erfand er eine lebensrettende Rauchschutzhaube für die Feuerwehr.",
+      linkLabel: "Mehr erfahren: Garrett Morgan",
+      linkHref: "../p/18-garrett-morgan/",
     },
     {
-      category: "Afrika & Klimaschutz",
-      question: "Wofür erhielt die kenianische Biologin und Umweltaktivistin Wangari Maathai 2004 als erste afrikanische Frau den Friedensnobelpreis?",
+      category: "Musik & Popkultur",
+      question: "Schon in den 1940er-Jahren rockte sie mit verzerrter E-Gitarre die Bühnen und inspirierte Stars wie Chuck Berry und Elvis. Wer gilt als ‚Godmother of Rock ’n’ Roll‘?",
+      hint: "Ihr Name beginnt mit ‚Sister‘ – sie verband mitreißenden Gospel mit lauter E-Gitarre!",
       options: [
-        "Für die Entwicklung eines Impfstoffs gegen Malaria",
-        "Für das Green Belt Movement, Demokratie- & Umweltschutz",
-        "Für die Ausarbeitung der kenianischen Verfassung 1963",
-        "Für die Gründung der Panafrikanischen Bibliothek",
+        "Audre Lorde",
+        "Sister Rosetta Tharpe",
+        "Alice Ball",
+        "Mary Seacole",
       ],
       correctIndex: 1,
       explanation:
-        "Wangari Maathai gründete 1977 in Kenia das Green Belt Movement, das überwiegend von Frauen getragen über 50 Millionen Bäume pflanzte. Die Bewegung verband ökologische Wiederaufforstung untrennbar mit Frauenrechten und Basisdemokratie.",
+        "Sister Rosetta Tharpe verband Gospel-Gesang mit elektrischer Gitarren-Power lange bevor der Begriff ‚Rock ’n’ Roll‘ berühmt wurde. 2018 wurde sie in die Rock & Roll Hall of Fame aufgenommen.",
+      linkLabel: "Mehr erfahren: Sister Rosetta Tharpe",
+      linkHref: "../p/20-sister-rosetta-tharpe/",
+    },
+    {
+      category: "Weltraum & NASA",
+      question: "1992 schrieb Ärztin und Ingenieurin Dr. Mae Jemison an Bord der Raumfähre ‚Endeavour‘ Geschichte. Was schaffte sie als erste Schwarze Frau?",
+      hint: "Die Raumfähre ‚Endeavour‘ war ein Space Shuttle der NASA – es ging hoch hinaus über die Erde!",
+      options: [
+        "Sie baute das größte Teleskop in Europa",
+        "Sie durchquerte die Antarktis zu Fuß",
+        "Sie flog in den Weltraum",
+        "Sie gewann die Formel-1-Weltmeisterschaft",
+      ],
+      correctIndex: 2,
+      explanation:
+        "Dr. Mae Jemison verbrachte fast acht Tage im All und führte medizinische und physikalische Experimente in der Schwerelosigkeit durch. Sie war übrigens auch ein großer Star-Trek-Fan und hatte später sogar einen Gastauftritt!",
+      linkLabel: "Mehr erfahren: Dr. Mae Jemison",
+      linkHref: "../p/mae-jemison/",
+    },
+    {
+      category: "Klima & Zukunft",
+      question: "Friedensnobelpreisträgerin Wangari Maathai startete in Kenia das ‚Green Belt Movement‘. Womit kämpfte ihre Bewegung gegen Klimakrise und Armut?",
+      hint: "‚Green Belt‘ heißt wörtlich ‚Grüner Gürtel‘ – es geht um etwas, das Schatten spendet, Boden schützt und CO₂ bindet.",
+      options: [
+        "Mit dem Bau von U-Bahn-Tunneln",
+        "Mit dem Bau von Windparks auf dem Meer",
+        "Mit Rechenzentren unter der Erde",
+        "Mit dem Pflanzen von über 50 Millionen Bäumen",
+      ],
+      correctIndex: 3,
+      explanation:
+        "Das vor allem von Frauen getragene Green Belt Movement pflanzte zig Millionen Bäume gegen Abholzung und Erosion – und verband Umweltschutz untrennbar mit Demokratie und Frauenrechten.",
       linkLabel: "Mehr erfahren: Wangari Maathai",
       linkHref: "../p/09-wangari-maathai/",
     },
     {
-      category: "Karibik & Großbritannien",
-      question: "Welches berühmte Londoner Kulturereignis geht auf den ersten „Caribbean Carnival“ zurück, den Claudia Jones 1959 als Zeichen gegen rassistische Gewalt organisierte?",
+      category: "Smartphone & Sound",
+      question: "Ob Sprachnachricht, Podcast oder Videocall: Über 90 % aller modernen Mikrofone in Handys und Headsets nutzen eine Erfindung von James E. West. Worum geht es?",
+      hint: "Du sprichst hinein, wenn du eine Sprachnachricht aufnimmst – es ist winzig, leicht und steckt in fast jedem Smartphone.",
       options: [
-        "Das Edinburgh Fringe Festival",
-        "Das Glastonbury Festival",
-        "Der Notting Hill Carnival",
-        "Das Brighton Pride Festival",
+        "Das kompakte Elektret-Mikrofon",
+        "Die 5G-Mobilfunkantenne",
+        "Den Lithium-Ionen-Akku",
+        "Den Fingerabdruck-Sensor",
+      ],
+      correctIndex: 0,
+      explanation:
+        "Gemeinsam mit Gerhard Sessler entwickelte James E. West 1962 das Elektret-Folienmikrofon. Es brauchte kaum Strom, war winzig klein und machte moderne Smartphones, Hörgeräte und Headsets erst möglich.",
+      linkLabel: "Mehr erfahren: James E. West",
+      linkHref: "../p/14-james-e-west/",
+    },
+    {
+      category: "Freiheit & Weltgeschichte",
+      question: "Nach 27 Jahren politischer Haft half Nelson Mandela, das rassistische Apartheid-System zu beenden, und wurde 1994 der erste demokratisch gewählte Schwarze Präsident welches Landes?",
+      hint: "Das Land liegt ganz im Süden des afrikanischen Kontinents – dort fanden 1994 erstmals freie Wahlen für alle statt.",
+      options: [
+        "Kenia",
+        "Südafrika",
+        "Ägypten",
+        "Marokko",
+      ],
+      correctIndex: 1,
+      explanation:
+        "Nelson Mandela verbrachte den Großteil seiner 27 Haftjahre auf Robben Island. 1993 erhielt er den Friedensnobelpreis und führte Südafrika 1994 in die ersten freien, allgemeinen Wahlen.",
+      linkLabel: "Mehr erfahren: Nelson Mandela",
+      linkHref: "../p/05-nelson-mandela/",
+    },
+    {
+      category: "Wien & Österreich",
+      question: "In welcher Stadt lebte im 18. Jahrhundert der berühmte mehrsprachige Gelehrte Angelo Soliman, dessen Tochter Josefine später mutig für die Würde ihres Vaters kämpfte?",
+      hint: "Es ist die Hauptstadt von Österreich – dort war Angelo Soliman Mitglied einer bekannten Freimaurerloge!",
+      options: [
+        "Rom",
+        "Paris",
+        "Wien",
+        "London",
       ],
       correctIndex: 2,
       explanation:
-        "Die aus Trinidad stammende Journalistin und Aktivistin Claudia Jones wurde 1955 nach Großbritannien deportiert und gründete 1958 in London die „West Indian Gazette“. Ihr Hallen-Karneval 1959 stärkte die karibische Gemeinschaft und legte den Grundstein für den Notting Hill Carnival.",
-      linkLabel: "Mehr erfahren: Claudia Jones",
-      linkHref: "../p/07-claudia-jones/",
+        "Angelo Soliman wirkte im 18. Jahrhundert als gebildeter Erzieher und Freimaurer in Wien. Die mutigen Bittgesuche seiner Tochter Josefine nach 1796 gelten heute als frühe dokumentierte Stimmen Schwarzen Widerstands in Österreich.",
+      linkLabel: "Mehr erfahren: Angelo Soliman",
+      linkHref: "../p/10-angelo-soliman/",
     },
     {
-      category: "Südafrika & Widerstand",
-      question: "Was löste am 16. Juni 1976 den massenhaften Protest von 10.000 bis 20.000 Schwarzen Schülerinnen und Schülern im südafrikanischen Soweto aus?",
+      category: "Black History Month",
+      question: "Warum rief der Historiker Carter G. Woodson 1926 den Vorläufer des Black History Month ins Leben?",
+      hint: "In vielen Schulbüchern fehlten damals fast alle Beiträge Schwarzer Menschen – genau das wollte er ändern!",
       options: [
-        "Die Schließung aller Bibliotheken in Johannesburg",
-        "Die Einführung von Schulgebühren an Universitäten",
-        "Ein landesweites Verbot von Sportvereinen",
-        "Die Zwangsverordnung, Unterricht auf Afrikaans abzuhalten",
+        "Als jährliches Musik-Festival für Jazz-Bands",
+        "Als internationaler Sportwettbewerb im Februar",
+        "Als neues Schulfach für Fremdsprachen",
+        "Damit die oft verschwiegene Geschichte Schwarzer Menschen sichtbar wird",
       ],
       correctIndex: 3,
       explanation:
-        "Die Apartheid-Regierung wollte Schülerinnen und Schüler im minderwertigen Bantu-Bildungssystem zwingen, wichtige Fächer auf Afrikaans – der Sprache des Unterdrückungsregimes – zu lernen. Der Soweto-Aufstand wurde trotz brutaler Gewalt zu einem internationalen Wendepunkt gegen die Apartheid.",
-      linkLabel: "Mehr erfahren: Der Soweto-Aufstand",
-      linkHref: "../ereignisse/soweto-aufstand/",
+        "Carter G. Woodson gründete 1926 die ‚Negro History Week‘, aus der später der Black History Month entstand. 2026/27 wird dieses 100-jährige Jubiläum – und 30 Jahre BHM in Österreich – gefeiert!",
+      linkLabel: "Mehr erfahren: Carter G. Woodson",
+      linkHref: "../p/carter-g-woodson/",
     },
   ];
 
@@ -438,12 +450,24 @@
     if (!root) return;
 
     const total = QUIZ_QUESTIONS.length;
+    const MAX_JOKERS = 3;
     let currentIndex = 0;
     let score = 0;
+    let firstTryHits = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let jokersLeft = MAX_JOKERS;
     let answered = false;
     const answers = [];
 
     const OPTION_LETTERS = ["A", "B", "C", "D"];
+    const PRAISE_FIRST_TRY = [
+      "Volltreffer!",
+      "Stark gewusst!",
+      "Mega – genau richtig!",
+      "Richtig stark kombiniert!",
+      "Perfekt getroffen!",
+    ];
 
     function clearRoot() {
       while (root.firstChild) root.removeChild(root.firstChild);
@@ -452,6 +476,8 @@
     function renderQuestion(focusHeading) {
       clearRoot();
       answered = false;
+      let attempts = 0;
+      let usedJokerThisQ = false;
       const q = QUIZ_QUESTIONS[currentIndex];
 
       const header = el("div", { class: "quiz-meta" });
@@ -468,6 +494,15 @@
       );
       header.append(stepLabel, catBadge, scoreBadge);
 
+      if (streak >= 2) {
+        const streakBadge = el(
+          "span",
+          { class: "quiz-streak-pill", "aria-label": `${streak} richtige Antworten in Folge` },
+          `🔥 ${streak} in Folge!`
+        );
+        header.append(streakBadge);
+      }
+
       const progressWrap = el("div", { class: "quiz-progress-wrap" });
       const progress = el("progress", {
         class: "quiz-progress",
@@ -482,6 +517,43 @@
         { id: "quiz-question-heading", class: "quiz-question", tabindex: "-1" },
         q.question
       );
+
+      // Teen-Hilfen: Tipp & 50:50-Joker für häufige Aha- & Erfolgserlebnisse
+      const helpersRow = el("div", { class: "quiz-helpers" });
+      const hintBtn = el(
+        "button",
+        { type: "button", class: "btn quiz-helper-btn" },
+        "💡 Kleiner Tipp"
+      );
+      const jokerBtn = el(
+        "button",
+        {
+          type: "button",
+          class: "btn quiz-helper-btn",
+          ...(jokersLeft <= 0 ? { disabled: "" } : {}),
+        },
+        `🎯 50:50-Joker (${jokersLeft}× frei)`
+      );
+      helpersRow.append(hintBtn, jokerBtn);
+
+      const hintBox = el("div", {
+        class: "quiz-hint-box",
+        "aria-live": "polite",
+        hidden: "",
+      });
+      hintBox.append(
+        el("strong", null, "💡 Tipp: "),
+        document.createTextNode(q.hint || "")
+      );
+
+      function showHint() {
+        if (!q.hint) return;
+        hintBox.hidden = false;
+        hintBtn.disabled = true;
+        hintBtn.setAttribute("aria-expanded", "true");
+      }
+
+      hintBtn.addEventListener("click", showHint);
 
       const optionsGrid = el("div", {
         class: "quiz-options",
@@ -504,6 +576,80 @@
       );
       actionsRow.appendChild(nextBtn);
 
+      const optionButtons = [];
+
+      function finishQuestion(chosenIdx, optText, isCorrect, wasSecondTry) {
+        answered = true;
+        hintBtn.disabled = true;
+        jokerBtn.disabled = true;
+
+        if (isCorrect) {
+          score++;
+          if (!wasSecondTry) {
+            firstTryHits++;
+            streak++;
+            if (streak > bestStreak) bestStreak = streak;
+          } else {
+            streak = Math.max(1, streak);
+            if (streak > bestStreak) bestStreak = streak;
+          }
+        } else {
+          streak = 0;
+        }
+
+        answers.push({
+          question: q.question,
+          chosenText: optText,
+          correctText: q.options[q.correctIndex],
+          isCorrect,
+          wasSecondTry,
+          linkLabel: q.linkLabel,
+          linkHref: q.linkHref,
+        });
+
+        optionButtons.forEach((optBtn, oIdx) => {
+          optBtn.setAttribute("aria-disabled", "true");
+          optBtn.disabled = true;
+          const iconSpan = optBtn.querySelector(".quiz-option__state");
+          if (oIdx === q.correctIndex) {
+            optBtn.classList.add("is-correct");
+            if (iconSpan) iconSpan.textContent = "✓";
+          } else if (oIdx === chosenIdx && !isCorrect) {
+            optBtn.classList.add("is-wrong");
+            if (iconSpan) iconSpan.textContent = "✕";
+          }
+        });
+
+        scoreBadge.textContent = `Punkte: ${score}/${currentIndex + 1}`;
+
+        while (feedbackBox.firstChild) feedbackBox.removeChild(feedbackBox.firstChild);
+        feedbackBox.className = isCorrect
+          ? "quiz-feedback quiz-feedback--correct"
+          : "quiz-feedback quiz-feedback--wrong";
+
+        let verdictText = "";
+        if (isCorrect && !wasSecondTry) {
+          const praise = PRAISE_FIRST_TRY[currentIndex % PRAISE_FIRST_TRY.length];
+          verdictText = `✓ ${praise} ${q.options[q.correctIndex]}`;
+        } else if (isCorrect && wasSecondTry) {
+          verdictText = `✓ Stark beim 2. Versuch gelöst! ${q.options[q.correctIndex]}`;
+        } else {
+          verdictText = `✕ Knapp daneben – richtig ist: ${q.options[q.correctIndex]}`;
+        }
+
+        const verdict = el("p", { class: "quiz-feedback__title" }, verdictText);
+        const expl = el("p", { class: "quiz-feedback__text" }, q.explanation);
+        const learnLink = el(
+          "a",
+          { class: "quiz-feedback__link", href: q.linkHref },
+          `${q.linkLabel} →`
+        );
+
+        feedbackBox.append(verdict, expl, learnLink);
+        feedbackBox.hidden = false;
+        nextBtn.hidden = false;
+      }
+
       q.options.forEach((optText, idx) => {
         const btn = el("button", {
           type: "button",
@@ -516,61 +662,65 @@
         btn.append(letter, label, stateIcon);
 
         btn.addEventListener("click", () => {
-          if (answered) return;
-          answered = true;
+          if (answered || btn.disabled) return;
+          attempts++;
           const isCorrect = idx === q.correctIndex;
-          if (isCorrect) score++;
 
-          answers.push({
-            question: q.question,
-            chosenText: optText,
-            correctText: q.options[q.correctIndex],
-            isCorrect,
-            linkLabel: q.linkLabel,
-            linkHref: q.linkHref,
-          });
+          if (isCorrect) {
+            finishQuestion(idx, optText, true, attempts > 1);
+            return;
+          }
 
-          const allOpts = Array.from(optionsGrid.querySelectorAll(".quiz-option"));
-          allOpts.forEach((optBtn, oIdx) => {
-            optBtn.setAttribute("aria-disabled", "true");
-            optBtn.disabled = true;
-            const iconSpan = optBtn.querySelector(".quiz-option__state");
-            if (oIdx === q.correctIndex) {
-              optBtn.classList.add("is-correct");
-              if (iconSpan) iconSpan.textContent = "✓";
-            } else if (oIdx === idx && !isCorrect) {
-              optBtn.classList.add("is-wrong");
-              if (iconSpan) iconSpan.textContent = "✕";
-            }
-          });
+          // 2. Chance beim ersten Danebentippen (sofern noch mindestens 2 aktive Optionen da sind)
+          const remainingActive = optionButtons.filter((b) => !b.disabled).length;
+          if (attempts === 1 && remainingActive > 2) {
+            btn.disabled = true;
+            btn.setAttribute("aria-disabled", "true");
+            btn.classList.add("is-wrong-retry");
+            stateIcon.textContent = "↺";
+            showHint();
 
-          scoreBadge.textContent = `Punkte: ${score}/${currentIndex + 1}`;
+            while (feedbackBox.firstChild) feedbackBox.removeChild(feedbackBox.firstChild);
+            feedbackBox.className = "quiz-feedback quiz-feedback--retry";
+            feedbackBox.append(
+              el(
+                "p",
+                { class: "quiz-feedback__title" },
+                "↺ Fast! Du hast noch eine 2. Chance – der Tipp oben hilft dir weiter!"
+              )
+            );
+            feedbackBox.hidden = false;
+            return;
+          }
 
-          while (feedbackBox.firstChild) feedbackBox.removeChild(feedbackBox.firstChild);
-          feedbackBox.className = isCorrect
-            ? "quiz-feedback quiz-feedback--correct"
-            : "quiz-feedback quiz-feedback--wrong";
-
-          const verdict = el(
-            "p",
-            { class: "quiz-feedback__title" },
-            isCorrect
-              ? `✓ Richtig! ${q.options[q.correctIndex]}`
-              : `✕ Nicht ganz richtig. Richtige Antwort: ${q.options[q.correctIndex]}`
-          );
-          const expl = el("p", { class: "quiz-feedback__text" }, q.explanation);
-          const learnLink = el(
-            "a",
-            { class: "quiz-feedback__link", href: q.linkHref },
-            `${q.linkLabel} →`
-          );
-
-          feedbackBox.append(verdict, expl, learnLink);
-          feedbackBox.hidden = false;
-          nextBtn.hidden = false;
+          finishQuestion(idx, optText, false, attempts > 1);
         });
 
+        optionButtons.push(btn);
         optionsGrid.appendChild(btn);
+      });
+
+      jokerBtn.addEventListener("click", () => {
+        if (answered || usedJokerThisQ || jokersLeft <= 0) return;
+        const wrongActive = optionButtons
+          .map((btn, i) => ({ btn, i }))
+          .filter((item) => item.i !== q.correctIndex && !item.btn.disabled);
+        if (wrongActive.length < 2) return;
+
+        usedJokerThisQ = true;
+        jokersLeft--;
+        jokerBtn.disabled = true;
+        jokerBtn.textContent = `🎯 50:50 aktiv (${jokersLeft}× frei)`;
+
+        // Entferne deterministisch 2 falsche Optionen
+        const toEliminate = wrongActive.slice(0, 2);
+        toEliminate.forEach(({ btn }) => {
+          btn.disabled = true;
+          btn.setAttribute("aria-disabled", "true");
+          btn.classList.add("is-eliminated");
+          const ic = btn.querySelector(".quiz-option__state");
+          if (ic) ic.textContent = "—";
+        });
       });
 
       nextBtn.addEventListener("click", () => {
@@ -582,7 +732,7 @@
         }
       });
 
-      root.append(header, progressWrap, heading, optionsGrid, feedbackBox, actionsRow);
+      root.append(header, progressWrap, heading, helpersRow, hintBox, optionsGrid, feedbackBox, actionsRow);
       if (focusHeading) {
         heading.focus();
       }
@@ -594,18 +744,22 @@
 
       let tierTitle = "";
       let tierMessage = "";
-      if (score >= 10) {
-        tierTitle = "Hervorragend – echtes Ausstellungswissen!";
+      if (score >= 11) {
+        tierTitle = "Absolute Legende – Ausstellungs-Champion! 🏆";
         tierMessage =
-          "Du kennst zentrale Persönlichkeiten, Erfindungen und Wendepunkte von Timbuktu über Wien bis zur Bürgerrechtsbewegung beeindruckend genau. Schau dir gerne auch noch die weniger bekannten Stationen auf der Weltkarte an.";
-      } else if (score >= 7) {
-        tierTitle = "Sehr stark – viel gewusst und Neues entdeckt!";
+          "Richtig stark! Du hast fast alles gewusst und kombiniert – von Gaming-Modulen und GPS bis Rosa Parks, Nelson Mandela und Wien. Teil dein Wissen gerne mit Freund:innen!";
+      } else if (score >= 8) {
+        tierTitle = "Mega stark – echter BHM-Profi! 🌟";
         tierMessage =
-          "Du hast ein sehr gutes Fundament quer durch Wissenschaft, Widerstand, Afrika, Karibik und den deutschsprachigen Raum. Über die Links unten kannst du jede Frage noch einmal in Ruhe vertiefen.";
+          "Du hast richtig viel drauf quer durch Alltagserfindungen, Musik, Weltraum und Geschichte. Klick dich unten gerne noch in die Themen rein, die dich besonders überrascht haben.";
+      } else if (score >= 5) {
+        tierTitle = "Stark gemacht – Geschichts-Spürnase! 🔎";
+        tierMessage =
+          "Viele dieser coolen Fakten lernt man in der Schule kaum – und du hast schon richtig viele geknackt! Mit den Touren und der Weltkarte entdeckst du noch mehr spannende Geschichten.";
       } else {
-        tierTitle = "Schöner Einstieg – Geschichte lebt vom Entdecken!";
+        tierTitle = "Guter Start – du bist jetzt schlauer als vorher! 🚀";
         tierMessage =
-          "Viele dieser Geschichten werden im Schulunterricht bis heute kaum erzählt – genau dafür gibt es diese Ausstellung. Klicke dich durch die kuratierten Touren oder die Weltkarte und probiere das Quiz danach gerne erneut.";
+          "Kein Stress – genau zum Entdecken ist diese Ausstellung da! Schau dir kurz die Themen-Touren an und hol dir beim zweiten Durchlauf den Highscore.";
       }
 
       const summary = el("div", { class: "quiz-summary" });
@@ -614,18 +768,27 @@
 
       const summaryText = el("div", { class: "quiz-summary__body" });
       const title = el("h3", { id: "quiz-results-heading", class: "quiz-results-title", tabindex: "-1" }, tierTitle);
+      const statsLine = el(
+        "p",
+        { class: "quiz-results-stats" },
+        `⚡ ${firstTryHits} Volltreffer beim 1. Versuch · 🔥 Beste Serie: ${bestStreak} in Folge`
+      );
       const msg = el("p", null, tierMessage);
-      const restartBtn = el("button", { type: "button", class: "btn btn--primary" }, "Quiz neu starten");
+      const restartBtn = el("button", { type: "button", class: "btn btn--primary" }, "Nochmal spielen & Highscore knacken");
       restartBtn.addEventListener("click", () => {
         currentIndex = 0;
         score = 0;
+        firstTryHits = 0;
+        streak = 0;
+        bestStreak = 0;
+        jokersLeft = MAX_JOKERS;
         answers.length = 0;
         renderQuestion(true);
       });
-      summaryText.append(title, msg, restartBtn);
+      summaryText.append(title, statsLine, msg, restartBtn);
       summary.append(medallion, summaryText);
 
-      const reviewHeading = el("h4", { class: "quiz-review-heading" }, "Alle 12 Fragen im Rückblick");
+      const reviewHeading = el("h4", { class: "quiz-review-heading" }, "Alle 12 Fragen & Aha-Fakten im Rückblick");
       const reviewList = el("ol", { class: "quiz-review-list", role: "list" });
 
       answers.forEach((ans, idx) => {
@@ -634,11 +797,12 @@
             ? "quiz-review-item quiz-review-item--correct"
             : "quiz-review-item quiz-review-item--wrong",
         });
-        const badge = el(
-          "span",
-          { class: "quiz-review-item__badge" },
-          ans.isCorrect ? `✓ Frage ${idx + 1}: Richtig` : `✕ Frage ${idx + 1}: Falsch`
-        );
+        const badgeLabel = ans.isCorrect
+          ? ans.wasSecondTry
+            ? `✓ Frage ${idx + 1}: Beim 2. Versuch gelöst!`
+            : `⚡ Frage ${idx + 1}: Volltreffer!`
+          : `✕ Frage ${idx + 1}: Aufgelöst`;
+        const badge = el("span", { class: "quiz-review-item__badge" }, badgeLabel);
         const qText = el("p", { class: "quiz-review-item__q" }, ans.question);
         const aText = el(
           "p",
