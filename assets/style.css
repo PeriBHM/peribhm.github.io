@@ -1,22 +1,23 @@
 /* ==========================================================================
-   Black History Month – Design System (v3)
-   Japanische Washi-Ästhetik (Nihon no Dentōshoku / Wada Sanzō)
-   Unterstützt individuelle japanische Farbakzente je Person & Ereignis.
+   Black History Month – Poster-to-Web Design System (v4 · KAZUO Edition)
+   Direkter Transfer der 26 japanischen Canva-Poster (Nihon no Dentōshoku /
+   Wada Sanzō) ins Web – responsiv, barrierefrei (Modern Web Guidance) &
+   100 % CYBORG-kompatibel.
    ========================================================================== */
 
 :root {
   /* Globale Washi-Grundpalette */
   --washi: #FDF7E7;          /* Shironeri – warmes Washi-Papier */
   --torinoko: #F5EEDB;       /* Torinoko-iro – weicher Karten- & Badge-Ton */
-  --torinoko-deep: #E8DCBE;  /* Vertiefte Papier-Trennlinie */
+  --torinoko-deep: #E4D6B5;  /* Vertiefte Papier-Trennlinie */
   --washi-bright: #FFFDF7;   /* Helles Papier-Highlight */
-  --kachi: #1E2749;          /* Kachi-iro – Aizome-Indigo (13,62:1) */
-  --kachi-soft: #35406B;     /* Sekundärtext Indigo */
-  --tokiwa: #2A5C53;         /* Tokiwa-iro – Immergrün-Tannengrün (7,13:1) */
-  --tokiwa-dark: #1F4740;
-  --bengara: #A84E3F;        /* Bengara-iro – Erdiges Eisenoxid-Rot (5,13:1) */
-  --bengara-dark: #8C3D30;
-  --karashi: #E5A93B;        /* Karashi-iro – Senf-Ocker (6,99:1 mit Kachi-iro) */
+  --kachi: #1C2440;          /* Kachi-iro – tiefes Aizome-Indigo (13,8:1) */
+  --kachi-soft: #35406B;     /* Sekundärtext Indigo (9,2:1 auf Washi) */
+  --tokiwa: #1E5650;         /* Tokiwa-iro – Tannengrün (7,85:1 auf Washi) */
+  --tokiwa-dark: #16403B;
+  --bengara: #8F2D36;        /* Enji-iro / Karminrot (7,56:1 auf Washi) */
+  --bengara-dark: #742129;
+  --karashi: #E5A93B;        /* Karashi-iro – Senfgold (7,32:1 mit Kachi-iro) */
   --karashi-soft: #F3D085;
 
   /* Individuelle Seiten-Akzente (auf Detailseiten per inline-style überschrieben) */
@@ -24,21 +25,27 @@
   --person-secondary: var(--tokiwa);
   --person-accent: var(--karashi);
   --person-ink: var(--kachi);
+  --footer-bg: var(--kachi);
 
-  /* Typografie (100 % lokale Systemschriften – keine Drittanbieter-Fonts / DSGVO-konform) */
+  /* Typografie (100 % lokale Systemschriften – 0 Drittanbieter-Fonts / DSGVO-konform) */
   --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
 
-  /* Abstände & Radien */
+  /* Abstände, Radien & Containerbreiten */
   --radius-sm: 10px;
   --radius-md: 18px;
-  --radius-lg: 26px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
-  --shadow-paper: 0 2px 10px rgba(30, 39, 73, 0.06), 0 1px 2px rgba(30, 39, 73, 0.04);
-  --shadow-lift: 0 12px 30px rgba(30, 39, 73, 0.12), 0 3px 8px rgba(30, 39, 73, 0.06);
-  --max-width: 820px;
-  --max-width-wide: 1140px;
+  --shadow-paper: 0 2px 10px rgba(28, 36, 64, 0.06), 0 1px 2px rgba(28, 36, 64, 0.04);
+  --shadow-lift: 0 12px 28px rgba(28, 36, 64, 0.12), 0 3px 8px rgba(28, 36, 64, 0.06);
+  --max-width: 960px;
+  --max-width-wide: 1180px;
+}
+
+/* Detailseiten übernehmen ihre japanische Primärfarbe für das Signatur-Fußband */
+body.poster-page {
+  --footer-bg: var(--person-primary);
 }
 
 /* Cross-Document View Transitions (Progressive Enhancement) */
@@ -58,10 +65,11 @@ html {
   background-color: var(--washi);
   color: var(--person-ink);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 100%;
+  line-height: 1.62;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -78,44 +86,44 @@ html {
 
 body {
   margin: 0;
-  min-height: 100dvh;
+  min-block-size: 100dvh;
   display: flex;
   flex-direction: column;
   background-color: var(--washi);
-  background-image:
-    radial-gradient(circle at 12% 7%, rgba(229, 169, 59, 0.09), transparent 36%),
-    radial-gradient(circle at 88% 16%, rgba(42, 92, 83, 0.06), transparent 40%),
-    radial-gradient(circle at 80% 88%, rgba(168, 78, 63, 0.06), transparent 42%);
   color: var(--person-ink);
+  text-align: start;
 }
 
-/* Barrierefreiheit: Skip-Link & Screenreader-Hilfsklasse */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+/* Barrierefreiheit: Skip-Link & Screenreader-Hilfsklasse (Modern Web Guidance) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
 .skip-link {
-  position: absolute;
-  top: -100px;
-  left: 1rem;
+  position: fixed;
+  top: -120px;
+  inset-inline-start: 1rem;
   z-index: 1000;
   background: var(--kachi);
   color: var(--washi);
-  padding: 0.65rem 1.1rem;
+  padding: 0.65rem 1.15rem;
   border-radius: var(--radius-pill);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 800;
   text-decoration: none;
+  box-shadow: var(--shadow-lift);
 }
 
-.skip-link:focus {
+.skip-link:focus,
+.skip-link:focus-visible {
   top: 1rem;
 }
 
@@ -131,37 +139,38 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(253, 247, 231, 0.94);
+  background: rgba(253, 247, 231, 0.95);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--torinoko-deep);
+  border-bottom: 2px solid var(--person-ink);
 }
 
 .site-header__inner {
-  max-width: var(--max-width-wide);
-  margin: 0 auto;
-  padding: 0.7rem 1.15rem;
+  max-inline-size: var(--max-width-wide);
+  margin-inline: auto;
+  padding: 0.68rem 1.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem 1rem;
+  gap: 0.6rem 1rem;
 }
 
 .site-header__inner--narrow {
-  max-width: var(--max-width);
+  max-inline-size: var(--max-width);
 }
 
 .brand-link {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  color: var(--kachi);
+  color: var(--person-ink);
   text-decoration: none;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.94rem;
-  letter-spacing: 0.02em;
+  font-weight: 900;
+  font-size: 0.92rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .brand-link:hover {
@@ -169,8 +178,8 @@ body {
 }
 
 .brand-mark {
-  width: 12px;
-  height: 12px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   background: var(--person-primary);
   box-shadow: 0 0 0 3px var(--person-accent);
@@ -187,27 +196,27 @@ body {
 .site-nav__link {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  min-height: 38px;
-  padding: 0.35rem 0.9rem;
+  gap: 0.42rem;
+  min-block-size: 38px;
+  padding: 0.34rem 0.9rem;
   border-radius: var(--radius-pill);
-  border: 1.5px solid transparent;
-  color: var(--kachi);
+  border: 2px solid transparent;
+  color: var(--person-ink);
   text-decoration: none;
   font-family: var(--font-display);
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-size: 0.86rem;
+  font-weight: 800;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
 .site-nav__link:hover {
   background: var(--torinoko);
-  border-color: var(--torinoko-deep);
+  border-color: var(--person-ink);
 }
 
 .site-nav__link[aria-current="page"] {
-  background: var(--kachi);
-  border-color: var(--kachi);
+  background: var(--person-ink);
+  border-color: var(--person-ink);
   color: var(--washi);
 }
 
@@ -215,18 +224,36 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 1.55em;
-  padding: 0.06rem 0.42rem;
+  min-inline-size: 1.55em;
+  padding: 0.06rem 0.44rem;
   border-radius: var(--radius-pill);
   background: var(--torinoko-deep);
-  color: var(--kachi);
+  color: var(--person-ink);
   font-size: 0.74rem;
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .site-nav__link[aria-current="page"] .site-nav__count {
-  background: var(--karashi);
-  color: var(--kachi);
+  background: var(--person-accent);
+  color: var(--person-ink);
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    position: static;
+  }
+  .site-header__inner {
+    padding: 0.55rem 0.95rem;
+    gap: 0.45rem 0.65rem;
+  }
+  .site-nav {
+    gap: 0.3rem;
+  }
+  .site-nav__link {
+    font-size: 0.78rem;
+    padding: 0.26rem 0.68rem;
+    min-block-size: 36px;
+  }
 }
 
 .header-actions {
@@ -240,18 +267,18 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  min-height: 38px;
-  padding: 0.4rem 0.92rem;
+  min-block-size: 38px;
+  padding: 0.38rem 0.95rem;
   border-radius: var(--radius-pill);
-  border: 1.5px solid var(--person-ink);
+  border: 2px solid var(--person-ink);
   background: var(--torinoko);
   color: var(--person-ink);
   font-family: var(--font-display);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .btn:hover {
@@ -261,47 +288,48 @@ body {
 }
 
 .btn--primary {
+  background: var(--person-primary);
+  border-color: var(--person-primary);
+  color: var(--washi);
+}
+
+.btn--primary:hover {
   background: var(--person-secondary);
   border-color: var(--person-secondary);
   color: var(--washi);
 }
 
-.btn--primary:hover {
-  background: var(--person-primary);
-  border-color: var(--person-primary);
-  color: var(--washi);
-}
-
 .btn--ghost {
   background: transparent;
-  border-color: var(--torinoko-deep);
-}
-
-.btn--ghost:hover {
   border-color: var(--person-ink);
-  background: var(--torinoko);
   color: var(--person-ink);
 }
 
+.btn--ghost:hover {
+  background: var(--torinoko);
+  color: var(--person-ink);
+  box-shadow: 3px 3px 0 var(--person-accent);
+}
+
 .btn[aria-pressed="true"] {
-  background: var(--person-primary);
-  border-color: var(--person-primary);
+  background: var(--person-secondary);
+  border-color: var(--person-secondary);
   color: var(--washi);
 }
 
 /* --------------------------------------------------------------------------
-   Hauptbereich & Typografie
+   Hauptbereich & Editorial Poster-Typografie
    -------------------------------------------------------------------------- */
 main {
   flex: 1;
   width: 100%;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 1.5rem 1.15rem 3.5rem;
+  max-inline-size: var(--max-width);
+  margin-inline: auto;
+  padding: 1.75rem 1.25rem 3.5rem;
 }
 
 main.main--wide {
-  max-width: var(--max-width-wide);
+  max-inline-size: var(--max-width-wide);
 }
 
 .kicker {
@@ -310,11 +338,11 @@ main.main--wide {
   gap: 0.45rem;
   font-family: var(--font-display);
   font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-weight: 900;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--person-secondary);
-  margin: 0 0 0.55rem;
+  color: var(--person-primary);
+  margin: 0 0 0.5rem;
 }
 
 .kicker--primary,
@@ -325,27 +353,70 @@ main.main--wide {
 h1 {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(2rem, 6.2vw, 3.2rem);
-  line-height: 1.06;
-  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 1.25rem + 3.2vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
   color: var(--person-ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
   margin: 0 0 0.6rem;
+}
+
+/* Monumentaler Poster-Display-Name auf allen Detailseiten (max <= 2,5x min für WCAG 200%-Zoom) */
+h1.poster-title {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  font-size: clamp(2.1rem, 1.3rem + 3.4vw, 3.8rem);
+  color: var(--person-ink);
+  text-wrap: balance;
+  margin: 0 0 0.65rem;
+}
+
+h1.poster-title--event {
+  font-size: clamp(1.75rem, 1.15rem + 2.2vw, 2.85rem);
+  line-height: 1.05;
 }
 
 h2 {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.22rem, 3vw, 1.52rem);
-  line-height: 1.22;
+  font-weight: 900;
+  font-size: clamp(1.15rem, 0.95rem + 0.8vw, 1.45rem);
+  line-height: 1.2;
   color: var(--person-ink);
-  margin: 0 0 0.75rem;
+  text-wrap: balance;
+  margin: 0 0 0.85rem;
+}
+
+.poster-section-heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1rem, 0.9rem + 0.55vw, 1.22rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--person-ink);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+}
+
+.poster-section-heading::before {
+  content: "";
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  background: var(--person-primary);
+  box-shadow: 0 0 0 3px var(--person-accent);
+  flex-shrink: 0;
 }
 
 h3 {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 1.06rem;
-  line-height: 1.3;
+  line-height: 1.28;
   color: var(--person-ink);
   margin: 0 0 0.35rem;
 }
@@ -359,147 +430,138 @@ p:last-child {
 }
 
 /* --------------------------------------------------------------------------
-   Detailseiten Hero (Personen & Historische Ereignisse)
+   A) DETAILSEITEN: EXAKTE CANVA-POSTER-ANATOMIE (56 Personen & 20 Ereignisse)
    -------------------------------------------------------------------------- */
-.person-hero {
-  position: relative;
-  padding: 1.4rem 0 1.5rem;
-  border-bottom: 2.5px solid var(--person-primary);
-  margin-bottom: 1.85rem;
-}
-
-.person-hero__top {
-  display: grid;
-  grid-template-columns: minmax(165px, 220px) 1fr;
-  align-items: start;
-  gap: 1.6rem;
-}
-
-.person-portrait {
-  margin: 0;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 2.5px solid var(--person-ink);
-  background: var(--torinoko);
-  box-shadow: 8px 8px 0 var(--person-accent);
-}
-
-.person-portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 454 / 620;
-  object-fit: cover;
-  object-position: center 15%;
-}
-
-.person-hero__titles {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.person-hero__heading-row {
+.poster-header {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.75rem 1rem;
+  gap: 1.25rem 1.75rem;
+  padding: 0.5rem 0 1.5rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 3px solid var(--person-ink);
 }
 
-.person-hero__heading-row > div:first-child {
-  flex: 1 1 240px;
+.poster-header__main {
+  flex: 1 1 320px;
+  min-inline-size: 0;
 }
 
 .person-subtitle {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.04rem, 2.6vw, 1.22rem);
-  line-height: 1.38;
-  color: var(--kachi-soft);
-  margin: 0 0 0.45rem;
+  font-weight: 700;
+  font-size: clamp(1.06rem, 0.96rem + 0.6vw, 1.32rem);
+  line-height: 1.35;
+  color: var(--person-ink);
+  max-inline-size: 56ch;
+  text-wrap: pretty;
+  margin: 0 0 0.75rem;
 }
 
 .meta-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-top: 0.35rem;
+  margin-top: 0.55rem;
 }
 
 .meta-chip {
   display: inline-flex;
   align-items: center;
-  padding: 0.3rem 0.78rem;
+  padding: 0.28rem 0.78rem;
   border-radius: var(--radius-pill);
   background: var(--torinoko);
-  border: 1px solid var(--torinoko-deep);
-  font-size: 0.84rem;
-  font-weight: 600;
+  border: 1.5px solid var(--torinoko-deep);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
   color: var(--person-ink);
 }
 
+/* Ikonisches kreisrundes japanisches Datums-Medaillon (keine feste Höhe für Text-Zoom!) */
 .dates-medallion {
   flex-shrink: 0;
-  min-width: 98px;
-  min-height: 98px;
-  padding: 0.72rem 0.9rem;
+  display: inline-grid;
+  place-content: center;
+  text-align: center;
+  aspect-ratio: 1 / 1;
+  min-inline-size: 7.6rem;
+  padding: 0.95rem 1.15rem;
   border-radius: 50%;
   background: var(--person-accent);
   color: var(--person-ink);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.05rem;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  box-shadow: 0 3px 12px rgba(28, 36, 64, 0.08);
+}
+
+.dates-medallion--event {
+  min-inline-size: 7.8rem;
+  max-inline-size: 10.5rem;
+  font-size: 0.92rem;
+  line-height: 1.22;
+  padding: 1rem 1.1rem;
+  text-wrap: balance;
+}
+
+/* 2-Spalten-Poster-Kern: Links Porträt+Zitat, Rechts 3 farbige Poster-Boxen */
+.poster-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.1rem;
+  align-items: start;
+  margin-bottom: 2.25rem;
+}
+
+@media (min-width: 760px) {
+  .poster-stage {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
+    gap: 1.75rem 2rem;
+  }
+
+  .poster-stage--event {
+    grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.04fr);
+  }
+}
+
+.poster-left {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 0.9rem;
-  line-height: 1.22;
-  box-shadow: var(--shadow-paper);
-  border: 2px solid var(--person-ink);
+  gap: 1.85rem;
+  min-inline-size: 0;
 }
 
-.event-period-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.42rem 1rem;
-  border-radius: var(--radius-pill);
-  background: var(--person-accent);
-  color: var(--person-ink);
-  border: 2px solid var(--person-ink);
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 0.95rem;
-  letter-spacing: 0.01em;
-  box-shadow: var(--shadow-paper);
-  flex-shrink: 0;
+/* Doppelrahmen-Porträt exakt wie auf allen 26 Canva-Postern */
+.person-portrait {
+  margin: 0;
+  margin-inline-end: 12px;
+  border-radius: 2px;
+  overflow: clip;
+  border: 6px solid var(--person-ink);
+  background: var(--person-ink);
+  box-shadow: 12px 12px 0 var(--person-accent);
 }
 
-@media (max-width: 600px) {
-  .person-hero__top {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-  }
-  .person-portrait {
-    max-width: 215px;
-    margin: 0 auto;
-  }
-  .dates-medallion {
-    min-width: 84px;
-    min-height: 84px;
-    font-size: 0.84rem;
-  }
+.person-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 454 / 540;
+  object-fit: cover;
+  object-position: center 15%;
 }
 
-/* Verifiziertes Zitat */
+/* Zitatkarte direkt unter dem Porträt: Torinoko + 8px vertikaler Akzentbalken */
 .quote-figure {
-  margin: 1.5rem 0 0;
-  padding: 1.2rem 1.4rem;
+  margin: 0;
+  padding: 1.2rem 1.35rem 1.15rem;
   background: var(--torinoko);
-  border-radius: var(--radius-md);
-  border-left: 5px solid var(--person-primary);
+  border-radius: 0 12px 12px 0;
+  border-inline-start: 8px solid var(--person-primary);
   box-shadow: var(--shadow-paper);
 }
 
@@ -507,17 +569,20 @@ p:last-child {
   margin: 0;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.05rem, 2.3vw, 1.2rem);
-  line-height: 1.58;
+  font-size: clamp(1rem, 0.94rem + 0.35vw, 1.14rem);
+  line-height: 1.56;
   color: var(--person-ink);
+  text-wrap: pretty;
 }
 
 .quote-figure figcaption {
-  margin-top: 0.65rem;
-  font-family: var(--font-body);
+  margin-top: 0.7rem;
+  font-family: var(--font-display);
   font-size: 0.84rem;
-  line-height: 1.5;
-  color: var(--kachi-soft);
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--person-primary);
+  overflow-wrap: break-word;
 }
 
 .quote-figure figcaption cite {
@@ -525,34 +590,38 @@ p:last-child {
 }
 
 .quote-figure figcaption a {
-  color: var(--person-secondary);
-  font-weight: 700;
+  color: var(--person-primary);
+  font-weight: 800;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .quote-figure figcaption a:hover {
-  color: var(--person-primary);
+  color: var(--person-ink);
 }
 
-/* --------------------------------------------------------------------------
-   Wissenskarten (Kurzüberblick: Leben, Leistung, Wusstest du?)
-   -------------------------------------------------------------------------- */
+/* Rechte Spalte: 3 farbige Poster-Boxen mit exakt 50/50 überlappenden Torinoko-Pill-Badges */
 .story-stack {
-  display: grid;
-  gap: 1.1rem;
-  margin-bottom: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.15rem;
+  padding-top: 1.1rem;
+  min-inline-size: 0;
+}
+
+.poster-left--stacked {
+  padding-top: 1.1rem;
+  gap: 2.15rem;
 }
 
 .story-panel {
-  border-radius: var(--radius-md);
-  padding: 1.3rem 1.45rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 18px;
+  padding: 0 1.5rem 1.4rem;
   box-shadow: var(--shadow-paper);
-}
-
-.story-panel--secondary {
-  background: var(--person-secondary);
-  color: var(--washi);
 }
 
 .story-panel--primary {
@@ -560,58 +629,279 @@ p:last-child {
   color: var(--washi);
 }
 
-.story-panel--washi {
-  background: var(--torinoko);
-  color: var(--person-ink);
-  border: 1.5px solid var(--torinoko-deep);
-  border-left: 5px solid var(--person-accent);
-}
-
-.story-badge {
-  display: inline-block;
-  padding: 0.28rem 0.85rem;
-  border-radius: var(--radius-pill);
-  background: var(--washi);
-  color: var(--person-ink);
-  font-family: var(--font-display);
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin: 0 0 0.75rem;
-}
-
-.story-panel--washi .story-badge {
-  background: var(--person-ink);
+.story-panel--secondary {
+  background: var(--person-secondary);
   color: var(--washi);
 }
 
+/* Überlappender Torinoko-Pill-Badge im Flex-Flow: straddelt exakt die Oberkante (zoom-sicher!) */
+.story-badge {
+  display: inline-block;
+  padding: 0.32rem 1rem;
+  margin: -1.12rem 0 0.85rem -0.15rem;
+  border-radius: var(--radius-pill);
+  background: var(--torinoko);
+  color: var(--person-ink);
+  border: 2px solid var(--person-ink);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  box-shadow: 0 2px 0 rgba(28, 36, 64, 0.08);
+}
+
 .story-panel p {
-  font-size: 1.01rem;
+  font-size: 1rem;
   line-height: 1.62;
+  color: var(--washi);
+  text-wrap: pretty;
+}
+
+.facts-list.facts-list--on-dark {
+  margin: 0.15rem 0 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 0.6rem;
+  color: var(--washi);
+}
+
+.facts-list.facts-list--on-dark li {
+  line-height: 1.54;
+  text-wrap: pretty;
+}
+
+.facts-list.facts-list--on-dark li::marker {
+  color: var(--person-accent);
+  font-weight: 900;
+}
+
+@media (max-width: 759px) {
+  .poster-header {
+    gap: 1rem;
+  }
+  .dates-medallion {
+    min-inline-size: 6.2rem;
+    padding: 0.72rem 0.88rem;
+    font-size: 0.9rem;
+  }
+  .person-portrait {
+    max-inline-size: 360px;
+    margin-inline: auto;
+  }
 }
 
 /* --------------------------------------------------------------------------
-   Vertiefte Biografie / Historische Einordnung (Lesefreundliche Absätze)
+   4-Farben-Poster-Zeitstrahl (Desktop: horizontal · Mobile: vertikal)
+   Exakte 4-Farben-Japan-Sequenz wie auf allen 26 Canva-Postern:
+   1) primary · 2) accent · 3) secondary · 4) ink
+   -------------------------------------------------------------------------- */
+.timeline-section {
+  background: var(--washi-bright);
+  border: 2px solid var(--person-ink);
+  border-radius: var(--radius-md);
+  padding: 1.45rem 1.5rem 1.55rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-paper);
+}
+
+/* Mobile / Schmale Ansicht (< 780px): Sauberer vertikaler 4-Farben-Zeitstrahl */
+.timeline-list {
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0 0 0 1.95rem;
+  display: grid;
+  gap: 1rem;
+  position: relative;
+}
+
+.timeline-list::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  inset-inline-start: 0.62rem;
+  inline-size: 3px;
+  border-radius: 3px;
+  background: var(--person-ink);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+  padding: 0.7rem 0.95rem;
+  background: var(--torinoko);
+  border: 1.5px solid var(--torinoko-deep);
+  border-radius: var(--radius-sm);
+}
+
+.timeline-item--highlight {
+  border-color: var(--person-primary);
+  background: var(--washi);
+}
+
+.timeline-dot-track {
+  position: absolute;
+  inset-inline-start: -1.96rem;
+  top: 0.68rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline-dot {
+  display: block;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  border: 3px solid var(--washi);
+  box-shadow: 0 0 0 1.5px var(--person-ink);
+  position: relative;
+  z-index: 1;
+}
+
+/* Exakte 4-Farben-Japan-Sequenz der Knotenpunkte */
+.timeline-item:nth-child(4n + 1) .timeline-dot {
+  background: var(--person-primary);
+}
+
+.timeline-item:nth-child(4n + 2) .timeline-dot {
+  background: var(--person-accent);
+}
+
+.timeline-item:nth-child(4n + 3) .timeline-dot {
+  background: var(--person-secondary);
+}
+
+.timeline-item:nth-child(4n + 4) .timeline-dot {
+  background: var(--person-ink);
+}
+
+.timeline-year {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.96rem;
+  line-height: 1.24;
+  color: var(--person-ink);
+}
+
+.timeline-item--highlight .timeline-year {
+  color: var(--person-primary);
+}
+
+.timeline-desc {
+  font-size: 0.9rem;
+  line-height: 1.46;
+  color: var(--person-ink);
+  overflow-wrap: break-word;
+}
+
+/* Desktop & Tablet (>= 780px): Horizontale Poster-Zeitstrahl-Achse mit CSS Subgrid */
+@media (min-width: 780px) {
+  .timeline-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-rows: auto 34px auto;
+    column-gap: 0;
+    row-gap: 0;
+    padding: 0;
+    margin-top: 1.2rem;
+  }
+
+  .timeline-list::before {
+    display: none;
+  }
+
+  .timeline-item {
+    grid-row: 1 / -1;
+    display: grid;
+    grid-template-rows: auto 34px auto; /* Fallback */
+    grid-template-rows: subgrid;
+    justify-items: center;
+    text-align: center;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    gap: 0;
+  }
+
+  .timeline-item--highlight {
+    background: transparent;
+    border: 0;
+  }
+
+  .timeline-year {
+    align-self: end;
+    padding: 0 0.35rem 0.5rem;
+    font-size: 0.96rem;
+    text-wrap: balance;
+  }
+
+  .timeline-dot-track {
+    position: relative;
+    inset-inline-start: auto;
+    top: auto;
+    inline-size: 100%;
+    block-size: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Durchgehende horizontale 3px-Achse exakt durch die Kreismittelpunkte */
+  .timeline-dot-track::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    block-size: 3px;
+    background: var(--person-ink);
+    z-index: 0;
+  }
+
+  .timeline-item:first-child .timeline-dot-track::before {
+    inset-inline-start: 50%;
+  }
+
+  .timeline-item:last-child .timeline-dot-track::before {
+    inset-inline-end: 50%;
+  }
+
+  .timeline-desc {
+    align-self: start;
+    padding: 0.6rem 0.45rem 0;
+    font-size: 0.85rem;
+    line-height: 1.42;
+    text-wrap: pretty;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Vertiefte Sektionen unter dem Poster-Kern (Biografie, Fakten, Bezüge, Disclosures)
    -------------------------------------------------------------------------- */
 .bio-section {
   background: var(--washi-bright);
-  border: 1.5px solid var(--torinoko-deep);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem 1.55rem;
+  border: 2px solid var(--person-ink);
+  border-radius: var(--radius-md);
+  padding: 1.6rem 1.7rem;
   margin-bottom: 1.75rem;
   box-shadow: var(--shadow-paper);
 }
 
 .bio-section__body {
-  max-width: 68ch;
-  font-size: 1rem;
+  max-inline-size: 65ch;
+  font-size: 1.01rem;
   line-height: 1.72;
   color: var(--person-ink);
 }
 
 .bio-section__body p {
   margin-bottom: 1rem;
+  text-wrap: pretty;
 }
 
 .bio-section__body p:last-child {
@@ -622,170 +912,75 @@ p:last-child {
   font-style: italic;
 }
 
-/* --------------------------------------------------------------------------
-   Chronologischer Zeitstrahl (Vertikal, optimiert für 5–6 Meilensteine)
-   -------------------------------------------------------------------------- */
-.timeline-section {
-  background: var(--torinoko);
-  border: 1px solid var(--torinoko-deep);
-  border-radius: var(--radius-lg);
-  padding: 1.45rem 1.45rem;
-  margin-bottom: 1.75rem;
-  box-shadow: var(--shadow-paper);
-}
-
-.timeline-list {
-  list-style: none;
-  margin: 1rem 0 0;
-  padding: 0 0 0 1.65rem;
-  display: grid;
-  gap: 1.05rem;
-  position: relative;
-}
-
-.timeline-list::before {
-  content: "";
-  position: absolute;
-  top: 0.45rem;
-  bottom: 0.45rem;
-  left: 0.48rem;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--person-secondary);
-  opacity: 0.45;
-}
-
-.timeline-item {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(92px, 118px) 1fr;
-  align-items: baseline;
-  gap: 0.35rem 1rem;
-  padding: 0.55rem 0.85rem;
-  background: var(--washi-bright);
-  border: 1px solid var(--torinoko-deep);
-  border-radius: var(--radius-sm);
-}
-
-.timeline-item--highlight {
-  border-color: var(--person-primary);
-  box-shadow: 0 2px 8px rgba(30, 39, 73, 0.06);
-}
-
-.timeline-dot {
-  position: absolute;
-  left: -1.62rem;
-  top: 0.82rem;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 3px solid var(--washi);
-  box-shadow: 0 0 0 1.5px var(--person-ink);
-  background: var(--person-secondary);
-}
-
-.timeline-item:nth-child(even) .timeline-dot {
-  background: var(--person-accent);
-}
-
-.timeline-item--highlight .timeline-dot {
-  background: var(--person-primary);
-  transform: scale(1.12);
-}
-
-.timeline-year {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.94rem;
-  color: var(--person-primary);
-  line-height: 1.3;
-}
-
-.timeline-desc {
-  font-size: 0.94rem;
-  line-height: 1.5;
-  color: var(--person-ink);
-}
-
-@media (max-width: 560px) {
-  .timeline-item {
-    grid-template-columns: 1fr;
-    gap: 0.2rem;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Faktenliste
-   -------------------------------------------------------------------------- */
 .facts-box {
   background: var(--torinoko);
-  border: 1px solid var(--torinoko-deep);
-  border-radius: var(--radius-lg);
-  padding: 1.4rem 1.45rem;
+  border: 2px solid var(--person-ink);
+  border-radius: var(--radius-md);
+  padding: 1.45rem 1.6rem;
   margin-bottom: 1.75rem;
   box-shadow: var(--shadow-paper);
 }
 
 .facts-list {
-  margin: 0.65rem 0 0;
-  padding-left: 1.25rem;
+  margin: 0.5rem 0 0;
+  padding-inline-start: 1.3rem;
   display: grid;
-  gap: 0.62rem;
+  gap: 0.65rem;
+  max-inline-size: 65ch;
 }
 
 .facts-list li {
   line-height: 1.58;
+  text-wrap: pretty;
 }
 
 .facts-list li::marker {
   color: var(--person-primary);
-  font-weight: 800;
+  font-weight: 900;
 }
 
-/* --------------------------------------------------------------------------
-   Verknüpfte Ereignisse & Verknüpfte Persönlichkeiten
-   -------------------------------------------------------------------------- */
+/* Verknüpfte Ereignisse & Verknüpfte Persönlichkeiten */
 .related-section {
   background: var(--torinoko);
-  border: 1.5px solid var(--torinoko-deep);
-  border-radius: var(--radius-lg);
-  padding: 1.35rem 1.45rem;
+  border: 2px solid var(--person-ink);
+  border-radius: var(--radius-md);
+  padding: 1.45rem 1.6rem;
   margin-bottom: 1.75rem;
   box-shadow: var(--shadow-paper);
 }
 
 .related-events-list {
   list-style: none;
-  margin: 0.8rem 0 0;
+  margin: 0.85rem 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 0.85rem;
 }
 
 .related-event-chip {
   display: flex;
   flex-direction: column;
-  gap: 0.22rem;
-  padding: 0.8rem 1rem;
-  border-radius: var(--radius-md);
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
   background: var(--washi-bright);
-  border: 1.5px solid var(--torinoko-deep);
+  border: 2px solid var(--person-ink);
+  border-inline-start: 6px solid var(--person-primary);
   text-decoration: none;
   color: var(--person-ink);
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
 .related-event-chip:hover {
-  border-color: var(--person-primary);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-paper);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--person-accent);
 }
 
 .related-event-chip__period {
   font-family: var(--font-display);
   font-size: 0.74rem;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--person-primary);
@@ -798,75 +993,81 @@ p:last-child {
   line-height: 1.28;
 }
 
-/* Verknüpfte Persönlichkeiten (Mini-Porträt-Karten auf Ereignisseiten) */
+/* Verknüpfte Persönlichkeiten (Mini-Poster-Karten auf Ereignisseiten) */
 .related-people-grid {
   list-style: none;
-  margin: 0.9rem 0 0;
+  margin: 0.95rem 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.95rem;
 }
 
 .mini-person-card {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  padding: 0.65rem 0.8rem;
-  border-radius: var(--radius-md);
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
   background: var(--washi-bright);
-  border: 1.5px solid var(--torinoko-deep);
+  border: 2px solid var(--card-ink, var(--person-ink));
+  border-top: 4px solid var(--card-primary, var(--person-primary));
   text-decoration: none;
-  color: var(--person-ink);
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  color: var(--card-ink, var(--person-ink));
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
 .mini-person-card:hover {
-  border-color: var(--person-primary);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-paper);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--card-accent, var(--person-accent));
 }
 
 .mini-person-card img {
   width: 56px;
   height: 76px;
-  border-radius: 10px;
+  border-radius: 4px;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center 16%;
   flex-shrink: 0;
-  border: 1.5px solid var(--person-ink);
+  border: 2px solid var(--card-ink, var(--person-ink));
   background: var(--torinoko);
 }
 
 .mini-person-card__text {
   display: flex;
   flex-direction: column;
-  gap: 0.14rem;
-  min-width: 0;
+  gap: 0.16rem;
+  min-inline-size: 0;
 }
 
 .mini-person-card__name {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.96rem;
+  font-weight: 900;
+  font-size: 0.95rem;
   line-height: 1.22;
 }
 
 .mini-person-card__dates {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.08rem 0.48rem;
+  border-radius: var(--radius-pill);
+  background: var(--card-accent, var(--person-accent));
+  color: var(--card-ink, var(--person-ink));
   font-family: var(--font-display);
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--person-primary);
+  font-size: 0.7rem;
+  font-weight: 900;
 }
 
 .mini-person-card__sub {
   font-size: 0.8rem;
-  line-height: 1.32;
+  line-height: 1.34;
   color: var(--kachi-soft);
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
-  overflow: hidden;
+  overflow: clip;
 }
 
 /* --------------------------------------------------------------------------
@@ -875,25 +1076,26 @@ p:last-child {
 .disclosure-group {
   display: grid;
   gap: 0.85rem;
-  margin-bottom: 2rem;
+  margin-bottom: 2.2rem;
 }
 
 details.info-disclosure {
-  background: var(--torinoko);
-  border: 1.5px solid var(--torinoko-deep);
+  background: var(--washi-bright);
+  border: 2px solid var(--person-ink);
   border-radius: var(--radius-md);
-  padding: 0.95rem 1.25rem;
-  transition: border-color 0.16s ease;
+  padding: 1rem 1.3rem;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 details.info-disclosure[open] {
-  border-color: var(--person-secondary);
+  background: var(--torinoko);
 }
 
 details.info-disclosure summary {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.02rem;
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
   color: var(--person-ink);
   cursor: pointer;
   list-style: none;
@@ -912,22 +1114,22 @@ details.info-disclosure summary::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  inline-size: 28px;
+  block-size: 28px;
   border-radius: 50%;
-  background: var(--washi);
-  border: 1px solid var(--torinoko-deep);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--person-secondary);
+  background: var(--person-accent);
+  border: 2px solid var(--person-ink);
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--person-ink);
   flex-shrink: 0;
 }
 
 details.info-disclosure[open] summary::after {
   content: "−";
-  background: var(--person-secondary);
+  background: var(--person-primary);
   color: var(--washi);
-  border-color: var(--person-secondary);
+  border-color: var(--person-primary);
 }
 
 details.info-disclosure::details-content {
@@ -947,26 +1149,31 @@ details.info-disclosure:not([open])::details-content {
 }
 
 .disclosure-body {
-  margin-top: 0.85rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--torinoko-deep);
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1.5px solid var(--torinoko-deep);
   font-size: 0.96rem;
-  line-height: 1.65;
+  line-height: 1.66;
+}
+
+.disclosure-body p {
+  max-inline-size: 65ch;
+  text-wrap: pretty;
 }
 
 .disclosure-body a {
-  color: var(--person-secondary);
-  font-weight: 600;
+  color: var(--person-primary);
+  font-weight: 700;
 }
 
 .disclosure-body a:hover {
-  color: var(--person-primary);
+  color: var(--person-ink);
 }
 
-/* Geprüfte Quellenliste mit Kategorie-Badges */
+/* Geprüfte Quellenliste */
 .sources-list {
   list-style: none;
-  margin: 0.65rem 0 0;
+  margin: 0.7rem 0 0;
   padding: 0;
   display: grid;
   gap: 0.55rem;
@@ -977,11 +1184,11 @@ details.info-disclosure:not([open])::details-content {
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem;
-  min-height: 48px;
+  min-block-size: 48px;
   padding: 0.68rem 0.95rem;
   border-radius: var(--radius-sm);
   background: var(--washi-bright);
-  border: 1px solid var(--torinoko-deep);
+  border: 1.5px solid var(--torinoko-deep);
   color: var(--person-ink);
   text-decoration: none;
   font-weight: 600;
@@ -989,9 +1196,9 @@ details.info-disclosure:not([open])::details-content {
 }
 
 .sources-list a:hover {
-  border-color: var(--person-secondary);
+  border-color: var(--person-ink);
   background: #FFFFFF;
-  color: var(--person-secondary);
+  color: var(--person-primary);
   transform: translateY(-1px);
 }
 
@@ -999,12 +1206,13 @@ details.info-disclosure:not([open])::details-content {
   display: flex;
   flex-direction: column;
   gap: 0.22rem;
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .source-link__title {
   font-size: 0.93rem;
   line-height: 1.34;
+  overflow-wrap: break-word;
 }
 
 .source-link__tags {
@@ -1023,7 +1231,7 @@ details.info-disclosure:not([open])::details-content {
   border: 1px solid var(--torinoko-deep);
   font-family: var(--font-display);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--person-secondary);
   letter-spacing: 0.02em;
 }
@@ -1031,14 +1239,14 @@ details.info-disclosure:not([open])::details-content {
 .source-domain {
   font-size: 0.74rem;
   color: var(--kachi-soft);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .source-link__arrow {
   flex-shrink: 0;
   font-family: var(--font-display);
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 900;
   color: var(--person-primary);
 }
 
@@ -1046,100 +1254,160 @@ details.info-disclosure:not([open])::details-content {
 .pager-nav {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.85rem;
-  padding-top: 1.35rem;
-  border-top: 2px solid var(--torinoko-deep);
+  gap: 0.9rem;
+  padding-top: 1.5rem;
+  border-top: 3px solid var(--person-ink);
 }
 
 .pager-link {
   display: flex;
   flex-direction: column;
-  gap: 0.22rem;
+  gap: 0.24rem;
   padding: 0.95rem 1.15rem;
   background: var(--torinoko);
-  border: 1.5px solid var(--torinoko-deep);
-  border-radius: var(--radius-md);
+  border: 2px solid var(--person-ink);
+  border-radius: 14px;
   text-decoration: none;
   color: var(--person-ink);
-  transition: transform 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
 .pager-link:hover {
-  border-color: var(--person-primary);
-  transform: translateY(-2px);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--person-accent);
 }
 
 .pager-link--next {
-  text-align: right;
+  text-align: end;
 }
 
 .pager-link__dir {
   font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 800;
+  font-size: 0.74rem;
+  font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--person-secondary);
+  color: var(--person-primary);
 }
 
 .pager-link__name {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 900;
   font-size: 1rem;
   line-height: 1.25;
 }
 
-@media (max-width: 540px) {
+@media (max-width: 560px) {
   .pager-nav {
     grid-template-columns: 1fr;
   }
   .pager-link--next {
-    text-align: left;
+    text-align: start;
   }
 }
 
 /* --------------------------------------------------------------------------
-   Startseite & Ereignis-Übersicht: Hero, Suche, Filter & Kacheln
+   B) STARTSEITE & EREIGNIS-ÜBERSICHT: POSTER-HERO & 56 MINI-POSTER-KACHELN
    -------------------------------------------------------------------------- */
 .home-hero {
-  padding: 1.6rem 0 1.45rem;
-  border-bottom: 2px solid var(--kachi);
-  margin-bottom: 1.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding: 1.2rem 0 1.6rem;
+  border-bottom: 3px solid var(--kachi);
+  margin-bottom: 1.75rem;
+}
+
+.home-hero__main {
+  flex: 1 1 480px;
+  min-inline-size: 0;
 }
 
 .home-hero__lead {
-  max-width: 70ch;
-  font-size: 1.06rem;
+  max-inline-size: 66ch;
+  font-size: 1.04rem;
   line-height: 1.66;
   color: var(--kachi-soft);
+  text-wrap: pretty;
+  margin-top: 0.45rem;
+}
+
+.home-hero__medallion {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-content: center;
+  text-align: center;
+  aspect-ratio: 1 / 1;
+  min-inline-size: 7.4rem;
+  padding: 0.9rem 1rem;
+  border-radius: 50%;
+  background: var(--karashi);
+  color: var(--kachi);
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-decoration: none;
+  line-height: 1.15;
+  box-shadow: 0 3px 12px rgba(28, 36, 64, 0.08);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.home-hero__medallion:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(28, 36, 64, 0.14);
+}
+
+.home-hero__medallion strong {
+  font-size: 1.55rem;
+  line-height: 1;
+  display: block;
+}
+
+.home-hero__medallion span {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .home-hero__medallion {
+    display: none;
+  }
 }
 
 .hero-callout {
-  margin-top: 1.25rem;
+  flex: 1 0 100%;
+  margin-top: 0.35rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem 1.2rem;
-  padding: 0.95rem 1.2rem;
-  border-radius: var(--radius-md);
+  gap: 0.85rem 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0 14px 14px 0;
   background: var(--torinoko);
   border: 1.5px solid var(--torinoko-deep);
-  border-left: 5px solid var(--tokiwa);
+  border-inline-start: 8px solid var(--tokiwa);
 }
 
 .hero-callout__text {
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   color: var(--kachi);
-  line-height: 1.45;
+  line-height: 1.48;
+  max-inline-size: 62ch;
+  text-wrap: pretty;
   margin: 0;
 }
 
 .hero-callout__text strong {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 900;
 }
 
+/* Suche & Filter-Leiste */
 .filter-toolbar {
   display: flex;
   flex-direction: column;
@@ -1150,16 +1418,16 @@ details.info-disclosure:not([open])::details-content {
 .search-box {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  background: var(--torinoko);
-  border: 1.5px solid var(--torinoko-deep);
+  gap: 0.65rem;
+  background: var(--washi-bright);
+  border: 2px solid var(--kachi);
   border-radius: var(--radius-pill);
-  padding: 0.3rem 0.95rem;
+  padding: 0.3rem 1.05rem;
+  transition: box-shadow 0.16s ease;
 }
 
 .search-box:focus-within {
-  border-color: var(--kachi);
-  background: var(--washi-bright);
+  box-shadow: 4px 4px 0 var(--karashi);
 }
 
 .search-box input {
@@ -1179,43 +1447,47 @@ details.info-disclosure:not([open])::details-content {
 .filter-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.48rem;
+  flex-wrap: balance;
+  gap: 0.5rem;
 }
 
 .filter-pill {
-  min-height: 38px;
-  padding: 0.4rem 0.92rem;
+  min-block-size: 38px;
+  padding: 0.38rem 0.95rem;
   border-radius: var(--radius-pill);
-  border: 1.5px solid var(--torinoko-deep);
+  border: 2px solid var(--kachi);
   background: var(--torinoko);
   color: var(--kachi);
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.85rem;
+  font-weight: 800;
+  font-size: 0.84rem;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .filter-pill:hover {
-  border-color: var(--kachi);
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 var(--karashi);
 }
 
 .filter-pill[aria-pressed="true"] {
   background: var(--kachi);
   border-color: var(--kachi);
   color: var(--washi);
+  box-shadow: 3px 3px 0 var(--karashi);
 }
 
 .results-status {
+  font-family: var(--font-display);
   font-size: 0.88rem;
-  font-weight: 600;
+  font-weight: 800;
   color: var(--kachi-soft);
-  margin: 0 0 1.1rem;
+  margin: 0 0 1.2rem;
 }
 
 .empty-state {
   background: var(--torinoko);
-  border: 1.5px dashed var(--torinoko-deep);
+  border: 2px dashed var(--kachi);
   border-radius: var(--radius-md);
   padding: 2rem 1.25rem;
   text-align: center;
@@ -1231,25 +1503,25 @@ details.info-disclosure:not([open])::details-content {
   margin-bottom: 0.9rem;
 }
 
-/* Porträt-Kacheln (56 Persönlichkeiten) – Modern Web Guidance Card Pattern */
+/* 56 Mini-Poster-Kacheln im japanischen Ausstellungs-Look */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-  gap: 1.3rem;
-  margin-bottom: 2.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(212px, 1fr));
+  gap: 1.45rem 1.3rem;
+  margin-bottom: 2.5rem;
 }
 
 .card {
-  container-type: inline-size;
+  container: poster-card / inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  background: var(--torinoko);
-  border: 1.5px solid var(--torinoko-deep);
-  border-radius: var(--radius-md);
+  overflow: clip;
+  background: var(--washi-bright);
+  border: 2.5px solid var(--card-ink, var(--kachi));
+  border-radius: 12px;
   box-shadow: var(--shadow-paper);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .card[hidden] {
@@ -1257,62 +1529,71 @@ details.info-disclosure:not([open])::details-content {
 }
 
 .card:has(a.card-link:hover) {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lift);
-  border-color: var(--kachi);
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 var(--card-accent, var(--karashi));
 }
 
 .card:has(a.card-link:focus-visible) {
-  outline: 3px solid var(--bengara);
-  outline-offset: 3px;
+  outline: 3px solid var(--card-primary, var(--bengara));
+  outline-offset: 4px;
+  box-shadow: 7px 7px 0 var(--card-accent, var(--karashi));
 }
 
 .card > img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 454 / 701;
   object-fit: cover;
-  object-position: center 18%;
-  background: var(--torinoko-deep);
-  border-bottom: 3.5px solid var(--card-accent, var(--karashi));
-  transition: transform 0.32s ease;
+  object-position: center 16%;
+  background: var(--torinoko);
+  border-bottom: 5px solid var(--card-primary, var(--bengara));
+  transition: transform 0.3s ease;
 }
 
 .card:has(a.card-link:hover) > img {
-  transform: scale(1.03);
+  transform: scale(1.025);
 }
 
 .card__body {
   display: flex;
   flex-direction: column;
-  gap: 0.28rem;
-  padding: 0.95rem 1rem 1.1rem;
+  gap: 0.36rem;
+  padding: 0.85rem 0.92rem 1rem;
   flex: 1;
 }
 
+/* Kompakte Datums-Pill in var(--card-accent) mit var(--card-ink)-Text (WCAG >= 7,32:1) */
 .card__dates {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.14rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--card-accent, var(--karashi));
+  color: var(--card-ink, var(--kachi));
   font-family: var(--font-display);
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  color: var(--card-primary, var(--tokiwa));
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
   margin: 0;
 }
 
 .card h3 {
-  font-size: 1.1rem;
-  line-height: 1.22;
-  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  margin: 0.08rem 0 0;
 }
 
 .card a.card-link {
-  color: var(--kachi);
+  color: var(--card-ink, var(--kachi));
   text-decoration: none;
 }
 
 .card:has(a.card-link:hover) a.card-link {
-  color: var(--tokiwa);
+  color: var(--card-primary, var(--bengara));
 }
 
 .card a.card-link:focus-visible {
@@ -1326,38 +1607,46 @@ details.info-disclosure:not([open])::details-content {
 }
 
 .card__sub {
-  font-size: 0.87rem;
+  font-size: 0.84rem;
   color: var(--kachi-soft);
-  line-height: 1.42;
-  margin: 0.15rem 0 0;
+  line-height: 1.4;
+  margin: 0.08rem 0 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
-  overflow: hidden;
+  overflow: clip;
+}
+
+@container poster-card (inline-size < 185px) {
+  .card__body {
+    padding: 0.68rem 0.72rem 0.82rem;
+  }
+  .card h3 {
+    font-size: 0.95rem;
+  }
+  .card__dates {
+    font-size: 0.68rem;
+    padding: 0.12rem 0.48rem;
+  }
+  .card__sub {
+    font-size: 0.78rem;
+    line-height: 1.34;
+  }
 }
 
 @media (max-width: 520px) {
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
-  }
-  .card__body {
-    padding: 0.75rem 0.78rem 0.88rem;
-  }
-  .card h3 {
-    font-size: 0.98rem;
-  }
-  .card__sub {
-    font-size: 0.8rem;
-    line-height: 1.36;
+    gap: 0.9rem;
   }
 }
 
 /* --------------------------------------------------------------------------
-   Ereignis-Karten (Startseiten-Teaser & ereignisse/index.html)
+   C) EREIGNIS-KARTEN (Startseiten-Teaser & ereignisse/index.html)
    -------------------------------------------------------------------------- */
 .events-teaser {
-  border-top: 2px solid var(--torinoko-deep);
+  border-top: 3px solid var(--kachi);
   padding-top: 2rem;
   margin-top: 0.5rem;
 }
@@ -1368,29 +1657,35 @@ details.info-disclosure:not([open])::details-content {
   align-items: flex-end;
   justify-content: space-between;
   gap: 0.75rem 1rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.35rem;
 }
 
 .events-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 1.15rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
   margin-bottom: 1.5rem;
 }
 
+@media (min-width: 720px) {
+  .events-grid--teaser {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .event-card {
-  container-type: inline-size;
+  container: event-card / inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.52rem;
   padding: 1.2rem 1.25rem 1.25rem;
-  background: var(--torinoko);
-  border: 1.5px solid var(--torinoko-deep);
-  border-top: 4px solid var(--event-accent, var(--bengara));
-  border-radius: var(--radius-md);
+  background: var(--washi-bright);
+  border: 2.5px solid var(--card-ink, var(--kachi));
+  border-top: 6px solid var(--card-primary, var(--bengara));
+  border-radius: 14px;
   box-shadow: var(--shadow-paper);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .event-card[hidden] {
@@ -1398,14 +1693,14 @@ details.info-disclosure:not([open])::details-content {
 }
 
 .event-card:has(a.card-link:hover) {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lift);
-  border-color: var(--kachi);
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 var(--card-accent, var(--karashi));
 }
 
 .event-card:has(a.card-link:focus-visible) {
-  outline: 3px solid var(--bengara);
-  outline-offset: 3px;
+  outline: 3px solid var(--card-primary, var(--bengara));
+  outline-offset: 4px;
+  box-shadow: 7px 7px 0 var(--card-accent, var(--karashi));
 }
 
 .event-card__top {
@@ -1419,37 +1714,38 @@ details.info-disclosure:not([open])::details-content {
 .event-card__period {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem 0.65rem;
+  padding: 0.2rem 0.68rem;
   border-radius: var(--radius-pill);
-  background: var(--karashi);
-  color: var(--kachi);
+  background: var(--card-accent, var(--karashi));
+  color: var(--card-ink, var(--kachi));
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 900;
 }
 
 .event-card__cat {
   font-family: var(--font-display);
-  font-size: 0.74rem;
-  font-weight: 800;
+  font-size: 0.72rem;
+  font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--tokiwa);
+  color: var(--card-primary, var(--tokiwa));
 }
 
 .event-card h3 {
-  font-size: 1.16rem;
-  line-height: 1.25;
-  margin: 0.1rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1.24;
+  margin: 0.12rem 0 0;
 }
 
 .event-card a.card-link {
-  color: var(--kachi);
+  color: var(--card-ink, var(--kachi));
   text-decoration: none;
 }
 
 .event-card:has(a.card-link:hover) a.card-link {
-  color: var(--bengara);
+  color: var(--card-primary, var(--bengara));
 }
 
 .event-card a.card-link:focus-visible {
@@ -1464,17 +1760,18 @@ details.info-disclosure:not([open])::details-content {
 
 .event-card__location {
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--kachi-soft);
   margin: 0;
 }
 
 .event-card__summary {
   font-size: 0.91rem;
-  line-height: 1.5;
+  line-height: 1.52;
   color: var(--kachi);
-  margin: 0.15rem 0 0;
+  margin: 0.1rem 0 0;
   flex: 1;
+  text-wrap: pretty;
 }
 
 .event-card__foot {
@@ -1484,11 +1781,11 @@ details.info-disclosure:not([open])::details-content {
   gap: 0.5rem;
   padding-top: 0.65rem;
   margin-top: 0.25rem;
-  border-top: 1px solid var(--torinoko-deep);
+  border-top: 1.5px solid var(--torinoko-deep);
   font-family: var(--font-display);
   font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--tokiwa);
+  font-weight: 800;
+  color: var(--card-primary, var(--tokiwa));
 }
 
 @media (max-width: 520px) {
@@ -1498,45 +1795,63 @@ details.info-disclosure:not([open])::details-content {
 }
 
 /* --------------------------------------------------------------------------
-   Fußzeile
+   SIGNATUR-POSTER-FUSSBAND (Vollflächig wie auf allen 26 Canva-Postern!)
    -------------------------------------------------------------------------- */
 .site-footer {
-  background: var(--tokiwa);
+  background: var(--footer-bg, var(--kachi));
   color: var(--washi);
-  padding: 1.35rem 1.15rem;
+  padding: 1.3rem 1.25rem;
   margin-top: auto;
+  border-top: 4px solid var(--person-accent);
 }
 
 .site-footer__inner {
-  max-width: var(--max-width-wide);
-  margin: 0 auto;
+  max-inline-size: var(--max-width-wide);
+  margin-inline: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.75rem 1.25rem;
   font-size: 0.86rem;
 }
 
 .site-footer__inner--narrow {
-  max-width: var(--max-width);
+  max-inline-size: var(--max-width);
+}
+
+.site-footer__brand {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--washi);
 }
 
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.85rem 1.15rem;
 }
 
 .site-footer a {
-  color: var(--karashi-soft);
-  font-weight: 600;
+  color: var(--washi);
+  font-family: var(--font-display);
+  font-weight: 700;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
 }
 
 .site-footer a:hover {
-  color: var(--washi);
+  color: var(--washi-bright);
+  text-decoration-thickness: 2.5px;
+}
+
+.site-footer a:focus-visible {
+  outline: 3px solid var(--washi);
+  outline-offset: 3px;
 }
 
 /* Touch-Zielgrößen (WCAG 2.5.8 / Mobile A11y) */
@@ -1544,7 +1859,7 @@ details.info-disclosure:not([open])::details-content {
   .site-nav__link,
   .btn,
   .filter-pill {
-    min-height: 44px;
+    min-block-size: 44px;
   }
 }
 
@@ -1563,7 +1878,7 @@ details.info-disclosure:not([open])::details-content {
 }
 
 /* --------------------------------------------------------------------------
-   CYBORG: Anti-Flash Cloak, Regionaler Zugriffsschutz & Datenschutzseite
+   D) CYBORG: Anti-Flash Cloak, Regionaler Zugriffsschutz & Datenschutzseite
    -------------------------------------------------------------------------- */
 html.cyborg-checking main {
   opacity: 0;
@@ -1572,36 +1887,36 @@ html.cyborg-checking main {
 }
 
 .cyborg-gate {
-  max-width: var(--max-width);
+  max-inline-size: var(--max-width);
   width: 100%;
   margin: 2.5rem auto;
-  padding: 0 1.15rem;
+  padding: 0 1.25rem;
 }
 
 .cyborg-gate__card {
   background: var(--washi-bright);
-  border: 1px solid var(--torinoko-deep);
-  border-top: 5px solid var(--bengara);
-  border-radius: var(--radius-lg);
+  border: 2.5px solid var(--kachi);
+  border-top: 6px solid var(--bengara);
+  border-radius: var(--radius-md);
   padding: clamp(1.5rem, 4vw, 2.5rem);
-  box-shadow: var(--shadow-paper);
+  box-shadow: 10px 10px 0 var(--karashi);
 }
 
 .cyborg-gate__kicker {
   margin: 0 0 0.5rem;
   font-family: var(--font-display);
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--bengara-dark);
+  color: var(--bengara);
 }
 
 .cyborg-gate__title {
   margin: 0 0 0.85rem;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3.6vw, 2.15rem);
-  line-height: 1.2;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.2rem);
+  line-height: 1.15;
   color: var(--kachi);
 }
 
@@ -1610,6 +1925,8 @@ html.cyborg-checking main {
   font-size: 1.02rem;
   line-height: 1.65;
   color: var(--kachi);
+  max-inline-size: 64ch;
+  text-wrap: pretty;
 }
 
 .cyborg-gate__meta {
@@ -1620,11 +1937,11 @@ html.cyborg-checking main {
   margin: 0.5rem 0 1.4rem;
   padding: 0.55rem 0.9rem;
   background: var(--torinoko);
-  border: 1px solid var(--torinoko-deep);
+  border: 1.5px solid var(--kachi);
   border-radius: var(--radius-sm);
   font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--kachi-soft);
+  font-weight: 700;
+  color: var(--kachi);
 }
 
 .cyborg-gate__actions {
@@ -1634,43 +1951,51 @@ html.cyborg-checking main {
   align-items: center;
 }
 
-/* Datenschutz- & Sicherheitsseite */
+/* Datenschutz- & Sicherheitsseite im Poster-Washi-Look */
 .privacy-main {
-  max-width: var(--max-width);
+  max-inline-size: var(--max-width);
   width: 100%;
-  margin: 0 auto;
-  padding: 2rem 1.15rem 3.5rem;
+  margin-inline: auto;
+  padding: 1.85rem 1.25rem 3.5rem;
 }
 
 .privacy-hero {
   background: var(--washi-bright);
-  border: 1px solid var(--torinoko-deep);
-  border-top: 5px solid var(--tokiwa);
-  border-radius: var(--radius-lg);
+  border: 2.5px solid var(--kachi);
+  border-top: 6px solid var(--tokiwa);
+  border-radius: var(--radius-md);
   padding: clamp(1.4rem, 3.5vw, 2.2rem);
-  box-shadow: var(--shadow-paper);
-  margin-bottom: 1.5rem;
+  box-shadow: 10px 10px 0 var(--karashi);
+  margin-bottom: 2rem;
 }
 
 .privacy-hero h1 {
   margin: 0.35rem 0 0.85rem;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 4vw, 2.3rem);
-  line-height: 1.18;
+  font-size: clamp(1.8rem, 1.15rem + 2.6vw, 2.7rem);
+  line-height: 1.1;
+  text-transform: uppercase;
   color: var(--kachi);
 }
 
 .privacy-status-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 0.85rem;
-  margin: 1.25rem 0 0;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin: 1.35rem 0 0;
+}
+
+@media (min-width: 640px) {
+  .privacy-status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .privacy-badge-card {
   background: var(--torinoko);
-  border: 1px solid var(--torinoko-deep);
-  border-radius: var(--radius-md);
+  border: 2px solid var(--kachi);
+  border-inline-start: 6px solid var(--tokiwa);
+  border-radius: var(--radius-sm);
   padding: 0.9rem 1rem;
 }
 
@@ -1678,7 +2003,7 @@ html.cyborg-checking main {
   margin: 0 0 0.25rem;
   font-family: var(--font-display);
   font-size: 0.88rem;
-  font-weight: 800;
+  font-weight: 900;
   color: var(--tokiwa-dark);
 }
 
@@ -1686,28 +2011,30 @@ html.cyborg-checking main {
   margin: 0;
   font-size: 0.86rem;
   line-height: 1.45;
-  color: var(--kachi-soft);
+  color: var(--kachi);
 }
 
 .privacy-section {
   background: var(--washi-bright);
-  border: 1px solid var(--torinoko-deep);
+  border: 2px solid var(--kachi);
   border-radius: var(--radius-md);
   padding: clamp(1.25rem, 3vw, 1.8rem);
   box-shadow: var(--shadow-paper);
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.25rem;
 }
 
 .privacy-section h2 {
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.75rem;
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   color: var(--kachi);
 }
 
 .privacy-section p {
   margin: 0 0 0.75rem;
   color: var(--kachi);
+  max-inline-size: 65ch;
+  text-wrap: pretty;
 }
 
 .privacy-section p:last-child {
@@ -1716,38 +2043,39 @@ html.cyborg-checking main {
 
 .privacy-section ul {
   margin: 0.4rem 0 0.75rem;
-  padding-left: 1.25rem;
+  padding-inline-start: 1.25rem;
   color: var(--kachi);
+  max-inline-size: 65ch;
 }
 
 .privacy-section li {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
 }
 
 .privacy-section a {
   color: var(--tokiwa-dark);
-  font-weight: 600;
+  font-weight: 700;
   text-underline-offset: 2px;
 }
 
 .privacy-log-box {
-  margin-top: 0.9rem;
-  padding: 1rem;
+  margin-top: 0.95rem;
+  padding: 1.05rem;
   background: var(--torinoko);
-  border: 1px solid var(--torinoko-deep);
+  border: 2px solid var(--kachi);
   border-radius: var(--radius-sm);
 }
 
 .privacy-log-box__stats {
   margin: 0 0 0.65rem;
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--kachi);
 }
 
 .privacy-log-box__list {
   margin: 0 0 0.85rem;
-  padding-left: 1.15rem;
+  padding-inline-start: 1.15rem;
   font-size: 0.84rem;
   color: var(--kachi-soft);
 }
@@ -1757,4 +2085,3 @@ html.cyborg-checking main {
   flex-wrap: wrap;
   gap: 0.65rem;
 }
-

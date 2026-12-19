@@ -331,6 +331,24 @@ def format_medallion_dates(dates_str: str) -> str:
     return html.escape(s)
 
 
+def format_event_medallion(period_str: str) -> str:
+    """Formatiert Ereignis-Zeiträume harmonisch für das kreisrunde Poster-Medaillon."""
+    s = clean_text(period_str)
+    if " / " in s:
+        left, right = s.split(" / ", 1)
+        return f"{html.escape(left.strip())}<br>/ {html.escape(right.strip())}"
+    if " " in s:
+        parts = s.split()
+        if len(parts) == 2:
+            return f"{html.escape(parts[0])}<br>{html.escape(parts[1])}"
+        mid = len(parts) // 2
+        return f"{html.escape(' '.join(parts[:mid]))}<br>{html.escape(' '.join(parts[mid:]))}"
+    if "–" in s:
+        left, right = s.split("–", 1)
+        return f"{html.escape(left.strip())}–<br>{html.escape(right.strip())}"
+    return html.escape(s)
+
+
 def format_card_dates(dates_str: str) -> str:
     """Kompakte, einheitliche Datumszeile für die Startseiten-Kacheln."""
     s = clean_text(dates_str)
@@ -551,6 +569,7 @@ def render_head(
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <meta name="theme-color" content="#FDF7E7">
+  <link rel="icon" type="image/svg+xml" href="{asset_prefix}assets/favicon.svg">
   <link rel="canonical" href="{esc(canonical_url)}">
   <meta property="og:type" content="{esc(og_type)}">
   <meta property="og:locale" content="de_AT">
@@ -607,7 +626,7 @@ def render_footer(root_prefix: str, people_count: int, events_count: int, narrow
     privacy_href = f"{root_prefix}datenschutz/"
     return f"""  <footer class="site-footer">
     <div class="{inner_cls}">
-      <span>Black History Month · Digitale Wissens- &amp; Ausstellungsplattform</span>
+      <span class="site-footer__brand">★ BLACK HISTORY MONTH · DIGITALE AUSSTELLUNG ★</span>
       <span class="site-footer__links">
         <a href="{people_href}">Persönlichkeiten ({people_count})</a>
         <a href="{events_href}">Historische Momente ({events_count})</a>
@@ -623,12 +642,12 @@ def render_quote_block(quote: dict) -> str:
     domain = extract_domain(url) or "Quelle"
     text_html = render_inline_html(quote["text"])
     attr_html = render_inline_html(quote["attribution"])
-    return f"""        <figure class="quote-figure">
-          <blockquote cite="{esc(url)}">
-            <p>„{text_html}“</p>
-          </blockquote>
-          <figcaption>— {attr_html} · <cite><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(domain)} ↗</a></cite></figcaption>
-        </figure>"""
+    return f"""          <figure class="quote-figure">
+            <blockquote cite="{esc(url)}">
+              <p>„{text_html}“</p>
+            </blockquote>
+            <figcaption>— {attr_html} · <cite><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(domain)} ↗</a></cite></figcaption>
+          </figure>"""
 
 
 def render_sources_list(sources: list) -> str:
@@ -658,15 +677,15 @@ def render_timeline_items(timeline: list, highlight_idx: int = 2) -> str:
         hl = " timeline-item--highlight" if idx == highlight_idx else ""
         dt_attr = f' datetime="{html.escape(year)}"' if re.fullmatch(r"\d{4}", year) else ""
         items.append(f"""          <li class="timeline-item{hl}">
-            <span class="timeline-dot" aria-hidden="true"></span>
             <time class="timeline-year"{dt_attr}>{html.escape(year)}</time>
+            <span class="timeline-dot-track" aria-hidden="true"><span class="timeline-dot"></span></span>
             <span class="timeline-desc">{render_inline_html(desc)}</span>
           </li>""")
     return "\n".join(items)
 
 
 # ---------------------------------------------------------------------------
-# 1. Startseite (index.html) – 56 Persönlichkeiten + Einstieg zu 20 Ereignissen
+# 1. Startseite (index.html) – 56 Mini-Poster-Kacheln + Einstieg zu 20 Ereignissen
 # ---------------------------------------------------------------------------
 def render_index_page(people: list, events: list) -> str:
     esc = html.escape
@@ -695,7 +714,12 @@ def render_index_page(people: list, events: list) -> str:
         ])
         img_loading = 'fetchpriority="high"' if idx < 4 else 'loading="lazy"'
         pal = p["palette"]
-        card_style = f'--card-primary: {pal["primary"]}; --card-accent: {pal["accent"]};'
+        card_style = (
+            f'--card-primary: {pal["primary"]}; '
+            f'--card-secondary: {pal["secondary"]}; '
+            f'--card-accent: {pal["accent"]}; '
+            f'--card-ink: {pal["ink"]};'
+        )
         card_dates = format_card_dates(p["dates"])
         cards.append(f"""      <article class="card" data-filter-item data-category="{esc(p['cat_id'])}" data-search="{esc(search_blob)}" style="{card_style}">
         <img src="{esc(p['portrait_rel'])}" alt="Porträt von {esc(p['name'])}" width="454" height="701" {img_loading} decoding="async">
@@ -720,7 +744,13 @@ def render_index_page(people: list, events: list) -> str:
             continue
         ev = events_by_slug[es]
         pal = ev["palette"]
-        teaser_cards.append(f"""        <article class="event-card" style="--event-accent: {pal['primary']};">
+        ev_style = (
+            f'--card-primary: {pal["primary"]}; '
+            f'--card-secondary: {pal["secondary"]}; '
+            f'--card-accent: {pal["accent"]}; '
+            f'--card-ink: {pal["ink"]};'
+        )
+        teaser_cards.append(f"""        <article class="event-card" style="{ev_style}">
           <div class="event-card__top">
             <span class="event-card__period">{esc(ev['period'])}</span>
             <span class="event-card__cat">{esc(ev['cat_label'])}</span>
@@ -749,15 +779,21 @@ def render_index_page(people: list, events: list) -> str:
 
   <main class="main--wide">
     <section class="home-hero">
-      <p class="kicker kicker--bengara">Black History Month</p>
-      <h1 id="main-content" tabindex="-1">Schwarze Geschichte, Persönlichkeiten &amp; Wendepunkte</h1>
-      <p class="home-hero__lead">
-        Der Black History Month macht weltweit die Geschichte, Errungenschaften und Perspektiven Schwarzer Menschen sichtbar –
-        darunter Pionier:innen aus Wissenschaft, Bürgerrechtsbewegung, Literatur, Kunst und globaler Befreiungsgeschichte, deren
-        Beiträge lange übersehen wurden. Unten findest du {n_people} bedeutende Schwarze Persönlichkeiten zum Entdecken sowie
-        einen eigenen Bereich zu {n_events} zentralen historischen Momenten und Ereignissen – jeweils mit vertieften Biografien,
-        Zeitstrahlen und geprüften Quellen.
-      </p>
+      <div class="home-hero__main">
+        <p class="kicker kicker--bengara">Black History Month · Digitale Ausstellung</p>
+        <h1 id="main-content" tabindex="-1">Schwarze Geschichte, Persönlichkeiten &amp; Wendepunkte</h1>
+        <p class="home-hero__lead">
+          Der Black History Month macht weltweit die Geschichte, Errungenschaften und Perspektiven Schwarzer Menschen sichtbar –
+          darunter Pionier:innen aus Wissenschaft, Bürgerrechtsbewegung, Literatur, Kunst und globaler Befreiungsgeschichte, deren
+          Beiträge lange übersehen wurden. Unten findest du {n_people} bedeutende Schwarze Persönlichkeiten zum Entdecken sowie
+          einen eigenen Bereich zu {n_events} zentralen historischen Momenten und Ereignissen – jeweils mit vertieften Biografien,
+          Zeitstrahlen und geprüften Quellen.
+        </p>
+      </div>
+      <a href="ereignisse/" class="home-hero__medallion" aria-label="Zu den {n_events} historischen Momenten und Ereignissen">
+        <strong>{n_events}</strong>
+        <span>Historische<br>Momente</span>
+      </a>
       <div class="hero-callout">
         <p class="hero-callout__text">
           <strong>Neu entdecken:</strong> Von Timbuktu (1235) über die Haitianische Revolution bis zur modernen Bürgerrechts- und afrodeutschen Bewegung – alle {n_events} historischen Momente im Überblick.
@@ -801,7 +837,7 @@ def render_index_page(people: list, events: list) -> str:
         </div>
         <a href="ereignisse/" class="btn btn--primary">Alle {n_events} Ereignisse entdecken →</a>
       </div>
-      <div class="events-grid">
+      <div class="events-grid events-grid--teaser">
 {chr(10).join(teaser_cards)}
       </div>
     </section>
@@ -814,7 +850,7 @@ def render_index_page(people: list, events: list) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 2. Personenseiten (56 Seiten unter p/<slug>/index.html)
+# 2. Personenseiten (56 Seiten unter p/<slug>/index.html) – Exakte Poster-Anatomie
 # ---------------------------------------------------------------------------
 def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict, n_people: int, n_events: int) -> str:
     esc = html.escape
@@ -847,8 +883,8 @@ def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict
           </li>""")
         related_events_html = f"""
       <section class="related-section" aria-labelledby="sec-related-events">
-        <h2 id="sec-related-events">Verknüpfte historische Momente &amp; Ereignisse</h2>
-        <ul class="related-events-list">
+        <h2 id="sec-related-events" class="poster-section-heading">Verknüpfte historische Momente &amp; Ereignisse</h2>
+        <ul class="related-events-list" role="list">
 {chr(10).join(ev_chips)}
         </ul>
       </section>"""
@@ -865,72 +901,70 @@ def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict
     footer = render_footer("../../", n_people, n_events, narrow=True)
 
     return f"""{head}
-<body style="{body_style}">
+<body class="poster-page" style="{body_style}">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
 {header}
 
   <main id="person-content">
-    <article>
-      <header class="person-hero">
-        <div class="person-hero__top">
+    <article class="poster-sheet">
+      <header class="poster-header">
+        <div class="poster-header__main">
+          <p class="kicker">{esc(p['cat_label'])}</p>
+          <h1 id="main-content" tabindex="-1" class="poster-title">{esc(p['name'])}</h1>
+          <p class="person-subtitle">{esc(p['subtitle'])}</p>
+          <div class="meta-row">
+            <span class="meta-chip">{esc(p['zeitraum'])}</span>
+            <span class="meta-chip">{esc(p['wirkungsfeld'])}</span>
+          </div>
+        </div>
+        <div class="dates-medallion" aria-label="Lebensdaten oder Meilenstein: {esc(p['dates'])}">
+          {medallion_html}
+        </div>
+      </header>
+
+      <section class="poster-stage" aria-label="Porträt, Zitat und Kurzüberblick">
+        <div class="poster-left">
           <figure class="person-portrait">
             <img src="../../assets/portraits/{esc(p['slug'])}.jpg" alt="Porträt von {esc(p['name'])}" width="454" height="701" fetchpriority="high" decoding="async">
           </figure>
-          <div class="person-hero__titles">
-            <div class="person-hero__heading-row">
-              <div>
-                <p class="kicker">{esc(p['cat_label'])}</p>
-                <h1 id="main-content" tabindex="-1">{esc(p['name'])}</h1>
-                <p class="person-subtitle">{esc(p['subtitle'])}</p>
-              </div>
-              <div class="dates-medallion" aria-label="Lebensdaten oder Meilenstein: {esc(p['dates'])}">
-                {medallion_html}
-              </div>
-            </div>
-            <div class="meta-row">
-              <span class="meta-chip">{esc(p['zeitraum'])}</span>
-              <span class="meta-chip">{esc(p['wirkungsfeld'])}</span>
-            </div>
-          </div>
+{quote_html}
         </div>
 
-{quote_html}
-      </header>
+        <div class="story-stack">
+          <section class="story-panel story-panel--primary" aria-labelledby="sec-leben">
+            <h2 id="sec-leben" class="story-badge">Leben</h2>
+            <p>{render_inline_html(p['leben'])}</p>
+          </section>
 
-      <div class="story-stack">
-        <section class="story-panel story-panel--secondary" aria-labelledby="sec-leben">
-          <h2 id="sec-leben" class="story-badge">Leben &amp; Hintergrund</h2>
-          <p>{render_inline_html(p['leben'])}</p>
-        </section>
+          <section class="story-panel story-panel--secondary" aria-labelledby="sec-leistung">
+            <h2 id="sec-leistung" class="story-badge">Außergewöhnliche Leistung</h2>
+            <p>{render_inline_html(p['leistung'])}</p>
+          </section>
 
-        <section class="story-panel story-panel--primary" aria-labelledby="sec-leistung">
-          <h2 id="sec-leistung" class="story-badge">Wichtigste Leistung</h2>
-          <p>{render_inline_html(p['leistung'])}</p>
-        </section>
+          <section class="story-panel story-panel--primary" aria-labelledby="sec-wusstest">
+            <h2 id="sec-wusstest" class="story-badge">Wusstest du?</h2>
+            <p>{render_inline_html(p['wusstest'])}</p>
+          </section>
+        </div>
+      </section>
 
-        <section class="story-panel story-panel--washi" aria-labelledby="sec-wusstest">
-          <h2 id="sec-wusstest" class="story-badge">Wusstest du?</h2>
-          <p>{render_inline_html(p['wusstest'])}</p>
-        </section>
-      </div>
+      <section class="timeline-section" aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading" class="poster-section-heading">Meilensteine · Chronologischer Zeitstrahl</h2>
+        <ol class="timeline-list" role="list">
+{tl_html}
+        </ol>
+      </section>
 
       <section class="bio-section" aria-labelledby="sec-biografie">
-        <h2 id="sec-biografie">Vertiefte Biografie</h2>
+        <h2 id="sec-biografie" class="poster-section-heading">Vertiefte Biografie</h2>
         <div class="bio-section__body">
 {bio_html}
         </div>
       </section>
 
-      <section class="timeline-section" aria-labelledby="timeline-heading">
-        <h2 id="timeline-heading">Chronologischer Zeitstrahl</h2>
-        <ol class="timeline-list">
-{tl_html}
-        </ol>
-      </section>
-
       <section class="facts-box" aria-labelledby="sec-fakten">
-        <h2 id="sec-fakten">Vertiefende Fakten</h2>
+        <h2 id="sec-fakten" class="poster-section-heading">Vertiefende Fakten</h2>
         <ul class="facts-list">
 {facts_html}
         </ul>
@@ -963,7 +997,7 @@ def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict
           <summary>Geprüfte Quellen &amp; Weiterlesen ({len(p['sources'])})</summary>
           <div class="disclosure-body">
             <p>Verifizierte Archive, Museen, Universitäten und Bildungsportale zum Vertiefen:</p>
-            <ul class="sources-list">
+            <ul class="sources-list" role="list">
 {sources_html}
             </ul>
           </div>
@@ -1011,6 +1045,12 @@ def render_events_index_page(events: list, people_by_slug: dict, n_people: int) 
     cards = []
     for ev in events:
         pal = ev["palette"]
+        ev_style = (
+            f'--card-primary: {pal["primary"]}; '
+            f'--card-secondary: {pal["secondary"]}; '
+            f'--card-accent: {pal["accent"]}; '
+            f'--card-ink: {pal["ink"]};'
+        )
         rel_names = [people_by_slug[s]["name"] for s in ev["related_people"] if s in people_by_slug]
         search_blob = " ".join([
             ev["title"], ev["period"], ev["location"], ev["cat_label"],
@@ -1018,7 +1058,7 @@ def render_events_index_page(events: list, people_by_slug: dict, n_people: int) 
         ])
         n_rel = len(ev["related_people"])
         rel_label = f"{n_rel} verknüpfte Persönlichkeit" if n_rel == 1 else f"{n_rel} verknüpfte Persönlichkeiten"
-        cards.append(f"""      <article class="event-card" data-filter-item data-category="{esc(ev['cat_id'])}" data-search="{esc(search_blob)}" style="--event-accent: {pal['primary']};">
+        cards.append(f"""      <article class="event-card" data-filter-item data-category="{esc(ev['cat_id'])}" data-search="{esc(search_blob)}" style="{ev_style}">
         <div class="event-card__top">
           <span class="event-card__period">{esc(ev['period'])}</span>
           <span class="event-card__cat">{esc(ev['cat_label'])}</span>
@@ -1050,13 +1090,18 @@ def render_events_index_page(events: list, people_by_slug: dict, n_people: int) 
 
   <main class="main--wide">
     <section class="home-hero">
-      <p class="kicker kicker--bengara">Chronologische Übersicht · ca. 1235 bis heute</p>
-      <h1 id="main-content" tabindex="-1">Historische Momente &amp; Ereignisse</h1>
-      <p class="home-hero__lead">
-        Schwarze Geschichte ist nicht nur die Geschichte herausragender Einzelpersonen, sondern vor allem die Geschichte
-        kollektiver Bewegungen, geistiger Zentren und mutiger Kämpfe für Freiheit und Menschenrechte. Hier findest du {n_events}
-        historische Meilensteine in chronologischer Reihenfolge – verknüpft mit den passenden Persönlichkeiten und geprüften Quellen.
-      </p>
+      <div class="home-hero__main">
+        <p class="kicker kicker--bengara">Chronologische Übersicht · ca. 1235 bis heute</p>
+        <h1 id="main-content" tabindex="-1">Historische Momente &amp; Ereignisse</h1>
+        <p class="home-hero__lead">
+          Schwarze Geschichte ist nicht nur die Geschichte herausragender Einzelpersonen, sondern vor allem die Geschichte
+          kollektiver Bewegungen, geistiger Zentren und mutiger Kämpfe für Freiheit und Menschenrechte. Hier findest du {n_events}
+          historische Meilensteine in chronologischer Reihenfolge – verknüpft mit den passenden Persönlichkeiten und geprüften Quellen.
+        </p>
+      </div>
+      <div class="dates-medallion dates-medallion--event" aria-label="Zeitspanne: 1235 bis heute">
+        1235<br>bis heute
+      </div>
     </section>
 
     <section class="filter-toolbar" aria-label="Historische Ereignisse durchsuchen und filtern">
@@ -1113,21 +1158,28 @@ def render_event_detail_page(
         f"--person-ink: {pal['ink']};"
     )
 
+    period_medallion_html = format_event_medallion(ev["period"])
     quote_html = render_quote_block(ev["verified_quote"])
     narrative_html = render_paragraphs(ev["narrative"])
     tl_html = render_timeline_items(ev["timeline"], highlight_idx=min(2, len(ev["timeline"]) - 1))
-    facts_html = "\n".join(f"          <li>{render_inline_html(f)}</li>" for f in ev["key_facts"])
+    facts_html = "\n".join(f"              <li>{render_inline_html(f)}</li>" for f in ev["key_facts"])
     sources_html = render_sources_list(ev["sources"])
 
-    # Verknüpfte Persönlichkeiten (Mini-Porträt-Karten, streng auf existierende 56 geprüft)
+    # Verknüpfte Persönlichkeiten (Mini-Poster-Karten mit individueller japanischer Palette)
     related_people_html = ""
     if ev["related_people"]:
         p_cards = []
         for ps in ev["related_people"]:
             person = people_by_slug[ps]
+            ppal = person["palette"]
+            p_style = (
+                f'--card-primary: {ppal["primary"]}; '
+                f'--card-accent: {ppal["accent"]}; '
+                f'--card-ink: {ppal["ink"]};'
+            )
             p_cards.append(f"""          <li>
-            <a href="../../p/{esc(person['slug'])}/" class="mini-person-card">
-              <img src="../../assets/portraits/{esc(person['slug'])}.jpg" alt="Porträt von {esc(person['name'])}" width="56" height="76" loading="lazy" decoding="async">
+            <a href="../../p/{esc(person['slug'])}/" class="mini-person-card" style="{p_style}">
+              <img src="../../assets/portraits/{esc(person['slug'])}.jpg" alt="Porträt von {esc(person['name'])}" width="56" height="76" decoding="async">
               <span class="mini-person-card__text">
                 <span class="mini-person-card__name">{esc(person['name'])}</span>
                 <span class="mini-person-card__dates">{esc(format_card_dates(person['dates']))}</span>
@@ -1137,8 +1189,8 @@ def render_event_detail_page(
           </li>""")
         related_people_html = f"""
       <section class="related-section" aria-labelledby="sec-related-people">
-        <h2 id="sec-related-people">Verknüpfte Persönlichkeiten</h2>
-        <ul class="related-people-grid">
+        <h2 id="sec-related-people" class="poster-section-heading">Verknüpfte Persönlichkeiten</h2>
+        <ul class="related-people-grid" role="list">
 {chr(10).join(p_cards)}
         </ul>
       </section>"""
@@ -1173,62 +1225,66 @@ def render_event_detail_page(
     footer = render_footer("../../", n_people, n_events, narrow=True)
 
     return f"""{head}
-<body style="{body_style}">
+<body class="poster-page" style="{body_style}">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
 {header}
 
   <main id="event-content">
-    <article>
-      <header class="person-hero">
-        <div class="person-hero__heading-row">
-          <div>
-            <p class="kicker">{esc(ev['cat_label'])}</p>
-            <h1 id="main-content" tabindex="-1">{esc(ev['title'])}</h1>
-            <p class="person-subtitle">{esc(ev['summary'])}</p>
-          </div>
-          <div class="event-period-badge" aria-label="Zeitraum: {esc(ev['period'])}">
-            {esc(ev['period'])}
+    <article class="poster-sheet">
+      <header class="poster-header">
+        <div class="poster-header__main">
+          <p class="kicker">{esc(ev['cat_label'])}</p>
+          <h1 id="main-content" tabindex="-1" class="poster-title poster-title--event">{esc(ev['title'])}</h1>
+          <div class="meta-row">
+            <span class="meta-chip">{esc(ev['location'])}</span>
+            <span class="meta-chip">{esc(ev['cat_label'])}</span>
           </div>
         </div>
-        <div class="meta-row">
-          <span class="meta-chip">{esc(ev['location'])}</span>
-          <span class="meta-chip">{esc(ev['cat_label'])}</span>
+        <div class="dates-medallion dates-medallion--event" aria-label="Zeitraum: {esc(ev['period'])}">
+          {period_medallion_html}
         </div>
-
-{quote_html}
       </header>
 
-      <section class="bio-section" aria-labelledby="sec-einordnung">
-        <h2 id="sec-einordnung">Historische Einordnung</h2>
-        <div class="bio-section__body">
-{narrative_html}
+      <section class="poster-stage poster-stage--event" aria-label="Zusammenfassung, Zitat, Schlüsselfakten und Wirkung">
+        <div class="poster-left poster-left--stacked">
+          <section class="story-panel story-panel--primary" aria-labelledby="sec-zusammenfassung">
+            <h2 id="sec-zusammenfassung" class="story-badge">Zusammenfassung</h2>
+            <p>{render_inline_html(ev['summary'])}</p>
+          </section>
+{quote_html}
+          <section class="story-panel story-panel--primary" aria-labelledby="sec-wirkung">
+            <h2 id="sec-wirkung" class="story-badge">Wirkung bis heute</h2>
+            <p>{render_inline_html(ev['impact'])}</p>
+          </section>
+        </div>
+
+        <div class="story-stack">
+          <section class="story-panel story-panel--secondary" aria-labelledby="sec-fakten">
+            <h2 id="sec-fakten" class="story-badge">Schlüsselfakten</h2>
+            <ul class="facts-list facts-list--on-dark">
+{facts_html}
+            </ul>
+          </section>
         </div>
       </section>
 
       <section class="timeline-section" aria-labelledby="timeline-heading">
-        <h2 id="timeline-heading">Etappen &amp; Verlauf</h2>
-        <ol class="timeline-list">
+        <h2 id="timeline-heading" class="poster-section-heading">Meilensteine · Etappen &amp; Verlauf</h2>
+        <ol class="timeline-list" role="list">
 {tl_html}
         </ol>
       </section>
 
-      <section class="facts-box" aria-labelledby="sec-fakten">
-        <h2 id="sec-fakten">Schlüsselfakten</h2>
-        <ul class="facts-list">
-{facts_html}
-        </ul>
+      <section class="bio-section" aria-labelledby="sec-einordnung">
+        <h2 id="sec-einordnung" class="poster-section-heading">Historische Einordnung</h2>
+        <div class="bio-section__body">
+{narrative_html}
+        </div>
       </section>
 {related_people_html}
 
       <div class="disclosure-group">
-        <details class="info-disclosure" open>
-          <summary>Bedeutung &amp; Wirkung bis heute</summary>
-          <div class="disclosure-body">
-            <p>{render_inline_html(ev['impact'])}</p>
-          </div>
-        </details>
-
         <details class="info-disclosure">
           <summary>Zum Nachdenken &amp; Diskutieren</summary>
           <div class="disclosure-body">
@@ -1240,7 +1296,7 @@ def render_event_detail_page(
           <summary>Geprüfte Quellen &amp; Weiterlesen ({len(ev['sources'])})</summary>
           <div class="disclosure-body">
             <p>Verifizierte Archive, Museen, Universitäten und Fachportale zum Vertiefen:</p>
-            <ul class="sources-list">
+            <ul class="sources-list" role="list">
 {sources_html}
             </ul>
           </div>
