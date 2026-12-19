@@ -1,0 +1,184 @@
+[
+  {
+    "num": "00",
+    "name": "Rosa Parks",
+    "slug": "rosa-parks",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/rosa-parks/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/rosa-parks.png"
+  },
+  {
+    "num": "01",
+    "name": "Mansa Musa",
+    "slug": "01-mansa-musa",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/01-mansa-musa/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/01-mansa-musa.png"
+  },
+  {
+    "num": "02",
+    "name": "Toussaint Louverture",
+    "slug": "02-toussaint-louverture",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/02-toussaint-louverture/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/02-toussaint-louverture.png"
+  },
+  {
+    "num": "03",
+    "name": "Harriet Tubman",
+    "slug": "03-harriet-tubman",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/03-harriet-tubman/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/03-harriet-tubman.png"
+  },
+  {
+    "num": "04",
+    "name": "W. E. B. Du Bois",
+    "slug": "04-web-du-bois",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/04-web-du-bois/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/04-web-du-bois.png"
+  },
+  {
+    "num": "05",
+    "name": "Nelson Mandela",
+    "slug": "05-nelson-mandela",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/05-nelson-mandela/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/05-nelson-mandela.png"
+  },
+  {
+    "num": "06",
+    "name": "Nanny of the Maroons",
+    "slug": "06-nanny-of-the-maroons",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/06-nanny-of-the-maroons/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/06-nanny-of-the-maroons.png"
+  },
+  {
+    "num": "07",
+    "name": "Claudia Jones",
+    "slug": "07-claudia-jones",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/07-claudia-jones/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/07-claudia-jones.png"
+  },
+  {
+    "num": "08",
+    "name": "Alice Ball",
+    "slug": "08-alice-ball",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/08-alice-ball/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/08-alice-ball.png"
+  },
+  {
+    "num": "09",
+    "name": "Wangari Maathai",
+    "slug": "09-wangari-maathai",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/09-wangari-maathai/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/09-wangari-maathai.png"
+  },
+  {
+    "num": "10",
+    "name": "Angelo Soliman",
+    "slug": "10-angelo-soliman",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/10-angelo-soliman/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/10-angelo-soliman.png"
+  },
+  {
+    "num": "11",
+    "name": "Lonnie Johnson",
+    "slug": "11-lonnie-johnson",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/11-lonnie-johnson/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/11-lonnie-johnson.png"
+  },
+  {
+    "num": "12",
+    "name": "Jerry Lawson",
+    "slug": "12-jerry-lawson",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/12-jerry-lawson/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/12-jerry-lawson.png"
+  },
+  {
+    "num": "13",
+    "name": "Marie Van Brittan Brown & Albert Brown",
+    "slug": "13-marie-und-albert-brown",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/13-marie-und-albert-brown/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/13-marie-und-albert-brown.png"
+  },
+  {
+    "num": "14",
+    "name": "James E. West",
+    "slug": "14-james-e-west",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/14-james-e-west/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/14-james-e-west.png"
+  },
+  {
+    "num": "15",
+    "name": "Dr. Gladys West",
+    "slug": "15-gladys-west",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/15-gladys-west/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/15-gladys-west.png"
+  },
+  {
+    "num": "16",
+    "name": "Dr. Marian Croak",
+    "slug": "16-marian-croak",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/16-marian-croak/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/16-marian-croak.png"
+  },
+  {
+    "num": "17",
+    "name": "Frederick McKinley Jones",
+    "slug": "17-frederick-mckinley-jones",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/17-frederick-mckinley-jones/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/17-frederick-mckinley-jones.png"
+  },
+  {
+    "num": "18",
+    "name": "Garrett Morgan",
+    "slug": "18-garrett-morgan",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/18-garrett-morgan/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/18-garrett-morgan.png"
+  },
+  {
+    "num": "19",
+    "name": "Dr. Patricia Bath",
+    "slug": "19-patricia-bath",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/19-patricia-bath/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/19-patricia-bath.png"
+  },
+  {
+    "num": "20",
+    "name": "Sister Rosetta Tharpe",
+    "slug": "20-sister-rosetta-tharpe",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/20-sister-rosetta-tharpe/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/20-sister-rosetta-tharpe.png"
+  },
+  {
+    "num": "21",
+    "name": "Bayard Rustin",
+    "slug": "21-bayard-rustin",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/21-bayard-rustin/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/21-bayard-rustin.png"
+  },
+  {
+    "num": "22",
+    "name": "May Ayim",
+    "slug": "22-may-ayim",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/22-may-ayim/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/22-may-ayim.png"
+  },
+  {
+    "num": "23",
+    "name": "Lewis Latimer",
+    "slug": "23-lewis-latimer",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/23-lewis-latimer/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/23-lewis-latimer.png"
+  },
+  {
+    "num": "24",
+    "name": "Mary Beatrice Davidson Kenner",
+    "slug": "24-mary-beatrice-davidson-kenner",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/24-mary-beatrice-davidson-kenner/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/24-mary-beatrice-davidson-kenner.png"
+  },
+  {
+    "num": "25",
+    "name": "Mark Dean",
+    "slug": "25-mark-dean",
+    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/25-mark-dean/",
+    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/25-mark-dean.png"
+  }
+]
