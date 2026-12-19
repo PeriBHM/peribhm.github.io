@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wangari Maathai – Black History Month</title>
-  <meta name="description" content="Wangari Maathai: Biologin, Umweltaktivistin &amp; Friedensnobelpreisträgerin. Porträt, Biografie, Lebens-Zeitstrahl, Fakten und geprüfte Quellen zum Black History Month.">
+  <meta name="description" content="Wangari Maathai: Biologin, Umweltaktivistin &amp; Friedensnobelpreisträgerin. Porträt, vertiefte Biografie, Zeitstrahl, Fakten und geprüfte Quellen zum Black History Month.">
   <meta name="theme-color" content="#FDF7E7">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,15 +12,19 @@
   <link rel="stylesheet" href="../../assets/style.css">
   <script defer src="../../assets/app.js"></script>
 </head>
-<body>
+<body style="--person-primary: #215B3E; --person-secondary: #75492B; --person-accent: #C4D15A; --person-ink: #16291F;">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
   <header class="site-header">
     <div class="site-header__inner site-header__inner--narrow">
       <a href="../../" class="brand-link">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span>← Alle Persönlichkeiten</span>
+        <span>BLACK HISTORY MONTH</span>
       </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="../../" class="site-nav__link" aria-current="page">Persönlichkeiten <span class="site-nav__count">56</span></a>
+        <a href="../../ereignisse/" class="site-nav__link">Historische Momente <span class="site-nav__count">20</span></a>
+      </nav>
       <div class="header-actions">
         <button type="button" id="read-aloud-btn" class="btn btn--primary" aria-pressed="false">Vorlesen</button>
         <button type="button" id="share-btn" class="btn btn--ghost">Teilen</button>
@@ -38,7 +42,7 @@
           <div class="person-hero__titles">
             <div class="person-hero__heading-row">
               <div>
-                <p class="kicker">Oft übersehen · Geschichte</p>
+                <p class="kicker">Globale Geschichte</p>
                 <h1 id="main-content" tabindex="-1">Wangari Maathai</h1>
                 <p class="person-subtitle">Biologin, Umweltaktivistin &amp; Friedensnobelpreisträgerin</p>
               </div>
@@ -57,44 +61,18 @@
           <blockquote cite="https://www.nobelprize.org/prizes/peace/2004/maathai/lecture/">
             <p>„Im Lauf der Geschichte kommt eine Zeit, in der die Menschheit aufgerufen ist, eine neue Bewusstseinsstufe zu erreichen […] Eine Zeit, in der wir unsere Angst ablegen und einander Hoffnung geben müssen. Diese Zeit ist jetzt.“</p>
           </blockquote>
-          <figcaption>— Wangari Maathai, <cite><a href="https://www.nobelprize.org/prizes/peace/2004/maathai/lecture/" target="_blank" rel="noopener noreferrer">Nobelpreis-Vorlesung</a></cite>, Oslo, 10. Dezember 2004, NobelPrize.org (Übersetzung aus dem Englischen)</figcaption>
+          <figcaption>— Wangari Maathai, Nobelpreis-Vorlesung, Oslo, 10. Dezember 2004, NobelPrize.org (Übersetzung aus dem Englischen) · <cite><a href="https://www.nobelprize.org/prizes/peace/2004/maathai/lecture/" target="_blank" rel="noopener noreferrer">nobelprize.org ↗</a></cite></figcaption>
         </figure>
       </header>
 
-      <section class="timeline-section" aria-labelledby="timeline-heading">
-        <h2 id="timeline-heading">Meilensteine Ihres Lebens</h2>
-        <ol class="timeline-list" role="list">
-          <li class="timeline-item">
-            <time class="timeline-year">1940</time>
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <span class="timeline-desc">Geburt in Nyeri (Kenia)</span>
-          </li>
-          <li class="timeline-item">
-            <time class="timeline-year">1977</time>
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <span class="timeline-desc">Green Belt Movement</span>
-          </li>
-          <li class="timeline-item timeline-item--highlight">
-            <time class="timeline-year">2004</time>
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <span class="timeline-desc">Friedensnobelpreis</span>
-          </li>
-          <li class="timeline-item">
-            <time class="timeline-year">2011</time>
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <span class="timeline-desc">Tod in Nairobi (Kenia)</span>
-          </li>
-        </ol>
-      </section>
-
       <div class="story-stack">
-        <section class="story-panel story-panel--tokiwa" aria-labelledby="sec-leben">
+        <section class="story-panel story-panel--secondary" aria-labelledby="sec-leben">
           <h2 id="sec-leben" class="story-badge">Leben &amp; Hintergrund</h2>
           <p>Erwarb 1971 als erste Frau Ost- und Zentralafrikas einen Doktortitel und gründete 1977 in Kenia das Green Belt Movement gegen Umweltzerstörung und Armut.</p>
         </section>
 
-        <section class="story-panel story-panel--bengara" aria-labelledby="sec-leistung">
-          <h2 id="sec-leistung" class="story-badge">Außergewöhnliche Leistung</h2>
+        <section class="story-panel story-panel--primary" aria-labelledby="sec-leistung">
+          <h2 id="sec-leistung" class="story-badge">Wichtigste Leistung</h2>
           <p>Überwiegend von Frauen getragen, pflanzte ihre Bewegung laut Organisation über 50 Millionen Bäume und stellte sich mutig gegen Korruption und Autokratie.</p>
         </section>
 
@@ -104,12 +82,79 @@
         </section>
       </div>
 
+      <section class="bio-section" aria-labelledby="sec-biografie">
+        <h2 id="sec-biografie">Vertiefte Biografie</h2>
+        <div class="bio-section__body">
+          <p>Wangari Muta Maathai (1940–2011) wurde im Dorf Ihithe im Hochland von Nyeri in Kenia geboren und wuchs inmitten einer bäuerlichen Kikuyu-Gesellschaft auf, in der intakte Wälder, saubere Flüsse und fruchtbare Böden die Lebensgrundlage bildeten. Dank des „Kennedy Airlift“-Programms studierte sie ab 1960 Biologie in den USA (Mount St. Scholastica College und University of Pittsburgh) und forschte anschließend auch an deutschen Universitäten (Gießen und München). 1971 erwarb sie an der University of Nairobi als erste Frau in ganz Ost- und Zentralafrika einen Doktortitel (Veterinäranatomie) und wurde dort die erste weibliche Professorin und Institutsleiterin.</p>
+          <p>Aus den Berichten ländlicher kenianischer Frauen über versiegende Bäche, fehlendes Brennholz, Bodenerosion und Mangelernährung infolge kolonialer und postkolonialer Abholzung zog Maathai eine praktische Konsequenz: Am 5. Juni 1977 (Weltumwelttag) gründete sie das Green Belt Movement. Durch das Pflanzen einheimischer Bäume verband die Basisbewegung ökologische Wiederherstellung unmittelbar mit Einkommensmöglichkeiten, politischer Bildung und der Selbstermächtigung von Frauen. Bis heute wurden im Rahmen des Green Belt Movement über 51 Millionen Bäume gepflanzt.</p>
+          <p>Maathai erkannte rasch, dass Umweltzerstörung nicht von politischer Macht und Korruption zu trennen war. Unter dem autoritären Einparteienregime von Präsident Daniel arap Moi stellte sie sich öffentlich gegen die Privatisierung von öffentlichem Grünland – darunter den geplanten Bau eines 60-stöckigen Parteigebäudes im Uhuru Park in Nairobi (1989) und die Abholzung des Karura-Waldes (1998/99). Trotz wiederholter Verhaftungen, Polizeigewalt und sexistischer Diffamierungen kämpfte sie gemeinsam mit Müttern politischer Gefangener für Demokratie, zog 2002 ins Parlament ein und erhielt 2004 als erste afrikanische Frau den Friedensnobelpreis.</p>
+        </div>
+      </section>
+
+      <section class="timeline-section" aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading">Chronologischer Zeitstrahl</h2>
+        <ol class="timeline-list">
+          <li class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <time class="timeline-year">1940</time>
+            <span class="timeline-desc">Geburt am 1. April in Nyeri im zentralen Hochland Kenias.</span>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <time class="timeline-year">1971</time>
+            <span class="timeline-desc">Promotion an der University of Nairobi als erste Frau Ost- und Zentralafrikas.</span>
+          </li>
+          <li class="timeline-item timeline-item--highlight">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <time class="timeline-year">1977</time>
+            <span class="timeline-desc">Gründung des Green Belt Movement (5. Juni) zur Aufforstung, Armutsbekämpfung und Stärkung ländlicher Frauen.</span>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <time class="timeline-year">1989–1999</time>
+            <span class="timeline-desc">Widerstand gegen Landraub und Autoritarismus (Rettung des Uhuru Parks 1989, Freedom Corner 1992, Karura-Wald 1998/99).</span>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <time class="timeline-year">2002–2004</time>
+            <span class="timeline-desc">Einzug ins kenianische Parlament (2002), stellvertretende Umweltministerin und Verleihung des Friedensnobelpreises (2004).</span>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <time class="timeline-year">2011</time>
+            <span class="timeline-desc">Tod am 25. September in Nairobi nach Krebserkrankung; weltweite Anerkennung als Pionierin globaler Klimagerechtigkeit.</span>
+          </li>
+        </ol>
+      </section>
+
       <section class="facts-box" aria-labelledby="sec-fakten">
         <h2 id="sec-fakten">Vertiefende Fakten</h2>
         <ul class="facts-list">
-          <li>Überwiegend von Frauen getragen, pflanzte die Bewegung laut Organisation über 50 Millionen Bäume.</li>
-          <li>Sie stellte sich mutig gegen Abholzung, Bodenerosion, Korruption und autoritäre Herrschaft.</li>
-          <li>2004 wurde sie als erste afrikanische Frau mit dem Friedensnobelpreis ausgezeichnet.</li>
+          <li>1971 promovierte Wangari Maathai an der University of Nairobi als erste Frau Ost- und Zentralafrikas (Veterinäranatomie) und übernahm 1976 als erste Frau eine Institutsleitung in Kenia.</li>
+          <li>Das 1977 von ihr gegründete Green Belt Movement organisierte Tausende ländliche Frauengruppen, baute lokale Baumschulen auf und pflanzte laut Organisation mehr als 51 Millionen Bäume.</li>
+          <li>1989 verhinderte ihre mutige Kampagne gegen das Regime von Daniel arap Moi die Bebauung des zentralen Uhuru Parks in Nairobi; 1998/99 schützte sie trotz brutaler Polizeiübergriffe den Karura-Wald.</li>
+          <li>1992 unterstützte sie im Hungerstreik im Uhuru Park („Freedom Corner“) die Mütter politischer Gefangener, wodurch über 50 Inhaftierte freikamen.</li>
+          <li>Nach dem demokratischen Machtwechsel 2002 wurde sie mit 98 % der Stimmen ins kenianische Parlament gewählt und diente von 2003 bis 2005 als stellvertretende Umweltministerin.</li>
+          <li>2004 zeichnete das Nobelkomitee sie als erste afrikanische Frau mit dem Friedensnobelpreis aus – erstmals für den untrennbaren Zusammenhang von Umweltschutz, nachhaltiger Entwicklung, Demokratie und Frieden.</li>
+          <li>2009 ernannte UN-Generalsekretär Ban Ki-moon sie zur UN-Friedensbotschafterin für Umwelt und Klimawandel; ihre Umwelt- und Demokratiearbeit lebt heute u. a. im Wangari Maathai Institute in Nairobi fort.</li>
+        </ul>
+      </section>
+
+      <section class="related-section" aria-labelledby="sec-related-events">
+        <h2 id="sec-related-events">Verknüpfte historische Momente &amp; Ereignisse</h2>
+        <ul class="related-events-list">
+          <li>
+            <a href="../../ereignisse/ende-der-apartheid-suedafrika/" class="related-event-chip">
+              <span class="related-event-chip__period">1990–1994</span>
+              <span class="related-event-chip__title">Ende der Apartheid &amp; erste freie Wahlen in Südafrika</span>
+            </a>
+          </li>
+          <li>
+            <a href="../../ereignisse/entstehung-black-history-month/" class="related-event-chip">
+              <span class="related-event-chip__period">1926 / 1976</span>
+              <span class="related-event-chip__title">Von der Negro History Week zum Black History Month</span>
+            </a>
+          </li>
         </ul>
       </section>
 
@@ -117,27 +162,49 @@
         <details class="info-disclosure" open>
           <summary>Historischer Kontext &amp; Einordnung</summary>
           <div class="disclosure-body">
-            <p>Verbindet afrikanische Wissenschaft, Klimaschutz und selbstorganisierte Basisbewegung.</p>
+            <p>Maathais Kampf wurzelt in den langfristigen Folgen des britischen Kolonialismus in Kenia: Die Kolonialmacht hatte indigene Wälder für Exportplantagen (Tee, Kaffee) gerodet, traditionelle Landrechte zerstört und autoritäre Herrschaftsstrukturen hinterlassen, die postkoloniale Eliten im Kalten Krieg fortführten. Indem Maathai ökologische Degradation, Enteignung, Frauenrechte und Demokratiedefizite gemeinsam analysierte, nahm sie zentrale Forderungen der globalen Klimagerechtigkeitsbewegung und des Ökofeminismus aus afrikanischer Perspektive vorweg.</p>
+          </div>
+        </details>
+
+        <details class="info-disclosure" open>
+          <summary>Wirkung &amp; Bedeutung bis heute</summary>
+          <div class="disclosure-body">
+            <p>Das Friedensnobelkomitee erweiterte 2004 durch die Ehrung Wangari Maathais erstmals den internationalen Friedensbegriff um ökologische Sicherheit und nachhaltige Ressourcenverteilung. Ihr berühmtes Gleichnis vom kleinen Kolibri, der mit Wassertropfen versucht, einen Waldbrand zu löschen („Ich tue, was ich kann“), inspiriert bis heute Klimabewegungen weltweit. In Kenia bleiben der gerettete Uhuru Park und der Karura-Wald lebendige Symbole dafür, dass ziviler Mut gegen Korruption und ökologische Zerstörung konkrete Erfolge erringen kann.</p>
           </div>
         </details>
 
         <details class="info-disclosure">
           <summary>Zum Nachdenken &amp; Diskutieren</summary>
           <div class="disclosure-body">
-            <p>Wie hängen Klimaschutz, Bäume pflanzen, Frauenrechte und Demokratie im Green Belt Movement zusammen?</p>
+            <p>Wangari Maathai zeigte, dass das Pflanzen eines Baumes eine tief politische Handlung gegen Armut, Ausgrenzung und autoritäre Macht sein kann. Wie hängen Klimaschutz, soziale Gerechtigkeit und demokratische Mitbestimmung in unserer eigenen Gegenwart zusammen?</p>
           </div>
         </details>
 
         <details class="info-disclosure" open>
-          <summary>Quellen &amp; Weiterlesen</summary>
+          <summary>Geprüfte Quellen &amp; Weiterlesen (6)</summary>
           <div class="disclosure-body">
-            <p>Geprüfte, seriöse Quellen zum Vertiefen:</p>
+            <p>Verifizierte Archive, Museen, Universitäten und Bildungsportale zum Vertiefen:</p>
             <ul class="sources-list">
               <li>
-                <a href="https://www.nobelprize.org/prizes/peace/2004/maathai/facts/" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.nobelprize.org/prizes/peace/2004/maathai/lecture/" target="_blank" rel="noopener noreferrer">
                   <span class="source-link__meta">
-                    <span class="source-link__title">Wangari Maathai – Friedensnobelpreis 2004 (Fakten)</span>
-                    <span class="source-link__org">NobelPrize.org</span>
+                    <span class="source-link__title">Wangari Maathai – Nobelpreis-Vorlesung 2004</span>
+                    <span class="source-link__tags">
+                      <span class="source-badge">Primärquelle &amp; Patent</span>
+                      <span class="source-domain">nobelprize.org</span>
+                    </span>
+                  </span>
+                  <span class="source-link__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.nobelprize.org/prizes/peace/2004/maathai/biographical/" target="_blank" rel="noopener noreferrer">
+                  <span class="source-link__meta">
+                    <span class="source-link__title">Wangari Maathai – Offizielle Biografie (NobelPrize.org)</span>
+                    <span class="source-link__tags">
+                      <span class="source-badge">Archiv &amp; Museum</span>
+                      <span class="source-domain">nobelprize.org</span>
+                    </span>
                   </span>
                   <span class="source-link__arrow" aria-hidden="true">↗</span>
                 </a>
@@ -145,14 +212,52 @@
               <li>
                 <a href="https://www.greenbeltmovement.org/wangari-maathai/" target="_blank" rel="noopener noreferrer">
                   <span class="source-link__meta">
-                    <span class="source-link__title">Wangari Maathai – Biografie</span>
-                    <span class="source-link__org">The Green Belt Movement</span>
+                    <span class="source-link__title">Wangari Maathai – The Green Belt Movement</span>
+                    <span class="source-link__tags">
+                      <span class="source-badge">Antirassistische Bildung</span>
+                      <span class="source-domain">greenbeltmovement.org</span>
+                    </span>
+                  </span>
+                  <span class="source-link__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.britannica.com/biography/Wangari-Maathai" target="_blank" rel="noopener noreferrer">
+                  <span class="source-link__meta">
+                    <span class="source-link__title">Wangari Maathai – Biografie (Encyclopædia Britannica)</span>
+                    <span class="source-link__tags">
+                      <span class="source-badge">Enzyklopädie &amp; Fachportal</span>
+                      <span class="source-domain">britannica.com</span>
+                    </span>
+                  </span>
+                  <span class="source-link__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://blackpast.org/global-african-history/maathai-wangari-muta-1940/" target="_blank" rel="noopener noreferrer">
+                  <span class="source-link__meta">
+                    <span class="source-link__title">Wangari Muta Maathai (1940–2011) – BlackPast</span>
+                    <span class="source-link__tags">
+                      <span class="source-badge">Antirassistische Bildung</span>
+                      <span class="source-domain">blackpast.org</span>
+                    </span>
+                  </span>
+                  <span class="source-link__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.womenshistory.org/education/dr-wangari-maathai-the-story-of-a-leader-in-social-environmental-and-political-activism-and-first-african-woman-to-win-the-nobel-peace-prize" target="_blank" rel="noopener noreferrer">
+                  <span class="source-link__meta">
+                    <span class="source-link__title">Dr. Wangari Maathai – National Women’s History Museum</span>
+                    <span class="source-link__tags">
+                      <span class="source-badge">Archiv &amp; Museum</span>
+                      <span class="source-domain">womenshistory.org</span>
+                    </span>
                   </span>
                   <span class="source-link__arrow" aria-hidden="true">↗</span>
                 </a>
               </li>
             </ul>
-            <p class="source-note"><strong>Bild- &amp; Archivhinweis:</strong> Wikimedia Commons: „Wangari Maathai“ (CC-Lizenz prüfen)</p>
           </div>
         </details>
       </div>
@@ -172,8 +277,11 @@
 
   <footer class="site-footer">
     <div class="site-footer__inner site-footer__inner--narrow">
-      <span>Black History Month · Digitale Ausstellung</span>
-      <span><a href="../../">Zur Übersicht</a></span>
+      <span>Black History Month · Digitale Wissens- &amp; Ausstellungsplattform</span>
+      <span class="site-footer__links">
+        <a href="../../">Persönlichkeiten (56)</a>
+        <a href="../../ereignisse/">Historische Momente (20)</a>
+      </span>
     </div>
   </footer>
 </body>

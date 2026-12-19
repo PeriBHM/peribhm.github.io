@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Harriet Tubman – Black History Month</title>
-  <meta name="description" content="Harriet Tubman: Befreierin, Kundschafterin &amp; Aktivistin. Porträt, Biografie, Lebens-Zeitstrahl, Fakten und geprüfte Quellen zum Black History Month.">
+  <meta name="description" content="Harriet Tubman: Befreierin, Kundschafterin &amp; Aktivistin. Porträt, vertiefte Biografie, Zeitstrahl, Fakten und geprüfte Quellen zum Black History Month.">
   <meta name="theme-color" content="#FDF7E7">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,15 +12,19 @@
   <link rel="stylesheet" href="../../assets/style.css">
   <script defer src="../../assets/app.js"></script>
 </head>
-<body>
+<body style="--person-primary: #1B3B4B; --person-secondary: #6D3E2E; --person-accent: #E6C35C; --person-ink: #16242E;">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
   <header class="site-header">
     <div class="site-header__inner site-header__inner--narrow">
       <a href="../../" class="brand-link">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span>← Alle Persönlichkeiten</span>
+        <span>BLACK HISTORY MONTH</span>
       </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="../../" class="site-nav__link" aria-current="page">Persönlichkeiten <span class="site-nav__count">56</span></a>
+        <a href="../../ereignisse/" class="site-nav__link">Historische Momente <span class="site-nav__count">20</span></a>
+      </nav>
       <div class="header-actions">
         <button type="button" id="read-aloud-btn" class="btn btn--primary" aria-pressed="false">Vorlesen</button>
         <button type="button" id="share-btn" class="btn btn--ghost">Teilen</button>
@@ -38,7 +42,7 @@
           <div class="person-hero__titles">
             <div class="person-hero__heading-row">
               <div>
-                <p class="kicker">Geschichte &amp; Widerstand</p>
+                <p class="kicker">Bürgerrechte &amp; Widerstand</p>
                 <h1 id="main-content" tabindex="-1">Harriet Tubman</h1>
                 <p class="person-subtitle">Befreierin, Kundschafterin &amp; Aktivistin</p>
               </div>
@@ -57,44 +61,18 @@
           <blockquote cite="https://www.nps.gov/articles/harriet-tubman-and-the-underground-railroad.htm">
             <p>„Ich war acht Jahre lang Schaffnerin der Underground Railroad, und ich kann sagen, was die meisten Schaffner nicht sagen können – mein Zug ist nie entgleist, und ich habe nie einen Fahrgast verloren.“</p>
           </blockquote>
-          <figcaption>— Harriet Tubman, Rede auf einem Frauenwahlrechtskongress (1896), zitiert nach <cite><a href="https://www.nps.gov/articles/harriet-tubman-and-the-underground-railroad.htm" target="_blank" rel="noopener noreferrer">U.S. National Park Service</a></cite> (Übersetzung aus dem Englischen)</figcaption>
+          <figcaption>— Harriet Tubman, Rede auf einem Frauenwahlrechtskongress (1896), zitiert nach U.S. National Park Service (Übersetzung aus dem Englischen) · <cite><a href="https://www.nps.gov/articles/harriet-tubman-and-the-underground-railroad.htm" target="_blank" rel="noopener noreferrer">nps.gov ↗</a></cite></figcaption>
         </figure>
       </header>
 
-      <section class="timeline-section" aria-labelledby="timeline-heading">
-        <h2 id="timeline-heading">Meilensteine Ihres Lebens</h2>
-        <ol class="timeline-list" role="list">
-          <li class="timeline-item">
-            <time class="timeline-year">~1822</time>
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <span class="timeline-desc">Geburt in Maryland (USA)</span>
-          </li>
-          <li class="timeline-item">
-            <time class="timeline-year">1849</time>
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <span class="timeline-desc">Flucht aus Sklaverei</span>
-          </li>
-          <li class="timeline-item timeline-item--highlight">
-            <time class="timeline-year">1850er</time>
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <span class="timeline-desc">Underground Railroad</span>
-          </li>
-          <li class="timeline-item">
-            <time class="timeline-year">1863</time>
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <span class="timeline-desc">Combahee River Raid</span>
-          </li>
-        </ol>
-      </section>
-
       <div class="story-stack">
-        <section class="story-panel story-panel--tokiwa" aria-labelledby="sec-leben">
+        <section class="story-panel story-panel--secondary" aria-labelledby="sec-leben">
           <h2 id="sec-leben" class="story-badge">Leben &amp; Hintergrund</h2>
           <p>Nach ihrer eigenen Flucht aus der Sklaverei (1849) wurde Harriet Tubman zur prägenden Fluchthelferin der Underground Railroad und später Frauenrechtlerin.</p>
         </section>
 
-        <section class="story-panel story-panel--bengara" aria-labelledby="sec-leistung">
-          <h2 id="sec-leistung" class="story-badge">Außergewöhnliche Leistung</h2>
+        <section class="story-panel story-panel--primary" aria-labelledby="sec-leistung">
+          <h2 id="sec-leistung" class="story-badge">Wichtigste Leistung</h2>
           <p>Sie kehrte rund 13-mal in den US-Süden zurück, führte ca. 70 Menschen in die Freiheit und leitete 1863 beim Combahee River Raid eine Befreiung von &gt;700 Menschen.</p>
         </section>
 
@@ -104,12 +82,79 @@
         </section>
       </div>
 
+      <section class="bio-section" aria-labelledby="sec-biografie">
+        <h2 id="sec-biografie">Vertiefte Biografie</h2>
+        <div class="bio-section__body">
+          <p>Harriet Tubman (geboren um 1822 als Araminta „Minty“ Ross in Dorchester County, Maryland; gestorben 1913 in Auburn, New York) verbrachte ihre Kindheit und Jugend unter extrem brutaler Versklavung. Bereits als Kind wurde sie verliehen, geschlagen und erlitt als Jugendliche eine schwere Kopfverletzung durch ein eisernes Gewicht, das ein Aufseher geworfen hatte – eine Verletzung, die ihr lebenslange Kopfschmerzen, Ohnmachtsanfälle und visionäre Träume verursachte. Als 1849 der Verkauf ihrer Familie in den tiefen Süden drohte, gelang ihr die rund 145 Kilometer lange Flucht zu Fuß nach Philadelphia, wo sie den Namen Harriet Tubman annahm.</p>
+          <p>Statt sich mit der eigenen Freiheit zu begnügen, kehrte Tubman im folgenden Jahrzehnt rund 13-mal unter höchster Lebensgefahr in das Sklavenhalter-Gebiet von Maryland zurück. Als berühmteste „Schaffnerin“ (Conductor) der Underground Railroad – eines geheimen Solidaritätsnetzwerks aus freien Schwarzen Gemeinden, Quäker:innen und Abolitionist:innen – führte sie direkt etwa 70 Menschen in die Freiheit, darunter ihre eigenen Eltern und Geschwister, und gab Dutzenden weiteren Flüchtenden genaue Wegbeschreibungen. Nach dem Fugitive Slave Act von 1850, der Menschenjägern auch in den Nordstaaten Zugriffsrechte gab, begleitete sie Flüchtende bis nach St. Catharines in Kanada.</p>
+          <p>Während des Amerikanischen Bürgerkriegs (1861–1865) stellte Tubman ihre strategischen Fähigkeiten in den Dienst der Union – als Krankenschwester, Köchin, Spionin und bewaffnete Kundschafterin. Am 2. Juni 1863 leitete sie als erste Frau in der US-Geschichte einen bewaffneten Militäreinsatz: Beim Combahee River Raid in South Carolina wurden über 700 versklavte Menschen von Plantagen befreit. Nach dem Krieg kaufte sie Land in Auburn (New York), engagierte sich an der Seite von Susan B. Anthony und der National Association of Colored Women für das Frauenwahlrecht und gründete ein Alten- und Pflegeheim für bedürftige Schwarze Menschen.</p>
+        </div>
+      </section>
+
+      <section class="timeline-section" aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading">Chronologischer Zeitstrahl</h2>
+        <ol class="timeline-list">
+          <li class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <time class="timeline-year">~1822</time>
+            <span class="timeline-desc">Geburt als Araminta „Minty“ Ross in der Sklaverei in Dorchester County, Maryland.</span>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <time class="timeline-year">1849</time>
+            <span class="timeline-desc">Eigene Flucht aus Maryland nach Philadelphia über das Netzwerk der Underground Railroad.</span>
+          </li>
+          <li class="timeline-item timeline-item--highlight">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <time class="timeline-year">1850–1860</time>
+            <span class="timeline-desc">Rund 13 Rückkehr-Missionen in den US-Süden; Befreiung von ca. 70 Menschen, ab 1850 häufig bis nach Kanada.</span>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <time class="timeline-year">1863</time>
+            <span class="timeline-desc">Führung des Combahee River Raid (2. Juni) in South Carolina – Befreiung von über 700 versklavten Menschen.</span>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <time class="timeline-year">1896</time>
+            <span class="timeline-desc">Engagement für das Frauenwahlrecht und Auftritt vor der National Association of Colored Women.</span>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <time class="timeline-year">1908–1913</time>
+            <span class="timeline-desc">Eröffnung des Harriet Tubman Home for the Aged in Auburn, New York; Tod am 10. März 1913.</span>
+          </li>
+        </ol>
+      </section>
+
       <section class="facts-box" aria-labelledby="sec-fakten">
         <h2 id="sec-fakten">Vertiefende Fakten</h2>
         <ul class="facts-list">
-          <li>Sie kehrte rund 13 Mal in den US-Süden zurück und führte direkt etwa 70 versklavte Menschen in die Freiheit.</li>
-          <li>Dutzenden weiteren Flüchtenden half sie indirekt mit Wissen, Kontakten und Fluchtwegen.</li>
-          <li>1863 war sie maßgeblich am Combahee River Raid beteiligt, bei dem über 700 Menschen befreit wurden.</li>
+          <li>Harriet Tubman wurde um 1822 als Araminta Ross in Maryland geboren; genaue Geburtsdaten wurden für versklavte Menschen selten behördlich erfasst.</li>
+          <li>In rund 13 dokumentierten Rückkehr-Missionen zwischen 1850 und 1860 befreite sie direkt etwa 70 Menschen und unterstützte mindestens 50 bis 70 weitere mit Routenwissen und Kontakten – ohne jemals gefasst zu werden.</li>
+          <li>Trotz einer lebenslangen neurologischen Verletzung (vermutlich Temporallappenepilepsie infolge eines Schlags durch einen Aufseher) navigierte sie nachts mithilfe des Polarsterns, von Naturzeichen und verschlüsselten Liedern.</li>
+          <li>Am 2. Juni 1863 plante und führte sie gemeinsam mit Colonel James Montgomery den Combahee River Raid in South Carolina durch, bei dem Kanonenboote der Union über 700 versklavte Menschen befreiten.</li>
+          <li>Obwohl sie jahrelang als Spionin und Krankenschwester für die US-Armee diente, erhielt sie jahrzehntelang keine reguläre Militärpension, sondern erst 1899 nach langem Kampf eine kleine Witwen- und Pflegepension.</li>
+          <li>Im Jahr 1859 erwarb sie durch den Abolitionisten William H. Seward ein Grundstück in Auburn (New York), auf dem sie später das Harriet Tubman Home for the Aged für ältere und kranke Schwarze Menschen errichtete.</li>
+          <li>Ihre mutige Arbeit verband Abolitionismus, bewaffneten Freiheitskampf, soziale Fürsorge und Frauenrechtsbewegung – 1896 sprach sie auf dem Gründungskongress der National Association of Colored Women.</li>
+        </ul>
+      </section>
+
+      <section class="related-section" aria-labelledby="sec-related-events">
+        <h2 id="sec-related-events">Verknüpfte historische Momente &amp; Ereignisse</h2>
+        <ul class="related-events-list">
+          <li>
+            <a href="../../ereignisse/underground-railroad/" class="related-event-chip">
+              <span class="related-event-chip__period">ca. 1800–1865</span>
+              <span class="related-event-chip__title">Die Underground Railroad</span>
+            </a>
+          </li>
+          <li>
+            <a href="../../ereignisse/juneteenth-und-abschaffung-sklaverei/" class="related-event-chip">
+              <span class="related-event-chip__period">1863–1865</span>
+              <span class="related-event-chip__title">Emanzipation &amp; Juneteenth</span>
+            </a>
+          </li>
         </ul>
       </section>
 
@@ -117,27 +162,37 @@
         <details class="info-disclosure" open>
           <summary>Historischer Kontext &amp; Einordnung</summary>
           <div class="disclosure-body">
-            <p>Später setzte sie sich zudem aktiv für das Frauenwahlrecht ein.</p>
+            <p>Harriet Tubman wirkte in einer Epoche, in der der US-amerikanische Staat die Sklaverei durch Gesetze wie den Fugitive Slave Act (1850) und das Dred-Scott-Urteil des Obersten Gerichtshofs (1857) bundesweit absicherte. Die Underground Railroad war kein einzelner Tunnel, sondern ein hoch riskantes, dezentrales Netzwerk zivilen Ungehorsams, das wesentlich von freien Schwarzen Gemeinden in Städten wie Philadelphia, New York und Boston getragen wurde. Tubmans späterer Kampf um ihre Militärpension und für ein integratives Frauenwahlrecht zeigt zudem, wie Schwarze Frauen nach dem Bürgerkrieg doppelt – rassistisch und geschlechtsspezifisch – marginalisiert wurden.</p>
+          </div>
+        </details>
+
+        <details class="info-disclosure" open>
+          <summary>Wirkung &amp; Bedeutung bis heute</summary>
+          <div class="disclosure-body">
+            <p>Heute erinnern der Harriet Tubman Underground Railroad National Historical Park in Maryland und der Harriet Tubman National Historical Park in Auburn an ihr Leben. Neuere historische Biografien (u. a. Kate Clifford Larson und Erica Armstrong Dunbar) haben das verzerrte Bild einer bloßen Legendenfigur korrigiert und Tubman als hoch strategische Militärkundschafterin, politische Rednerin und soziale Unternehmerin gewürdigt. Ihr Wirken bleibt ein zentraler Bezugspunkt für Diskussionen über Zivilcourage, Solidarität gegen ungerechte Gesetze und Erinnerungskultur im öffentlichen Raum.</p>
           </div>
         </details>
 
         <details class="info-disclosure">
           <summary>Zum Nachdenken &amp; Diskutieren</summary>
           <div class="disclosure-body">
-            <p>Was macht den Unterschied zwischen Mut in einem einzelnen Moment und jahrelanger, hochorganisierter Solidarität aus?</p>
+            <p>Harriet Tubman riskierte nach ihrer eigenen Befreiung immer wieder ihr Leben für andere und brach bewusst geltendes Recht (den Fugitive Slave Act). Wo liegt für dich die Grenze zwischen Gesetzestreue und moralischer Verantwortung gegenüber anderen Menschen?</p>
           </div>
         </details>
 
         <details class="info-disclosure" open>
-          <summary>Quellen &amp; Weiterlesen</summary>
+          <summary>Geprüfte Quellen &amp; Weiterlesen (6)</summary>
           <div class="disclosure-body">
-            <p>Geprüfte, seriöse Quellen zum Vertiefen:</p>
+            <p>Verifizierte Archive, Museen, Universitäten und Bildungsportale zum Vertiefen:</p>
             <ul class="sources-list">
               <li>
                 <a href="https://www.nps.gov/people/harriet-tubman.htm" target="_blank" rel="noopener noreferrer">
                   <span class="source-link__meta">
-                    <span class="source-link__title">Harriet Tubman – Biografie</span>
-                    <span class="source-link__org">U.S. National Park Service</span>
+                    <span class="source-link__title">Harriet Tubman – Offizielle Biografie</span>
+                    <span class="source-link__tags">
+                      <span class="source-badge">Archiv &amp; Museum</span>
+                      <span class="source-domain">nps.gov</span>
+                    </span>
                   </span>
                   <span class="source-link__arrow" aria-hidden="true">↗</span>
                 </a>
@@ -146,13 +201,63 @@
                 <a href="https://www.nps.gov/articles/harriet-tubman-and-the-underground-railroad.htm" target="_blank" rel="noopener noreferrer">
                   <span class="source-link__meta">
                     <span class="source-link__title">Harriet Tubman and the Underground Railroad</span>
-                    <span class="source-link__org">U.S. National Park Service</span>
+                    <span class="source-link__tags">
+                      <span class="source-badge">Archiv &amp; Museum</span>
+                      <span class="source-domain">nps.gov</span>
+                    </span>
+                  </span>
+                  <span class="source-link__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.womenshistory.org/stories/biographies/harriet-tubman" target="_blank" rel="noopener noreferrer">
+                  <span class="source-link__meta">
+                    <span class="source-link__title">Harriet Tubman – National Women’s History Museum</span>
+                    <span class="source-link__tags">
+                      <span class="source-badge">Archiv &amp; Museum</span>
+                      <span class="source-domain">womenshistory.org</span>
+                    </span>
+                  </span>
+                  <span class="source-link__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.loc.gov/exhibitions/women-fight-for-the-vote/seneca-falls-and-building-a-movement-1776-1890/a-movement-at-odds-with-itself/harriet-tubman-promotes-womens-suffrage/" target="_blank" rel="noopener noreferrer">
+                  <span class="source-link__meta">
+                    <span class="source-link__title">Harriet Tubman Promotes Women’s Suffrage (Library of Congress)</span>
+                    <span class="source-link__tags">
+                      <span class="source-badge">Archiv &amp; Museum</span>
+                      <span class="source-domain">loc.gov</span>
+                    </span>
+                  </span>
+                  <span class="source-link__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.zinnedproject.org/collection/harriet-tubman/" target="_blank" rel="noopener noreferrer">
+                  <span class="source-link__meta">
+                    <span class="source-link__title">Harriet Tubman – Teaching Collection (Zinn Education Project)</span>
+                    <span class="source-link__tags">
+                      <span class="source-badge">Antirassistische Bildung</span>
+                      <span class="source-domain">zinnedproject.org</span>
+                    </span>
+                  </span>
+                  <span class="source-link__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.britannica.com/biography/Harriet-Tubman" target="_blank" rel="noopener noreferrer">
+                  <span class="source-link__meta">
+                    <span class="source-link__title">Harriet Tubman – Biografie &amp; Quellen (Britannica)</span>
+                    <span class="source-link__tags">
+                      <span class="source-badge">Enzyklopädie &amp; Fachportal</span>
+                      <span class="source-domain">britannica.com</span>
+                    </span>
                   </span>
                   <span class="source-link__arrow" aria-hidden="true">↗</span>
                 </a>
               </li>
             </ul>
-            <p class="source-note"><strong>Bild- &amp; Archivhinweis:</strong> Library of Congress: „Harriet Tubman portrait“ (Public Domain)</p>
           </div>
         </details>
       </div>
@@ -172,8 +277,11 @@
 
   <footer class="site-footer">
     <div class="site-footer__inner site-footer__inner--narrow">
-      <span>Black History Month · Digitale Ausstellung</span>
-      <span><a href="../../">Zur Übersicht</a></span>
+      <span>Black History Month · Digitale Wissens- &amp; Ausstellungsplattform</span>
+      <span class="site-footer__links">
+        <a href="../../">Persönlichkeiten (56)</a>
+        <a href="../../ereignisse/">Historische Momente (20)</a>
+      </span>
     </div>
   </footer>
 </body>

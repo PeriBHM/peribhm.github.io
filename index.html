@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Black History Month – Persönlichkeiten &amp; Geschichten</title>
-  <meta name="description" content="Informationen zum Black History Month und Porträts wichtiger Schwarzer Persönlichkeiten aus Geschichte, Wissenschaft, Kultur und Bürgerrechtsbewegung.">
+  <title>Black History Month – 56 Persönlichkeiten &amp; 20 historische Momente</title>
+  <meta name="description" content="Informationen zum Black History Month, Porträts von 56 bedeutenden Schwarzen Persönlichkeiten sowie 20 zentrale historische Momente &amp; Ereignisse mit geprüften Quellen.">
   <meta name="theme-color" content="#FDF7E7">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,230 +21,564 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <span>BLACK HISTORY MONTH</span>
       </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="./" class="site-nav__link" aria-current="page">Persönlichkeiten <span class="site-nav__count">56</span></a>
+        <a href="ereignisse/" class="site-nav__link">Historische Momente <span class="site-nav__count">20</span></a>
+      </nav>
+
     </div>
   </header>
 
   <main class="main--wide">
     <section class="home-hero">
       <p class="kicker kicker--bengara">Black History Month</p>
-      <h1 id="main-content" tabindex="-1">Schwarze Geschichte &amp; Persönlichkeiten</h1>
+      <h1 id="main-content" tabindex="-1">Schwarze Geschichte, Persönlichkeiten &amp; Wendepunkte</h1>
       <p class="home-hero__lead">
-        Der Black History Month erinnert weltweit an die Geschichte, Errungenschaften und Perspektiven Schwarzer Menschen –
-        darunter viele Pionier:innen, deren Beiträge lange übersehen wurden. Er schafft Raum für Sichtbarkeit, Bildung und
-        ein respektvolles Miteinander. Unten findest du wichtige Persönlichkeiten aus Geschichte, Wissenschaft, Kultur und
-        Bürgerrechtsbewegung: Klicke auf eine Kachel, um mehr über ihr Leben, ihre Leistungen und geprüfte Quellen zu erfahren.
+        Der Black History Month macht weltweit die Geschichte, Errungenschaften und Perspektiven Schwarzer Menschen sichtbar –
+        darunter Pionier:innen aus Wissenschaft, Bürgerrechtsbewegung, Literatur, Kunst und globaler Befreiungsgeschichte, deren
+        Beiträge lange übersehen wurden. Unten findest du 56 bedeutende Schwarze Persönlichkeiten zum Entdecken sowie
+        einen eigenen Bereich zu 20 zentralen historischen Momenten und Ereignissen – jeweils mit vertieften Biografien,
+        Zeitstrahlen und geprüften Quellen.
       </p>
+      <div class="hero-callout">
+        <p class="hero-callout__text">
+          <strong>Neu entdecken:</strong> Von Timbuktu (1235) über die Haitianische Revolution bis zur modernen Bürgerrechts- und afrodeutschen Bewegung – alle 20 historischen Momente im Überblick.
+        </p>
+        <a href="ereignisse/" class="btn btn--primary">Historische Momente (20) →</a>
+      </div>
     </section>
 
     <section class="filter-toolbar" aria-label="Persönlichkeiten durchsuchen und filtern">
       <search>
-        <label for="search-input" class="visually-hidden">Persönlichkeit, Erfindung oder Thema suchen</label>
+        <label for="search-input" class="visually-hidden">Persönlichkeit, Erfindung, Epoche oder Thema suchen</label>
         <div class="search-box">
           <span aria-hidden="true">⌕</span>
-          <input type="search" id="search-input" placeholder="Nach Name, Erfindung oder Stichwort suchen (z. B. GPS, Bürgerrechte, Musik) …">
+          <input type="search" id="search-input" placeholder="Nach Name, Erfindung, Epoche oder Stichwort suchen (z. B. GPS, Bürgerrechte, Musik, Wien) …">
         </div>
       </search>
       <div class="filter-pills" role="group" aria-label="Nach Themenbereich filtern">
-        <button type="button" class="filter-pill" data-filter="alle" aria-pressed="true">Alle</button>
-        <button type="button" class="filter-pill" data-filter="geschichte" aria-pressed="false">Geschichte &amp; Widerstand</button>
-        <button type="button" class="filter-pill" data-filter="uebersehen" aria-pressed="false">Oft übersehen</button>
-        <button type="button" class="filter-pill" data-filter="erfindungen" aria-pressed="false">Erfindungen &amp; Pionierleistungen</button>
-        <button type="button" class="filter-pill" data-filter="buergerrechte" aria-pressed="false">Bürgerrechte &amp; Kultur</button>
+        <button type="button" class="filter-pill" data-filter="alle" aria-pressed="true">Alle (56)</button>
+        <button type="button" class="filter-pill" data-filter="buergerrechte" aria-pressed="false">Bürgerrechte &amp; Widerstand (15)</button>
+        <button type="button" class="filter-pill" data-filter="wissenschaft" aria-pressed="false">Wissenschaft &amp; Erfindungen (21)</button>
+        <button type="button" class="filter-pill" data-filter="kultur" aria-pressed="false">Literatur &amp; Kultur (9)</button>
+        <button type="button" class="filter-pill" data-filter="globale-geschichte" aria-pressed="false">Globale Geschichte (11)</button>
       </div>
     </section>
 
-    <p id="results-status" class="results-status" aria-live="polite">Alle 26 Persönlichkeiten im Überblick</p>
+    <p id="results-status" class="results-status" aria-live="polite">Alle 56 Persönlichkeiten im Überblick</p>
 
-    <section class="card-grid" aria-label="Wichtige Persönlichkeiten des Black History Month">
-      <article class="card" data-category="buergerrechte" data-search="Rosa Parks Mutter der modernen Bürgerrechtsbewegung Bürgerrechte &amp; Zivilcourage Bürgerrechte, NAACP-Ermittlungsarbeit &amp; Zivilcourage Entgegen dem Mythos der „einfach müden Schneiderin“ war Rosa Parks seit 1943 geschulte Sekretärin und Ermittlerin der Bürgerrechtsorganisation NAACP in Montgomery (Alabama). Ihre mutige Weigerung am 1. Dezember 1955 im Bus löste den 381-tägigen Bus-Boykott von Montgomery aus, der vor dem Obersten US-Gericht das Verbot der Bus-Rassentrennung erkämpfte. ✶ 1913 † 2005">
+    <div id="empty-state" class="empty-state" hidden>
+      <p>Keine Persönlichkeit passt zur aktuellen Suche oder Filterauswahl.</p>
+      <button type="button" id="reset-filters-btn" class="btn">Filter zurücksetzen</button>
+    </div>
+
+    <section class="card-grid" data-filter-grid data-item-plural="Persönlichkeiten" aria-label="Alle 56 Persönlichkeiten des Black History Month">
+      <article class="card" data-filter-item data-category="buergerrechte" data-search="Rosa Parks Mutter der modernen Bürgerrechtsbewegung Bürgerrechte &amp; Widerstand Bürgerrechte, NAACP-Ermittlungsarbeit &amp; Zivilcourage 1913–2005 · Montgomery &amp; Detroit (USA) ✶ 1913 † 2005 Entgegen dem Mythos der „einfach müden Schneiderin“ war Rosa Parks seit 1943 geschulte Sekretärin und Ermittlerin der Bürgerrechtsorganisation NAACP in Montgomery (Alabama). Ihre mutige Weigerung am 1. Dezember 1955 im Bus löste den 381-tägigen Bus-Boykott von Montgomery aus, der vor dem Obersten US-Gericht das Verbot der Bus-Rassentrennung erkämpfte." style="--card-primary: #8F2D36; --card-accent: #E5A93B;">
         <img src="assets/portraits/rosa-parks.jpg" alt="Porträt von Rosa Parks" width="454" height="701" fetchpriority="high" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1913 · † 2005</p>
           <h3><a href="p/rosa-parks/" class="card-link">Rosa Parks</a></h3>
           <p class="card__sub">Mutter der modernen Bürgerrechtsbewegung</p>
         </div>
       </article>
-      <article class="card" data-category="geschichte" data-search="Mansa Musa Herrscher des Malireiches &amp; Förderer von Timbuktu Geschichte &amp; Widerstand Herrschaft, Handel &amp; Gelehrsamkeit Regierte ab ca. 1312 das westafrikanische Malireich und baute Handelsrouten über die Sahara sowie die Metropole Timbuktu zu einem bedeutenden Wissenszentrum aus. Seine Pilgerreise 1324 über Kairo nach Mekka machte Mali weltweit bekannt; er holte Gelehrte und Architekt:innen nach Timbuktu, darunter den Baumeister al-Sahili. ✶ ~1280 † ~1337">
+      <article class="card" data-filter-item data-category="globale-geschichte" data-search="Mansa Musa Herrscher des Malireiches &amp; Förderer von Timbuktu Globale Geschichte Herrschaft, Handel &amp; Gelehrsamkeit ~1312 – 1337 · Mali-Reich ✶ ~1280 † ~1337 Regierte ab ca. 1312 das westafrikanische Malireich und baute Handelsrouten über die Sahara sowie die Metropole Timbuktu zu einem bedeutenden Wissenszentrum aus. Seine Pilgerreise 1324 über Kairo nach Mekka machte Mali weltweit bekannt; er holte Gelehrte und Architekt:innen nach Timbuktu, darunter den Baumeister al-Sahili." style="--card-primary: #7A5210; --card-accent: #E8B238;">
         <img src="assets/portraits/01-mansa-musa.jpg" alt="Porträt von Mansa Musa" width="454" height="701" fetchpriority="high" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ ~1280 · † ~1337</p>
           <h3><a href="p/01-mansa-musa/" class="card-link">Mansa Musa</a></h3>
           <p class="card__sub">Herrscher des Malireiches &amp; Förderer von Timbuktu</p>
         </div>
       </article>
-      <article class="card" data-category="geschichte" data-search="Toussaint Louverture Anführer der Haitianischen Revolution Geschichte &amp; Widerstand Befreiungskampf, Militär &amp; Politik Selbst in die Sklaverei geboren, stieg Toussaint Louverture auf Saint-Domingue (heute Haiti) zum militärischen und politischen Kopf jener Revolution auf. Er führte versklavte und ehemals versklavte Menschen im Befreiungskampf gegen europäische Kolonialmächte und bereitete Haitis Unabhängigkeit (1804) vor. ✶ ~1743 † 1803">
+      <article class="card" data-filter-item data-category="globale-geschichte" data-search="Toussaint Louverture Anführer der Haitianischen Revolution Globale Geschichte Befreiungskampf, Militär &amp; Politik 1791 – 1803 · Saint-Domingue ✶ ~1743 † 1803 Selbst in die Sklaverei geboren, stieg Toussaint Louverture auf Saint-Domingue (heute Haiti) zum militärischen und politischen Kopf jener Revolution auf. Er führte versklavte und ehemals versklavte Menschen im Befreiungskampf gegen europäische Kolonialmächte und bereitete Haitis Unabhängigkeit (1804) vor." style="--card-primary: #1D3564; --card-accent: #E4BE54;">
         <img src="assets/portraits/02-toussaint-louverture.jpg" alt="Porträt von Toussaint Louverture" width="454" height="701" fetchpriority="high" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ ~1743 · † 1803</p>
           <h3><a href="p/02-toussaint-louverture/" class="card-link">Toussaint Louverture</a></h3>
           <p class="card__sub">Anführer der Haitianischen Revolution</p>
         </div>
       </article>
-      <article class="card" data-category="geschichte" data-search="Harriet Tubman Befreierin, Kundschafterin &amp; Aktivistin Geschichte &amp; Widerstand Fluchthilfe, Bürgerkrieg &amp; Frauenrechte Nach ihrer eigenen Flucht aus der Sklaverei (1849) wurde Harriet Tubman zur prägenden Fluchthelferin der Underground Railroad und später Frauenrechtlerin. Sie kehrte rund 13-mal in den US-Süden zurück, führte ca. 70 Menschen in die Freiheit und leitete 1863 beim Combahee River Raid eine Befreiung von &gt;700 Menschen. ✶ ~1822 † 1913">
+      <article class="card" data-filter-item data-category="buergerrechte" data-search="Harriet Tubman Befreierin, Kundschafterin &amp; Aktivistin Bürgerrechte &amp; Widerstand Fluchthilfe, Bürgerkrieg &amp; Frauenrechte 1849 – 1913 · Vereinigte Staaten ✶ ~1822 † 1913 Nach ihrer eigenen Flucht aus der Sklaverei (1849) wurde Harriet Tubman zur prägenden Fluchthelferin der Underground Railroad und später Frauenrechtlerin. Sie kehrte rund 13-mal in den US-Süden zurück, führte ca. 70 Menschen in die Freiheit und leitete 1863 beim Combahee River Raid eine Befreiung von &gt;700 Menschen." style="--card-primary: #1B3B4B; --card-accent: #E6C35C;">
         <img src="assets/portraits/03-harriet-tubman.jpg" alt="Porträt von Harriet Tubman" width="454" height="701" fetchpriority="high" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ ~1822 · † 1913</p>
           <h3><a href="p/03-harriet-tubman/" class="card-link">Harriet Tubman</a></h3>
           <p class="card__sub">Befreierin, Kundschafterin &amp; Aktivistin</p>
         </div>
       </article>
-      <article class="card" data-category="geschichte" data-search="W. E. B. Du Bois Soziologe, Historiker &amp; Bürgerrechtsaktivist Geschichte &amp; Widerstand Wissenschaft, Journalismus &amp; Politik Als erster Afroamerikaner mit Harvard-Doktorat (1895) begründete Du Bois die empirische US-Soziologie mit und prägte Wissenschaft sowie internationale Linke. 1909 war er Mitbegründer der Bürgerrechtsorganisation NAACP; in „The Souls of Black Folk“ und „Black Reconstruction“ verband er Rassismus, Arbeit &amp; Demokratie. ✶ 1868 † 1963">
+      <article class="card" data-filter-item data-category="buergerrechte" data-search="W. E. B. Du Bois Soziologe, Historiker &amp; Bürgerrechtsaktivist Bürgerrechte &amp; Widerstand Wissenschaft, Journalismus &amp; Politik 1895 – 1963 · USA &amp; international ✶ 1868 † 1963 Als erster Afroamerikaner mit Harvard-Doktorat (1895) begründete Du Bois die empirische US-Soziologie mit und prägte Wissenschaft sowie internationale Linke. 1909 war er Mitbegründer der Bürgerrechtsorganisation NAACP; in „The Souls of Black Folk“ und „Black Reconstruction“ verband er Rassismus, Arbeit &amp; Demokratie." style="--card-primary: #6B2D38; --card-accent: #E2A83B;">
         <img src="assets/portraits/04-web-du-bois.jpg" alt="Porträt von W. E. B. Du Bois" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1868 · † 1963</p>
           <h3><a href="p/04-web-du-bois/" class="card-link">W. E. B. Du Bois</a></h3>
           <p class="card__sub">Soziologe, Historiker &amp; Bürgerrechtsaktivist</p>
         </div>
       </article>
-      <article class="card" data-category="geschichte" data-search="Nelson Mandela Anti-Apartheid-Kämpfer &amp; erster Schwarzer Präsident Geschichte &amp; Widerstand ANC, Menschenrechte &amp; Politik Als führende Figur des African National Congress (ANC) kämpfte Mandela gegen das rassistische Apartheid-Regime in Südafrika und war rund 27 Jahre in Haft. Nach seiner Freilassung 1990 verhandelte er den Übergang zu freien Wahlen, erhielt 1993 den Friedensnobelpreis und wurde 1994 erster Schwarzer Präsident. ✶ 1918 † 2013">
+      <article class="card" data-filter-item data-category="globale-geschichte" data-search="Nelson Mandela Anti-Apartheid-Kämpfer &amp; erster Schwarzer Präsident Globale Geschichte ANC, Menschenrechte &amp; Politik 1940er – 2013 · Südafrika ✶ 1918 † 2013 Als führende Figur des African National Congress (ANC) kämpfte Mandela gegen das rassistische Apartheid-Regime in Südafrika und war rund 27 Jahre in Haft. Nach seiner Freilassung 1990 verhandelte er den Übergang zu freien Wahlen, erhielt 1993 den Friedensnobelpreis und wurde 1994 erster Schwarzer Präsident." style="--card-primary: #1E563B; --card-accent: #E8AE33;">
         <img src="assets/portraits/05-nelson-mandela.jpg" alt="Porträt von Nelson Mandela" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1918 · † 2013</p>
           <h3><a href="p/05-nelson-mandela/" class="card-link">Nelson Mandela</a></h3>
           <p class="card__sub">Anti-Apartheid-Kämpfer &amp; erster Schwarzer Präsident</p>
         </div>
       </article>
-      <article class="card" data-category="uebersehen" data-search="Nanny of the Maroons Freiheitskämpferin &amp; Strategin auf Jamaika Oft übersehen · Geschichte Antikolonialer Widerstand &amp; Gemeinschaft Führte im 18. Jahrhundert die Windward Maroons an – Gemeinschaften ehemals versklavter Menschen, die sich in den Blue Mountains selbstbestimmt organisierten. Als kluge Strategin kämpfte sie gegen britische Kolonialtruppen und trug maßgeblich zu Friedensverträgen bei, die Land und Selbstverwaltung sicherten. ✶ ~1686 † ~1755">
+      <article class="card" data-filter-item data-category="globale-geschichte" data-search="Nanny of the Maroons Freiheitskämpferin &amp; Strategin auf Jamaika Globale Geschichte Antikolonialer Widerstand &amp; Gemeinschaft 18. Jh. · Blue Mountains, Jamaika ✶ ~1686 † ~1755 Führte im 18. Jahrhundert die Windward Maroons an – Gemeinschaften ehemals versklavter Menschen, die sich in den Blue Mountains selbstbestimmt organisierten. Als kluge Strategin kämpfte sie gegen britische Kolonialtruppen und trug maßgeblich zu Friedensverträgen bei, die Land und Selbstverwaltung sicherten." style="--card-primary: #28543C; --card-accent: #E6B83C;">
         <img src="assets/portraits/06-nanny-of-the-maroons.jpg" alt="Porträt von Nanny of the Maroons" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ ~1686 · † ~1755</p>
           <h3><a href="p/06-nanny-of-the-maroons/" class="card-link">Nanny of the Maroons</a></h3>
           <p class="card__sub">Freiheitskämpferin &amp; Strategin auf Jamaika</p>
         </div>
       </article>
-      <article class="card" data-category="uebersehen" data-search="Claudia Jones Kommunistin, Feministin &amp; Kulturaktivistin Oft übersehen · Geschichte Arbeitskampf, Intersektionalität &amp; Exil Auf Trinidad geboren und in Harlem aufgewachsen, prägte die Journalistin und US-Kommunistin Claudia Jones die internationale Linke sowie Medien im Exil. Analysierte ab Ende der 1940er die „dreifache Unterdrückung“ Schwarzer Arbeiterinnen (Klasse, Geschlecht, Rassismus) – ein Vorläufer von Intersektionalität. ✶ 1915 † 1964">
+      <article class="card" data-filter-item data-category="buergerrechte" data-search="Claudia Jones Kommunistin, Feministin &amp; Kulturaktivistin Bürgerrechte &amp; Widerstand Arbeitskampf, Intersektionalität &amp; Exil 1940er – 1964 · USA &amp; London ✶ 1915 † 1964 Auf Trinidad geboren und in Harlem aufgewachsen, prägte die Journalistin und US-Kommunistin Claudia Jones die internationale Linke sowie Medien im Exil. Analysierte ab Ende der 1940er die „dreifache Unterdrückung“ Schwarzer Arbeiterinnen (Klasse, Geschlecht, Rassismus) – ein Vorläufer von Intersektionalität." style="--card-primary: #5B2C6F; --card-accent: #E9C046;">
         <img src="assets/portraits/07-claudia-jones.jpg" alt="Porträt von Claudia Jones" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1915 · † 1964</p>
           <h3><a href="p/07-claudia-jones/" class="card-link">Claudia Jones</a></h3>
           <p class="card__sub">Kommunistin, Feministin &amp; Kulturaktivistin</p>
         </div>
       </article>
-      <article class="card" data-category="uebersehen" data-search="Alice Ball Chemikerin &amp; Pionierin der Lepra-Therapie Oft übersehen · Geschichte Chemie &amp; medizinische Forschung Alice Ball war die erste Frau und erste Afroamerikanerin mit einem Masterabschluss in Chemie am College of Hawaii (heute University of Hawaii). Mit nur 23 Jahren entwickelte sie die „Ball-Methode“ (injizierbares Chaulmoograöl) – jahrzehntelang die wirksamste Behandlung gegen Lepra weltweit. ✶ 1892 † 1916">
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Alice Ball Chemikerin &amp; Pionierin der Lepra-Therapie Wissenschaft &amp; Erfindungen Chemie &amp; medizinische Forschung 1915 – 1916 · College of Hawaii ✶ 1892 † 1916 Alice Ball war die erste Frau und erste Afroamerikanerin mit einem Masterabschluss in Chemie am College of Hawaii (heute University of Hawaii). Mit nur 23 Jahren entwickelte sie die „Ball-Methode“ (injizierbares Chaulmoograöl) – jahrzehntelang die wirksamste Behandlung gegen Lepra weltweit." style="--card-primary: #1E5C5E; --card-accent: #DFB94E;">
         <img src="assets/portraits/08-alice-ball.jpg" alt="Porträt von Alice Ball" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1892 · † 1916</p>
           <h3><a href="p/08-alice-ball/" class="card-link">Alice Ball</a></h3>
           <p class="card__sub">Chemikerin &amp; Pionierin der Lepra-Therapie</p>
         </div>
       </article>
-      <article class="card" data-category="uebersehen" data-search="Wangari Maathai Biologin, Umweltaktivistin &amp; Friedensnobelpreisträgerin Oft übersehen · Geschichte Ökologie, Frauenrechte &amp; Demokratie Erwarb 1971 als erste Frau Ost- und Zentralafrikas einen Doktortitel und gründete 1977 in Kenia das Green Belt Movement gegen Umweltzerstörung und Armut. Überwiegend von Frauen getragen, pflanzte ihre Bewegung laut Organisation über 50 Millionen Bäume und stellte sich mutig gegen Korruption und Autokratie. ✶ 1940 † 2011">
+      <article class="card" data-filter-item data-category="globale-geschichte" data-search="Wangari Maathai Biologin, Umweltaktivistin &amp; Friedensnobelpreisträgerin Globale Geschichte Ökologie, Frauenrechte &amp; Demokratie 1971 – 2011 · Kenia ✶ 1940 † 2011 Erwarb 1971 als erste Frau Ost- und Zentralafrikas einen Doktortitel und gründete 1977 in Kenia das Green Belt Movement gegen Umweltzerstörung und Armut. Überwiegend von Frauen getragen, pflanzte ihre Bewegung laut Organisation über 50 Millionen Bäume und stellte sich mutig gegen Korruption und Autokratie." style="--card-primary: #215B3E; --card-accent: #C4D15A;">
         <img src="assets/portraits/09-wangari-maathai.jpg" alt="Porträt von Wangari Maathai" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1940 · † 2011</p>
           <h3><a href="p/09-wangari-maathai/" class="card-link">Wangari Maathai</a></h3>
           <p class="card__sub">Biologin, Umweltaktivistin &amp; Friedensnobelpreisträgerin</p>
         </div>
       </article>
-      <article class="card" data-category="uebersehen" data-search="Angelo Soliman Gelehrter &amp; Symbolfigur Schwarzer Wiener Geschichte Oft übersehen · Geschichte Aufklärung, Bildung &amp; Diplomatie Vermutlich aus der Region Borno als Kind versklavt nach Europa verschleppt, stieg Angelo Soliman in Wien zum mehrsprachigen Gelehrten und Erzieher auf. Er war angesehenes Mitglied der Wiener Freimaurerloge „Zur wahren Eintracht“ und prägte das intellektuelle Wien der Aufklärung entscheidend mit. ✶ ~1721 † 1796">
+      <article class="card" data-filter-item data-category="globale-geschichte" data-search="Angelo Soliman Gelehrter &amp; Symbolfigur Schwarzer Wiener Geschichte Globale Geschichte Aufklärung, Bildung &amp; Diplomatie 18. Jh. · Borno &amp; Wien (Österreich) ✶ ~1721 † 1796 Vermutlich aus der Region Borno als Kind versklavt nach Europa verschleppt, stieg Angelo Soliman in Wien zum mehrsprachigen Gelehrten und Erzieher auf. Er war angesehenes Mitglied der Wiener Freimaurerloge „Zur wahren Eintracht“ und prägte das intellektuelle Wien der Aufklärung entscheidend mit." style="--card-primary: #3A2E5C; --card-accent: #DFB04C;">
         <img src="assets/portraits/10-angelo-soliman.jpg" alt="Porträt von Angelo Soliman" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ ~1721 · † 1796</p>
           <h3><a href="p/10-angelo-soliman/" class="card-link">Angelo Soliman</a></h3>
           <p class="card__sub">Gelehrter &amp; Symbolfigur Schwarzer Wiener Geschichte</p>
         </div>
       </article>
-      <article class="card" data-category="erfindungen" data-search="Lonnie Johnson Erfinder des „Super Soaker“ &amp; NASA-Ingenieur Erfindungen &amp; Pionierleistungen Raumfahrttechnik &amp; Produktdesign Bevor der „Super Soaker“ weltweit bekannt wurde, arbeitete Lonnie Johnson als Raumfahrtingenieur bei der NASA – unter anderem an der Raumsonde Galileo. Bei einem privaten Wärmepumpen-Test schoss ein starker Wasserstrahl durch sein Bad – 1986 meldete er das Patent für die Hochdruck-Wasserpistole an. ✶ 1949 USA">
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Lonnie Johnson Erfinder des „Super Soaker“ &amp; NASA-Ingenieur Wissenschaft &amp; Erfindungen Raumfahrttechnik &amp; Produktdesign 1980er – 1990 · Vereinigte Staaten ✶ 1949 USA Bevor der „Super Soaker“ weltweit bekannt wurde, arbeitete Lonnie Johnson als Raumfahrtingenieur bei der NASA – unter anderem an der Raumsonde Galileo. Bei einem privaten Wärmepumpen-Test schoss ein starker Wasserstrahl durch sein Bad – 1986 meldete er das Patent für die Hochdruck-Wasserpistole an." style="--card-primary: #165773; --card-accent: #EBB738;">
         <img src="assets/portraits/11-lonnie-johnson.jpg" alt="Porträt von Lonnie Johnson" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1949 USA</p>
           <h3><a href="p/11-lonnie-johnson/" class="card-link">Lonnie Johnson</a></h3>
           <p class="card__sub">Erfinder des „Super Soaker“ &amp; NASA-Ingenieur</p>
         </div>
       </article>
-      <article class="card" data-category="erfindungen" data-search="Jerry Lawson Pionier wechselbarer Videospiel-Module (Cartridges) Erfindungen &amp; Pionierleistungen Hardware-Entwicklung &amp; Gaming Bis Mitte der 1970er waren Spiele fest in Konsolen verbaut. Als Chef-Hardwareentwickler bei Fairchild Semiconductor leitete Lawson den großen Umbruch. Sein Team entwickelte 1976 die Heimkonsole „Fairchild Channel F“ mit austauschbaren ROM-Steckmodulen – Spiele wurden erstmals einzeln sammel- &amp; wechselbar. ✶ 1940 † 2011">
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Jerry Lawson Pionier wechselbarer Videospiel-Module (Cartridges) Wissenschaft &amp; Erfindungen Hardware-Entwicklung &amp; Gaming 1976 · Fairchild Semiconductor (USA) ✶ 1940 † 2011 Bis Mitte der 1970er waren Spiele fest in Konsolen verbaut. Als Chef-Hardwareentwickler bei Fairchild Semiconductor leitete Lawson den großen Umbruch. Sein Team entwickelte 1976 die Heimkonsole „Fairchild Channel F“ mit austauschbaren ROM-Steckmodulen – Spiele wurden erstmals einzeln sammel- &amp; wechselbar." style="--card-primary: #234185; --card-accent: #E7C048;">
         <img src="assets/portraits/12-jerry-lawson.jpg" alt="Porträt von Jerry Lawson" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1940 · † 2011</p>
           <h3><a href="p/12-jerry-lawson/" class="card-link">Jerry Lawson</a></h3>
           <p class="card__sub">Pionier wechselbarer Videospiel-Module (Cartridges)</p>
         </div>
       </article>
-      <article class="card" data-category="erfindungen" data-search="Marie Van Brittan Brown &amp; Albert Brown Erstes Video-Heimsicherheitssystem (Klingelkamera-Vorläufer) Erfindungen &amp; Pionierleistungen Alltagssicherheit &amp; Videotechnik Die Krankenschwester Marie Van Brittan Brown arbeitete oft bis spät nachts. Mit ihrem Mann Albert Brown (Elektroniker) erfand sie das Heim-Videosystem. Eine motorisierte Kamera glitt über vier Türspione auf einen Monitor; dazu kamen Zwei-Wege-Mikrofon, Fernentriegelung und ein Alarmknopf zur Polizei. Patent 1969">
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Marie Van Brittan Brown &amp; Albert Brown Erstes Video-Heimsicherheitssystem (Klingelkamera-Vorläufer) Wissenschaft &amp; Erfindungen Alltagssicherheit &amp; Videotechnik Mitte 1960er – 1969 · New York (USA) Patent 1969 Die Krankenschwester Marie Van Brittan Brown arbeitete oft bis spät nachts. Mit ihrem Mann Albert Brown (Elektroniker) erfand sie das Heim-Videosystem. Eine motorisierte Kamera glitt über vier Türspione auf einen Monitor; dazu kamen Zwei-Wege-Mikrofon, Fernentriegelung und ein Alarmknopf zur Polizei." style="--card-primary: #1E3D59; --card-accent: #E2A742;">
         <img src="assets/portraits/13-marie-und-albert-brown.jpg" alt="Porträt von Marie Van Brittan Brown &amp; Albert Brown" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">Patent 1969</p>
           <h3><a href="p/13-marie-und-albert-brown/" class="card-link">Marie Van Brittan Brown &amp; Albert Brown</a></h3>
           <p class="card__sub">Erstes Video-Heimsicherheitssystem (Klingelkamera-Vorläufer)</p>
         </div>
       </article>
-      <article class="card" data-category="erfindungen" data-search="James E. West Mit-Erfinder des Folien-Elektret-Mikrofons Erfindungen &amp; Pionierleistungen Akustik &amp; Telekommunikation Gemeinsam mit dem deutschen Physiker Gerhard Sessler entwickelte der Akustiker James E. West 1962 in den Bell Labs das kompakte Folien-Elektret-Mikrofon. Ältere Kondensatormikrofone waren groß und teuer; West und Sessler ersetzten sie durch eine winzige, dauerhaft geladene Kunststofffolie – robust &amp; klein. ✶ 1931 USA">
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="James E. West Mit-Erfinder des Folien-Elektret-Mikrofons Wissenschaft &amp; Erfindungen Akustik &amp; Telekommunikation 1962 · Bell Labs (USA) ✶ 1931 USA Gemeinsam mit dem deutschen Physiker Gerhard Sessler entwickelte der Akustiker James E. West 1962 in den Bell Labs das kompakte Folien-Elektret-Mikrofon. Ältere Kondensatormikrofone waren groß und teuer; West und Sessler ersetzten sie durch eine winzige, dauerhaft geladene Kunststofffolie – robust &amp; klein." style="--card-primary: #3F3D7A; --card-accent: #E3AD45;">
         <img src="assets/portraits/14-james-e-west.jpg" alt="Porträt von James E. West" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1931 USA</p>
           <h3><a href="p/14-james-e-west/" class="card-link">James E. West</a></h3>
           <p class="card__sub">Mit-Erfinder des Folien-Elektret-Mikrofons</p>
         </div>
       </article>
-      <article class="card" data-category="erfindungen" data-search="Dr. Gladys West Mathematische Erdmodelle als Grundlage für GPS Erfindungen &amp; Pionierleistungen Mathematik, Geodäsie &amp; Satellitendaten Wuchs auf einer Farm in Virginia auf, studierte Mathematik und wertete von den 1960ern bis 1980ern bei der US-Marine riesige Satelliten-Radardaten aus. Ihre Berechnungen berücksichtigten Schwerkraft, Gezeiten und die unregelmäßige Erdform (Geoid) – ein unverzichtbarer mathematischer Baustein für GPS. ✶ 1930 † 2026">
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Dr. Gladys West Mathematische Erdmodelle als Grundlage für GPS Wissenschaft &amp; Erfindungen Mathematik, Geodäsie &amp; Satellitendaten 1960er – 1980er · US-Marine (USA) ✶ 1930 † 2026 Wuchs auf einer Farm in Virginia auf, studierte Mathematik und wertete von den 1960ern bis 1980ern bei der US-Marine riesige Satelliten-Radardaten aus. Ihre Berechnungen berücksichtigten Schwerkraft, Gezeiten und die unregelmäßige Erdform (Geoid) – ein unverzichtbarer mathematischer Baustein für GPS." style="--card-primary: #194B7A; --card-accent: #E5B543;">
         <img src="assets/portraits/15-gladys-west.jpg" alt="Porträt von Dr. Gladys West" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1930 · † 2026</p>
           <h3><a href="p/15-gladys-west/" class="card-link">Dr. Gladys West</a></h3>
           <p class="card__sub">Mathematische Erdmodelle als Grundlage für GPS</p>
         </div>
       </article>
-      <article class="card" data-category="erfindungen" data-search="Dr. Marian Croak Schlüsselfunktionen für VoIP &amp; Spenden per SMS Erfindungen &amp; Pionierleistungen Internettechnologie &amp; Kommunikation Dr. Marian Croak hält über 200 Patente, forschte bei AT&amp;T und leitet Teams bei Google. Ab den 1990ern trieb sie Sprache über das Internet voran. Sie war maßgeblich an Voice over IP (VoIP) beteiligt – Sprache als digitale Datenpakete – und entwickelte die Technik hinter „Text-to-Donate“ per SMS. ✶ 1955 USA">
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Dr. Marian Croak Schlüsselfunktionen für VoIP &amp; Spenden per SMS Wissenschaft &amp; Erfindungen Internettechnologie &amp; Kommunikation ab 1990er · AT&amp;T &amp; Google (USA) ✶ 1955 USA Dr. Marian Croak hält über 200 Patente, forschte bei AT&amp;T und leitet Teams bei Google. Ab den 1990ern trieb sie Sprache über das Internet voran. Sie war maßgeblich an Voice over IP (VoIP) beteiligt – Sprache als digitale Datenpakete – und entwickelte die Technik hinter „Text-to-Donate“ per SMS." style="--card-primary: #1C5675; --card-accent: #E8B844;">
         <img src="assets/portraits/16-marian-croak.jpg" alt="Porträt von Dr. Marian Croak" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1955 USA</p>
           <h3><a href="p/16-marian-croak/" class="card-link">Dr. Marian Croak</a></h3>
           <p class="card__sub">Schlüsselfunktionen für VoIP &amp; Spenden per SMS</p>
         </div>
       </article>
-      <article class="card" data-category="erfindungen" data-search="Frederick McKinley Jones Mobile Kühlanlagen für Lkw (Basis der Kühlketten) Erfindungen &amp; Pionierleistungen Kältetechnik, Transport &amp; Medizin Bis in die späten 1930er verdarben frische Lebensmittel auf langen Transporten. Der autodidaktische Ingenieur Frederick M. Jones fand die mobile Lösung. Er entwickelte eine automatische, stoßfeste Kühlanlage für Lkw-Anhänger (Patent 1940) und baute die technischen Grundlagen von Thermo King mit auf. ✶ 1893 † 1961">
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Frederick McKinley Jones Mobile Kühlanlagen für Lkw (Basis der Kühlketten) Wissenschaft &amp; Erfindungen Kältetechnik, Transport &amp; Medizin späte 1930er – 1940er · USA ✶ 1893 † 1961 Bis in die späten 1930er verdarben frische Lebensmittel auf langen Transporten. Der autodidaktische Ingenieur Frederick M. Jones fand die mobile Lösung. Er entwickelte eine automatische, stoßfeste Kühlanlage für Lkw-Anhänger (Patent 1940) und baute die technischen Grundlagen von Thermo King mit auf." style="--card-primary: #19586E; --card-accent: #95CBE0;">
         <img src="assets/portraits/17-frederick-mckinley-jones.jpg" alt="Porträt von Frederick McKinley Jones" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1893 · † 1961</p>
           <h3><a href="p/17-frederick-mckinley-jones/" class="card-link">Frederick McKinley Jones</a></h3>
           <p class="card__sub">Mobile Kühlanlagen für Lkw (Basis der Kühlketten)</p>
         </div>
       </article>
-      <article class="card" data-category="erfindungen" data-search="Garrett Morgan Warn-Zustand bei Ampeln &amp; frühe Atemschutzhaube Erfindungen &amp; Pionierleistungen Verkehrssicherheit &amp; Rettungstechnik Nach einem schweren Kreuzungsunfall entwickelte Garrett Morgan in Cleveland ein verbessertes Verkehrssignal – und zuvor eine Rauchschutzhaube. 1923 ließ er ein T-förmiges Verkehrssignal mit eigener Warn-/Halt-für-alle-Stellung patentieren (Gelbphase-Vorläufer) sowie 1914 eine frühe Gasmaske. ✶ 1877 † 1963">
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Garrett Morgan Warn-Zustand bei Ampeln &amp; frühe Atemschutzhaube Wissenschaft &amp; Erfindungen Verkehrssicherheit &amp; Rettungstechnik 1914 – 1923 · Cleveland (USA) ✶ 1877 † 1963 Nach einem schweren Kreuzungsunfall entwickelte Garrett Morgan in Cleveland ein verbessertes Verkehrssignal – und zuvor eine Rauchschutzhaube. 1923 ließ er ein T-förmiges Verkehrssignal mit eigener Warn-/Halt-für-alle-Stellung patentieren (Gelbphase-Vorläufer) sowie 1914 eine frühe Gasmaske." style="--card-primary: #9C2F23; --card-accent: #EAB332;">
         <img src="assets/portraits/18-garrett-morgan.jpg" alt="Porträt von Garrett Morgan" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1877 · † 1963</p>
           <h3><a href="p/18-garrett-morgan/" class="card-link">Garrett Morgan</a></h3>
           <p class="card__sub">Warn-Zustand bei Ampeln &amp; frühe Atemschutzhaube</p>
         </div>
       </article>
-      <article class="card" data-category="erfindungen" data-search="Dr. Patricia Bath Laser-Behandlung des Grauen Stars (Laserphaco-Sonde) Erfindungen &amp; Pionierleistungen Augenheilkunde &amp; Medizintechnik Die US-Augenärztin Dr. Patricia Bath entwickelte Anfang der 1980er-Jahre die Laserphaco-Sonde und veränderte die Katarakt-Operation grundlegend. Ihre Sonde löst die eingetrübte Augenlinse schonend per Laser statt rein mechanisch auf – deutlich präziser, schmerzärmer und erfolgreicher. ✶ 1942 † 2019">
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Dr. Patricia Bath Laser-Behandlung des Grauen Stars (Laserphaco-Sonde) Wissenschaft &amp; Erfindungen Augenheilkunde &amp; Medizintechnik 1980er – 1988 · Vereinigte Staaten ✶ 1942 † 2019 Die US-Augenärztin Dr. Patricia Bath entwickelte Anfang der 1980er-Jahre die Laserphaco-Sonde und veränderte die Katarakt-Operation grundlegend. Ihre Sonde löst die eingetrübte Augenlinse schonend per Laser statt rein mechanisch auf – deutlich präziser, schmerzärmer und erfolgreicher." style="--card-primary: #165E68; --card-accent: #E8AD4A;">
         <img src="assets/portraits/19-patricia-bath.jpg" alt="Porträt von Dr. Patricia Bath" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1942 · † 2019</p>
           <h3><a href="p/19-patricia-bath/" class="card-link">Dr. Patricia Bath</a></h3>
           <p class="card__sub">Laser-Behandlung des Grauen Stars (Laserphaco-Sonde)</p>
         </div>
       </article>
-      <article class="card" data-category="erfindungen" data-search="Sister Rosetta Tharpe Pionierin &amp; Wegbereiterin des Rock ’n’ Roll Erfindungen &amp; Pionierleistungen Musik, Gospel, Blues &amp; E-Gitarre Gospel-Sängerin und Gitarristin, die schon ab den späten 1930ern und 1940ern Gospel mit Blues, Swing und verzerrter E-Gitarre virtuos verband. Mit „Strange Things Happening Every Day“ (1944) schuf sie einen Meilenstein des frühen Rock ’n’ Roll – lange vor Elvis Presley und vielen 50er-Stars. ✶ 1915 † 1973">
+      <article class="card" data-filter-item data-category="kultur" data-search="Sister Rosetta Tharpe Pionierin &amp; Wegbereiterin des Rock ’n’ Roll Literatur &amp; Kultur Musik, Gospel, Blues &amp; E-Gitarre späte 1930er – 1940er · USA ✶ 1915 † 1973 Gospel-Sängerin und Gitarristin, die schon ab den späten 1930ern und 1940ern Gospel mit Blues, Swing und verzerrter E-Gitarre virtuos verband. Mit „Strange Things Happening Every Day“ (1944) schuf sie einen Meilenstein des frühen Rock ’n’ Roll – lange vor Elvis Presley und vielen 50er-Stars." style="--card-primary: #8C274C; --card-accent: #E8B23B;">
         <img src="assets/portraits/20-sister-rosetta-tharpe.jpg" alt="Porträt von Sister Rosetta Tharpe" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1915 · † 1973</p>
           <h3><a href="p/20-sister-rosetta-tharpe/" class="card-link">Sister Rosetta Tharpe</a></h3>
           <p class="card__sub">Pionierin &amp; Wegbereiterin des Rock ’n’ Roll</p>
         </div>
       </article>
-      <article class="card" data-category="buergerrechte" data-search="Bayard Rustin Stratege der Bürgerrechtsbewegung &amp; Marsch-Organisator Bürgerrechte &amp; Kultur Gewaltfreier Widerstand, Arbeitsrechte &amp; Queer History Als schwuler Bürgerrechtsorganisator und Quäker beriet Bayard Rustin Martin Luther King Jr. schon ab dem Busboykott in Montgomery in Gewaltfreiheit. Er war 1963 der Hauptorganisator des historischen „March on Washington for Jobs and Freedom“ mit rund 250.000 Teilnehmenden – ein Meisterwerk der Logistik. ✶ 1912 † 1987">
+      <article class="card" data-filter-item data-category="buergerrechte" data-search="Bayard Rustin Stratege der Bürgerrechtsbewegung &amp; Marsch-Organisator Bürgerrechte &amp; Widerstand Gewaltfreier Widerstand, Arbeitsrechte &amp; Queer History 1912–1987 · Vereinigte Staaten ✶ 1912 † 1987 Als schwuler Bürgerrechtsorganisator und Quäker beriet Bayard Rustin Martin Luther King Jr. schon ab dem Busboykott in Montgomery in Gewaltfreiheit. Er war 1963 der Hauptorganisator des historischen „March on Washington for Jobs and Freedom“ mit rund 250.000 Teilnehmenden – ein Meisterwerk der Logistik." style="--card-primary: #1E466E; --card-accent: #E5B742;">
         <img src="assets/portraits/21-bayard-rustin.jpg" alt="Porträt von Bayard Rustin" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1912 · † 1987</p>
           <h3><a href="p/21-bayard-rustin/" class="card-link">Bayard Rustin</a></h3>
           <p class="card__sub">Stratege der Bürgerrechtsbewegung &amp; Marsch-Organisator</p>
         </div>
       </article>
-      <article class="card" data-category="buergerrechte" data-search="May Ayim Dichterin, Pädagogin &amp; Aktivistin der Schwarzen Bewegung Bürgerrechte &amp; Kultur Lyrik, Pädagogik, Logopädie &amp; afrodeutsche Bewegung May Ayim (geb. Opitz) war Dichterin, Logopädin und Pädagogin – und eine prägende Stimme der afrodeutschen Bewegung in Berlin und im deutschsprachigen Raum. 1986 war sie Mitherausgeberin des bahnbrechenden Buchs „Farbe bekennen“ und Mitbegründerin der Initiative Schwarze Menschen in Deutschland (ISD). ✶ 1960 † 1996">
+      <article class="card" data-filter-item data-category="kultur" data-search="May Ayim Dichterin, Pädagogin &amp; Aktivistin der Schwarzen Bewegung Literatur &amp; Kultur Lyrik, Pädagogik, Logopädie &amp; afrodeutsche Bewegung 1960–1996 · Hamburg, Berlin &amp; deutschsprachiger Raum ✶ 1960 † 1996 May Ayim (geb. Opitz) war Dichterin, Logopädin und Pädagogin – und eine prägende Stimme der afrodeutschen Bewegung in Berlin und im deutschsprachigen Raum. 1986 war sie Mitherausgeberin des bahnbrechenden Buchs „Farbe bekennen“ und Mitbegründerin der Initiative Schwarze Menschen in Deutschland (ISD)." style="--card-primary: #4A2B5B; --card-accent: #E5A952;">
         <img src="assets/portraits/22-may-ayim.jpg" alt="Porträt von May Ayim" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1960 · † 1996</p>
           <h3><a href="p/22-may-ayim/" class="card-link">May Ayim</a></h3>
           <p class="card__sub">Dichterin, Pädagogin &amp; Aktivistin der Schwarzen Bewegung</p>
         </div>
       </article>
-      <article class="card" data-category="erfindungen" data-search="Lewis Latimer Erfinder langlebiger Kohlefäden für Glühbirnen Erfindungen &amp; Pionierleistungen Elektrotechnik, Patentzeichnung &amp; Stadtbeleuchtung Sohn ehemals versklavter Eltern, lernte Lewis Latimer technisches Zeichnen im Selbststudium und fertigte u. a. die Patentzeichnungen für Alexander G. Bells Telefon. 1881/1882 entwickelte er ein deutlich besseres Verfahren für Kohlefäden – dadurch brannten Glühbirnen viel länger und wurden erstmals alltagstauglich. ✶ 1848 † 1928">
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Lewis Latimer Erfinder langlebiger Kohlefäden für Glühbirnen Wissenschaft &amp; Erfindungen Elektrotechnik, Patentzeichnung &amp; Stadtbeleuchtung 1848–1928 · USA &amp; Europa ✶ 1848 † 1928 Sohn ehemals versklavter Eltern, lernte Lewis Latimer technisches Zeichnen im Selbststudium und fertigte u. a. die Patentzeichnungen für Alexander G. Bells Telefon. 1881/1882 entwickelte er ein deutlich besseres Verfahren für Kohlefäden – dadurch brannten Glühbirnen viel länger und wurden erstmals alltagstauglich." style="--card-primary: #7F4812; --card-accent: #F0C24B;">
         <img src="assets/portraits/23-lewis-latimer.jpg" alt="Porträt von Lewis Latimer" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1848 · † 1928</p>
           <h3><a href="p/23-lewis-latimer/" class="card-link">Lewis Latimer</a></h3>
           <p class="card__sub">Erfinder langlebiger Kohlefäden für Glühbirnen</p>
         </div>
       </article>
-      <article class="card" data-category="erfindungen" data-search="Mary Beatrice Davidson Kenner Erfinderin des modernen Periodengürtels &amp; vieler Alltagspatente Erfindungen &amp; Pionierleistungen Alltagserfindungen, Hygiene &amp; Barrierefreiheit Mary Beatrice Davidson Kenner hielt insgesamt fünf US-Patente – mehr als jede andere Schwarze Frau in der US-Geschichte ihrer Zeit – trotz fehlender Fördermittel. 1957 patentierte sie einen verstellbaren Hygienegürtel mit feuchtigkeitsundurchlässiger Tasche – ein wichtiger Vorläufer moderner Periodenprodukte. ✶ 1912 † 2006">
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Mary Beatrice Davidson Kenner Erfinderin des modernen Periodengürtels &amp; vieler Alltagspatente Wissenschaft &amp; Erfindungen Alltagserfindungen, Hygiene &amp; Barrierefreiheit 1912–2006 · Vereinigte Staaten ✶ 1912 † 2006 Mary Beatrice Davidson Kenner hielt insgesamt fünf US-Patente – mehr als jede andere Schwarze Frau in der US-Geschichte ihrer Zeit – trotz fehlender Fördermittel. 1957 patentierte sie einen verstellbaren Hygienegürtel mit feuchtigkeitsundurchlässiger Tasche – ein wichtiger Vorläufer moderner Periodenprodukte." style="--card-primary: #7E354E; --card-accent: #E4B254;">
         <img src="assets/portraits/24-mary-beatrice-davidson-kenner.jpg" alt="Porträt von Mary Beatrice Davidson Kenner" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1912 · † 2006</p>
           <h3><a href="p/24-mary-beatrice-davidson-kenner/" class="card-link">Mary Beatrice Davidson Kenner</a></h3>
           <p class="card__sub">Erfinderin des modernen Periodengürtels &amp; vieler Alltagspatente</p>
         </div>
       </article>
-      <article class="card" data-category="erfindungen" data-search="Mark Dean IBM-Computerpionier, Farb-PC-Monitor &amp; 1-GHz-Prozessor Erfindungen &amp; Pionierleistungen Computerarchitektur, PC-Hardware &amp; Halbleitertechnik Der US-Elektroingenieur Dr. Mark Dean wurde 1995 der erste Afroamerikaner mit dem Titel „IBM Fellow“ und lehrte später an der University of Tennessee. Er hält drei der neun Originalpatente des ersten IBM-PCs (1981), entwickelte den ISA-Systembus sowie den Farb-PC-Monitor und leitete das 1-GHz-Chip-Team. ✶ 1957 USA">
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Mark Dean IBM-Computerpionier, Farb-PC-Monitor &amp; 1-GHz-Prozessor Wissenschaft &amp; Erfindungen Computerarchitektur, PC-Hardware &amp; Halbleitertechnik seit 1957 · IBM &amp; University of Tennessee (USA) ✶ 1957 USA Der US-Elektroingenieur Dr. Mark Dean wurde 1995 der erste Afroamerikaner mit dem Titel „IBM Fellow“ und lehrte später an der University of Tennessee. Er hält drei der neun Originalpatente des ersten IBM-PCs (1981), entwickelte den ISA-Systembus sowie den Farb-PC-Monitor und leitete das 1-GHz-Chip-Team." style="--card-primary: #1A3E7A; --card-accent: #E4B33E;">
         <img src="assets/portraits/25-mark-dean.jpg" alt="Porträt von Mark Dean" width="454" height="701" loading="lazy" decoding="async">
         <div class="card__body">
+          <p class="card__dates">✶ 1957 USA</p>
           <h3><a href="p/25-mark-dean/" class="card-link">Mark Dean</a></h3>
           <p class="card__sub">IBM-Computerpionier, Farb-PC-Monitor &amp; 1-GHz-Prozessor</p>
         </div>
       </article>
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Carter G. Woodson Historiker &amp; Begründer des Black History Month Wissenschaft &amp; Erfindungen Geschichtswissenschaft, Bildungspolitik &amp; Erinnerungskultur 1875–1950 ✶ 1875 · † 1950 Carter Godwin Woodson wurde 1875 als Sohn ehemals versklavter Eltern in Virginia geboren und musste als Jugendlicher zunächst in den Kohleminen West Virginias arbeiten, bevor er erst mit 20 Jahren eine Highschool besuchen konnte. Trotz massiver struktureller Hürden promovierte er 1912 als zweiter Afroamerikaner nach W. E. B. Du Bois in Geschichte an der Harvard University. Woodson begründete die akademische afroamerikanische Geschichtsschreibung als eigenständige Disziplin: 1915 gründete er die Association for the Study of Negro Life and History (heute ASALH) und 1916 das wissenschaftliche Fachjournal The Journal of Negro History. 1926 rief er die Negro History Week ins Leben, aus der der weltweite Black History Month hervorging." style="--card-primary: #1E5650; --card-accent: #E5B543;">
+        <img src="assets/portraits/carter-g-woodson.jpg" alt="Porträt von Carter G. Woodson" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1875 · † 1950</p>
+          <h3><a href="p/carter-g-woodson/" class="card-link">Carter G. Woodson</a></h3>
+          <p class="card__sub">Historiker &amp; Begründer des Black History Month</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="buergerrechte" data-search="Dr. Martin Luther King Jr. Bürgerrechtler, Friedensnobelpreisträger &amp; Sozialreformer Bürgerrechte &amp; Widerstand Bürgerrechtsbewegung, gewaltfreier Widerstand &amp; soziale Gerechtigkeit 1929–1968 ✶ 1929 · † 1968 Martin Luther King Jr. wurde 1929 in Atlanta, Georgia, in eine Baptistenpfarrer-Familie geboren und promovierte 1955 in systematischer Theologie an der Boston University. Als junger Pastor in Montgomery, Alabama, wurde er 1955 zum Sprecher des 381-tägigen Busboykotts und prägte fortan als Mitbegründer der SCLC die US-Bürgerrechtsbewegung. King verband christliche Sozialethik mit Mahatma Gandhis Strategie des gewaltfreien zivilen Ungehorsams und führte Kampagnen in Birmingham, beim Marsch auf Washington (1963) und in Selma (1965). Dieser Druck erzwang den Civil Rights Act (1964) und den Voting Rights Act (1965); 1964 erhielt King als bis dahin jüngster Preisträger den Friedensnobelpreis." style="--card-primary: #8F2D36; --card-accent: #E5A93B;">
+        <img src="assets/portraits/martin-luther-king-jr.jpg" alt="Porträt von Dr. Martin Luther King Jr." width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1929 · † 1968</p>
+          <h3><a href="p/martin-luther-king-jr/" class="card-link">Dr. Martin Luther King Jr.</a></h3>
+          <p class="card__sub">Bürgerrechtler, Friedensnobelpreisträger &amp; Sozialreformer</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="buergerrechte" data-search="Malcolm X Menschenrechtsaktivist, Redner &amp; Vordenker von Black Power Bürgerrechte &amp; Widerstand Schwarze Selbstbestimmung, Antirassismus &amp; Panafrikanismus 1925–1965 ✶ 1925 · † 1965 Malcolm X (geboren als Malcolm Little, später El-Hajj Malik El-Shabazz) wuchs nach rassistischen Übergriffen auf seine Familie und dem frühen Tod seines Vaters in zerrütteten Verhältnissen auf. Während einer mehrjährigen Haftstrafe (1946–1952) bildete er sich autodidaktisch weiter, schloss sich der Nation of Islam an und wurde zu einem der schärfsten Redner der USA. Malcolm X stellte das Recht auf Schwarze Selbstachtung, Selbstverteidigung und wirtschaftliche Autonomie ins Zentrum und forderte, den Kampf in den USA nicht bloß als ‚Bürgerrechtsfrage‘, sondern vor den Vereinten Nationen als internationale Menschenrechtsfrage einzuklagen. Nach seinem Bruch mit der Nation of Islam 1964 gründete er die panafrikanische Organization of Afro-American Unity (OAAU)." style="--card-primary: #8F2D36; --card-accent: #E5A93B;">
+        <img src="assets/portraits/malcolm-x.jpg" alt="Porträt von Malcolm X" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1925 · † 1965</p>
+          <h3><a href="p/malcolm-x/" class="card-link">Malcolm X</a></h3>
+          <p class="card__sub">Menschenrechtsaktivist, Redner &amp; Vordenker von Black Power</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="buergerrechte" data-search="Angela Davis Philosophin, Feministin &amp; Vordenkerin des Gefängnis-Abolitionismus Bürgerrechte &amp; Widerstand Politische Philosophie, Schwarzer Feminismus &amp; Abolitionismus seit 1944 ✶ 1944 Angela Yvonne Davis wurde 1944 im rassistisch umkämpften Viertel ‚Dynamite Hill‘ in Birmingham, Alabama, geboren, studierte Philosophie bei Herbert Marcuse sowie bei Theodor W. Adorno und Max Horkheimer in Frankfurt am Main. Wegen ihres kommunistischen und antirassistischen Engagements verlor sie 1969 ihre Dozentur an der UCLA und wurde 1970–1972 politisch verfolgt und inhaftiert. Nach ihrem historischen Freispruch 1972 infolge einer weltweiten Solidaritätsbewegung prägte Davis mit Werken wie Women, Race &amp; Class (1981) und Are Prisons Obsolete? (2003) den intersektionalen Feminismus und die globale Kritik am ‚Prison Industrial Complex‘ (industriellen Gefängniskomplex). 1997 war sie Mitbegründerin der abolitionistischen Organisation Critical Resistance." style="--card-primary: #8F2D36; --card-accent: #E5A93B;">
+        <img src="assets/portraits/angela-davis.jpg" alt="Porträt von Angela Davis" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1944</p>
+          <h3><a href="p/angela-davis/" class="card-link">Angela Davis</a></h3>
+          <p class="card__sub">Philosophin, Feministin &amp; Vordenkerin des Gefängnis-Abolitionismus</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="kultur" data-search="Audre Lorde Dichterin, Theoretikerin &amp; Wegbereiterin afrodeutscher Bewegung Literatur &amp; Kultur Lyrik, Schwarzer queerer Feminismus &amp; afrodeutsche Selbstorganisation 1934–1992 ✶ 1934 · † 1992 Audre Geraldine Lorde wurde 1934 als Tochter karibischer Einwander:innen aus Grenada in Harlem, New York, geboren und beschrieb sich selbst als ‚Schwarze, lesbische, feministische, sozialistische Mutter, Kriegerin und Dichterin‘. Sie arbeitete als Bibliothekarin und Englischprofessorin am Hunter College und prägte mit ihrer Lyrik und Essayistik den modernen intersektionalen Feminismus. In Essaysammlungen wie Sister Outsider (1984) und Werken wie Zami (1982) analysierte Lorde, wie Rassismus, Sexismus, Homofeindlichkeit und Klassismus ineinandergreifen, und kritisierte blinde Flecken des weißen Mainstream-Feminismus. Ab 1984 gab ihre Gastprofessur in West-Berlin den entscheidenden Anstoß zur Entstehung der modernen afrodeutschen Bewegung, der ISD und des Schlüsselbuches Farbe bekennen." style="--card-primary: #5B2C6F; --card-accent: #E8B23B;">
+        <img src="assets/portraits/audre-lorde.jpg" alt="Porträt von Audre Lorde" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1934 · † 1992</p>
+          <h3><a href="p/audre-lorde/" class="card-link">Audre Lorde</a></h3>
+          <p class="card__sub">Dichterin, Theoretikerin &amp; Wegbereiterin afrodeutscher Bewegung</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="kultur" data-search="James Baldwin Schriftsteller, Essayist &amp; scharfsichtiger Chronist des Rassismus Literatur &amp; Kultur Literatur, Gesellschaftskritik, Bürgerrechte &amp; queere Literaturgeschichte 1924–1987 ✶ 1924 · † 1987 James Arthur Baldwin wurde 1924 in Harlem, New York, geboren, war schon als Jugendlicher Laienprediger und entfloh 1948 dem erstickenden Rassismus und der Homofeindlichkeit der USA nach Paris. Zwischen Europa, der Türkei und den USA pendelnd, wurde er zu einer der eindringlichsten literarischen Stimmen des 20. Jahrhunderts. Mit Romanen wie Go Tell It on the Mountain (1953) und Giovanni’s Room (1956) sowie Essaysammlungen wie Notes of a Native Son (1955) und The Fire Next Time (1963) seziert Baldwin die psychologischen und historischen Grundlagen weißen Rassismus und queerer Identität. Als Verbündeter von Medgar Evers, Malcolm X und Martin Luther King Jr. unterstützte er die Bürgerrechtsbewegung." style="--card-primary: #5B2C6F; --card-accent: #E8B23B;">
+        <img src="assets/portraits/james-baldwin.jpg" alt="Porträt von James Baldwin" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1924 · † 1987</p>
+          <h3><a href="p/james-baldwin/" class="card-link">James Baldwin</a></h3>
+          <p class="card__sub">Schriftsteller, Essayist &amp; scharfsichtiger Chronist des Rassismus</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="kultur" data-search="Toni Morrison Erste Schwarze Literaturnobelpreisträgerin &amp; Lektorin Literatur &amp; Kultur Weltliteratur, Verlagswesen &amp; Schwarze Erinnerungskultur 1931–2019 ✶ 1931 · † 2019 Toni Morrison (geboren als Chloe Ardelia Wofford) wuchs in einer Arbeiterfamilie in Lorain, Ohio, auf, studierte an der Howard und der Cornell University und schrieb ihren ersten Roman sehr früh morgens als alleinerziehende Mutter zweier Söhne neben ihrer Vollzeitstelle als Lektorin bei Random House. Als erste Schwarze Frau erhielt Toni Morrison 1993 den Nobelpreis für Literatur. Mit Meisterwerken wie The Bluest Eye (1970), Song of Solomon (1977) und dem Pulitzer-gekrönten Roman Beloved (1987) rückte sie Schwarze Lebenswelten kompromisslos ins Zentrum der Weltliteratur – ohne sie für einen weißen Blick zu erklären. Als Lektorin verhalf sie zudem Autor:innen wie Angela Davis, Gayl Jones und Toni Cade Bambara zur Veröffentlichung." style="--card-primary: #5B2C6F; --card-accent: #E8B23B;">
+        <img src="assets/portraits/toni-morrison.jpg" alt="Porträt von Toni Morrison" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1931 · † 2019</p>
+          <h3><a href="p/toni-morrison/" class="card-link">Toni Morrison</a></h3>
+          <p class="card__sub">Erste Schwarze Literaturnobelpreisträgerin &amp; Lektorin</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="kultur" data-search="Maya Angelou Dichterin, Autobiografin &amp; internationale Bürgerrechtsaktivistin Literatur &amp; Kultur Autobiografie, Lyrik, Theater &amp; transnationale Bürgerrechtsarbeit 1928–2014 ✶ 1928 · † 2014 Maya Angelou (geboren als Marguerite Annie Johnson) wuchs zwischen St. Louis, dem segregierten Arkansas und San Francisco auf, wo sie 1944 erste Schwarze Straßenbahnschaffnerin wurde. Nach einem schweren Kindheitstrauma schwieg sie fast fünf Jahre lang, bevor Literatur und Sprache zu ihrem Lebenswerk wurden. Mit I Know Why the Caged Bird Sings (1969) revolutionierte Angelou das Genre der Autobiografie und machte das Leben Schwarzer Frauen inmitten von Rassismus und Gewalt sichtbar. Sie engagierte sich als Nord-Koordinatorin für Martin Luther King Jr.s SCLC, arbeitete mit Malcolm X zusammen und trug 1993 als erste Schwarze Dichterin ein Gedicht bei einer US-Präsidentenamtseinführung vor." style="--card-primary: #5B2C6F; --card-accent: #E8B23B;">
+        <img src="assets/portraits/maya-angelou.jpg" alt="Porträt von Maya Angelou" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1928 · † 2014</p>
+          <h3><a href="p/maya-angelou/" class="card-link">Maya Angelou</a></h3>
+          <p class="card__sub">Dichterin, Autobiografin &amp; internationale Bürgerrechtsaktivistin</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="buergerrechte" data-search="Frederick Douglass Abolitionist, Publizist &amp; Vorkämpfer für Freiheit und Frauenrechte Bürgerrechte &amp; Widerstand Abolitionismus, Journalismus, Menschenrechte &amp; Diplomatie ca. 1818–1895 ✶ ca. 1818 · † 1895 Frederick Augustus Washington Bailey wurde um 1818 in die Sklaverei in Maryland geboren, brachte sich heimlich das Lesen und Schreiben bei und floh 1838 mithilfe seiner späteren Frau Anna Murray in die Freiheit. Als Frederick Douglass wurde er zum bedeutendsten Redner und Publizisten gegen die Sklaverei im 19. Jahrhundert. Mit seiner Autobiografie Narrative of the Life of Frederick Douglass (1845) und seiner Zeitung The North Star (ab 1847) widerlegte Douglass weltweit rassistische Rechtfertigungen der Sklaverei. Er unterstützte die Underground Railroad, beriet Präsident Abraham Lincoln im Bürgerkrieg, kämpfte schon 1848 in Seneca Falls für das Frauenwahlrecht und diente später als US-Gesandter in Haiti." style="--card-primary: #8F2D36; --card-accent: #E5A93B;">
+        <img src="assets/portraits/frederick-douglass.jpg" alt="Porträt von Frederick Douglass" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ ca. 1818 · † 1895</p>
+          <h3><a href="p/frederick-douglass/" class="card-link">Frederick Douglass</a></h3>
+          <p class="card__sub">Abolitionist, Publizist &amp; Vorkämpfer für Freiheit und Frauenrechte</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="buergerrechte" data-search="Sojourner Truth Abolitionistin, Frauenrechtlerin &amp; Pionierin der Intersektionalität Bürgerrechte &amp; Widerstand Abolitionismus, Frauenrechte &amp; Rechtskämpfe gegen Sklaverei ca. 1797–1883 ✶ ca. 1797 · † 1883 Sojourner Truth wurde um 1797 als Isabella Baumfree in die Sklaverei im Bundesstaat New York geboren – ihre Muttersprache war Niederländisch – und floh 1826 mit ihrer neugeborenen Tochter in die Freiheit. 1828 erstritt sie als eine der ersten Schwarzen Frauen in den USA vor Gericht gegen einen weißen Mann die Freilassung ihres illegal verkauften Sohnes Peter. 1843 gab sie sich den Namen Sojourner Truth (‚Wandernde Wahrheit‘) und zog trotz fehlender Schulbildung als brillante Rednerin für die Abschaffung der Sklaverei und für Frauenrechte durch das Land. Ihre Rede auf der Frauenrechtskonferenz in Akron, Ohio (1851) – berühmt geworden unter dem Titel ‚Ain’t I a Woman?‘ – legte das historische Fundament für den Schwarzen Feminismus." style="--card-primary: #8F2D36; --card-accent: #E5A93B;">
+        <img src="assets/portraits/sojourner-truth.jpg" alt="Porträt von Sojourner Truth" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ ca. 1797 · † 1883</p>
+          <h3><a href="p/sojourner-truth/" class="card-link">Sojourner Truth</a></h3>
+          <p class="card__sub">Abolitionistin, Frauenrechtlerin &amp; Pionierin der Intersektionalität</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="buergerrechte" data-search="Ida B. Wells-Barnett Investigativjournalistin, Anti-Lynching-Pionierin &amp; Suffragette Bürgerrechte &amp; Widerstand Investigativer Journalismus, Anti-Lynching-Bewegung &amp; Frauenwahlrecht 1862–1931 ✶ 1862 · † 1931 Ida Bell Wells wurde 1862 noch während des US-Bürgerkriegs in die Sklaverei in Holly Springs, Mississippi, geboren und zog nach dem Gelbfieber-Tod ihrer Eltern als 16-Jährige ihre fünf jüngeren Geschwister groß. Als Lehrerin und Mitbesitzerin der Zeitung Memphis Free Speech deckte sie unter Lebensgefahr das System rassistischer Lynchmorde auf. Mit datengestützten Recherchen wie Southern Horrors (1892) und The Red Record (1895) begründete Wells den modernen investigativen Datenjournalismus und bewies, dass Lynchmorde kein Strafvollzug waren, sondern gezielter wirtschaftlicher und politischer Terror gegen aufstrebende Schwarze Gemeinden. Sie war 1909 Mitbegründerin der NAACP und gründete 1913 in Chicago den ersten Frauenwahlrechtsclub Schwarzer Frauen (Alpha Suffrage Club)." style="--card-primary: #8F2D36; --card-accent: #E5A93B;">
+        <img src="assets/portraits/ida-b-wells.jpg" alt="Porträt von Ida B. Wells-Barnett" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1862 · † 1931</p>
+          <h3><a href="p/ida-b-wells/" class="card-link">Ida B. Wells-Barnett</a></h3>
+          <p class="card__sub">Investigativjournalistin, Anti-Lynching-Pionierin &amp; Suffragette</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="buergerrechte" data-search="Fannie Lou Hamer Graswurzel-Organisatorin für Wahlrecht &amp; wirtschaftliche Befreiung Bürgerrechte &amp; Widerstand Wahlrechtsbewegung, Graswurzel-Demokratie &amp; Genossenschaftswesen 1917–1977 ✶ 1917 · † 1977 Fannie Lou Townsend Hamer wurde 1917 als jüngstes von 20 Kindern einer verarmten Sharecropper-Familie in Mississippi geboren und arbeitete bereits ab dem sechsten Lebensjahr auf Baumwollfeldern. Erst mit 44 Jahren schloss sie sich 1962 dem Student Nonviolent Coordinating Committee (SNCC) an und entwickelte sich zu einer der furchtlosesten Stimmen der Bürgerrechtsbewegung. Nachdem sie 1962 wegen ihres Versuchs, sich als Wählerin zu registrieren, ihre Arbeit und ihr Zuhause verloren hatte und 1963 im Polizeigewahrsam schwer misshandelt worden war, klagte sie 1964 als Mitgründerin der Mississippi Freedom Democratic Party (MFDP) im landesweiten Fernsehen die rassistische Schein-Demokratie der USA an. Später gründete sie mit der Freedom Farm Cooperative (1969) eine solidarische Landwirtschaftsgenossenschaft." style="--card-primary: #8F2D36; --card-accent: #E5A93B;">
+        <img src="assets/portraits/fannie-lou-hamer.jpg" alt="Porträt von Fannie Lou Hamer" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1917 · † 1977</p>
+          <h3><a href="p/fannie-lou-hamer/" class="card-link">Fannie Lou Hamer</a></h3>
+          <p class="card__sub">Graswurzel-Organisatorin für Wahlrecht &amp; wirtschaftliche Befreiung</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="buergerrechte" data-search="Shirley Chisholm Erste Schwarze US-Kongressabgeordnete &amp; Präsidentschaftskandidatin Bürgerrechte &amp; Widerstand Parlamentarismus, Bildungs- &amp; Sozialpolitik, Frauen- und Bürgerrechte 1924–2005 ✶ 1924 · † 2005 Shirley Anita St. Hill Chisholm wurde 1924 als Tochter karibischer Einwander:innen aus Guyana und Barbados in Brooklyn, New York, geboren und verbrachte prägende Kinderjahre bei ihrer Großmutter auf Barbados. Vor ihrer politischen Laufbahn arbeitete sie als Pädagogin und anerkannte Expertin für frühkindliche Bildung und Kinderbetreuung in New York. 1968 wurde Shirley Chisholm als erste Schwarze Frau in das US-Repräsentantenhaus gewählt, wo sie sieben Amtszeiten (1969–1983) lang unter dem Motto ‚Unbought and Unbossed‘ für Mindestlöhne, Kinderbetreuung, Bildung und gegen den Vietnamkrieg kämpfte. 1972 schrieb sie als erste Schwarze Person und erste Frau in einer der beiden großen US-Parteien mit ihrer Präsidentschaftskandidatur Geschichte." style="--card-primary: #8F2D36; --card-accent: #E5A93B;">
+        <img src="assets/portraits/shirley-chisholm.jpg" alt="Porträt von Shirley Chisholm" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1924 · † 2005</p>
+          <h3><a href="p/shirley-chisholm/" class="card-link">Shirley Chisholm</a></h3>
+          <p class="card__sub">Erste Schwarze US-Kongressabgeordnete &amp; Präsidentschaftskandidatin</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="buergerrechte" data-search="John Lewis SNCC-Vorsitzender, Freedom Rider &amp; „Gewissen des US-Kongresses“ Bürgerrechte &amp; Widerstand Gewaltfreier Protest, Wahlrecht &amp; parlamentarische Bürgerrechtsarbeit 1940–2020 ✶ 1940 · † 2020 John Robert Lewis wurde 1940 als Sohn von Baumwollpächtern in Troy, Alabama, geboren und schloss sich als Student in Nashville den Sit-ins gegen rassistische Ausgrenzung an. Mit nur 23 Jahren war er als Vorsitzender des Student Nonviolent Coordinating Committee (SNCC) der jüngste Redner beim Marsch auf Washington 1963. Lewis war 1961 einer der ursprünglichen 13 Freedom Riders und führte am 7. März 1965 (‚Bloody Sunday‘) den Wahlrechtsmarsch über die Edmund Pettus Bridge in Selma an, wo ihn Staatspolizisten schwer am Schädel verletzten – Bilder, die weltweit Empörung auslösten und den Voting Rights Act (1965) beschleunigten. Von 1987 bis zu seinem Tod 2020 vertrat er Georgia im US-Kongress." style="--card-primary: #8F2D36; --card-accent: #E5A93B;">
+        <img src="assets/portraits/john-lewis.jpg" alt="Porträt von John Lewis" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1940 · † 2020</p>
+          <h3><a href="p/john-lewis/" class="card-link">John Lewis</a></h3>
+          <p class="card__sub">SNCC-Vorsitzender, Freedom Rider &amp; „Gewissen des US-Kongresses“</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="buergerrechte" data-search="Marsha P. Johnson Schwarze trans Aktivistin, Stonewall-Ikone &amp; STAR-Mitgründerin Bürgerrechte &amp; Widerstand Queere Befreiungsbewegung, Trans-Rechte &amp; gegenseitige Hilfe (Mutual Aid) 1945–1992 ✶ 1945 · † 1992 Marsha P. Johnson wurde 1945 in Elizabeth, New Jersey, geboren und zog 1963 nach dem Schulabschluss nach Greenwich Village in New York City, wo sie als Drag-Performerin, Künstlerin und furchtlose Straßenaktivistin bekannt wurde. Ihr mittleres Initial ‚P‘ stand für ihr Lebensmotto: ‚Pay It No Mind‘. Johnson war eine zentrale Persönlichkeit des Stonewall-Aufstands gegen rassistische und queerfeindliche Polizeirazzien im Juni 1969 und engagierte sich in der Gay Liberation Front. 1970 gründete sie gemeinsam mit ihrer engen Freundin Sylvia Rivera die Organisation STAR (Street Transvestite Action Revolutionaries) sowie das STAR House – eine der weltweit ersten Schutzunterkünfte für obdachlose queere und trans Jugendliche." style="--card-primary: #8F2D36; --card-accent: #E5A93B;">
+        <img src="assets/portraits/marsha-p-johnson.jpg" alt="Porträt von Marsha P. Johnson" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1945 · † 1992</p>
+          <h3><a href="p/marsha-p-johnson/" class="card-link">Marsha P. Johnson</a></h3>
+          <p class="card__sub">Schwarze trans Aktivistin, Stonewall-Ikone &amp; STAR-Mitgründerin</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Katherine Johnson NASA-Mathematikerin für Orbitalbahnen &amp; Mondlandung Wissenschaft &amp; Erfindungen Raumfahrtmathematik, Orbitalmechanik &amp; Gleichberechtigung in MINT 1918–2020 ✶ 1918 · † 2020 Katherine Coleman Goble Johnson wurde 1918 in White Sulphur Springs, West Virginia, geboren, schloss schon mit 18 Jahren summa cum laude ihr Studium in Mathematik und Französisch ab und gehörte 1939 zu den ersten drei Schwarzen Studierenden, die zur Integration der Graduiertenschule der West Virginia University ausgewählt wurden. Ab 1953 arbeitete sie als ‚menschlicher Computer‘ in der segregierten West Area Computing Unit der NACA/NASA in Langley und berechnete entscheidende Flugbahnen für Alan Shepards ersten US-Raumflug (1961), John Glenns Erdumkreisung (1962) und die Apollo-11-Mondlandung (1969). Sie brach dabei zugleich die geschlechtsspezifische Ausschlussregel bei technischen Briefings der NASA." style="--card-primary: #1E5650; --card-accent: #E5B543;">
+        <img src="assets/portraits/katherine-johnson.jpg" alt="Porträt von Katherine Johnson" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1918 · † 2020</p>
+          <h3><a href="p/katherine-johnson/" class="card-link">Katherine Johnson</a></h3>
+          <p class="card__sub">NASA-Mathematikerin für Orbitalbahnen &amp; Mondlandung</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Dr. Mae Jemison Ärztin, Ingenieurin &amp; erste Schwarze Frau im Weltraum Wissenschaft &amp; Erfindungen Raumfahrt, Medizin, Ingenieurwesen &amp; globale Bildungsförderung seit 1956 ✶ 1956 Mae Carol Jemison wurde 1956 in Decatur, Alabama, geboren, wuchs in Chicago auf und studierte bereits mit 16 Jahren an der Stanford University Chemieingenieurwesen sowie African and Afro-American Studies. Nach ihrem Medizinstudium an der Cornell University arbeitete sie als Ärztin für das Peace Corps in Sierra Leone und Liberia. Am 12. September 1992 flog Dr. Mae Jemison als Missionsspezialistin an Bord der Raumfähre Endeavour (Mission STS-47) als erste Schwarze Frau der Menschheitsgeschichte ins All und führte in über 190 Stunden im Orbit Experimente zu Knochenzellen und Schwerelosigkeit durch. Nach ihrer NASA-Zeit gründete sie Technologieunternehmen, das internationale Science-Camp The Earth We Share und leitete die Initiative 100 Year Starship." style="--card-primary: #1E5650; --card-accent: #E5B543;">
+        <img src="assets/portraits/mae-jemison.jpg" alt="Porträt von Dr. Mae Jemison" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1956</p>
+          <h3><a href="p/mae-jemison/" class="card-link">Dr. Mae Jemison</a></h3>
+          <p class="card__sub">Ärztin, Ingenieurin &amp; erste Schwarze Frau im Weltraum</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="George Washington Carver Agrarwissenschaftler &amp; Pionier nachhaltiger Bodenökologie Wissenschaft &amp; Erfindungen Agrarchemie, Botanik, nachhaltige Landwirtschaft &amp; Volksbildung ca. 1864–1943 ✶ ca. 1864 · † 1943 George Washington Carver wurde um 1864 in die Sklaverei in Missouri geboren, überlebte als Säugling eine Entführung durch Sklavenräuber und kämpfte sich trotz rassistischer Ablehnungen bis an die Spitze der US-Agrarforschung. 1894 erwarb er als erster Afroamerikaner einen Bachelor- und 1896 einen Masterabschluss am Iowa State Agricultural College. Als Leiter der Landwirtschaftsabteilung am Tuskegee Institute (ab 1896) revolutionierte Carver die ausgelaugte Landwirtschaft der US-Südstaaten durch Fruchtwechsel mit stickstoffbindenden Pflanzen wie Erdnüssen, Süßkartoffeln und Sojabohnen. Um Kleinbäuer:innen wirtschaftlich unabhängig von der Baumwoll-Monokultur zu machen, entwickelte er über 300 Anwendungen für Erdnüsse sowie dutzende kostenlose Praxisbroschüren und das mobile ‚Jesup Agricultural Wagon‘." style="--card-primary: #1E5650; --card-accent: #E5B543;">
+        <img src="assets/portraits/george-washington-carver.jpg" alt="Porträt von George Washington Carver" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ ca. 1864 · † 1943</p>
+          <h3><a href="p/george-washington-carver/" class="card-link">George Washington Carver</a></h3>
+          <p class="card__sub">Agrarwissenschaftler &amp; Pionier nachhaltiger Bodenökologie</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Dr. Charles R. Drew Chirurg &amp; Pionier moderner Blutbanken und Blutplasma-Lagerung Wissenschaft &amp; Erfindungen Chirurgie, Transfusionsmedizin &amp; medizinische Ausbildung 1904–1950 ✶ 1904 · † 1950 Charles Richard Drew wurde 1904 in Washington, D.C., geboren, studierte am Amherst College und schloss 1933 sein Medizinstudium an der McGill University in Montreal als Jahrgangsbester ab. 1940 promovierte er an der Columbia University als erster Afroamerikaner zum Doctor of Medical Science. Drew entwickelte wegweisende Verfahren zur Abtrennung, Konservierung und sicheren Lagerung von Blutplasma und baute 1940–1941 die ersten großskaligen Blutbanken auf (‚Blood for Britain‘ und das erste US-Rotkreuz-Blutbankprogramm inkl. mobiler ‚Bloodmobiles‘). Als das US-Militär und das Rote Kreuz Blutspenden nach ‚Rasse‘ trennten, trat er aus Protest zurück und bildete an der Howard University eine ganze Generation Schwarzer Spitzenchirurg:innen aus." style="--card-primary: #1E5650; --card-accent: #E5B543;">
+        <img src="assets/portraits/charles-r-drew.jpg" alt="Porträt von Dr. Charles R. Drew" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1904 · † 1950</p>
+          <h3><a href="p/charles-r-drew/" class="card-link">Dr. Charles R. Drew</a></h3>
+          <p class="card__sub">Chirurg &amp; Pionier moderner Blutbanken und Blutplasma-Lagerung</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Dr. Percy Lavon Julian Chemiker mit Promotion in Wien &amp; Pionier der Steroid-Synthese Wissenschaft &amp; Erfindungen Organische Chemie, Pharmakologie &amp; Bürgerrechte 1899–1975 ✶ 1899 · † 1975 Percy Lavon Julian wurde 1899 als Enkel ehemals versklavter Menschen in Montgomery, Alabama, geboren und schloss 1920 die DePauw University als Jahrgangsbester ab. Als ihm die Harvard University aus rassistischen Gründen eine Promotionsstelle verwehrte, ging er nach Österreich und promovierte 1931 an der Universität Wien in organischer Chemie. Julian hielt über 130 chemische Patente: 1935 gelang ihm die erste Totalsynthese von Physostigmin (gegen Grünen Star), später entwickelte er Verfahren zur industriellen Herstellung von Progesteron, Testosteron und Cortison aus Sojabohnen, wodurch lebenswichtige Hormon- und Rheuma-Medikamente erstmals für Millionen Menschen bezahlbar wurden. Zudem entwickelte er ‚Aero-Foam‘, einen Feuerlöschschaum aus Sojaprotein." style="--card-primary: #1E5650; --card-accent: #E5B543;">
+        <img src="assets/portraits/percy-lavon-julian.jpg" alt="Porträt von Dr. Percy Lavon Julian" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1899 · † 1975</p>
+          <h3><a href="p/percy-lavon-julian/" class="card-link">Dr. Percy Lavon Julian</a></h3>
+          <p class="card__sub">Chemiker mit Promotion in Wien &amp; Pionier der Steroid-Synthese</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="globale-geschichte" data-search="Frantz Fanon Psychiater, Philosoph &amp; Theoretiker der Dekolonisierung Globale Geschichte Psychiatrie, Rassismustheorie, Antikolonialismus &amp; Postkoloniale Studien 1925–1961 ✶ 1925 · † 1961 Frantz Omar Fanon wurde 1925 in der französischen Kolonie Martinique geboren, kämpfte im Zweiten Weltkrieg freiwillig in den Streitkräften des Freien Frankreich gegen den Nationalsozialismus und studierte anschließend Medizin, Psychiatrie und Philosophie in Lyon. Mit Schwarze Haut, weiße Masken (1952) legte Fanon eine bahnbrechende psychologische und phänomenologische Analyse verinnerlichten Rassismus vor. Ab 1953 arbeitete er als Chefarzt einer psychiatrischen Klinik in Algerien, schloss sich 1956 der algerischen Befreiungsfront FLN an und schrieb kurz vor seinem Tod 1961 mit Die Verdammten dieser Erde (Les Damnés de la Terre) den wohl einflussreichsten Text antikolonialer Theorie." style="--card-primary: #7A5210; --card-accent: #E5A93B;">
+        <img src="assets/portraits/frantz-fanon.jpg" alt="Porträt von Frantz Fanon" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1925 · † 1961</p>
+          <h3><a href="p/frantz-fanon/" class="card-link">Frantz Fanon</a></h3>
+          <p class="card__sub">Psychiater, Philosoph &amp; Theoretiker der Dekolonisierung</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="globale-geschichte" data-search="Thomas Sankara Revolutionärer Präsident von Burkina Faso &amp; Panafrikanist Globale Geschichte Antikolonialismus, Sozialreform, Frauenrechte &amp; Ökologie in Westafrika 1949–1987 ✶ 1949 · † 1987 Thomas Isidore Noël Sankara wurde 1949 in Yako in der damaligen französischen Kolonie Obervolta geboren, schlug eine Offizierslaufbahn ein und kam durch internationale Kontakte mit antiimperialistischen und sozialistischen Ideen in Berührung. Im August 1983 wurde der 33-Jährige Präsident und benannte das Land 1984 in Burkina Faso – ‚Land der aufrechten Menschen‘ – um. In nur vier Jahren Regierungszeit (1983–1987) startete Sankara ein beispielloses Sozial-, Bildungs- und Umweltprogramm: Binnen Wochen wurden rund 2,5 Millionen Kinder gegen Masern, Meningitis und Gelbfieber geimpft, über zehn Millionen Bäume gegen die Wüstenbildung gepflanzt, Zwangsehen und Genitalverstümmelung verboten und Frauen in Spitzenämter berufen. Außenpolitisch forderte er eine kollektive Verweigerung neokolonialer Schuldenlasten, bevor er am 15. Oktober 1987 bei einem Putsch seines Weggefährten Blaise Compaoré ermordet wurde." style="--card-primary: #7A5210; --card-accent: #E5A93B;">
+        <img src="assets/portraits/thomas-sankara.jpg" alt="Porträt von Thomas Sankara" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1949 · † 1987</p>
+          <h3><a href="p/thomas-sankara/" class="card-link">Thomas Sankara</a></h3>
+          <p class="card__sub">Revolutionärer Präsident von Burkina Faso &amp; Panafrikanist</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="globale-geschichte" data-search="Patrice Lumumba Erster gewählter Premierminister des Kongo &amp; Antikolonialist Globale Geschichte Antikoloniale Unabhängigkeit, Panafrikanismus &amp; Rohstoffsouveränität 1925–1961 ✶ 1925 · † 1961 Patrice Émery Lumumba wurde 1925 in Onalua im damaligen Belgisch-Kongo geboren, arbeitete als Postbeamter, Journalist und Gewerkschafter und gründete 1958 das überethnische Mouvement National Congolais (MNC). Im Juni 1960 wurde er der erste demokratisch gewählte Premierminister der unabhängig gewordenen Republik Kongo. In seiner unvorbereiteten, weltberühmten Unabhängigkeitsrede am 30. Juni 1960 konfrontierte Lumumba vor dem belgischen König Baudouin die Weltöffentlichkeit ungeschminkt mit den 80 Jahren kolonialer Zwangsarbeit, Folter und Ausbeutung im Kongo. Weil er für die Einheit des Kongo und die Kontrolle über dessen riesige Bodenschätze eintrat, wurde er nach wenigen Monaten gestürzt und am 17. Jänner 1961 unter maßgeblicher Beteiligung belgischer Stellen und westlicher Geheimdienste ermordet." style="--card-primary: #7A5210; --card-accent: #E5A93B;">
+        <img src="assets/portraits/patrice-lumumba.jpg" alt="Porträt von Patrice Lumumba" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1925 · † 1961</p>
+          <h3><a href="p/patrice-lumumba/" class="card-link">Patrice Lumumba</a></h3>
+          <p class="card__sub">Erster gewählter Premierminister des Kongo &amp; Antikolonialist</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="globale-geschichte" data-search="Königin Nzinga von Ndongo und Matamba Strategin, Diplomatin &amp; Herrscherin im Widerstand gegen Portugal Globale Geschichte Staatskunst, Diplomatie &amp; antikolonialer Widerstand in Zentralafrika ca. 1583–1663 ✶ ca. 1583 · † 1663 Njinga (Nzinga) Mbande wurde um 1583 in das Königshaus der Mbundu im Königreich Ndongo (im heutigen Angola) geboren und erhielt eine umfassende politische wie militärische Ausbildung. Ab 1624 regierte sie fast vier Jahrzehnte lang als Herrscherin von Ndongo und ab ca. 1631 von Matamba. Königin Nzinga leistete über 30 Jahre lang erfolgreichen diplomatischen und militärischen Widerstand gegen die portugiesische Kolonialexpansion in Zentralafrika. Sie schmiedete geschickte Bündnisse – unter anderem mit den Niederlanden –, nahm geflohene Versklavte auf und erzwang schließlich 1656 einen Friedensvertrag, der Matambas Unabhängigkeit und Tributfreiheit anerkannte." style="--card-primary: #7A5210; --card-accent: #E5A93B;">
+        <img src="assets/portraits/queen-nzinga.jpg" alt="Porträt von Königin Nzinga von Ndongo und Matamba" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ ca. 1583 · † 1663</p>
+          <h3><a href="p/queen-nzinga/" class="card-link">Königin Nzinga von Ndongo und Matamba</a></h3>
+          <p class="card__sub">Strategin, Diplomatin &amp; Herrscherin im Widerstand gegen Portugal</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="globale-geschichte" data-search="Yaa Asantewaa Königinmutter von Ejisu &amp; Anführerin des Aschanti-Widerstands 1900 Globale Geschichte Antikolonialer Widerstand, politische Führung &amp; kulturelle Souveränität in Westafrika ca. 1840–1921 ✶ ca. 1840 · † 1921 Nana Yaa Asantewaa wurde um 1840 in Besease im Aschanti-Reich (heutiges Ghana) geboren, war eine erfolgreiche Landwirtin und wurde von ihrem Bruder zur Königinmutter (Asantehemaa) von Ejisu ernannt – einem einflussreichen politischen Verfassungsamt innerhalb der matrilinearen Ordnung der Aschanti. Als der britische Kolonialgouverneur Sir Frederick Hodgson im März 1900 nach der Deportation von König Prempeh I. auch noch die Herausgabe des heiligen Goldenen Stuhls (Sika Dwa Kofi) forderte, rüttelte die rund 60-jährige Yaa Asantewaa die zögernden Anführer auf und übernahm den Oberbefehl im ‚Krieg um den Goldenen Stuhl‘ (Yaa-Asantewaa-Krieg, 1900–1901). Obwohl die Briten militärisch siegten, blieb der Goldene Stuhl versteckt und unerreicht." style="--card-primary: #7A5210; --card-accent: #E5A93B;">
+        <img src="assets/portraits/yaa-asantewaa.jpg" alt="Porträt von Yaa Asantewaa" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ ca. 1840 · † 1921</p>
+          <h3><a href="p/yaa-asantewaa/" class="card-link">Yaa Asantewaa</a></h3>
+          <p class="card__sub">Königinmutter von Ejisu &amp; Anführerin des Aschanti-Widerstands 1900</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Mary Seacole Jamaikanische Heilkundige &amp; Pionierin der Krankenpflege Wissenschaft &amp; Erfindungen Krankenpflege, Afro-karibische Heilkunde &amp; Autobiografie 1805–1881 ✶ 1805 · † 1881 Mary Jane Grant Seacole wurde 1805 als freie Schwarze Frau als Tochter einer jamaikanischen Heilerin (‚Doctress‘) und eines schottischen Offiziers in Kingston, Jamaika, geboren. Sie erlernte die afro-karibische Pflanzen- und Krankenheilkunde, behandelte Cholera- und Gelbfieber-Epidemien in Jamaika und Panama und reiste 1854 nach London, um im Krimkrieg zu helfen. Als das britische Kriegsministerium und Florence Nightingales Büro ihre Bewerbung mehrfach ablehnten, finanzierte Mary Seacole ihre Reise auf die Krim selbst, errichtete nahe Balaklawa das ‚British Hotel‘ zur Versorgung kranker Soldaten und pflegte Verwundete direkt unter Beschuss auf dem Schlachtfeld. Ihre 1857 erschienene Autobiografie Wonderful Adventures of Mrs. Seacole in Many Lands wurde ein Bestseller – und gilt als eine der frühesten Autobiografien einer Schwarzen Frau in Großbritannien." style="--card-primary: #1E5650; --card-accent: #E5B543;">
+        <img src="assets/portraits/mary-seacole.jpg" alt="Porträt von Mary Seacole" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1805 · † 1881</p>
+          <h3><a href="p/mary-seacole/" class="card-link">Mary Seacole</a></h3>
+          <p class="card__sub">Jamaikanische Heilkundige &amp; Pionierin der Krankenpflege</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="kultur" data-search="Nina Simone Pianistin, Sängerin &amp; kompromisslose Stimme der Bürgerrechte Literatur &amp; Kultur Musik (Klassik, Jazz, Soul, Blues) &amp; künstlerischer Bürgerrechtsprotest 1933–2003 ✶ 1933 · † 2003 Nina Simone (geboren als Eunice Kathleen Waymon) war ein klassisches Klavier-Wunderkind aus Tryon, North Carolina, das von einer Karriere als erste Schwarze Konzertpianistin träumte. Nachdem das renommierte Curtis Institute of Music sie 1950 abwies – was sie zeit ihres Lebens auf Rassismus zurückführte –, verschmolz sie Klassik, Jazz, Gospel, Blues und Folk zu einer unverwechselbaren Kunstform. Mit kompromisslosen Protestsongs wie ‚Mississippi Goddam‘ (1964), ‚Four Women‘ (1966) und ‚To Be Young, Gifted and Black‘ (1969) wurde Nina Simone zur musikalischen Stimme der US-Bürgerrechts- und Black-Power-Bewegung. Für ihre politische Klarheit nahm sie Radioboykotte, zerbrochene Platten und wirtschaftliche Einbußen bewusst in Kauf." style="--card-primary: #5B2C6F; --card-accent: #E8B23B;">
+        <img src="assets/portraits/nina-simone.jpg" alt="Porträt von Nina Simone" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1933 · † 2003</p>
+          <h3><a href="p/nina-simone/" class="card-link">Nina Simone</a></h3>
+          <p class="card__sub">Pianistin, Sängerin &amp; kompromisslose Stimme der Bürgerrechte</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="kultur" data-search="Miriam Makeba „Mama Africa“, Grammy-Gewinnerin &amp; Stimme gegen die Apartheid Literatur &amp; Kultur Weltmusik, Anti-Apartheid-Diplomatie &amp; Menschenrechte 1932–2008 ✶ 1932 · † 2008 Zenzile Miriam Makeba wurde 1932 in Johannesburg, Südafrika, geboren und verbrachte ihre ersten sechs Lebensmonate mit ihrer Mutter im Gefängnis, nachdem diese wegen traditionellen Bierbrauens verhaftet worden war. Nach ihrem Durchbruch mit den Manhattan Brothers und dem Anti-Apartheid-Film Come Back, Africa (1959) entzog ihr das Apartheid-Regime 1960 den Pass und zwang sie in ein 31-jähriges Exil. Als erste afrikanische Künstlerin gewann Miriam Makeba 1966 einen Grammy Award (gemeinsam mit Harry Belafonte) und machte afrikanische Musik mit Welthits wie ‚Pata Pata‘ und ‚Qongqothwane‘ weltweit berühmt. 1963 sprach sie vor dem Anti-Apartheid-Sonderausschuss der Vereinten Nationen für internationale Sanktionen gegen Südafrika und kämpfte ihr ganzes Leben lang gegen Rassismus und koloniale Ausbeutung." style="--card-primary: #5B2C6F; --card-accent: #E8B23B;">
+        <img src="assets/portraits/miriam-makeba.jpg" alt="Porträt von Miriam Makeba" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1932 · † 2008</p>
+          <h3><a href="p/miriam-makeba/" class="card-link">Miriam Makeba</a></h3>
+          <p class="card__sub">„Mama Africa“, Grammy-Gewinnerin &amp; Stimme gegen die Apartheid</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="wissenschaft" data-search="Anton Wilhelm Amo Erster afrikanischer Aufklärungsphilosoph an deutschen Unis Wissenschaft &amp; Erfindungen Philosophie der Aufklärung, Rechtswissenschaft &amp; Erkenntnistheorie ca. 1703–ca. 1759 ✶ ca. 1703 · † ca. 1759 Anton Wilhelm Amo wurde um 1703 im Gebiet von Axim (im heutigen Ghana) geboren und als kleines Kind über die Niederländische Westindien-Kompanie nach Europa verschleppt, wo er 1707 an den Hof von Herzog Anton Ulrich von Braunschweig-Wolfenbüttel kam. Er lernte mehrere Sprachen und studierte ab 1727 Rechtswissenschaft und Philosophie in Halle und Wittenberg. Amo war der erste bekannte Afrikaner, der an deutschen Universitäten (Halle, Wittenberg, Jena) studierte, 1734 zum Doktor der Philosophie promovierte und als Privatdozent lehrte. Bereits in seiner Hallenser Disputation De iure Maurorum in Europa (1729) argumentierte er juristisch gegen die Versklavung Schwarzer Menschen in Europa; in seiner Wittenberger Dissertation (1734) kritisierte er eigenständig René Descartes’ Leib-Seele-Dualismus." style="--card-primary: #1E5650; --card-accent: #E5B543;">
+        <img src="assets/portraits/anton-wilhelm-amo.jpg" alt="Porträt von Anton Wilhelm Amo" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ ca. 1703 · † ca. 1759</p>
+          <h3><a href="p/anton-wilhelm-amo/" class="card-link">Anton Wilhelm Amo</a></h3>
+          <p class="card__sub">Erster afrikanischer Aufklärungsphilosoph an deutschen Unis</p>
+        </div>
+      </article>
+      <article class="card" data-filter-item data-category="kultur" data-search="Fasia Jansen Afrodeutsche Liedermacherin, NS-Überlebende &amp; Friedensaktivistin Literatur &amp; Kultur Politische Musik, Antifaschismus, Frauenfriedens- &amp; Arbeiter:innenbewegung 1929–1997 ✶ 1929 · † 1997 Fasia Jansen wurde 1929 in Hamburg als Tochter der deutschen Hausangestellten Elli Jansen und des liberianischen Generalkonsuls Momolu Massaquoi geboren und wuchs in einem politisch aktiven Arbeiterhaushalt in Hamburg-Rothenburgsort auf. Im Nationalsozialismus wurde sie rassistisch verfolgt, von der Tanzschule ausgeschlossen, 1944–1945 zur Zwangsarbeit in einer Küche für das KZ Neuengamme verpflichtet und Ziel ungeklärter medizinischer Versuche. Nach 1945 wurde Fasia Jansen als politische Liedermacherin zur prägenden Stimme der westdeutschen Friedens-, Anti-Atomkraft-, Frauen- und Gewerkschaftsbewegung: Sie sang auf den Ostermärschen, bei großen Arbeitskämpfen im Ruhrgebiet (u. a. bei Krupp in Rheinhausen) und vertrat internationale Frauensolidarität bis zur UN-Weltfrauenkonferenz in Nairobi (1985). Mit ihrer Partnerin Ellen Diederich baute sie in Oberhausen ein bedeutendes Frauenfriedensarchiv auf." style="--card-primary: #5B2C6F; --card-accent: #E8B23B;">
+        <img src="assets/portraits/fasia-jansen.jpg" alt="Porträt von Fasia Jansen" width="454" height="701" loading="lazy" decoding="async">
+        <div class="card__body">
+          <p class="card__dates">✶ 1929 · † 1997</p>
+          <h3><a href="p/fasia-jansen/" class="card-link">Fasia Jansen</a></h3>
+          <p class="card__sub">Afrodeutsche Liedermacherin, NS-Überlebende &amp; Friedensaktivistin</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="events-teaser" aria-labelledby="events-teaser-heading">
+      <div class="events-teaser__head">
+        <div>
+          <p class="kicker">Historischer Überblick · 1235 bis heute</p>
+          <h2 id="events-teaser-heading">Historische Momente &amp; Ereignisse</h2>
+        </div>
+        <a href="ereignisse/" class="btn btn--primary">Alle 20 Ereignisse entdecken →</a>
+      </div>
+      <div class="events-grid">
+        <article class="event-card" style="--event-accent: #5B2C6F;">
+          <div class="event-card__top">
+            <span class="event-card__period">ca. 1235–1600</span>
+            <span class="event-card__cat">Kultur, Wissen &amp; Identität</span>
+          </div>
+          <h3><a href="ereignisse/mali-reich-und-timbuktu/" class="card-link">Mali-Reich &amp; Wissenszentrum Timbuktu</a></h3>
+          <p class="event-card__location">Westafrika (heutiges Mali &amp; Sahelzone)</p>
+          <p class="event-card__summary">Vom 13. bis zum 16. Jahrhundert bildeten das Mali-Reich und das nachfolgende Songhai-Reich mit der Gelehrtenstadt Timbuktu eines der wohlhabendsten Macht-, Handels- und Wissenschaftszentren der Welt. Hunderttausende Manuskripte zu Astronomie, Medizin, Recht und Literatur widerlegen nachhaltig koloniale Mythen eines angeblich „geschichtslosen“ Afrikas.</p>
+        </article>
+        <article class="event-card" style="--event-accent: #8F2D36;">
+          <div class="event-card__top">
+            <span class="event-card__period">1791–1804</span>
+            <span class="event-card__cat">Widerstand &amp; Befreiung</span>
+          </div>
+          <h3><a href="ereignisse/haitianische-revolution/" class="card-link">Haitianische Revolution &amp; erste unabhängige Schwarze Republik</a></h3>
+          <p class="event-card__location">Saint-Domingue (heute Haiti)</p>
+          <p class="event-card__summary">Die Haitianische Revolution (1791–1804) war der einzige dauerhaft erfolgreiche Aufstand versklavter Menschen in der modernen Weltgeschichte. Sie stürzte das brutalste koloniale Plantagensystem Frankreichs und gründete am 1. Jänner 1804 mit Haiti die erste unabhängige Schwarze Republik der Welt.</p>
+        </article>
+        <article class="event-card" style="--event-accent: #5B2C6F;">
+          <div class="event-card__top">
+            <span class="event-card__period">1926 / 1976</span>
+            <span class="event-card__cat">Kultur, Wissen &amp; Identität</span>
+          </div>
+          <h3><a href="ereignisse/entstehung-black-history-month/" class="card-link">Von der Negro History Week zum Black History Month</a></h3>
+          <p class="event-card__location">USA (später weltweit, u. a. Deutschland &amp; Österreich)</p>
+          <p class="event-card__summary">1926 rief der Historiker Dr. Carter G. Woodson in den USA die „Negro History Week“ ins Leben, um das systematische Verschweigen Schwarzer Geschichte in Schulen und Universitäten zu durchbrechen. Aus dieser Grassroots-Initiative ging 1976 der offizielle Black History Month hervor, der seit den 1990er-Jahren auch in Deutschland und Österreich von Schwarzen Communities getragen wird.</p>
+        </article>
+        <article class="event-card" style="--event-accent: #1E466E;">
+          <div class="event-card__top">
+            <span class="event-card__period">1963</span>
+            <span class="event-card__cat">Bürgerrechte &amp; Gesetzgebung</span>
+          </div>
+          <h3><a href="ereignisse/march-on-washington/" class="card-link">March on Washington for Jobs and Freedom</a></h3>
+          <p class="event-card__location">Washington, D.C. (USA)</p>
+          <p class="event-card__summary">Am 28. August 1963 versammelten sich rund 250.000 Menschen vor dem Lincoln Memorial in Washington, D.C., zur bis dahin größten gewaltfreien Bürgerrechtsdemonstration der US-Geschichte. Hinter dem historischen Tag standen nicht nur Martin Luther King Jr.s Rede „I Have a Dream“, sondern auch radikale soziale Forderungen nach Arbeit und Mindestlohn sowie die logistische Meisterleistung von Bayard Rustin und A. Philip Randolph.</p>
+        </article>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <span>Black History Month · Digitale Ausstellung</span>
-      <span>Alle Porträts &amp; Biografien mit geprüften Quellen</span>
+      <span>Black History Month · Digitale Wissens- &amp; Ausstellungsplattform</span>
+      <span class="site-footer__links">
+        <a href="./">Persönlichkeiten (56)</a>
+        <a href="ereignisse/">Historische Momente (20)</a>
+      </span>
     </div>
   </footer>
 </body>

@@ -1,6 +1,6 @@
 /* Interaktive Verbesserungen (Progressive Enhancement):
-   - Live-Suche & Kategoriefilter auf der Startseite
-   - Vorlesefunktion (Web Speech API, de-AT / de-DE) auf Infoseiten
+   - Live-Suche & Kategoriefilter auf Persönlichkeiten- (56) und Ereignisse-Übersicht (20)
+   - Vorlesefunktion (Web Speech API, de-AT / de-DE) auf Detailseiten
    - Teilen-Button (Web Share API / Zwischenablage)
 */
 
@@ -19,11 +19,17 @@ function initPrintButton() {
 function initOverviewFilters() {
   const searchInput = document.getElementById("search-input");
   const filterButtons = Array.from(document.querySelectorAll(".filter-pill"));
-  const cards = Array.from(document.querySelectorAll(".card-grid .card"));
+  const grid = document.querySelector("[data-filter-grid]");
   const statusEl = document.getElementById("results-status");
+  const emptyEl = document.getElementById("empty-state");
+  const resetBtn = document.getElementById("reset-filters-btn");
 
+  if (!grid) return;
+
+  const cards = Array.from(grid.querySelectorAll("[data-filter-item]"));
   if (!cards.length) return;
 
+  const itemPlural = grid.dataset.itemPlural || "Einträge";
   let activeCategory = "alle";
 
   function applyFilter() {
@@ -43,8 +49,12 @@ function initOverviewFilters() {
     if (statusEl) {
       statusEl.textContent =
         visibleCount === cards.length
-          ? `Alle ${cards.length} Persönlichkeiten der Ausstellung`
-          : `${visibleCount} von ${cards.length} Persönlichkeiten angezeigt`;
+          ? `Alle ${cards.length} ${itemPlural} im Überblick`
+          : `${visibleCount} von ${cards.length} ${itemPlural} angezeigt`;
+    }
+
+    if (emptyEl) {
+      emptyEl.hidden = visibleCount > 0;
     }
   }
 
@@ -60,6 +70,18 @@ function initOverviewFilters() {
 
   if (searchInput) {
     searchInput.addEventListener("input", applyFilter);
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      activeCategory = "alle";
+      if (searchInput) searchInput.value = "";
+      for (const btn of filterButtons) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.filter === "alle"));
+      }
+      applyFilter();
+      searchInput?.focus();
+    });
   }
 }
 
@@ -87,7 +109,9 @@ function initReadAloud() {
       return;
     }
 
-    const article = document.getElementById("person-content");
+    const article =
+      document.getElementById("person-content") ||
+      document.getElementById("event-content");
     if (!article) return;
 
     const textParts = [];
@@ -96,6 +120,7 @@ function initReadAloud() {
       ".person-subtitle",
       ".quote-figure blockquote",
       ".story-panel p",
+      ".bio-section__body p",
       ".facts-list li",
     ];
     for (const sel of selectors) {

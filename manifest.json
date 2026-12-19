@@ -1,184 +1,1191 @@
-[
-  {
-    "num": "00",
-    "name": "Rosa Parks",
-    "slug": "rosa-parks",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/rosa-parks/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/rosa-parks.png"
+{
+  "generated_at": "2026-12-19T19:07:44Z",
+  "base_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung",
+  "counts": {
+    "people": 56,
+    "poster_people": 26,
+    "web_only_people": 30,
+    "events": 20
   },
-  {
-    "num": "01",
-    "name": "Mansa Musa",
-    "slug": "01-mansa-musa",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/01-mansa-musa/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/01-mansa-musa.png"
-  },
-  {
-    "num": "02",
-    "name": "Toussaint Louverture",
-    "slug": "02-toussaint-louverture",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/02-toussaint-louverture/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/02-toussaint-louverture.png"
-  },
-  {
-    "num": "03",
-    "name": "Harriet Tubman",
-    "slug": "03-harriet-tubman",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/03-harriet-tubman/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/03-harriet-tubman.png"
-  },
-  {
-    "num": "04",
-    "name": "W. E. B. Du Bois",
-    "slug": "04-web-du-bois",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/04-web-du-bois/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/04-web-du-bois.png"
-  },
-  {
-    "num": "05",
-    "name": "Nelson Mandela",
-    "slug": "05-nelson-mandela",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/05-nelson-mandela/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/05-nelson-mandela.png"
-  },
-  {
-    "num": "06",
-    "name": "Nanny of the Maroons",
-    "slug": "06-nanny-of-the-maroons",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/06-nanny-of-the-maroons/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/06-nanny-of-the-maroons.png"
-  },
-  {
-    "num": "07",
-    "name": "Claudia Jones",
-    "slug": "07-claudia-jones",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/07-claudia-jones/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/07-claudia-jones.png"
-  },
-  {
-    "num": "08",
-    "name": "Alice Ball",
-    "slug": "08-alice-ball",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/08-alice-ball/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/08-alice-ball.png"
-  },
-  {
-    "num": "09",
-    "name": "Wangari Maathai",
-    "slug": "09-wangari-maathai",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/09-wangari-maathai/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/09-wangari-maathai.png"
-  },
-  {
-    "num": "10",
-    "name": "Angelo Soliman",
-    "slug": "10-angelo-soliman",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/10-angelo-soliman/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/10-angelo-soliman.png"
-  },
-  {
-    "num": "11",
-    "name": "Lonnie Johnson",
-    "slug": "11-lonnie-johnson",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/11-lonnie-johnson/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/11-lonnie-johnson.png"
-  },
-  {
-    "num": "12",
-    "name": "Jerry Lawson",
-    "slug": "12-jerry-lawson",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/12-jerry-lawson/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/12-jerry-lawson.png"
-  },
-  {
-    "num": "13",
-    "name": "Marie Van Brittan Brown & Albert Brown",
-    "slug": "13-marie-und-albert-brown",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/13-marie-und-albert-brown/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/13-marie-und-albert-brown.png"
-  },
-  {
-    "num": "14",
-    "name": "James E. West",
-    "slug": "14-james-e-west",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/14-james-e-west/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/14-james-e-west.png"
-  },
-  {
-    "num": "15",
-    "name": "Dr. Gladys West",
-    "slug": "15-gladys-west",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/15-gladys-west/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/15-gladys-west.png"
-  },
-  {
-    "num": "16",
-    "name": "Dr. Marian Croak",
-    "slug": "16-marian-croak",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/16-marian-croak/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/16-marian-croak.png"
-  },
-  {
-    "num": "17",
-    "name": "Frederick McKinley Jones",
-    "slug": "17-frederick-mckinley-jones",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/17-frederick-mckinley-jones/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/17-frederick-mckinley-jones.png"
-  },
-  {
-    "num": "18",
-    "name": "Garrett Morgan",
-    "slug": "18-garrett-morgan",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/18-garrett-morgan/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/18-garrett-morgan.png"
-  },
-  {
-    "num": "19",
-    "name": "Dr. Patricia Bath",
-    "slug": "19-patricia-bath",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/19-patricia-bath/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/19-patricia-bath.png"
-  },
-  {
-    "num": "20",
-    "name": "Sister Rosetta Tharpe",
-    "slug": "20-sister-rosetta-tharpe",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/20-sister-rosetta-tharpe/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/20-sister-rosetta-tharpe.png"
-  },
-  {
-    "num": "21",
-    "name": "Bayard Rustin",
-    "slug": "21-bayard-rustin",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/21-bayard-rustin/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/21-bayard-rustin.png"
-  },
-  {
-    "num": "22",
-    "name": "May Ayim",
-    "slug": "22-may-ayim",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/22-may-ayim/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/22-may-ayim.png"
-  },
-  {
-    "num": "23",
-    "name": "Lewis Latimer",
-    "slug": "23-lewis-latimer",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/23-lewis-latimer/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/23-lewis-latimer.png"
-  },
-  {
-    "num": "24",
-    "name": "Mary Beatrice Davidson Kenner",
-    "slug": "24-mary-beatrice-davidson-kenner",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/24-mary-beatrice-davidson-kenner/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/24-mary-beatrice-davidson-kenner.png"
-  },
-  {
-    "num": "25",
-    "name": "Mark Dean",
-    "slug": "25-mark-dean",
-    "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/25-mark-dean/",
-    "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/25-mark-dean.png"
-  }
-]
+  "people": [
+    {
+      "slug": "rosa-parks",
+      "name": "Rosa Parks",
+      "dates": "✶ 1913 † 2005",
+      "subtitle": "Mutter der modernen Bürgerrechtsbewegung",
+      "category": "Bürgerrechte & Widerstand",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/rosa-parks/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/rosa-parks.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/rosa-parks.png",
+      "related_events": [
+        "montgomery-bus-boycott",
+        "gruendung-der-naacp",
+        "civil-rights-und-voting-rights-act"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "01-mansa-musa",
+      "name": "Mansa Musa",
+      "dates": "✶ ~1280 † ~1337",
+      "subtitle": "Herrscher des Malireiches & Förderer von Timbuktu",
+      "category": "Globale Geschichte",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/01-mansa-musa/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/01-mansa-musa.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/01-mansa-musa.png",
+      "related_events": [
+        "mali-reich-und-timbuktu",
+        "entstehung-black-history-month"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "02-toussaint-louverture",
+      "name": "Toussaint Louverture",
+      "dates": "✶ ~1743 † 1803",
+      "subtitle": "Anführer der Haitianischen Revolution",
+      "category": "Globale Geschichte",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/02-toussaint-louverture/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/02-toussaint-louverture.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/02-toussaint-louverture.png",
+      "related_events": [
+        "haitianische-revolution",
+        "widerstand-der-maroons"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "03-harriet-tubman",
+      "name": "Harriet Tubman",
+      "dates": "✶ ~1822 † 1913",
+      "subtitle": "Befreierin, Kundschafterin & Aktivistin",
+      "category": "Bürgerrechte & Widerstand",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/03-harriet-tubman/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/03-harriet-tubman.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/03-harriet-tubman.png",
+      "related_events": [
+        "underground-railroad",
+        "juneteenth-und-abschaffung-sklaverei"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "04-web-du-bois",
+      "name": "W. E. B. Du Bois",
+      "dates": "✶ 1868 † 1963",
+      "subtitle": "Soziologe, Historiker & Bürgerrechtsaktivist",
+      "category": "Bürgerrechte & Widerstand",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/04-web-du-bois/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/04-web-du-bois.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/04-web-du-bois.png",
+      "related_events": [
+        "gruendung-der-naacp",
+        "reconstruction-und-schwarze-demokratie",
+        "harlem-renaissance"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "05-nelson-mandela",
+      "name": "Nelson Mandela",
+      "dates": "✶ 1918 † 2013",
+      "subtitle": "Anti-Apartheid-Kämpfer & erster Schwarzer Präsident",
+      "category": "Globale Geschichte",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/05-nelson-mandela/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/05-nelson-mandela.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/05-nelson-mandela.png",
+      "related_events": [
+        "ende-der-apartheid-suedafrika",
+        "soweto-aufstand"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "06-nanny-of-the-maroons",
+      "name": "Nanny of the Maroons",
+      "dates": "✶ ~1686 † ~1755",
+      "subtitle": "Freiheitskämpferin & Strategin auf Jamaika",
+      "category": "Globale Geschichte",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/06-nanny-of-the-maroons/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/06-nanny-of-the-maroons.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/06-nanny-of-the-maroons.png",
+      "related_events": [
+        "widerstand-der-maroons",
+        "haitianische-revolution"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "07-claudia-jones",
+      "name": "Claudia Jones",
+      "dates": "✶ 1915 † 1964",
+      "subtitle": "Kommunistin, Feministin & Kulturaktivistin",
+      "category": "Bürgerrechte & Widerstand",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/07-claudia-jones/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/07-claudia-jones.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/07-claudia-jones.png",
+      "related_events": [
+        "windrush-generation",
+        "harlem-renaissance"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "08-alice-ball",
+      "name": "Alice Ball",
+      "dates": "✶ 1892 † 1916",
+      "subtitle": "Chemikerin & Pionierin der Lepra-Therapie",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/08-alice-ball/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/08-alice-ball.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/08-alice-ball.png",
+      "related_events": [
+        "gruendung-der-naacp",
+        "entstehung-black-history-month"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "09-wangari-maathai",
+      "name": "Wangari Maathai",
+      "dates": "✶ 1940 † 2011",
+      "subtitle": "Biologin, Umweltaktivistin & Friedensnobelpreisträgerin",
+      "category": "Globale Geschichte",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/09-wangari-maathai/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/09-wangari-maathai.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/09-wangari-maathai.png",
+      "related_events": [
+        "ende-der-apartheid-suedafrika",
+        "entstehung-black-history-month"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "10-angelo-soliman",
+      "name": "Angelo Soliman",
+      "dates": "✶ ~1721 † 1796",
+      "subtitle": "Gelehrter & Symbolfigur Schwarzer Wiener Geschichte",
+      "category": "Globale Geschichte",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/10-angelo-soliman/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/10-angelo-soliman.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/10-angelo-soliman.png",
+      "related_events": [
+        "black-lives-matter-und-schwarze-geschichte-dach",
+        "afrodeutsche-bewegung-isd-farbe-bekennen"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "11-lonnie-johnson",
+      "name": "Lonnie Johnson",
+      "dates": "✶ 1949 USA",
+      "subtitle": "Erfinder des „Super Soaker“ & NASA-Ingenieur",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/11-lonnie-johnson/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/11-lonnie-johnson.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/11-lonnie-johnson.png",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "entstehung-black-history-month"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "12-jerry-lawson",
+      "name": "Jerry Lawson",
+      "dates": "✶ 1940 † 2011",
+      "subtitle": "Pionier wechselbarer Videospiel-Module (Cartridges)",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/12-jerry-lawson/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/12-jerry-lawson.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/12-jerry-lawson.png",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "entstehung-black-history-month"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "13-marie-und-albert-brown",
+      "name": "Marie Van Brittan Brown & Albert Brown",
+      "dates": "Patent 1969",
+      "subtitle": "Erstes Video-Heimsicherheitssystem (Klingelkamera-Vorläufer)",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/13-marie-und-albert-brown/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/13-marie-und-albert-brown.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/13-marie-und-albert-brown.png",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "entstehung-black-history-month"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "14-james-e-west",
+      "name": "James E. West",
+      "dates": "✶ 1931 USA",
+      "subtitle": "Mit-Erfinder des Folien-Elektret-Mikrofons",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/14-james-e-west/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/14-james-e-west.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/14-james-e-west.png",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "sit-ins-und-freedom-rides"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "15-gladys-west",
+      "name": "Dr. Gladys West",
+      "dates": "✶ 1930 † 2026",
+      "subtitle": "Mathematische Erdmodelle als Grundlage für GPS",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/15-gladys-west/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/15-gladys-west.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/15-gladys-west.png",
+      "related_events": [
+        "little-rock-nine",
+        "civil-rights-und-voting-rights-act"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "16-marian-croak",
+      "name": "Dr. Marian Croak",
+      "dates": "✶ 1955 USA",
+      "subtitle": "Schlüsselfunktionen für VoIP & Spenden per SMS",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/16-marian-croak/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/16-marian-croak.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/16-marian-croak.png",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "entstehung-black-history-month"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "17-frederick-mckinley-jones",
+      "name": "Frederick McKinley Jones",
+      "dates": "✶ 1893 † 1961",
+      "subtitle": "Mobile Kühlanlagen für Lkw (Basis der Kühlketten)",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/17-frederick-mckinley-jones/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/17-frederick-mckinley-jones.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/17-frederick-mckinley-jones.png",
+      "related_events": [
+        "harlem-renaissance",
+        "entstehung-black-history-month"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "18-garrett-morgan",
+      "name": "Garrett Morgan",
+      "dates": "✶ 1877 † 1963",
+      "subtitle": "Warn-Zustand bei Ampeln & frühe Atemschutzhaube",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/18-garrett-morgan/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/18-garrett-morgan.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/18-garrett-morgan.png",
+      "related_events": [
+        "gruendung-der-naacp",
+        "harlem-renaissance"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "19-patricia-bath",
+      "name": "Dr. Patricia Bath",
+      "dates": "✶ 1942 † 2019",
+      "subtitle": "Laser-Behandlung des Grauen Stars (Laserphaco-Sonde)",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/19-patricia-bath/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/19-patricia-bath.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/19-patricia-bath.png",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "harlem-renaissance"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "20-sister-rosetta-tharpe",
+      "name": "Sister Rosetta Tharpe",
+      "dates": "✶ 1915 † 1973",
+      "subtitle": "Pionierin & Wegbereiterin des Rock ’n’ Roll",
+      "category": "Literatur & Kultur",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/20-sister-rosetta-tharpe/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/20-sister-rosetta-tharpe.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/20-sister-rosetta-tharpe.png",
+      "related_events": [
+        "harlem-renaissance",
+        "entstehung-black-history-month"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "21-bayard-rustin",
+      "name": "Bayard Rustin",
+      "dates": "✶ 1912 † 1987",
+      "subtitle": "Stratege der Bürgerrechtsbewegung & Marsch-Organisator",
+      "category": "Bürgerrechte & Widerstand",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/21-bayard-rustin/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/21-bayard-rustin.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/21-bayard-rustin.png",
+      "related_events": [
+        "march-on-washington",
+        "sit-ins-und-freedom-rides",
+        "stonewall-und-schwarze-queer-befreiung"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "22-may-ayim",
+      "name": "May Ayim",
+      "dates": "✶ 1960 † 1996",
+      "subtitle": "Dichterin, Pädagogin & Aktivistin der Schwarzen Bewegung",
+      "category": "Literatur & Kultur",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/22-may-ayim/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/22-may-ayim.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/22-may-ayim.png",
+      "related_events": [
+        "afrodeutsche-bewegung-isd-farbe-bekennen",
+        "black-lives-matter-und-schwarze-geschichte-dach"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "23-lewis-latimer",
+      "name": "Lewis Latimer",
+      "dates": "✶ 1848 † 1928",
+      "subtitle": "Erfinder langlebiger Kohlefäden für Glühbirnen",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/23-lewis-latimer/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/23-lewis-latimer.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/23-lewis-latimer.png",
+      "related_events": [
+        "juneteenth-und-abschaffung-sklaverei",
+        "reconstruction-und-schwarze-demokratie"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "24-mary-beatrice-davidson-kenner",
+      "name": "Mary Beatrice Davidson Kenner",
+      "dates": "✶ 1912 † 2006",
+      "subtitle": "Erfinderin des modernen Periodengürtels & vieler Alltagspatente",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/24-mary-beatrice-davidson-kenner/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/24-mary-beatrice-davidson-kenner.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/24-mary-beatrice-davidson-kenner.png",
+      "related_events": [
+        "montgomery-bus-boycott",
+        "civil-rights-und-voting-rights-act"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "25-mark-dean",
+      "name": "Mark Dean",
+      "dates": "✶ 1957 USA",
+      "subtitle": "IBM-Computerpionier, Farb-PC-Monitor & 1-GHz-Prozessor",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": true,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/25-mark-dean/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/25-mark-dean.jpg",
+      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/25-mark-dean.png",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "entstehung-black-history-month"
+      ],
+      "sources_count": 6
+    },
+    {
+      "slug": "carter-g-woodson",
+      "name": "Carter G. Woodson",
+      "dates": "✶ 1875 · † 1950",
+      "subtitle": "Historiker & Begründer des Black History Month",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/carter-g-woodson/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/carter-g-woodson.jpg",
+      "related_events": [
+        "entstehung-black-history-month",
+        "harlem-renaissance",
+        "reconstruction-und-schwarze-demokratie"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "martin-luther-king-jr",
+      "name": "Dr. Martin Luther King Jr.",
+      "dates": "✶ 1929 · † 1968",
+      "subtitle": "Bürgerrechtler, Friedensnobelpreisträger & Sozialreformer",
+      "category": "Bürgerrechte & Widerstand",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/martin-luther-king-jr/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/martin-luther-king-jr.jpg",
+      "related_events": [
+        "montgomery-bus-boycott",
+        "march-on-washington",
+        "civil-rights-und-voting-rights-act"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "malcolm-x",
+      "name": "Malcolm X",
+      "dates": "✶ 1925 · † 1965",
+      "subtitle": "Menschenrechtsaktivist, Redner & Vordenker von Black Power",
+      "category": "Bürgerrechte & Widerstand",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/malcolm-x/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/malcolm-x.jpg",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "march-on-washington",
+        "black-lives-matter-und-schwarze-geschichte-dach"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "angela-davis",
+      "name": "Angela Davis",
+      "dates": "✶ 1944",
+      "subtitle": "Philosophin, Feministin & Vordenkerin des Gefängnis-Abolitionismus",
+      "category": "Bürgerrechte & Widerstand",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/angela-davis/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/angela-davis.jpg",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "black-lives-matter-und-schwarze-geschichte-dach"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "audre-lorde",
+      "name": "Audre Lorde",
+      "dates": "✶ 1934 · † 1992",
+      "subtitle": "Dichterin, Theoretikerin & Wegbereiterin afrodeutscher Bewegung",
+      "category": "Literatur & Kultur",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/audre-lorde/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/audre-lorde.jpg",
+      "related_events": [
+        "afrodeutsche-bewegung-isd-farbe-bekennen",
+        "stonewall-und-schwarze-queer-befreiung",
+        "black-lives-matter-und-schwarze-geschichte-dach"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "james-baldwin",
+      "name": "James Baldwin",
+      "dates": "✶ 1924 · † 1987",
+      "subtitle": "Schriftsteller, Essayist & scharfsichtiger Chronist des Rassismus",
+      "category": "Literatur & Kultur",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/james-baldwin/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/james-baldwin.jpg",
+      "related_events": [
+        "march-on-washington",
+        "civil-rights-und-voting-rights-act",
+        "black-lives-matter-und-schwarze-geschichte-dach"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "toni-morrison",
+      "name": "Toni Morrison",
+      "dates": "✶ 1931 · † 2019",
+      "subtitle": "Erste Schwarze Literaturnobelpreisträgerin & Lektorin",
+      "category": "Literatur & Kultur",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/toni-morrison/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/toni-morrison.jpg",
+      "related_events": [
+        "juneteenth-und-abschaffung-sklaverei",
+        "underground-railroad",
+        "black-lives-matter-und-schwarze-geschichte-dach"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "maya-angelou",
+      "name": "Maya Angelou",
+      "dates": "✶ 1928 · † 2014",
+      "subtitle": "Dichterin, Autobiografin & internationale Bürgerrechtsaktivistin",
+      "category": "Literatur & Kultur",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/maya-angelou/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/maya-angelou.jpg",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "march-on-washington"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "frederick-douglass",
+      "name": "Frederick Douglass",
+      "dates": "✶ ca. 1818 · † 1895",
+      "subtitle": "Abolitionist, Publizist & Vorkämpfer für Freiheit und Frauenrechte",
+      "category": "Bürgerrechte & Widerstand",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/frederick-douglass/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/frederick-douglass.jpg",
+      "related_events": [
+        "underground-railroad",
+        "juneteenth-und-abschaffung-sklaverei",
+        "reconstruction-und-schwarze-demokratie"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "sojourner-truth",
+      "name": "Sojourner Truth",
+      "dates": "✶ ca. 1797 · † 1883",
+      "subtitle": "Abolitionistin, Frauenrechtlerin & Pionierin der Intersektionalität",
+      "category": "Bürgerrechte & Widerstand",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/sojourner-truth/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/sojourner-truth.jpg",
+      "related_events": [
+        "juneteenth-und-abschaffung-sklaverei",
+        "underground-railroad",
+        "reconstruction-und-schwarze-demokratie"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "ida-b-wells",
+      "name": "Ida B. Wells-Barnett",
+      "dates": "✶ 1862 · † 1931",
+      "subtitle": "Investigativjournalistin, Anti-Lynching-Pionierin & Suffragette",
+      "category": "Bürgerrechte & Widerstand",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/ida-b-wells/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/ida-b-wells.jpg",
+      "related_events": [
+        "gruendung-der-naacp",
+        "reconstruction-und-schwarze-demokratie"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "fannie-lou-hamer",
+      "name": "Fannie Lou Hamer",
+      "dates": "✶ 1917 · † 1977",
+      "subtitle": "Graswurzel-Organisatorin für Wahlrecht & wirtschaftliche Befreiung",
+      "category": "Bürgerrechte & Widerstand",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/fannie-lou-hamer/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/fannie-lou-hamer.jpg",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "sit-ins-und-freedom-rides"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "shirley-chisholm",
+      "name": "Shirley Chisholm",
+      "dates": "✶ 1924 · † 2005",
+      "subtitle": "Erste Schwarze US-Kongressabgeordnete & Präsidentschaftskandidatin",
+      "category": "Bürgerrechte & Widerstand",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/shirley-chisholm/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/shirley-chisholm.jpg",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "black-lives-matter-und-schwarze-geschichte-dach"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "john-lewis",
+      "name": "John Lewis",
+      "dates": "✶ 1940 · † 2020",
+      "subtitle": "SNCC-Vorsitzender, Freedom Rider & „Gewissen des US-Kongresses“",
+      "category": "Bürgerrechte & Widerstand",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/john-lewis/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/john-lewis.jpg",
+      "related_events": [
+        "sit-ins-und-freedom-rides",
+        "march-on-washington",
+        "civil-rights-und-voting-rights-act"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "marsha-p-johnson",
+      "name": "Marsha P. Johnson",
+      "dates": "✶ 1945 · † 1992",
+      "subtitle": "Schwarze trans Aktivistin, Stonewall-Ikone & STAR-Mitgründerin",
+      "category": "Bürgerrechte & Widerstand",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/marsha-p-johnson/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/marsha-p-johnson.jpg",
+      "related_events": [
+        "stonewall-und-schwarze-queer-befreiung",
+        "black-lives-matter-und-schwarze-geschichte-dach"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "katherine-johnson",
+      "name": "Katherine Johnson",
+      "dates": "✶ 1918 · † 2020",
+      "subtitle": "NASA-Mathematikerin für Orbitalbahnen & Mondlandung",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/katherine-johnson/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/katherine-johnson.jpg",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "entstehung-black-history-month"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "mae-jemison",
+      "name": "Dr. Mae Jemison",
+      "dates": "✶ 1956",
+      "subtitle": "Ärztin, Ingenieurin & erste Schwarze Frau im Weltraum",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/mae-jemison/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/mae-jemison.jpg",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "black-lives-matter-und-schwarze-geschichte-dach"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "george-washington-carver",
+      "name": "George Washington Carver",
+      "dates": "✶ ca. 1864 · † 1943",
+      "subtitle": "Agrarwissenschaftler & Pionier nachhaltiger Bodenökologie",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/george-washington-carver/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/george-washington-carver.jpg",
+      "related_events": [
+        "reconstruction-und-schwarze-demokratie",
+        "juneteenth-und-abschaffung-sklaverei"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "charles-r-drew",
+      "name": "Dr. Charles R. Drew",
+      "dates": "✶ 1904 · † 1950",
+      "subtitle": "Chirurg & Pionier moderner Blutbanken und Blutplasma-Lagerung",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/charles-r-drew/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/charles-r-drew.jpg",
+      "related_events": [
+        "gruendung-der-naacp",
+        "civil-rights-und-voting-rights-act"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "percy-lavon-julian",
+      "name": "Dr. Percy Lavon Julian",
+      "dates": "✶ 1899 · † 1975",
+      "subtitle": "Chemiker mit Promotion in Wien & Pionier der Steroid-Synthese",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/percy-lavon-julian/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/percy-lavon-julian.jpg",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "black-lives-matter-und-schwarze-geschichte-dach"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "frantz-fanon",
+      "name": "Frantz Fanon",
+      "dates": "✶ 1925 · † 1961",
+      "subtitle": "Psychiater, Philosoph & Theoretiker der Dekolonisierung",
+      "category": "Globale Geschichte",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/frantz-fanon/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/frantz-fanon.jpg",
+      "related_events": [
+        "haitianische-revolution",
+        "soweto-aufstand",
+        "ende-der-apartheid-suedafrika"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "thomas-sankara",
+      "name": "Thomas Sankara",
+      "dates": "✶ 1949 · † 1987",
+      "subtitle": "Revolutionärer Präsident von Burkina Faso & Panafrikanist",
+      "category": "Globale Geschichte",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/thomas-sankara/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/thomas-sankara.jpg",
+      "related_events": [
+        "ende-der-apartheid-suedafrika",
+        "haitianische-revolution"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "patrice-lumumba",
+      "name": "Patrice Lumumba",
+      "dates": "✶ 1925 · † 1961",
+      "subtitle": "Erster gewählter Premierminister des Kongo & Antikolonialist",
+      "category": "Globale Geschichte",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/patrice-lumumba/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/patrice-lumumba.jpg",
+      "related_events": [
+        "ende-der-apartheid-suedafrika",
+        "haitianische-revolution"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "queen-nzinga",
+      "name": "Königin Nzinga von Ndongo und Matamba",
+      "dates": "✶ ca. 1583 · † 1663",
+      "subtitle": "Strategin, Diplomatin & Herrscherin im Widerstand gegen Portugal",
+      "category": "Globale Geschichte",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/queen-nzinga/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/queen-nzinga.jpg",
+      "related_events": [
+        "mali-reich-und-timbuktu",
+        "widerstand-der-maroons"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "yaa-asantewaa",
+      "name": "Yaa Asantewaa",
+      "dates": "✶ ca. 1840 · † 1921",
+      "subtitle": "Königinmutter von Ejisu & Anführerin des Aschanti-Widerstands 1900",
+      "category": "Globale Geschichte",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/yaa-asantewaa/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/yaa-asantewaa.jpg",
+      "related_events": [
+        "mali-reich-und-timbuktu",
+        "widerstand-der-maroons"
+      ],
+      "sources_count": 4
+    },
+    {
+      "slug": "mary-seacole",
+      "name": "Mary Seacole",
+      "dates": "✶ 1805 · † 1881",
+      "subtitle": "Jamaikanische Heilkundige & Pionierin der Krankenpflege",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/mary-seacole/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/mary-seacole.jpg",
+      "related_events": [
+        "windrush-generation",
+        "widerstand-der-maroons"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "nina-simone",
+      "name": "Nina Simone",
+      "dates": "✶ 1933 · † 2003",
+      "subtitle": "Pianistin, Sängerin & kompromisslose Stimme der Bürgerrechte",
+      "category": "Literatur & Kultur",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/nina-simone/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/nina-simone.jpg",
+      "related_events": [
+        "civil-rights-und-voting-rights-act",
+        "march-on-washington",
+        "black-lives-matter-und-schwarze-geschichte-dach"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "miriam-makeba",
+      "name": "Miriam Makeba",
+      "dates": "✶ 1932 · † 2008",
+      "subtitle": "„Mama Africa“, Grammy-Gewinnerin & Stimme gegen die Apartheid",
+      "category": "Literatur & Kultur",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/miriam-makeba/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/miriam-makeba.jpg",
+      "related_events": [
+        "soweto-aufstand",
+        "ende-der-apartheid-suedafrika"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "anton-wilhelm-amo",
+      "name": "Anton Wilhelm Amo",
+      "dates": "✶ ca. 1703 · † ca. 1759",
+      "subtitle": "Erster afrikanischer Aufklärungsphilosoph an deutschen Unis",
+      "category": "Wissenschaft & Erfindungen",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/anton-wilhelm-amo/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/anton-wilhelm-amo.jpg",
+      "related_events": [
+        "afrodeutsche-bewegung-isd-farbe-bekennen",
+        "black-lives-matter-und-schwarze-geschichte-dach"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "fasia-jansen",
+      "name": "Fasia Jansen",
+      "dates": "✶ 1929 · † 1997",
+      "subtitle": "Afrodeutsche Liedermacherin, NS-Überlebende & Friedensaktivistin",
+      "category": "Literatur & Kultur",
+      "is_poster": false,
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/fasia-jansen/",
+      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/fasia-jansen.jpg",
+      "related_events": [
+        "afrodeutsche-bewegung-isd-farbe-bekennen",
+        "black-lives-matter-und-schwarze-geschichte-dach"
+      ],
+      "sources_count": 5
+    }
+  ],
+  "events": [
+    {
+      "slug": "mali-reich-und-timbuktu",
+      "title": "Mali-Reich & Wissenszentrum Timbuktu",
+      "period": "ca. 1235–1600",
+      "sort_year": 1235,
+      "location": "Westafrika (heutiges Mali & Sahelzone)",
+      "category": "Kultur, Wissen & Identität",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/mali-reich-und-timbuktu/",
+      "related_people": [
+        "01-mansa-musa"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "widerstand-der-maroons",
+      "title": "Widerstand der Maroons in Jamaika & der Karibik",
+      "period": "17.–18. Jahrhundert",
+      "sort_year": 1655,
+      "location": "Jamaika, Karibik & Amerikas",
+      "category": "Widerstand & Befreiung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/widerstand-der-maroons/",
+      "related_people": [
+        "06-nanny-of-the-maroons"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "haitianische-revolution",
+      "title": "Haitianische Revolution & erste unabhängige Schwarze Republik",
+      "period": "1791–1804",
+      "sort_year": 1791,
+      "location": "Saint-Domingue (heute Haiti)",
+      "category": "Widerstand & Befreiung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/haitianische-revolution/",
+      "related_people": [
+        "02-toussaint-louverture"
+      ],
+      "sources_count": 4
+    },
+    {
+      "slug": "underground-railroad",
+      "title": "Die Underground Railroad",
+      "period": "ca. 1800–1865",
+      "sort_year": 1800,
+      "location": "Süd- und Nordstaaten der USA, Kanada, Mexiko & Karibik",
+      "category": "Widerstand & Befreiung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/underground-railroad/",
+      "related_people": [
+        "03-harriet-tubman",
+        "frederick-douglass",
+        "sojourner-truth"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "juneteenth-und-abschaffung-sklaverei",
+      "title": "Emanzipation & Juneteenth",
+      "period": "1863–1865",
+      "sort_year": 1863,
+      "location": "Galveston, Texas & Vereinigte Staaten",
+      "category": "Widerstand & Befreiung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/juneteenth-und-abschaffung-sklaverei/",
+      "related_people": [
+        "03-harriet-tubman",
+        "frederick-douglass",
+        "sojourner-truth"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "reconstruction-und-schwarze-demokratie",
+      "title": "Reconstruction & Schwarze Demokratie in den USA",
+      "period": "1865–1877",
+      "sort_year": 1865,
+      "location": "Südstaaten & Kongress der Vereinigten Staaten",
+      "category": "Bürgerrechte & Gesetzgebung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/reconstruction-und-schwarze-demokratie/",
+      "related_people": [
+        "04-web-du-bois",
+        "frederick-douglass",
+        "ida-b-wells"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "gruendung-der-naacp",
+      "title": "Gründung der NAACP",
+      "period": "1909",
+      "sort_year": 1909,
+      "location": "New York City (USA)",
+      "category": "Bürgerrechte & Gesetzgebung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/gruendung-der-naacp/",
+      "related_people": [
+        "04-web-du-bois",
+        "ida-b-wells",
+        "rosa-parks"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "harlem-renaissance",
+      "title": "Die Harlem Renaissance",
+      "period": "1920er–1930er Jahre",
+      "sort_year": 1918,
+      "location": "Harlem, New York City (USA)",
+      "category": "Kultur, Wissen & Identität",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/harlem-renaissance/",
+      "related_people": [
+        "04-web-du-bois",
+        "07-claudia-jones",
+        "20-sister-rosetta-tharpe"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "entstehung-black-history-month",
+      "title": "Von der Negro History Week zum Black History Month",
+      "period": "1926 / 1976",
+      "sort_year": 1926,
+      "location": "USA (später weltweit, u. a. Deutschland & Österreich)",
+      "category": "Kultur, Wissen & Identität",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/entstehung-black-history-month/",
+      "related_people": [
+        "04-web-du-bois",
+        "22-may-ayim",
+        "carter-g-woodson",
+        "frederick-douglass"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "windrush-generation",
+      "title": "Die Windrush-Generation & Schwarzes Großbritannien",
+      "period": "1948",
+      "sort_year": 1948,
+      "location": "Tilbury Docks / London & Vereinigtes Königreich",
+      "category": "Globale Solidarität & Dekolonisierung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/windrush-generation/",
+      "related_people": [
+        "07-claudia-jones"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "montgomery-bus-boycott",
+      "title": "Der Montgomery Bus Boycott",
+      "period": "1955–1956",
+      "sort_year": 1955,
+      "location": "Montgomery, Alabama (USA)",
+      "category": "Bürgerrechte & Gesetzgebung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/montgomery-bus-boycott/",
+      "related_people": [
+        "rosa-parks",
+        "martin-luther-king-jr",
+        "21-bayard-rustin"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "little-rock-nine",
+      "title": "Die Little Rock Nine & Schul-Desegregation",
+      "period": "1957",
+      "sort_year": 1957,
+      "location": "Little Rock, Arkansas (USA)",
+      "category": "Bürgerrechte & Gesetzgebung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/little-rock-nine/",
+      "related_people": [
+        "martin-luther-king-jr",
+        "rosa-parks"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "sit-ins-und-freedom-rides",
+      "title": "Greensboro Sit-Ins & Freedom Rides",
+      "period": "1960–1961",
+      "sort_year": 1960,
+      "location": "Greensboro (NC) & US-Südstaaten",
+      "category": "Widerstand & Befreiung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/sit-ins-und-freedom-rides/",
+      "related_people": [
+        "john-lewis",
+        "21-bayard-rustin",
+        "martin-luther-king-jr"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "march-on-washington",
+      "title": "March on Washington for Jobs and Freedom",
+      "period": "1963",
+      "sort_year": 1963,
+      "location": "Washington, D.C. (USA)",
+      "category": "Bürgerrechte & Gesetzgebung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/march-on-washington/",
+      "related_people": [
+        "martin-luther-king-jr",
+        "21-bayard-rustin",
+        "rosa-parks",
+        "john-lewis",
+        "james-baldwin"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "civil-rights-und-voting-rights-act",
+      "title": "Civil Rights Act (1964) & Voting Rights Act (1965)",
+      "period": "1964–1965",
+      "sort_year": 1964,
+      "location": "Selma (Alabama) & Washington, D.C. (USA)",
+      "category": "Bürgerrechte & Gesetzgebung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/civil-rights-und-voting-rights-act/",
+      "related_people": [
+        "martin-luther-king-jr",
+        "john-lewis",
+        "fannie-lou-hamer",
+        "rosa-parks"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "stonewall-und-schwarze-queer-befreiung",
+      "title": "Stonewall-Aufstand & Schwarze Queer-Befreiung",
+      "period": "1969",
+      "sort_year": 1969,
+      "location": "Greenwich Village, New York City (USA)",
+      "category": "Widerstand & Befreiung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/stonewall-und-schwarze-queer-befreiung/",
+      "related_people": [
+        "marsha-p-johnson",
+        "21-bayard-rustin",
+        "audre-lorde",
+        "james-baldwin"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "soweto-aufstand",
+      "title": "Der Soweto-Aufstand & Anti-Apartheid-Widerstand",
+      "period": "1976",
+      "sort_year": 1976,
+      "location": "Soweto (Johannesburg) & Südafrika",
+      "category": "Globale Solidarität & Dekolonisierung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/soweto-aufstand/",
+      "related_people": [
+        "05-nelson-mandela",
+        "miriam-makeba"
+      ],
+      "sources_count": 4
+    },
+    {
+      "slug": "afrodeutsche-bewegung-isd-farbe-bekennen",
+      "title": "Gründung der ISD & „Farbe bekennen“: Afrodeutsche Bewegung",
+      "period": "1985–1986",
+      "sort_year": 1985,
+      "location": "West-Berlin & Bundesrepublik Deutschland",
+      "category": "Kultur, Wissen & Identität",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/afrodeutsche-bewegung-isd-farbe-bekennen/",
+      "related_people": [
+        "22-may-ayim",
+        "audre-lorde",
+        "fasia-jansen",
+        "10-angelo-soliman"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "ende-der-apartheid-suedafrika",
+      "title": "Ende der Apartheid & erste freie Wahlen in Südafrika",
+      "period": "1990–1994",
+      "sort_year": 1990,
+      "location": "Südafrika",
+      "category": "Globale Solidarität & Dekolonisierung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/ende-der-apartheid-suedafrika/",
+      "related_people": [
+        "05-nelson-mandela",
+        "miriam-makeba"
+      ],
+      "sources_count": 5
+    },
+    {
+      "slug": "black-lives-matter-und-schwarze-geschichte-dach",
+      "title": "Black Lives Matter & Schwarze Selbstorganisation im deutschsprachigen Raum",
+      "period": "ab 2013 / 2020",
+      "sort_year": 2013,
+      "location": "USA, weltweit, Deutschland & Österreich",
+      "category": "Globale Solidarität & Dekolonisierung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/black-lives-matter-und-schwarze-geschichte-dach/",
+      "related_people": [
+        "10-angelo-soliman",
+        "22-may-ayim",
+        "audre-lorde",
+        "angela-davis",
+        "fasia-jansen"
+      ],
+      "sources_count": 5
+    }
+  ]
+}
