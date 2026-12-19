@@ -255,6 +255,14 @@
     if (!stations.length) return;
 
     const searchInput = document.getElementById("explore-search");
+    const searchToggleBtn = document.getElementById("explore-search-toggle");
+    const searchPopover = document.getElementById("explore-search-popover");
+    const searchCloseBtn = document.getElementById("explore-search-close");
+    const regionSelect = document.getElementById("map-region-select");
+    const epochSelect = document.getElementById("map-epoch-select");
+    const typeSelect = document.getElementById("map-type-select");
+    const launch3dBtn = document.getElementById("launch-3d-map-btn");
+
     const statusEl = document.getElementById("explore-status");
     const mapStatusEl = document.getElementById("map-region-status");
     const emptyEl = document.getElementById("explore-empty");
@@ -265,6 +273,14 @@
     const regionButtons = Array.from(document.querySelectorAll(".region-pill[data-region]"));
     const typeButtons = Array.from(document.querySelectorAll(".type-pill[data-type]"));
     const epochButtons = Array.from(document.querySelectorAll(".epoch-pill[data-epoch]"));
+
+    const EPOCH_LABELS = {
+      alle: "Alle Epochen",
+      "13-18": "13.–18. Jh.",
+      "19": "19. Jahrhundert",
+      "1900-1969": "1900–1969",
+      "ab-1970": "ab 1970",
+    };
 
     let activeRegion = "alle";
     let activeType = "alle";
@@ -285,7 +301,11 @@
       // URLSearchParams nicht verfügbar – Standardwerte bleiben aktiv
     }
 
-    function syncButtons() {
+    function syncControls() {
+      if (regionSelect) regionSelect.value = activeRegion;
+      if (epochSelect) epochSelect.value = activeEpoch;
+      if (typeSelect) typeSelect.value = activeType;
+
       regionButtons.forEach((btn) => {
         btn.setAttribute("aria-pressed", String(btn.dataset.region === activeRegion));
       });
@@ -300,8 +320,22 @@
         node.setAttribute("aria-pressed", String(isActive));
         node.classList.toggle("is-active", isActive);
       });
+
+      const hasFilter =
+        activeRegion !== "alle" ||
+        activeEpoch !== "alle" ||
+        activeType !== "alle" ||
+        Boolean((searchInput?.value || "").trim());
       if (resetRegionBtn) {
-        resetRegionBtn.hidden = activeRegion === "alle";
+        resetRegionBtn.hidden = !hasFilter;
+      }
+
+      if (launch3dBtn) {
+        const q = new URLSearchParams();
+        if (activeRegion !== "alle") q.set("region", activeRegion);
+        if (activeEpoch !== "alle") q.set("epoche", activeEpoch);
+        const qs = q.toString();
+        launch3dBtn.setAttribute("href", qs ? `../weltkarte/?${qs}` : "../weltkarte/");
       }
     }
 
@@ -312,9 +346,17 @@
         .split(/\s+/)
         .filter(Boolean);
 
+      if (searchToggleBtn) {
+        searchToggleBtn.classList.toggle("has-query", tokens.length > 0);
+      }
+
       let visibleTotal = 0;
       let visiblePeople = 0;
       let visibleEvents = 0;
+      const liveRegionCounts = {};
+      Object.keys(REGION_META).forEach((rid) => {
+        if (rid !== "alle") liveRegionCounts[rid] = 0;
+      });
 
       for (const item of stations) {
         const regions = (item.dataset.regions || "").split(",").filter(Boolean);
@@ -327,6 +369,15 @@
         const matchEpoch = activeEpoch === "alle" || epoch === activeEpoch;
         const matchQuery = tokens.length === 0 || tokens.every((tok) => hay.includes(tok));
 
+        // Live-Karten-Zähler pro Region unter Berücksichtigung von Epoche + Typ + Suche
+        if (matchType && matchEpoch && matchQuery) {
+          regions.forEach((rid) => {
+            if (Object.hasOwn(liveRegionCounts, rid)) {
+              liveRegionCounts[rid]++;
+            }
+          });
+        }
+
         const show = matchRegion && matchType && matchEpoch && matchQuery;
         item.hidden = !show;
         if (show) {
@@ -336,24 +387,46 @@
         }
       }
 
+      // SVG-Weltkarte dynamisch aktualisieren (Zahlen + Hervorhebung leerer/aktiver Regionen)
+      mapHotspots.forEach((node) => {
+        const rid = node.dataset.regionSelect || "";
+        const count = liveRegionCounts[rid] || 0;
+        const countNode = node.querySelector(".map-region__count");
+        if (countNode) countNode.textContent = String(count);
+        node.classList.toggle("is-empty", count === 0);
+        node.classList.toggle("is-filtered-match", activeEpoch !== "alle" && count > 0);
+        const info = REGION_META[rid];
+        if (info) {
+          node.setAttribute("aria-label", `${info.label}: ${count} passende Stationen`);
+        }
+      });
+
       const personWord = visiblePeople === 1 ? "Persönlichkeit" : "Persönlichkeiten";
       const eventWord = visibleEvents === 1 ? "Moment" : "Momente";
       const regionInfo = REGION_META[activeRegion] || REGION_META.alle;
+      const epochLabel = EPOCH_LABELS[activeEpoch] || activeEpoch;
 
       if (statusEl) {
         if (visibleTotal === stations.length) {
           statusEl.textContent = `Alle ${stations.length} Stationen (${visiblePeople} ${personWord} & ${visibleEvents} ${eventWord}) im Überblick`;
         } else {
-          const regionSuffix = activeRegion === "alle" ? "" : ` in ${regionInfo.label}`;
-          statusEl.textContent = `${visibleTotal} von ${stations.length} Stationen${regionSuffix} angezeigt (${visiblePeople} ${personWord} & ${visibleEvents} ${eventWord})`;
+          const combo = [];
+          if (activeRegion !== "alle") combo.push(regionInfo.label);
+          if (activeEpoch !== "alle") combo.push(epochLabel);
+          const suffix = combo.length ? ` · ${combo.join(" × ")}` : "";
+          statusEl.textContent = `${visibleTotal} von ${stations.length} Stationen${suffix} (${visiblePeople} ${personWord} & ${visibleEvents} ${eventWord})`;
         }
       }
 
       if (mapStatusEl) {
-        if (activeRegion === "alle") {
-          mapStatusEl.textContent = `Alle Regionen aktiv · Klicke auf eine Region auf der Karte oder einen Button, um den Zeitstrahl zu filtern.`;
+        if (activeRegion === "alle" && activeEpoch === "alle" && tokens.length === 0) {
+          mapStatusEl.textContent = `Alle Regionen & Epochen aktiv · Kombiniere Epoche + Ort oder tippe direkt auf eine Region.`;
         } else {
-          mapStatusEl.textContent = `Aktive Region: ${regionInfo.label} – ${regionInfo.desc}`;
+          const parts = [];
+          if (activeEpoch !== "alle") parts.push(`Epoche: ${epochLabel}`);
+          if (activeRegion !== "alle") parts.push(`Ort: ${regionInfo.label}`);
+          if (tokens.length > 0) parts.push(`Suche: „${(searchInput?.value || "").trim()}“`);
+          mapStatusEl.textContent = `${parts.join(" × ")} → ${visibleTotal} Treffer auf Karte & Zeitstrahl.`;
         }
       }
 
@@ -369,8 +442,56 @@
       } else {
         activeRegion = regionId;
       }
-      syncButtons();
+      syncControls();
       applyFilters();
+    }
+
+    if (regionSelect) {
+      regionSelect.addEventListener("change", () => {
+        selectRegion(regionSelect.value || "alle", false);
+      });
+    }
+
+    if (epochSelect) {
+      epochSelect.addEventListener("change", () => {
+        activeEpoch = epochSelect.value || "alle";
+        syncControls();
+        applyFilters();
+      });
+    }
+
+    if (typeSelect) {
+      typeSelect.addEventListener("change", () => {
+        activeType = typeSelect.value || "alle";
+        syncControls();
+        applyFilters();
+      });
+    }
+
+    function toggleSearchPopover(forceOpen) {
+      if (!searchPopover || !searchToggleBtn) return;
+      const shouldOpen = forceOpen !== undefined ? forceOpen : searchPopover.hidden;
+      searchPopover.hidden = !shouldOpen;
+      searchToggleBtn.setAttribute("aria-expanded", String(shouldOpen));
+      if (shouldOpen && searchInput) {
+        searchInput.focus({ preventScroll: true });
+      }
+    }
+
+    if (searchToggleBtn && searchPopover) {
+      searchToggleBtn.addEventListener("click", () => toggleSearchPopover());
+      if (searchCloseBtn) {
+        searchCloseBtn.addEventListener("click", () => {
+          toggleSearchPopover(false);
+          searchToggleBtn.focus({ preventScroll: true });
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !searchPopover.hidden) {
+          toggleSearchPopover(false);
+          searchToggleBtn.focus({ preventScroll: true });
+        }
+      });
     }
 
     regionButtons.forEach((btn) => {
@@ -400,7 +521,7 @@
     typeButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         activeType = btn.dataset.type || "alle";
-        syncButtons();
+        syncControls();
         applyFilters();
       });
     });
@@ -408,7 +529,7 @@
     epochButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         activeEpoch = btn.dataset.epoch || "alle";
-        syncButtons();
+        syncControls();
         applyFilters();
       });
     });
@@ -417,31 +538,31 @@
       let debounceTimer = null;
       searchInput.addEventListener("input", () => {
         if (debounceTimer) clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(applyFilters, 80);
+        debounceTimer = setTimeout(() => {
+          syncControls();
+          applyFilters();
+        }, 80);
       });
+    }
+
+    function resetAllExploreFilters() {
+      activeRegion = "alle";
+      activeType = "alle";
+      activeEpoch = "alle";
+      if (searchInput) searchInput.value = "";
+      syncControls();
+      applyFilters();
     }
 
     if (resetRegionBtn) {
-      resetRegionBtn.addEventListener("click", () => {
-        activeRegion = "alle";
-        syncButtons();
-        applyFilters();
-      });
+      resetRegionBtn.addEventListener("click", resetAllExploreFilters);
     }
 
     if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        activeRegion = "alle";
-        activeType = "alle";
-        activeEpoch = "alle";
-        if (searchInput) searchInput.value = "";
-        syncButtons();
-        applyFilters();
-        searchInput?.focus();
-      });
+      resetBtn.addEventListener("click", resetAllExploreFilters);
     }
 
-    syncButtons();
+    syncControls();
     applyFilters();
   }
 

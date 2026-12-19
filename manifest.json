@@ -1,8 +1,9 @@
 {
-  "generated_at": "2026-12-19T21:11:59Z",
+  "generated_at": "2026-12-19T21:55:03Z",
   "base_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung",
   "pages": {
     "explore_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/entdecken/",
+    "worldmap3d_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/weltkarte/",
     "tours_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/touren/",
     "events_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/",
     "privacy_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/datenschutz/"
@@ -11,10 +12,11 @@
     "privacy_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/datenschutz/",
     "integrity_manifest": "security/integrity-manifest.sha256",
     "sri_sha384": {
-      "style": "sha384-u7/xNaxFw6MMiEscZg7lgqyJoWvFOLvUWhyN92fzYKs9csxHT6IA56ZzmpaNwxSA",
+      "style": "sha384-uLjRXuvnX+T/CGnq1oXz4skwYv23FRNj/yEhVQGg23NYWVy+wHVhpfUd3OUU3Nll",
       "guard": "sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2",
       "app": "sha384-nXZdj9if4C6P5wVI3XnkT89ogNNgYfYQgQQxNnrNPsij50Q3vSZH4ehenNRxUlEg",
-      "interactive": "sha384-X3pQ2LheWTWK1DLvK9Z8GUm8NTXYJKaDV97tFmwQYB4rduzthvGWZmlyMB43Kn1f"
+      "interactive": "sha384-tOodHSJyf5xVlwREhpvxRDJoiYCjKAuB14ZGJ4dhKGavwVJ3L2O5b91ROzqNXOQO",
+      "worldmap3d": "sha384-UcP6CfOIsjVzE3fM5OWmoIDmWcb2lk6cwzgwIKxAroCZHtYX822tLORB+dgucN4J"
     }
   },
   "counts": {

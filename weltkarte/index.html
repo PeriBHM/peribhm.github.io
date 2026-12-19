@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <title>Interaktive 3D-Relief-Weltkarte (76 Stationen) – Black History Month</title>
+  <meta name="description" content="Spielerische interaktive 3D-Relief-Weltkarte mit allen 56 Persönlichkeiten (Fotos &amp; Namen) und 20 historischen Momenten: gemeinsam nach Epoche &amp; Ort filtern, anklicken, heranzoomen und einhändig bedienen.">
+  <meta name="theme-color" content="#FDF7E7">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="canonical" href="https://tobiasjana11-bot.github.io/bhm-ausstellung/weltkarte/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_AT">
+  <meta property="og:site_name" content="Black History Month – Digitale Ausstellung">
+  <meta property="og:title" content="Interaktive 3D-Relief-Weltkarte (76 Stationen) – Black History Month">
+  <meta property="og:description" content="Spielerische interaktive 3D-Relief-Weltkarte mit allen 56 Persönlichkeiten (Fotos &amp; Namen) und 20 historischen Momenten: gemeinsam nach Epoche &amp; Ort filtern, anklicken, heranzoomen und einhändig bedienen.">
+  <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/weltkarte/">
+  <meta property="og:image" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/rosa-parks.jpg">
+  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-uLjRXuvnX+T/CGnq1oXz4skwYv23FRNj/yEhVQGg23NYWVy+wHVhpfUd3OUU3Nll" crossorigin="anonymous">
+  <script src="../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../datenschutz/"></script>
+  <script defer src="../assets/app.js" integrity="sha384-nXZdj9if4C6P5wVI3XnkT89ogNNgYfYQgQQxNnrNPsij50Q3vSZH4ehenNRxUlEg" crossorigin="anonymous"></script>
+  <script defer src="../assets/worldmap3d.js" integrity="sha384-UcP6CfOIsjVzE3fM5OWmoIDmWcb2lk6cwzgwIKxAroCZHtYX822tLORB+dgucN4J" crossorigin="anonymous"></script>
+</head>
+<body class="worldmap3d-page">
+  <a href="#main-content" class="skip-link">Zur interaktiven 3D-Weltkarte springen</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="../" class="brand-link">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>BLACK HISTORY MONTH</span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="../" class="site-nav__link">Persönlichkeiten <span class="site-nav__count">56</span></a>
+        <a href="../ereignisse/" class="site-nav__link">Momente <span class="site-nav__count">20</span></a>
+        <a href="../entdecken/" class="site-nav__link">Zeitreise &amp; Karte</a>
+        <a href="../weltkarte/" class="site-nav__link site-nav__link--3d" aria-current="page">3D-Weltkarte</a>
+        <a href="../touren/" class="site-nav__link">Touren &amp; Quiz</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="main-content" class="map3d-main" tabindex="-1">
+    <h1 class="visually-hidden">Interaktive 3D-Relief-Weltkarte – 56 Persönlichkeiten und 20 historische Momente</h1>
+
+    <section id="map3d-stage" class="map3d-stage" aria-label="Interaktive 3D-Relief-Weltkarte">
+      <!-- Minimalistisches Top-HUD -->
+      <div class="map3d-hud">
+        <div class="map3d-hud__pill" aria-live="polite">
+          <span id="map3d-hud-count" class="map3d-hud__count">76 / 76 Stationen</span>
+          <span id="map3d-hud-sub" class="map3d-hud__sub">56 Personen · 20 Momente</span>
+        </div>
+        <div class="map3d-hud__right">
+          <button type="button" id="map3d-back-btn" class="map3d-chip-btn" hidden>↺ Zurück rauszoomen</button>
+        </div>
+      </div>
+
+      <!-- Die 3D-Relief-Ebene -->
+      <div id="map3d-world" class="map3d-world">
+        <div class="map3d-plinth" aria-hidden="true"></div>
+        <!-- Schicht 1: Washi-Ozean & Bathymetrie -->
+        <svg class="map3d-layer map3d-layer--ocean" viewBox="0 0 1400 760" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="oceanGrad3d" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#DCE6E6"/>
+              <stop offset="48%" stop-color="#EAE6D5"/>
+              <stop offset="100%" stop-color="#D5E0E2"/>
+            </linearGradient>
+            <radialGradient id="oceanGlow3d" cx="50%" cy="44%" r="60%">
+              <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0.58"/>
+              <stop offset="100%" stop-color="#1C2440" stop-opacity="0.12"/>
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="1400" height="760" rx="22" fill="url(#oceanGrad3d)"/>
+          <rect x="0" y="0" width="1400" height="760" rx="22" fill="url(#oceanGlow3d)"/>
+          <!-- Feines Gradnetz & Äquator -->
+          <g stroke="#B8C4C2" stroke-width="1" fill="none" opacity="0.72">
+            <line x1="0" y1="148" x2="1400" y2="148" stroke-dasharray="5 8"/>
+            <line x1="0" y1="278" x2="1400" y2="278"/>
+            <line x1="0" y1="392" x2="1400" y2="392" stroke="#C8962E" stroke-width="1.5" stroke-dasharray="10 7"/>
+            <line x1="0" y1="510" x2="1400" y2="510" stroke-dasharray="5 8"/>
+            <line x1="0" y1="630" x2="1400" y2="630" stroke-dasharray="5 8"/>
+            <line x1="280" y1="0" x2="280" y2="760" stroke-dasharray="5 10"/>
+            <line x1="560" y1="0" x2="560" y2="760" stroke-dasharray="5 10"/>
+            <line x1="840" y1="0" x2="840" y2="760" stroke-dasharray="5 10"/>
+            <line x1="1120" y1="0" x2="1120" y2="760" stroke-dasharray="5 10"/>
+          </g>
+          <!-- Transatlantische & globale Verbindungsbögen -->
+          <g stroke="#C8962E" stroke-width="1.6" stroke-dasharray="4 6" fill="none" opacity="0.52">
+            <path d="M652 382 Q520 310 398 374"/>
+            <path d="M398 374 Q360 300 356 244"/>
+            <path d="M376 218 Q510 156 636 184"/>
+            <path d="M654 226 Q698 188 746 224"/>
+            <path d="M668 404 Q712 316 742 228"/>
+            <path d="M742 464 Q774 522 778 584"/>
+          </g>
+          <!-- Seigaiha-Wellenornamente -->
+          <g stroke="#B8B097" stroke-width="1.3" fill="none" opacity="0.72">
+            <path d="M70 656a28 28 0 0 1 56 0M84 656a14 14 0 0 1 28 0M126 656a28 28 0 0 1 56 0M140 656a14 14 0 0 1 28 0M98 674a28 28 0 0 1 56 0M112 674a14 14 0 0 1 28 0"/>
+            <path d="M960 598a26 26 0 0 1 52 0M1012 598a26 26 0 0 1 52 0M986 616a26 26 0 0 1 52 0"/>
+          </g>
+          <!-- Kompassrose -->
+          <g transform="translate(122, 578)" stroke="#1C2440" fill="none">
+            <circle cx="0" cy="0" r="28" stroke-width="1.6" fill="#FDF7E7" fill-opacity="0.86"/>
+            <circle cx="0" cy="0" r="22" stroke="#C8962E" stroke-width="1" stroke-dasharray="3 3"/>
+            <polygon points="0,-21 6,0 0,-5 -6,0" fill="#8F2D36" stroke="none"/>
+            <polygon points="0,21 6,0 0,5 -6,0" fill="#1C2440" stroke="none"/>
+            <polygon points="21,0 0,5 4,0 0,-5" fill="#C8962E" stroke="none"/>
+            <polygon points="-21,0 0,5 -4,0 0,-5" fill="#C8962E" stroke="none"/>
+            <text x="0" y="-33" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#1C2440" stroke="none">N</text>
+          </g>
+          <rect x="8" y="8" width="1384" height="744" rx="16" fill="none" stroke="#1C2440" stroke-width="2" opacity="0.5"/>
+        </svg>
+
+        <!-- Schicht 2: Extrudierte 3D-Kontinent-Kante (plastische Relief-Tiefe) -->
+        <svg class="map3d-layer map3d-layer--extrude" viewBox="0 0 1400 760" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(0, 7)" fill="#6C604B" stroke="#4D4334" stroke-width="2" stroke-linejoin="round">
+
+      <!-- Grönland -->
+      <path d="M430 48 L544 38 L572 94 L520 148 L458 140 L422 98 Z"/>
+      <!-- Island -->
+      <path d="M582 108 L614 102 L624 120 L590 124 Z"/>
+      <!-- Südamerika -->
+      <path d="M388 424 L448 418 L508 456 L544 508 L516 568 L478 618 L452 686 L422 714 L402 680 L396 608 L372 552 L364 486 Z"/>
+      <!-- Nordafrika -->
+      <path d="M618 292 L682 276 L746 286 L798 286 L838 308 L848 348 L762 358 L678 360 L612 346 Z"/>
+      <!-- Skandinavien & Nord-/Osteuropa -->
+      <path d="M694 74 L750 64 L788 94 L772 138 L740 152 L708 142 L688 114 Z"/>
+      <path d="M744 152 L808 142 L856 160 L866 226 L822 262 L778 260 L756 230 L754 184 Z"/>
+      <!-- Russland, Asien & Naher Osten -->
+      <path d="M852 158 L924 110 L1046 82 L1182 88 L1296 122 L1344 158 L1304 188 L1238 194 L1208 242 L1180 282 L1146 328 L1106 364 L1072 400 L1044 372 L1022 414 L992 406 L968 352 L934 336 L906 388 L866 394 L842 348 L828 308 L798 286 L814 248 L852 216 Z"/>
+      <!-- Japan (Washi-Hommage) -->
+      <path d="M1222 224 L1238 238 L1232 268 L1214 294 L1204 282 L1216 254 Z"/>
+      <!-- Südostasien-Inseln -->
+      <path d="M1104 414 L1140 408 L1160 430 L1116 442 Z"/>
+      <path d="M1170 424 L1234 436 L1248 458 L1180 452 Z"/>
+      <!-- Australien & Neuseeland -->
+      <path d="M1142 512 L1224 498 L1292 542 L1304 606 L1260 648 L1182 638 L1126 600 L1124 552 Z"/>
+      <path d="M1330 652 L1350 646 L1346 684 L1320 702 L1312 684 Z"/>
+      <!-- Madagaskar -->
+      <path d="M866 518 L888 514 L882 576 L858 582 L854 542 Z"/>
+          <path d="M88 134 L182 104 L304 96 L406 108 L446 154 L418 192 L422 236 L376 284 L348 330 L318 356 L306 384 L334 410 L316 420 L274 382 L240 344 L194 314 L172 268 L154 220 L106 200 Z"/>
+      <path d="M336 364 C358 344, 418 344, 456 370 C470 384, 464 410, 434 416 C394 422, 344 410, 330 390 C324 380, 326 372, 336 364 Z"/>
+      <path d="M624 148 L650 144 L658 178 L642 196 L620 188 Z M606 168 L620 168 L618 188 L602 184 Z M614 206 L666 196 L690 206 L692 252 L660 272 L616 276 L598 248 Z"/>
+      <path d="M688 168 L742 164 L766 202 L756 236 L734 252 L696 246 L686 208 Z"/>
+      <path d="M604 346 L678 360 L762 358 L784 408 L776 482 L734 514 L702 484 L684 434 L636 434 L604 410 L588 380 Z"/>
+      <path d="M764 356 L848 348 L886 392 L872 444 L854 504 L832 568 L798 618 L754 618 L728 568 L734 514 L776 482 L784 408 Z"/>
+          </g>
+        </svg>
+
+        <!-- Schicht 3: Modellierte Topografie-Relief-Oberfläche + Höhenlinien + 6 Regionen -->
+        <svg class="map3d-layer map3d-layer--relief" viewBox="0 0 1400 760" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="landContextGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#EDE2C7"/>
+              <stop offset="100%" stop-color="#D8C7A2"/>
+            </linearGradient>
+          </defs>
+          <!-- Kontext-Kontinente -->
+          <g fill="url(#landContextGrad)" stroke="#A79470" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+
+      <!-- Grönland -->
+      <path d="M430 48 L544 38 L572 94 L520 148 L458 140 L422 98 Z"/>
+      <!-- Island -->
+      <path d="M582 108 L614 102 L624 120 L590 124 Z"/>
+      <!-- Südamerika -->
+      <path d="M388 424 L448 418 L508 456 L544 508 L516 568 L478 618 L452 686 L422 714 L402 680 L396 608 L372 552 L364 486 Z"/>
+      <!-- Nordafrika -->
+      <path d="M618 292 L682 276 L746 286 L798 286 L838 308 L848 348 L762 358 L678 360 L612 346 Z"/>
+      <!-- Skandinavien & Nord-/Osteuropa -->
+      <path d="M694 74 L750 64 L788 94 L772 138 L740 152 L708 142 L688 114 Z"/>
+      <path d="M744 152 L808 142 L856 160 L866 226 L822 262 L778 260 L756 230 L754 184 Z"/>
+      <!-- Russland, Asien & Naher Osten -->
+      <path d="M852 158 L924 110 L1046 82 L1182 88 L1296 122 L1344 158 L1304 188 L1238 194 L1208 242 L1180 282 L1146 328 L1106 364 L1072 400 L1044 372 L1022 414 L992 406 L968 352 L934 336 L906 388 L866 394 L842 348 L828 308 L798 286 L814 248 L852 216 Z"/>
+      <!-- Japan (Washi-Hommage) -->
+      <path d="M1222 224 L1238 238 L1232 268 L1214 294 L1204 282 L1216 254 Z"/>
+      <!-- Südostasien-Inseln -->
+      <path d="M1104 414 L1140 408 L1160 430 L1116 442 Z"/>
+      <path d="M1170 424 L1234 436 L1248 458 L1180 452 Z"/>
+      <!-- Australien & Neuseeland -->
+      <path d="M1142 512 L1224 498 L1292 542 L1304 606 L1260 648 L1182 638 L1126 600 L1124 552 Z"/>
+      <path d="M1330 652 L1350 646 L1346 684 L1320 702 L1312 684 Z"/>
+      <!-- Madagaskar -->
+      <path d="M866 518 L888 514 L882 576 L858 582 L854 542 Z"/>
+    
+          </g>
+          <!-- 6 interaktive Ausstellungs-Regionen als erhabene Relief-Plateaus -->
+          <g>
+      <path data-relief-region="nordamerika" d="M88 134 L182 104 L304 96 L406 108 L446 154 L418 192 L422 236 L376 284 L348 330 L318 356 L306 384 L334 410 L316 420 L274 382 L240 344 L194 314 L172 268 L154 220 L106 200 Z" fill="#D4DFDC" stroke="#1E5650" stroke-width="2.2" stroke-linejoin="round"/>
+      <path data-relief-region="karibik" d="M336 364 C358 344, 418 344, 456 370 C470 384, 464 410, 434 416 C394 422, 344 410, 330 390 C324 380, 326 372, 336 364 Z" fill="#E5D4D6" stroke="#8F2D36" stroke-width="2.2" stroke-linejoin="round"/>
+      <path data-relief-region="europa-uk" d="M624 148 L650 144 L658 178 L642 196 L620 188 Z M606 168 L620 168 L618 188 L602 184 Z M614 206 L666 196 L690 206 L692 252 L660 272 L616 276 L598 248 Z" fill="#D6DCE7" stroke="#1E3A68" stroke-width="2.2" stroke-linejoin="round"/>
+      <path data-relief-region="dach" d="M688 168 L742 164 L766 202 L756 236 L734 252 L696 246 L686 208 Z" fill="#EBDDA8" stroke="#7A5210" stroke-width="2.2" stroke-linejoin="round"/>
+      <path data-relief-region="west-zentralafrika" d="M604 346 L678 360 L762 358 L784 408 L776 482 L734 514 L702 484 L684 434 L636 434 L604 410 L588 380 Z" fill="#DFD4BE" stroke="#8F5A1C" stroke-width="2.2" stroke-linejoin="round"/>
+      <path data-relief-region="ost-suedafrika" d="M764 356 L848 348 L886 392 L872 444 L854 504 L832 568 L798 618 L754 618 L728 568 L734 514 L776 482 L784 408 Z" fill="#D2DEC8" stroke="#2B6644" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+          <!-- Topografische Höhenlinien & Gebirgs-Relief-Schraffuren (Rockies, Anden, Alpen, Atlas, Ostafrika, Himalaya) -->
+          <g fill="none" stroke="#7A6A4E" stroke-width="1.35" stroke-linecap="round" opacity="0.45" aria-hidden="true">
+            <!-- Rockies -->
+            <path d="M142 152 Q168 205 186 268 M156 168 Q178 214 196 262"/>
+            <!-- Appalachen -->
+            <path d="M342 222 Q326 262 298 296"/>
+            <!-- Anden -->
+            <path d="M388 456 Q384 548 416 664 M402 470 Q398 552 426 654"/>
+            <!-- Alpen (DACH) -->
+            <path d="M694 226 Q724 218 756 226 M704 234 Q726 228 748 234"/>
+            <!-- Atlas & Sahara-Plateaus -->
+            <path d="M626 306 Q664 298 702 308 M642 332 Q696 326 742 336"/>
+            <!-- Ostafrikanischer Grabenbruch & Drakensberge -->
+            <path d="M816 392 Q834 446 818 504 M796 544 Q784 578 764 602"/>
+            <!-- Himalaya -->
+            <path d="M982 268 Q1038 286 1094 274 M996 280 Q1042 294 1084 286"/>
+          </g>
+          <!-- Dezente Regions-Namen auf der Relief-Ebene -->
+          <g font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#1C2440" opacity="0.48" letter-spacing="1.2" aria-hidden="true">
+            <text x="206" y="160">NORDAMERIKA</text>
+            <text x="366" y="438">KARIBIK</text>
+            <text x="580" y="138">UK &amp; WESTEUROPA</text>
+            <text x="752" y="156">DACH</text>
+            <text x="614" y="468">WEST- &amp; ZENTRALAFRIKA</text>
+            <text x="794" y="534">OST- &amp; SÜDAFRIKA</text>
+          </g>
+        </svg>
+        <div class="map3d-pins" role="group" aria-label="Alle 76 Persönlichkeiten und historischen Momente auf der 3D-Weltkarte">
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:282;--py:346;--pin-primary:#8F2D36;--pin-accent:#E5A93B;"
+            data-id="p-rosa-parks" data-type="person" data-x="282" data-y="346"
+            data-title="Rosa Parks" data-short-title="Rosa Parks"
+            data-dates="✶ 1913 † 2005" data-location="Montgomery / Alabama (USA)"
+            data-desc="Mutter der modernen Bürgerrechtsbewegung" data-href="../p/rosa-parks/"
+            data-portrait="../assets/portraits/rosa-parks.jpg"
+            data-primary="#8F2D36" data-accent="#E5A93B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Rosa Parks Mutter der modernen Bürgerrechtsbewegung Bürgerrechte &amp; Widerstand ✶ 1913 † 2005 Montgomery / Alabama (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Rosa Parks (Montgomery / Alabama (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/rosa-parks.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Rosa Parks</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:646;--py:378;--pin-primary:#7A5210;--pin-accent:#E8B238;"
+            data-id="p-01-mansa-musa" data-type="person" data-x="646" data-y="378"
+            data-title="Mansa Musa" data-short-title="Mansa Musa"
+            data-dates="✶ ~1280 † ~1337" data-location="Mali-Reich &amp; Timbuktu"
+            data-desc="Herrscher des Malireiches &amp; Förderer von Timbuktu" data-href="../p/01-mansa-musa/"
+            data-portrait="../assets/portraits/01-mansa-musa.jpg"
+            data-primary="#7A5210" data-accent="#E8B238"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="west-zentralafrika" data-region-labels="West- &amp; Zentralafrika"
+            data-search="Mansa Musa Herrscher des Malireiches &amp; Förderer von Timbuktu Globale Geschichte ✶ ~1280 † ~1337 Mali-Reich &amp; Timbuktu West- &amp; Zentralafrika 13.–18. Jh. Persönlichkeit"
+            aria-label="Mansa Musa (Mali-Reich &amp; Timbuktu) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/01-mansa-musa.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Mansa Musa</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:398;--py:376;--pin-primary:#1D3564;--pin-accent:#E4BE54;"
+            data-id="p-02-toussaint-louverture" data-type="person" data-x="398" data-y="376"
+            data-title="Toussaint Louverture" data-short-title="Toussaint Louverture"
+            data-dates="✶ ~1743 † 1803" data-location="Saint-Domingue / Haiti"
+            data-desc="Anführer der Haitianischen Revolution" data-href="../p/02-toussaint-louverture/"
+            data-portrait="../assets/portraits/02-toussaint-louverture.jpg"
+            data-primary="#1D3564" data-accent="#E4BE54"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="karibik,europa-uk" data-region-labels="Karibik|UK &amp; Westeuropa"
+            data-search="Toussaint Louverture Anführer der Haitianischen Revolution Globale Geschichte ✶ ~1743 † 1803 Saint-Domingue / Haiti Karibik Großbritannien &amp; Westeuropa 13.–18. Jh. Persönlichkeit"
+            aria-label="Toussaint Louverture (Saint-Domingue / Haiti) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/02-toussaint-louverture.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Toussaint Louverture</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:334;--py:236;--pin-primary:#1B3B4B;--pin-accent:#E6C35C;"
+            data-id="p-03-harriet-tubman" data-type="person" data-x="334" data-y="236"
+            data-title="Harriet Tubman" data-short-title="Harriet Tubman"
+            data-dates="✶ ~1822 † 1913" data-location="Maryland &amp; New York (USA)"
+            data-desc="Befreierin, Kundschafterin &amp; Aktivistin" data-href="../p/03-harriet-tubman/"
+            data-portrait="../assets/portraits/03-harriet-tubman.jpg"
+            data-primary="#1B3B4B" data-accent="#E6C35C"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Harriet Tubman Befreierin, Kundschafterin &amp; Aktivistin Bürgerrechte &amp; Widerstand ✶ ~1822 † 1913 Maryland &amp; New York (USA) Nordamerika 19. Jh. Persönlichkeit"
+            aria-label="Harriet Tubman (Maryland &amp; New York (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/03-harriet-tubman.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Harriet Tubman</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:330;--py:182;--pin-primary:#6B2D38;--pin-accent:#E2A83B;"
+            data-id="p-04-web-du-bois" data-type="person" data-x="330" data-y="182"
+            data-title="W. E. B. Du Bois" data-short-title="W. E. B. Du Bois"
+            data-dates="✶ 1868 † 1963" data-location="Massachusetts, Atlanta &amp; Ghana"
+            data-desc="Soziologe, Historiker &amp; Bürgerrechtsaktivist" data-href="../p/04-web-du-bois/"
+            data-portrait="../assets/portraits/04-web-du-bois.jpg"
+            data-primary="#6B2D38" data-accent="#E2A83B"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika,west-zentralafrika" data-region-labels="Nordamerika|West- &amp; Zentralafrika"
+            data-search="W. E. B. Du Bois Soziologe, Historiker &amp; Bürgerrechtsaktivist Bürgerrechte &amp; Widerstand ✶ 1868 † 1963 Massachusetts, Atlanta &amp; Ghana Nordamerika West- &amp; Zentralafrika 19. Jh. Persönlichkeit"
+            aria-label="W. E. B. Du Bois (Massachusetts, Atlanta &amp; Ghana) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/04-web-du-bois.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">W. E. B. Du Bois</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:764;--py:594;--pin-primary:#1E563B;--pin-accent:#E8AE33;"
+            data-id="p-05-nelson-mandela" data-type="person" data-x="764" data-y="594"
+            data-title="Nelson Mandela" data-short-title="Nelson Mandela"
+            data-dates="✶ 1918 † 2013" data-location="Robben Island &amp; Südafrika"
+            data-desc="Anti-Apartheid-Kämpfer &amp; erster Schwarzer Präsident" data-href="../p/05-nelson-mandela/"
+            data-portrait="../assets/portraits/05-nelson-mandela.jpg"
+            data-primary="#1E563B" data-accent="#E8AE33"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="ost-suedafrika" data-region-labels="Ost- &amp; Südafrika"
+            data-search="Nelson Mandela Anti-Apartheid-Kämpfer &amp; erster Schwarzer Präsident Globale Geschichte ✶ 1918 † 2013 Robben Island &amp; Südafrika Ost- &amp; Südafrika 1900–1969 Persönlichkeit"
+            aria-label="Nelson Mandela (Robben Island &amp; Südafrika) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/05-nelson-mandela.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Nelson Mandela</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:354;--py:384;--pin-primary:#28543C;--pin-accent:#E6B83C;"
+            data-id="p-06-nanny-of-the-maroons" data-type="person" data-x="354" data-y="384"
+            data-title="Nanny of the Maroons" data-short-title="Nanny of the Maroons"
+            data-dates="✶ ~1686 † ~1755" data-location="Blue Mountains / Jamaika"
+            data-desc="Freiheitskämpferin &amp; Strategin auf Jamaika" data-href="../p/06-nanny-of-the-maroons/"
+            data-portrait="../assets/portraits/06-nanny-of-the-maroons.jpg"
+            data-primary="#28543C" data-accent="#E6B83C"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="karibik" data-region-labels="Karibik"
+            data-search="Nanny of the Maroons Freiheitskämpferin &amp; Strategin auf Jamaika Globale Geschichte ✶ ~1686 † ~1755 Blue Mountains / Jamaika Karibik 13.–18. Jh. Persönlichkeit"
+            aria-label="Nanny of the Maroons (Blue Mountains / Jamaika) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/06-nanny-of-the-maroons.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Nanny of the Maroons</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:446;--py:402;--pin-primary:#5B2C6F;--pin-accent:#E9C046;"
+            data-id="p-07-claudia-jones" data-type="person" data-x="446" data-y="402"
+            data-title="Claudia Jones" data-short-title="Claudia Jones"
+            data-dates="✶ 1915 † 1964" data-location="Trinidad, New York &amp; London"
+            data-desc="Kommunistin, Feministin &amp; Kulturaktivistin" data-href="../p/07-claudia-jones/"
+            data-portrait="../assets/portraits/07-claudia-jones.jpg"
+            data-primary="#5B2C6F" data-accent="#E9C046"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="karibik,nordamerika,europa-uk" data-region-labels="Karibik|Nordamerika|UK &amp; Westeuropa"
+            data-search="Claudia Jones Kommunistin, Feministin &amp; Kulturaktivistin Bürgerrechte &amp; Widerstand ✶ 1915 † 1964 Trinidad, New York &amp; London Karibik Nordamerika Großbritannien &amp; Westeuropa 1900–1969 Persönlichkeit"
+            aria-label="Claudia Jones (Trinidad, New York &amp; London) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/07-claudia-jones.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Claudia Jones</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:132;--py:278;--pin-primary:#1E5C5E;--pin-accent:#DFB94E;"
+            data-id="p-08-alice-ball" data-type="person" data-x="132" data-y="278"
+            data-title="Alice Ball" data-short-title="Alice Ball"
+            data-dates="✶ 1892 † 1916" data-location="Seattle &amp; Honolulu (USA)"
+            data-desc="Chemikerin &amp; Pionierin der Lepra-Therapie" data-href="../p/08-alice-ball/"
+            data-portrait="../assets/portraits/08-alice-ball.jpg"
+            data-primary="#1E5C5E" data-accent="#DFB94E"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Alice Ball Chemikerin &amp; Pionierin der Lepra-Therapie Wissenschaft &amp; Erfindungen ✶ 1892 † 1916 Seattle &amp; Honolulu (USA) Nordamerika 19. Jh. Persönlichkeit"
+            aria-label="Alice Ball (Seattle &amp; Honolulu (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/08-alice-ball.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Alice Ball</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:826;--py:464;--pin-primary:#215B3E;--pin-accent:#C4D15A;"
+            data-id="p-09-wangari-maathai" data-type="person" data-x="826" data-y="464"
+            data-title="Wangari Maathai" data-short-title="Wangari Maathai"
+            data-dates="✶ 1940 † 2011" data-location="Nairobi / Kenia"
+            data-desc="Biologin, Umweltaktivistin &amp; Friedensnobelpreisträgerin" data-href="../p/09-wangari-maathai/"
+            data-portrait="../assets/portraits/09-wangari-maathai.jpg"
+            data-primary="#215B3E" data-accent="#C4D15A"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="ost-suedafrika" data-region-labels="Ost- &amp; Südafrika"
+            data-search="Wangari Maathai Biologin, Umweltaktivistin &amp; Friedensnobelpreisträgerin Globale Geschichte ✶ 1940 † 2011 Nairobi / Kenia Ost- &amp; Südafrika 1900–1969 Persönlichkeit"
+            aria-label="Wangari Maathai (Nairobi / Kenia) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/09-wangari-maathai.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Wangari Maathai</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:756;--py:224;--pin-primary:#3A2E5C;--pin-accent:#DFB04C;"
+            data-id="p-10-angelo-soliman" data-type="person" data-x="756" data-y="224"
+            data-title="Angelo Soliman" data-short-title="Angelo Soliman"
+            data-dates="✶ ~1721 † 1796" data-location="Borno &amp; Wien (Österreich)"
+            data-desc="Gelehrter &amp; Symbolfigur Schwarzer Wiener Geschichte" data-href="../p/10-angelo-soliman/"
+            data-portrait="../assets/portraits/10-angelo-soliman.jpg"
+            data-primary="#3A2E5C" data-accent="#DFB04C"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="west-zentralafrika,dach" data-region-labels="West- &amp; Zentralafrika|Österreich &amp; DACH"
+            data-search="Angelo Soliman Gelehrter &amp; Symbolfigur Schwarzer Wiener Geschichte Globale Geschichte ✶ ~1721 † 1796 Borno &amp; Wien (Österreich) West- &amp; Zentralafrika Österreich &amp; Deutschland (DACH) 13.–18. Jh. Persönlichkeit"
+            aria-label="Angelo Soliman (Borno &amp; Wien (Österreich)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/10-angelo-soliman.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Angelo Soliman</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:272;--py:368;--pin-primary:#165773;--pin-accent:#EBB738;"
+            data-id="p-11-lonnie-johnson" data-type="person" data-x="272" data-y="368"
+            data-title="Lonnie Johnson" data-short-title="Lonnie Johnson"
+            data-dates="✶ 1949 USA" data-location="Mobile / Alabama &amp; Atlanta (USA)"
+            data-desc="Erfinder des „Super Soaker“ &amp; NASA-Ingenieur" data-href="../p/11-lonnie-johnson/"
+            data-portrait="../assets/portraits/11-lonnie-johnson.jpg"
+            data-primary="#165773" data-accent="#EBB738"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Lonnie Johnson Erfinder des „Super Soaker“ &amp; NASA-Ingenieur Wissenschaft &amp; Erfindungen ✶ 1949 USA Mobile / Alabama &amp; Atlanta (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Lonnie Johnson (Mobile / Alabama &amp; Atlanta (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/11-lonnie-johnson.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Lonnie Johnson</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:162;--py:244;--pin-primary:#234185;--pin-accent:#E7C048;"
+            data-id="p-12-jerry-lawson" data-type="person" data-x="162" data-y="244"
+            data-title="Jerry Lawson" data-short-title="Jerry Lawson"
+            data-dates="✶ 1940 † 2011" data-location="Silicon Valley / Kalifornien (USA)"
+            data-desc="Pionier wechselbarer Videospiel-Module (Cartridges)" data-href="../p/12-jerry-lawson/"
+            data-portrait="../assets/portraits/12-jerry-lawson.jpg"
+            data-primary="#234185" data-accent="#E7C048"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Jerry Lawson Pionier wechselbarer Videospiel-Module (Cartridges) Wissenschaft &amp; Erfindungen ✶ 1940 † 2011 Silicon Valley / Kalifornien (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Jerry Lawson (Silicon Valley / Kalifornien (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/12-jerry-lawson.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Jerry Lawson</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:390;--py:214;--pin-primary:#1E3D59;--pin-accent:#E2A742;"
+            data-id="p-13-marie-und-albert-brown" data-type="person" data-x="390" data-y="214"
+            data-title="Marie Van Brittan Brown &amp; Albert Brown" data-short-title="Marie Brown"
+            data-dates="Patent 1969" data-location="Queens / New York City (USA)"
+            data-desc="Erstes Video-Heimsicherheitssystem (Klingelkamera-Vorläufer)" data-href="../p/13-marie-und-albert-brown/"
+            data-portrait="../assets/portraits/13-marie-und-albert-brown.jpg"
+            data-primary="#1E3D59" data-accent="#E2A742"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Marie Van Brittan Brown &amp; Albert Brown Erstes Video-Heimsicherheitssystem (Klingelkamera-Vorläufer) Wissenschaft &amp; Erfindungen Patent 1969 Queens / New York City (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Marie Van Brittan Brown &amp; Albert Brown (Queens / New York City (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/13-marie-und-albert-brown.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Marie Brown</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:376;--py:234;--pin-primary:#3F3D7A;--pin-accent:#E3AD45;"
+            data-id="p-14-james-e-west" data-type="person" data-x="376" data-y="234"
+            data-title="James E. West" data-short-title="James E. West"
+            data-dates="✶ 1931 USA" data-location="New Jersey / Bell Labs (USA)"
+            data-desc="Mit-Erfinder des Folien-Elektret-Mikrofons" data-href="../p/14-james-e-west/"
+            data-portrait="../assets/portraits/14-james-e-west.jpg"
+            data-primary="#3F3D7A" data-accent="#E3AD45"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="James E. West Mit-Erfinder des Folien-Elektret-Mikrofons Wissenschaft &amp; Erfindungen ✶ 1931 USA New Jersey / Bell Labs (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="James E. West (New Jersey / Bell Labs (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/14-james-e-west.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">James E. West</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:338;--py:294;--pin-primary:#194B7A;--pin-accent:#E5B543;"
+            data-id="p-15-gladys-west" data-type="person" data-x="338" data-y="294"
+            data-title="Dr. Gladys West" data-short-title="Gladys West"
+            data-dates="✶ 1930 † 2026" data-location="Dahlgren / Virginia (USA)"
+            data-desc="Mathematische Erdmodelle als Grundlage für GPS" data-href="../p/15-gladys-west/"
+            data-portrait="../assets/portraits/15-gladys-west.jpg"
+            data-primary="#194B7A" data-accent="#E5B543"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Dr. Gladys West Mathematische Erdmodelle als Grundlage für GPS Wissenschaft &amp; Erfindungen ✶ 1930 † 2026 Dahlgren / Virginia (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Dr. Gladys West (Dahlgren / Virginia (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/15-gladys-west.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Gladys West</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:396;--py:238;--pin-primary:#1C5675;--pin-accent:#E8B844;"
+            data-id="p-16-marian-croak" data-type="person" data-x="396" data-y="238"
+            data-title="Dr. Marian Croak" data-short-title="Marian Croak"
+            data-dates="✶ 1955 USA" data-location="New Jersey &amp; Kalifornien (USA)"
+            data-desc="Schlüsselfunktionen für VoIP &amp; Spenden per SMS" data-href="../p/16-marian-croak/"
+            data-portrait="../assets/portraits/16-marian-croak.jpg"
+            data-primary="#1C5675" data-accent="#E8B844"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Dr. Marian Croak Schlüsselfunktionen für VoIP &amp; Spenden per SMS Wissenschaft &amp; Erfindungen ✶ 1955 USA New Jersey &amp; Kalifornien (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Dr. Marian Croak (New Jersey &amp; Kalifornien (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/16-marian-croak.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Marian Croak</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:244;--py:198;--pin-primary:#19586E;--pin-accent:#95CBE0;"
+            data-id="p-17-frederick-mckinley-jones" data-type="person" data-x="244" data-y="198"
+            data-title="Frederick McKinley Jones" data-short-title="Frederick Jones"
+            data-dates="✶ 1893 † 1961" data-location="Minneapolis / Minnesota (USA)"
+            data-desc="Mobile Kühlanlagen für Lkw (Basis der Kühlketten)" data-href="../p/17-frederick-mckinley-jones/"
+            data-portrait="../assets/portraits/17-frederick-mckinley-jones.jpg"
+            data-primary="#19586E" data-accent="#95CBE0"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Frederick McKinley Jones Mobile Kühlanlagen für Lkw (Basis der Kühlketten) Wissenschaft &amp; Erfindungen ✶ 1893 † 1961 Minneapolis / Minnesota (USA) Nordamerika 19. Jh. Persönlichkeit"
+            aria-label="Frederick McKinley Jones (Minneapolis / Minnesota (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/17-frederick-mckinley-jones.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Frederick Jones</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:282;--py:218;--pin-primary:#9C2F23;--pin-accent:#EAB332;"
+            data-id="p-18-garrett-morgan" data-type="person" data-x="282" data-y="218"
+            data-title="Garrett Morgan" data-short-title="Garrett Morgan"
+            data-dates="✶ 1877 † 1963" data-location="Cleveland / Ohio (USA)"
+            data-desc="Warn-Zustand bei Ampeln &amp; frühe Atemschutzhaube" data-href="../p/18-garrett-morgan/"
+            data-portrait="../assets/portraits/18-garrett-morgan.jpg"
+            data-primary="#9C2F23" data-accent="#EAB332"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Garrett Morgan Warn-Zustand bei Ampeln &amp; frühe Atemschutzhaube Wissenschaft &amp; Erfindungen ✶ 1877 † 1963 Cleveland / Ohio (USA) Nordamerika 19. Jh. Persönlichkeit"
+            aria-label="Garrett Morgan (Cleveland / Ohio (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/18-garrett-morgan.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Garrett Morgan</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:178;--py:286;--pin-primary:#165E68;--pin-accent:#E8AD4A;"
+            data-id="p-19-patricia-bath" data-type="person" data-x="178" data-y="286"
+            data-title="Dr. Patricia Bath" data-short-title="Patricia Bath"
+            data-dates="✶ 1942 † 2019" data-location="Los Angeles &amp; Harlem (USA)"
+            data-desc="Laser-Behandlung des Grauen Stars (Laserphaco-Sonde)" data-href="../p/19-patricia-bath/"
+            data-portrait="../assets/portraits/19-patricia-bath.jpg"
+            data-primary="#165E68" data-accent="#E8AD4A"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika,dach" data-region-labels="Nordamerika|Österreich &amp; DACH"
+            data-search="Dr. Patricia Bath Laser-Behandlung des Grauen Stars (Laserphaco-Sonde) Wissenschaft &amp; Erfindungen ✶ 1942 † 2019 Los Angeles &amp; Harlem (USA) Nordamerika Österreich &amp; Deutschland (DACH) 1900–1969 Persönlichkeit"
+            aria-label="Dr. Patricia Bath (Los Angeles &amp; Harlem (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/19-patricia-bath.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Patricia Bath</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:222;--py:304;--pin-primary:#8C274C;--pin-accent:#E8B23B;"
+            data-id="p-20-sister-rosetta-tharpe" data-type="person" data-x="222" data-y="304"
+            data-title="Sister Rosetta Tharpe" data-short-title="Sister Tharpe"
+            data-dates="✶ 1915 † 1973" data-location="Cotton Plant / Arkansas (USA)"
+            data-desc="Pionierin &amp; Wegbereiterin des Rock ’n’ Roll" data-href="../p/20-sister-rosetta-tharpe/"
+            data-portrait="../assets/portraits/20-sister-rosetta-tharpe.jpg"
+            data-primary="#8C274C" data-accent="#E8B23B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Sister Rosetta Tharpe Pionierin &amp; Wegbereiterin des Rock ’n’ Roll Literatur &amp; Kultur ✶ 1915 † 1973 Cotton Plant / Arkansas (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Sister Rosetta Tharpe (Cotton Plant / Arkansas (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/20-sister-rosetta-tharpe.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Sister Tharpe</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:346;--py:212;--pin-primary:#1E466E;--pin-accent:#E5B742;"
+            data-id="p-21-bayard-rustin" data-type="person" data-x="346" data-y="212"
+            data-title="Bayard Rustin" data-short-title="Bayard Rustin"
+            data-dates="✶ 1912 † 1987" data-location="Pennsylvania &amp; New York (USA)"
+            data-desc="Stratege der Bürgerrechtsbewegung &amp; Marsch-Organisator" data-href="../p/21-bayard-rustin/"
+            data-portrait="../assets/portraits/21-bayard-rustin.jpg"
+            data-primary="#1E466E" data-accent="#E5B742"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Bayard Rustin Stratege der Bürgerrechtsbewegung &amp; Marsch-Organisator Bürgerrechte &amp; Widerstand ✶ 1912 † 1987 Pennsylvania &amp; New York (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Bayard Rustin (Pennsylvania &amp; New York (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/21-bayard-rustin.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Bayard Rustin</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:736;--py:178;--pin-primary:#4A2B5B;--pin-accent:#E5A952;"
+            data-id="p-22-may-ayim" data-type="person" data-x="736" data-y="178"
+            data-title="May Ayim" data-short-title="May Ayim"
+            data-dates="✶ 1960 † 1996" data-location="Hamburg &amp; Berlin (Deutschland)"
+            data-desc="Dichterin, Pädagogin &amp; Aktivistin der Schwarzen Bewegung" data-href="../p/22-may-ayim/"
+            data-portrait="../assets/portraits/22-may-ayim.jpg"
+            data-primary="#4A2B5B" data-accent="#E5A952"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="dach" data-region-labels="Österreich &amp; DACH"
+            data-search="May Ayim Dichterin, Pädagogin &amp; Aktivistin der Schwarzen Bewegung Literatur &amp; Kultur ✶ 1960 † 1996 Hamburg &amp; Berlin (Deutschland) Österreich &amp; Deutschland (DACH) 1900–1969 Persönlichkeit"
+            aria-label="May Ayim (Hamburg &amp; Berlin (Deutschland)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/22-may-ayim.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">May Ayim</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:382;--py:184;--pin-primary:#7F4812;--pin-accent:#F0C24B;"
+            data-id="p-23-lewis-latimer" data-type="person" data-x="382" data-y="184"
+            data-title="Lewis Latimer" data-short-title="Lewis Latimer"
+            data-dates="✶ 1848 † 1928" data-location="Boston &amp; New York (USA)"
+            data-desc="Erfinder langlebiger Kohlefäden für Glühbirnen" data-href="../p/23-lewis-latimer/"
+            data-portrait="../assets/portraits/23-lewis-latimer.jpg"
+            data-primary="#7F4812" data-accent="#F0C24B"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika,europa-uk" data-region-labels="Nordamerika|UK &amp; Westeuropa"
+            data-search="Lewis Latimer Erfinder langlebiger Kohlefäden für Glühbirnen Wissenschaft &amp; Erfindungen ✶ 1848 † 1928 Boston &amp; New York (USA) Nordamerika Großbritannien &amp; Westeuropa 19. Jh. Persönlichkeit"
+            aria-label="Lewis Latimer (Boston &amp; New York (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/23-lewis-latimer.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Lewis Latimer</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:368;--py:260;--pin-primary:#7E354E;--pin-accent:#E4B254;"
+            data-id="p-24-mary-beatrice-davidson-kenner" data-type="person" data-x="368" data-y="260"
+            data-title="Mary Beatrice Davidson Kenner" data-short-title="Mary Kenner"
+            data-dates="✶ 1912 † 2006" data-location="Washington, D.C. (USA)"
+            data-desc="Erfinderin des modernen Periodengürtels &amp; vieler Alltagspatente" data-href="../p/24-mary-beatrice-davidson-kenner/"
+            data-portrait="../assets/portraits/24-mary-beatrice-davidson-kenner.jpg"
+            data-primary="#7E354E" data-accent="#E4B254"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Mary Beatrice Davidson Kenner Erfinderin des modernen Periodengürtels &amp; vieler Alltagspatente Wissenschaft &amp; Erfindungen ✶ 1912 † 2006 Washington, D.C. (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Mary Beatrice Davidson Kenner (Washington, D.C. (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/24-mary-beatrice-davidson-kenner.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Mary Kenner</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:314;--py:308;--pin-primary:#1A3E7A;--pin-accent:#E4B33E;"
+            data-id="p-25-mark-dean" data-type="person" data-x="314" data-y="308"
+            data-title="Mark Dean" data-short-title="Mark Dean"
+            data-dates="✶ 1957 USA" data-location="Tennessee &amp; Boca Raton / IBM (USA)"
+            data-desc="IBM-Computerpionier, Farb-PC-Monitor &amp; 1-GHz-Prozessor" data-href="../p/25-mark-dean/"
+            data-portrait="../assets/portraits/25-mark-dean.jpg"
+            data-primary="#1A3E7A" data-accent="#E4B33E"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Mark Dean IBM-Computerpionier, Farb-PC-Monitor &amp; 1-GHz-Prozessor Wissenschaft &amp; Erfindungen ✶ 1957 USA Tennessee &amp; Boca Raton / IBM (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Mark Dean (Tennessee &amp; Boca Raton / IBM (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/25-mark-dean.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Mark Dean</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:322;--py:262;--pin-primary:#1E5650;--pin-accent:#E5B543;"
+            data-id="p-carter-g-woodson" data-type="person" data-x="322" data-y="262"
+            data-title="Carter G. Woodson" data-short-title="Carter G. Woodson"
+            data-dates="✶ 1875 · † 1950" data-location="Virginia &amp; Washington, D.C. (USA)"
+            data-desc="Historiker &amp; Begründer des Black History Month" data-href="../p/carter-g-woodson/"
+            data-portrait="../assets/portraits/carter-g-woodson.jpg"
+            data-primary="#1E5650" data-accent="#E5B543"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Carter G. Woodson Historiker &amp; Begründer des Black History Month Wissenschaft &amp; Erfindungen ✶ 1875 · † 1950 Virginia &amp; Washington, D.C. (USA) Nordamerika 19. Jh. Persönlichkeit"
+            aria-label="Carter G. Woodson (Virginia &amp; Washington, D.C. (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/carter-g-woodson.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Carter G. Woodson</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:306;--py:332;--pin-primary:#8F2D36;--pin-accent:#E5A93B;"
+            data-id="p-martin-luther-king-jr" data-type="person" data-x="306" data-y="332"
+            data-title="Dr. Martin Luther King Jr." data-short-title="Martin Jr."
+            data-dates="✶ 1929 · † 1968" data-location="Atlanta / Georgia (USA)"
+            data-desc="Bürgerrechtler, Friedensnobelpreisträger &amp; Sozialreformer" data-href="../p/martin-luther-king-jr/"
+            data-portrait="../assets/portraits/martin-luther-king-jr.jpg"
+            data-primary="#8F2D36" data-accent="#E5A93B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Dr. Martin Luther King Jr. Bürgerrechtler, Friedensnobelpreisträger &amp; Sozialreformer Bürgerrechte &amp; Widerstand ✶ 1929 · † 1968 Atlanta / Georgia (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Dr. Martin Luther King Jr. (Atlanta / Georgia (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/martin-luther-king-jr.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Martin Jr.</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:228;--py:240;--pin-primary:#8F2D36;--pin-accent:#E5A93B;"
+            data-id="p-malcolm-x" data-type="person" data-x="228" data-y="240"
+            data-title="Malcolm X" data-short-title="Malcolm X"
+            data-dates="✶ 1925 · † 1965" data-location="Omaha &amp; Harlem (USA)"
+            data-desc="Menschenrechtsaktivist, Redner &amp; Vordenker von Black Power" data-href="../p/malcolm-x/"
+            data-portrait="../assets/portraits/malcolm-x.jpg"
+            data-primary="#8F2D36" data-accent="#E5A93B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Malcolm X Menschenrechtsaktivist, Redner &amp; Vordenker von Black Power Bürgerrechte &amp; Widerstand ✶ 1925 · † 1965 Omaha &amp; Harlem (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Malcolm X (Omaha &amp; Harlem (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/malcolm-x.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Malcolm X</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:708;--py:168;--pin-primary:#8F2D36;--pin-accent:#E5A93B;"
+            data-id="p-angela-davis" data-type="person" data-x="708" data-y="168"
+            data-title="Angela Davis" data-short-title="Angela Davis"
+            data-dates="✶ 1944" data-location="Birmingham/USA, Frankfurt &amp; Berlin"
+            data-desc="Philosophin, Feministin &amp; Vordenkerin des Gefängnis-Abolitionismus" data-href="../p/angela-davis/"
+            data-portrait="../assets/portraits/angela-davis.jpg"
+            data-primary="#8F2D36" data-accent="#E5A93B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika,dach" data-region-labels="Nordamerika|Österreich &amp; DACH"
+            data-search="Angela Davis Philosophin, Feministin &amp; Vordenkerin des Gefängnis-Abolitionismus Bürgerrechte &amp; Widerstand ✶ 1944 Birmingham/USA, Frankfurt &amp; Berlin Nordamerika Österreich &amp; Deutschland (DACH) 1900–1969 Persönlichkeit"
+            aria-label="Angela Davis (Birmingham/USA, Frankfurt &amp; Berlin) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/angela-davis.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Angela Davis</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:408;--py:404;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="p-audre-lorde" data-type="person" data-x="408" data-y="404"
+            data-title="Audre Lorde" data-short-title="Audre Lorde"
+            data-dates="✶ 1934 · † 1992" data-location="New York, St. Croix &amp; Berlin"
+            data-desc="Dichterin, Theoretikerin &amp; Wegbereiterin afrodeutscher Bewegung" data-href="../p/audre-lorde/"
+            data-portrait="../assets/portraits/audre-lorde.jpg"
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika,karibik,dach" data-region-labels="Nordamerika|Karibik|Österreich &amp; DACH"
+            data-search="Audre Lorde Dichterin, Theoretikerin &amp; Wegbereiterin afrodeutscher Bewegung Literatur &amp; Kultur ✶ 1934 · † 1992 New York, St. Croix &amp; Berlin Nordamerika Karibik Österreich &amp; Deutschland (DACH) 1900–1969 Persönlichkeit"
+            aria-label="Audre Lorde (New York, St. Croix &amp; Berlin) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/audre-lorde.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Audre Lorde</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:654;--py:226;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="p-james-baldwin" data-type="person" data-x="654" data-y="226"
+            data-title="James Baldwin" data-short-title="James Baldwin"
+            data-dates="✶ 1924 · † 1987" data-location="Harlem &amp; Paris / Saint-Paul-de-Vence"
+            data-desc="Schriftsteller, Essayist &amp; scharfsichtiger Chronist des Rassismus" data-href="../p/james-baldwin/"
+            data-portrait="../assets/portraits/james-baldwin.jpg"
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika,europa-uk" data-region-labels="Nordamerika|UK &amp; Westeuropa"
+            data-search="James Baldwin Schriftsteller, Essayist &amp; scharfsichtiger Chronist des Rassismus Literatur &amp; Kultur ✶ 1924 · † 1987 Harlem &amp; Paris / Saint-Paul-de-Vence Nordamerika Großbritannien &amp; Westeuropa 1900–1969 Persönlichkeit"
+            aria-label="James Baldwin (Harlem &amp; Paris / Saint-Paul-de-Vence) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/james-baldwin.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">James Baldwin</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:262;--py:248;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="p-toni-morrison" data-type="person" data-x="262" data-y="248"
+            data-title="Toni Morrison" data-short-title="Toni Morrison"
+            data-dates="✶ 1931 · † 2019" data-location="Lorain / Ohio &amp; New York (USA)"
+            data-desc="Erste Schwarze Literaturnobelpreisträgerin &amp; Lektorin" data-href="../p/toni-morrison/"
+            data-portrait="../assets/portraits/toni-morrison.jpg"
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Toni Morrison Erste Schwarze Literaturnobelpreisträgerin &amp; Lektorin Literatur &amp; Kultur ✶ 1931 · † 2019 Lorain / Ohio &amp; New York (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Toni Morrison (Lorain / Ohio &amp; New York (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/toni-morrison.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Toni Morrison</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:316;--py:284;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="p-maya-angelou" data-type="person" data-x="316" data-y="284"
+            data-title="Maya Angelou" data-short-title="Maya Angelou"
+            data-dates="✶ 1928 · † 2014" data-location="St. Louis, New York &amp; Ghana"
+            data-desc="Dichterin, Autobiografin &amp; internationale Bürgerrechtsaktivistin" data-href="../p/maya-angelou/"
+            data-portrait="../assets/portraits/maya-angelou.jpg"
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika,west-zentralafrika" data-region-labels="Nordamerika|West- &amp; Zentralafrika"
+            data-search="Maya Angelou Dichterin, Autobiografin &amp; internationale Bürgerrechtsaktivistin Literatur &amp; Kultur ✶ 1928 · † 2014 St. Louis, New York &amp; Ghana Nordamerika West- &amp; Zentralafrika 1900–1969 Persönlichkeit"
+            aria-label="Maya Angelou (St. Louis, New York &amp; Ghana) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/maya-angelou.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Maya Angelou</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:356;--py:234;--pin-primary:#8F2D36;--pin-accent:#E5A93B;"
+            data-id="p-frederick-douglass" data-type="person" data-x="356" data-y="234"
+            data-title="Frederick Douglass" data-short-title="Frederick Douglass"
+            data-dates="✶ ca. 1818 · † 1895" data-location="Maryland &amp; Rochester (USA)"
+            data-desc="Abolitionist, Publizist &amp; Vorkämpfer für Freiheit und Frauenrechte" data-href="../p/frederick-douglass/"
+            data-portrait="../assets/portraits/frederick-douglass.jpg"
+            data-primary="#8F2D36" data-accent="#E5A93B"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Frederick Douglass Abolitionist, Publizist &amp; Vorkämpfer für Freiheit und Frauenrechte Bürgerrechte &amp; Widerstand ✶ ca. 1818 · † 1895 Maryland &amp; Rochester (USA) Nordamerika 19. Jh. Persönlichkeit"
+            aria-label="Frederick Douglass (Maryland &amp; Rochester (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/frederick-douglass.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Frederick Douglass</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:354;--py:188;--pin-primary:#8F2D36;--pin-accent:#E5A93B;"
+            data-id="p-sojourner-truth" data-type="person" data-x="354" data-y="188"
+            data-title="Sojourner Truth" data-short-title="Sojourner Truth"
+            data-dates="✶ ca. 1797 · † 1883" data-location="New York &amp; Michigan (USA)"
+            data-desc="Abolitionistin, Frauenrechtlerin &amp; Pionierin der Intersektionalität" data-href="../p/sojourner-truth/"
+            data-portrait="../assets/portraits/sojourner-truth.jpg"
+            data-primary="#8F2D36" data-accent="#E5A93B"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Sojourner Truth Abolitionistin, Frauenrechtlerin &amp; Pionierin der Intersektionalität Bürgerrechte &amp; Widerstand ✶ ca. 1797 · † 1883 New York &amp; Michigan (USA) Nordamerika 13.–18. Jh. Persönlichkeit"
+            aria-label="Sojourner Truth (New York &amp; Michigan (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/sojourner-truth.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Sojourner Truth</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:266;--py:318;--pin-primary:#8F2D36;--pin-accent:#E5A93B;"
+            data-id="p-ida-b-wells" data-type="person" data-x="266" data-y="318"
+            data-title="Ida B. Wells-Barnett" data-short-title="Ida B. Wells-Barnett"
+            data-dates="✶ 1862 · † 1931" data-location="Memphis / Tennessee &amp; Chicago (USA)"
+            data-desc="Investigativjournalistin, Anti-Lynching-Pionierin &amp; Suffragette" data-href="../p/ida-b-wells/"
+            data-portrait="../assets/portraits/ida-b-wells.jpg"
+            data-primary="#8F2D36" data-accent="#E5A93B"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Ida B. Wells-Barnett Investigativjournalistin, Anti-Lynching-Pionierin &amp; Suffragette Bürgerrechte &amp; Widerstand ✶ 1862 · † 1931 Memphis / Tennessee &amp; Chicago (USA) Nordamerika 19. Jh. Persönlichkeit"
+            aria-label="Ida B. Wells-Barnett (Memphis / Tennessee &amp; Chicago (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/ida-b-wells.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Ida B. Wells-Barnett</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:246;--py:344;--pin-primary:#8F2D36;--pin-accent:#E5A93B;"
+            data-id="p-fannie-lou-hamer" data-type="person" data-x="246" data-y="344"
+            data-title="Fannie Lou Hamer" data-short-title="Fannie Lou Hamer"
+            data-dates="✶ 1917 · † 1977" data-location="Mississippi (USA)"
+            data-desc="Graswurzel-Organisatorin für Wahlrecht &amp; wirtschaftliche Befreiung" data-href="../p/fannie-lou-hamer/"
+            data-portrait="../assets/portraits/fannie-lou-hamer.jpg"
+            data-primary="#8F2D36" data-accent="#E5A93B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Fannie Lou Hamer Graswurzel-Organisatorin für Wahlrecht &amp; wirtschaftliche Befreiung Bürgerrechte &amp; Widerstand ✶ 1917 · † 1977 Mississippi (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Fannie Lou Hamer (Mississippi (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/fannie-lou-hamer.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Fannie Lou Hamer</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:408;--py:224;--pin-primary:#8F2D36;--pin-accent:#E5A93B;"
+            data-id="p-shirley-chisholm" data-type="person" data-x="408" data-y="224"
+            data-title="Shirley Chisholm" data-short-title="Shirley Chisholm"
+            data-dates="✶ 1924 · † 2005" data-location="Brooklyn / New York &amp; Barbados"
+            data-desc="Erste Schwarze US-Kongressabgeordnete &amp; Präsidentschaftskandidatin" data-href="../p/shirley-chisholm/"
+            data-portrait="../assets/portraits/shirley-chisholm.jpg"
+            data-primary="#8F2D36" data-accent="#E5A93B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika,karibik" data-region-labels="Nordamerika|Karibik"
+            data-search="Shirley Chisholm Erste Schwarze US-Kongressabgeordnete &amp; Präsidentschaftskandidatin Bürgerrechte &amp; Widerstand ✶ 1924 · † 2005 Brooklyn / New York &amp; Barbados Nordamerika Karibik 1900–1969 Persönlichkeit"
+            aria-label="Shirley Chisholm (Brooklyn / New York &amp; Barbados) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/shirley-chisholm.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Shirley Chisholm</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:292;--py:366;--pin-primary:#8F2D36;--pin-accent:#E5A93B;"
+            data-id="p-john-lewis" data-type="person" data-x="292" data-y="366"
+            data-title="John Lewis" data-short-title="John Lewis"
+            data-dates="✶ 1940 · † 2020" data-location="Selma &amp; Atlanta (USA)"
+            data-desc="SNCC-Vorsitzender, Freedom Rider &amp; „Gewissen des US-Kongresses“" data-href="../p/john-lewis/"
+            data-portrait="../assets/portraits/john-lewis.jpg"
+            data-primary="#8F2D36" data-accent="#E5A93B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="John Lewis SNCC-Vorsitzender, Freedom Rider &amp; „Gewissen des US-Kongresses“ Bürgerrechte &amp; Widerstand ✶ 1940 · † 2020 Selma &amp; Atlanta (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="John Lewis (Selma &amp; Atlanta (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/john-lewis.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">John Lewis</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:368;--py:210;--pin-primary:#8F2D36;--pin-accent:#E5A93B;"
+            data-id="p-marsha-p-johnson" data-type="person" data-x="368" data-y="210"
+            data-title="Marsha P. Johnson" data-short-title="Marsha P. Johnson"
+            data-dates="✶ 1945 · † 1992" data-location="Greenwich Village / New York (USA)"
+            data-desc="Schwarze trans Aktivistin, Stonewall-Ikone &amp; STAR-Mitgründerin" data-href="../p/marsha-p-johnson/"
+            data-portrait="../assets/portraits/marsha-p-johnson.jpg"
+            data-primary="#8F2D36" data-accent="#E5A93B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Marsha P. Johnson Schwarze trans Aktivistin, Stonewall-Ikone &amp; STAR-Mitgründerin Bürgerrechte &amp; Widerstand ✶ 1945 · † 1992 Greenwich Village / New York (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Marsha P. Johnson (Greenwich Village / New York (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/marsha-p-johnson.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Marsha P. Johnson</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:356;--py:282;--pin-primary:#1E5650;--pin-accent:#E5B543;"
+            data-id="p-katherine-johnson" data-type="person" data-x="356" data-y="282"
+            data-title="Katherine Johnson" data-short-title="Katherine Johnson"
+            data-dates="✶ 1918 · † 2020" data-location="Hampton / NASA Virginia (USA)"
+            data-desc="NASA-Mathematikerin für Orbitalbahnen &amp; Mondlandung" data-href="../p/katherine-johnson/"
+            data-portrait="../assets/portraits/katherine-johnson.jpg"
+            data-primary="#1E5650" data-accent="#E5B543"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Katherine Johnson NASA-Mathematikerin für Orbitalbahnen &amp; Mondlandung Wissenschaft &amp; Erfindungen ✶ 1918 · † 2020 Hampton / NASA Virginia (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Katherine Johnson (Hampton / NASA Virginia (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/katherine-johnson.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Katherine Johnson</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:212;--py:336;--pin-primary:#1E5650;--pin-accent:#E5B543;"
+            data-id="p-mae-jemison" data-type="person" data-x="212" data-y="336"
+            data-title="Dr. Mae Jemison" data-short-title="Mae Jemison"
+            data-dates="✶ 1956" data-location="Houston / NASA &amp; Alabama (USA)"
+            data-desc="Ärztin, Ingenieurin &amp; erste Schwarze Frau im Weltraum" data-href="../p/mae-jemison/"
+            data-portrait="../assets/portraits/mae-jemison.jpg"
+            data-primary="#1E5650" data-accent="#E5B543"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Dr. Mae Jemison Ärztin, Ingenieurin &amp; erste Schwarze Frau im Weltraum Wissenschaft &amp; Erfindungen ✶ 1956 Houston / NASA &amp; Alabama (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Dr. Mae Jemison (Houston / NASA &amp; Alabama (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/mae-jemison.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Mae Jemison</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:248;--py:286;--pin-primary:#1E5650;--pin-accent:#E5B543;"
+            data-id="p-george-washington-carver" data-type="person" data-x="248" data-y="286"
+            data-title="George Washington Carver" data-short-title="George Carver"
+            data-dates="✶ ca. 1864 · † 1943" data-location="Missouri &amp; Tuskegee (USA)"
+            data-desc="Agrarwissenschaftler &amp; Pionier nachhaltiger Bodenökologie" data-href="../p/george-washington-carver/"
+            data-portrait="../assets/portraits/george-washington-carver.jpg"
+            data-primary="#1E5650" data-accent="#E5B543"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="George Washington Carver Agrarwissenschaftler &amp; Pionier nachhaltiger Bodenökologie Wissenschaft &amp; Erfindungen ✶ ca. 1864 · † 1943 Missouri &amp; Tuskegee (USA) Nordamerika 19. Jh. Persönlichkeit"
+            aria-label="George Washington Carver (Missouri &amp; Tuskegee (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/george-washington-carver.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">George Carver</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:346;--py:258;--pin-primary:#1E5650;--pin-accent:#E5B543;"
+            data-id="p-charles-r-drew" data-type="person" data-x="346" data-y="258"
+            data-title="Dr. Charles R. Drew" data-short-title="Charles R. Drew"
+            data-dates="✶ 1904 · † 1950" data-location="Washington, D.C. (USA)"
+            data-desc="Chirurg &amp; Pionier moderner Blutbanken und Blutplasma-Lagerung" data-href="../p/charles-r-drew/"
+            data-portrait="../assets/portraits/charles-r-drew.jpg"
+            data-primary="#1E5650" data-accent="#E5B543"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Dr. Charles R. Drew Chirurg &amp; Pionier moderner Blutbanken und Blutplasma-Lagerung Wissenschaft &amp; Erfindungen ✶ 1904 · † 1950 Washington, D.C. (USA) Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Dr. Charles R. Drew (Washington, D.C. (USA)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/charles-r-drew.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Charles R. Drew</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:726;--py:244;--pin-primary:#1E5650;--pin-accent:#E5B543;"
+            data-id="p-percy-lavon-julian" data-type="person" data-x="726" data-y="244"
+            data-title="Dr. Percy Lavon Julian" data-short-title="Percy Lavon Julian"
+            data-dates="✶ 1899 · † 1975" data-location="Alabama/USA &amp; Universität Wien"
+            data-desc="Chemiker mit Promotion in Wien &amp; Pionier der Steroid-Synthese" data-href="../p/percy-lavon-julian/"
+            data-portrait="../assets/portraits/percy-lavon-julian.jpg"
+            data-primary="#1E5650" data-accent="#E5B543"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika,dach" data-region-labels="Nordamerika|Österreich &amp; DACH"
+            data-search="Dr. Percy Lavon Julian Chemiker mit Promotion in Wien &amp; Pionier der Steroid-Synthese Wissenschaft &amp; Erfindungen ✶ 1899 · † 1975 Alabama/USA &amp; Universität Wien Nordamerika Österreich &amp; Deutschland (DACH) 19. Jh. Persönlichkeit"
+            aria-label="Dr. Percy Lavon Julian (Alabama/USA &amp; Universität Wien) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/percy-lavon-julian.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Percy Lavon Julian</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:428;--py:386;--pin-primary:#7A5210;--pin-accent:#E5A93B;"
+            data-id="p-frantz-fanon" data-type="person" data-x="428" data-y="386"
+            data-title="Frantz Fanon" data-short-title="Frantz Fanon"
+            data-dates="✶ 1925 · † 1961" data-location="Martinique, Frankreich &amp; Algerien"
+            data-desc="Psychiater, Philosoph &amp; Theoretiker der Dekolonisierung" data-href="../p/frantz-fanon/"
+            data-portrait="../assets/portraits/frantz-fanon.jpg"
+            data-primary="#7A5210" data-accent="#E5A93B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="karibik,europa-uk" data-region-labels="Karibik|UK &amp; Westeuropa"
+            data-search="Frantz Fanon Psychiater, Philosoph &amp; Theoretiker der Dekolonisierung Globale Geschichte ✶ 1925 · † 1961 Martinique, Frankreich &amp; Algerien Karibik Großbritannien &amp; Westeuropa 1900–1969 Persönlichkeit"
+            aria-label="Frantz Fanon (Martinique, Frankreich &amp; Algerien) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/frantz-fanon.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Frantz Fanon</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:668;--py:404;--pin-primary:#7A5210;--pin-accent:#E5A93B;"
+            data-id="p-thomas-sankara" data-type="person" data-x="668" data-y="404"
+            data-title="Thomas Sankara" data-short-title="Thomas Sankara"
+            data-dates="✶ 1949 · † 1987" data-location="Ouagadougou / Burkina Faso"
+            data-desc="Revolutionärer Präsident von Burkina Faso &amp; Panafrikanist" data-href="../p/thomas-sankara/"
+            data-portrait="../assets/portraits/thomas-sankara.jpg"
+            data-primary="#7A5210" data-accent="#E5A93B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="west-zentralafrika" data-region-labels="West- &amp; Zentralafrika"
+            data-search="Thomas Sankara Revolutionärer Präsident von Burkina Faso &amp; Panafrikanist Globale Geschichte ✶ 1949 · † 1987 Ouagadougou / Burkina Faso West- &amp; Zentralafrika 1900–1969 Persönlichkeit"
+            aria-label="Thomas Sankara (Ouagadougou / Burkina Faso) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/thomas-sankara.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Thomas Sankara</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:738;--py:464;--pin-primary:#7A5210;--pin-accent:#E5A93B;"
+            data-id="p-patrice-lumumba" data-type="person" data-x="738" data-y="464"
+            data-title="Patrice Lumumba" data-short-title="Patrice Lumumba"
+            data-dates="✶ 1925 · † 1961" data-location="Kinshasa / DR Kongo"
+            data-desc="Erster gewählter Premierminister des Kongo &amp; Antikolonialist" data-href="../p/patrice-lumumba/"
+            data-portrait="../assets/portraits/patrice-lumumba.jpg"
+            data-primary="#7A5210" data-accent="#E5A93B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="west-zentralafrika" data-region-labels="West- &amp; Zentralafrika"
+            data-search="Patrice Lumumba Erster gewählter Premierminister des Kongo &amp; Antikolonialist Globale Geschichte ✶ 1925 · † 1961 Kinshasa / DR Kongo West- &amp; Zentralafrika 1900–1969 Persönlichkeit"
+            aria-label="Patrice Lumumba (Kinshasa / DR Kongo) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/patrice-lumumba.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Patrice Lumumba</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:728;--py:512;--pin-primary:#7A5210;--pin-accent:#E5A93B;"
+            data-id="p-queen-nzinga" data-type="person" data-x="728" data-y="512"
+            data-title="Königin Nzinga von Ndongo und Matamba" data-short-title="Nzinga Matamba"
+            data-dates="✶ ca. 1583 · † 1663" data-location="Ndongo &amp; Matamba (Angola)"
+            data-desc="Strategin, Diplomatin &amp; Herrscherin im Widerstand gegen Portugal" data-href="../p/queen-nzinga/"
+            data-portrait="../assets/portraits/queen-nzinga.jpg"
+            data-primary="#7A5210" data-accent="#E5A93B"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="west-zentralafrika" data-region-labels="West- &amp; Zentralafrika"
+            data-search="Königin Nzinga von Ndongo und Matamba Strategin, Diplomatin &amp; Herrscherin im Widerstand gegen Portugal Globale Geschichte ✶ ca. 1583 · † 1663 Ndongo &amp; Matamba (Angola) West- &amp; Zentralafrika 13.–18. Jh. Persönlichkeit"
+            aria-label="Königin Nzinga von Ndongo und Matamba (Ndongo &amp; Matamba (Angola)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/queen-nzinga.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Nzinga Matamba</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:652;--py:434;--pin-primary:#7A5210;--pin-accent:#E5A93B;"
+            data-id="p-yaa-asantewaa" data-type="person" data-x="652" data-y="434"
+            data-title="Yaa Asantewaa" data-short-title="Yaa Asantewaa"
+            data-dates="✶ ca. 1840 · † 1921" data-location="Kumasi / Aschanti-Reich (Ghana)"
+            data-desc="Königinmutter von Ejisu &amp; Anführerin des Aschanti-Widerstands 1900" data-href="../p/yaa-asantewaa/"
+            data-portrait="../assets/portraits/yaa-asantewaa.jpg"
+            data-primary="#7A5210" data-accent="#E5A93B"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="west-zentralafrika" data-region-labels="West- &amp; Zentralafrika"
+            data-search="Yaa Asantewaa Königinmutter von Ejisu &amp; Anführerin des Aschanti-Widerstands 1900 Globale Geschichte ✶ ca. 1840 · † 1921 Kumasi / Aschanti-Reich (Ghana) West- &amp; Zentralafrika 19. Jh. Persönlichkeit"
+            aria-label="Yaa Asantewaa (Kumasi / Aschanti-Reich (Ghana)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/yaa-asantewaa.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Yaa Asantewaa</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:376;--py:396;--pin-primary:#1E5650;--pin-accent:#E5B543;"
+            data-id="p-mary-seacole" data-type="person" data-x="376" data-y="396"
+            data-title="Mary Seacole" data-short-title="Mary Seacole"
+            data-dates="✶ 1805 · † 1881" data-location="Kingston / Jamaika &amp; London"
+            data-desc="Jamaikanische Heilkundige &amp; Pionierin der Krankenpflege" data-href="../p/mary-seacole/"
+            data-portrait="../assets/portraits/mary-seacole.jpg"
+            data-primary="#1E5650" data-accent="#E5B543"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="karibik,europa-uk" data-region-labels="Karibik|UK &amp; Westeuropa"
+            data-search="Mary Seacole Jamaikanische Heilkundige &amp; Pionierin der Krankenpflege Wissenschaft &amp; Erfindungen ✶ 1805 · † 1881 Kingston / Jamaika &amp; London Karibik Großbritannien &amp; Westeuropa 19. Jh. Persönlichkeit"
+            aria-label="Mary Seacole (Kingston / Jamaika &amp; London) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/mary-seacole.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Mary Seacole</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:334;--py:326;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="p-nina-simone" data-type="person" data-x="334" data-y="326"
+            data-title="Nina Simone" data-short-title="Nina Simone"
+            data-dates="✶ 1933 · † 2003" data-location="North Carolina, Paris &amp; Liberia"
+            data-desc="Pianistin, Sängerin &amp; kompromisslose Stimme der Bürgerrechte" data-href="../p/nina-simone/"
+            data-portrait="../assets/portraits/nina-simone.jpg"
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika,europa-uk,west-zentralafrika,karibik" data-region-labels="Nordamerika|UK &amp; Westeuropa|West- &amp; Zentralafrika|Karibik"
+            data-search="Nina Simone Pianistin, Sängerin &amp; kompromisslose Stimme der Bürgerrechte Literatur &amp; Kultur ✶ 1933 · † 2003 North Carolina, Paris &amp; Liberia Nordamerika Großbritannien &amp; Westeuropa West- &amp; Zentralafrika Karibik 1900–1969 Persönlichkeit"
+            aria-label="Nina Simone (North Carolina, Paris &amp; Liberia) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/nina-simone.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Nina Simone</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:794;--py:558;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="p-miriam-makeba" data-type="person" data-x="794" data-y="558"
+            data-title="Miriam Makeba" data-short-title="Miriam Makeba"
+            data-dates="✶ 1932 · † 2008" data-location="Johannesburg / Südafrika &amp; Guinea"
+            data-desc="„Mama Africa“, Grammy-Gewinnerin &amp; Stimme gegen die Apartheid" data-href="../p/miriam-makeba/"
+            data-portrait="../assets/portraits/miriam-makeba.jpg"
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="ost-suedafrika,west-zentralafrika,nordamerika" data-region-labels="Ost- &amp; Südafrika|West- &amp; Zentralafrika|Nordamerika"
+            data-search="Miriam Makeba „Mama Africa“, Grammy-Gewinnerin &amp; Stimme gegen die Apartheid Literatur &amp; Kultur ✶ 1932 · † 2008 Johannesburg / Südafrika &amp; Guinea Ost- &amp; Südafrika West- &amp; Zentralafrika Nordamerika 1900–1969 Persönlichkeit"
+            aria-label="Miriam Makeba (Johannesburg / Südafrika &amp; Guinea) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/miriam-makeba.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Miriam Makeba</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:712;--py:210;--pin-primary:#1E5650;--pin-accent:#E5B543;"
+            data-id="p-anton-wilhelm-amo" data-type="person" data-x="712" data-y="210"
+            data-title="Anton Wilhelm Amo" data-short-title="Anton Wilhelm Amo"
+            data-dates="✶ ca. 1703 · † ca. 1759" data-location="Ghana, Halle &amp; Jena (Deutschland)"
+            data-desc="Erster afrikanischer Aufklärungsphilosoph an deutschen Unis" data-href="../p/anton-wilhelm-amo/"
+            data-portrait="../assets/portraits/anton-wilhelm-amo.jpg"
+            data-primary="#1E5650" data-accent="#E5B543"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="west-zentralafrika,dach" data-region-labels="West- &amp; Zentralafrika|Österreich &amp; DACH"
+            data-search="Anton Wilhelm Amo Erster afrikanischer Aufklärungsphilosoph an deutschen Unis Wissenschaft &amp; Erfindungen ✶ ca. 1703 · † ca. 1759 Ghana, Halle &amp; Jena (Deutschland) West- &amp; Zentralafrika Österreich &amp; Deutschland (DACH) 13.–18. Jh. Persönlichkeit"
+            aria-label="Anton Wilhelm Amo (Ghana, Halle &amp; Jena (Deutschland)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/anton-wilhelm-amo.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Anton Wilhelm Amo</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:688;--py:192;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="p-fasia-jansen" data-type="person" data-x="688" data-y="192"
+            data-title="Fasia Jansen" data-short-title="Fasia Jansen"
+            data-dates="✶ 1929 · † 1997" data-location="Hamburg &amp; Oberhausen (Deutschland)"
+            data-desc="Afrodeutsche Liedermacherin, NS-Überlebende &amp; Friedensaktivistin" data-href="../p/fasia-jansen/"
+            data-portrait="../assets/portraits/fasia-jansen.jpg"
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="dach" data-region-labels="Österreich &amp; DACH"
+            data-search="Fasia Jansen Afrodeutsche Liedermacherin, NS-Überlebende &amp; Friedensaktivistin Literatur &amp; Kultur ✶ 1929 · † 1997 Hamburg &amp; Oberhausen (Deutschland) Österreich &amp; Deutschland (DACH) 1900–1969 Persönlichkeit"
+            aria-label="Fasia Jansen (Hamburg &amp; Oberhausen (Deutschland)) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/fasia-jansen.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">Fasia Jansen</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:668;--py:366;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="e-mali-reich-und-timbuktu" data-type="event" data-x="668" data-y="366"
+            data-title="Mali-Reich &amp; Wissenszentrum Timbuktu" data-short-title="Mali-Reich &amp; Wissensz…"
+            data-dates="ca. 1235–1600" data-location="Westafrika (heutiges Mali &amp; Sahelzone)"
+            data-desc="Vom 13. bis zum 16. Jahrhundert bildeten das Mali-Reich und das nachfolgende Songhai-Reich mit der Gelehrtenstadt Timbuktu eines der wohlhabendsten Macht-, Handels- und Wissenschaftszentren der Welt. Hunderttausende Manuskripte zu Astronomie, Medizin, Recht und Literatur widerlegen nachhaltig koloniale Mythen eines angeblich „geschichtslosen“ Afrikas." data-href="../ereignisse/mali-reich-und-timbuktu/"
+            data-portrait=""
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="west-zentralafrika" data-region-labels="West- &amp; Zentralafrika"
+            data-search="Mali-Reich &amp; Wissenszentrum Timbuktu ca. 1235–1600 Westafrika (heutiges Mali &amp; Sahelzone) Kultur, Wissen &amp; Identität Vom 13. bis zum 16. Jahrhundert bildeten das Mali-Reich und das nachfolgende Songhai-Reich mit der Gelehrtenstadt Timbuktu eines der wohlhabendsten Macht-, Handels- und Wissenschaftszentren der Welt. Hunderttausende Manuskripte zu Astronomie, Medizin, Recht und Literatur widerlegen nachhaltig koloniale Mythen eines angeblich „geschichtslosen“ Afrikas. West- &amp; Zentralafrika 13.–18. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Mali-Reich &amp; Wissenszentrum Timbuktu (ca. 1235–1600) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1235</span>
+            </span>
+            <span class="map3d-pin__label">Mali-Reich &amp; Wissensz…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:346;--py:366;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
+            data-id="e-widerstand-der-maroons" data-type="event" data-x="346" data-y="366"
+            data-title="Widerstand der Maroons in Jamaika &amp; der Karibik" data-short-title="Widerstand der Maroon…"
+            data-dates="17.–18. Jahrhundert" data-location="Jamaika, Karibik &amp; Amerikas"
+            data-desc="Versklavte Afrikaner:innen flohen ab dem 16. und 17. Jahrhundert vor kolonialen Plantagenregimen in unzugängliche Berg- und Waldregionen und gründeten autonome Gemeinschaften – die Maroons. In Jamaika zwangen sie unter strategischen Führungspersönlichkeiten wie Queen Nanny und Cudjoe das Britische Empire 1739/1740 zu offiziellen Friedens- und Autonomieverträgen." data-href="../ereignisse/widerstand-der-maroons/"
+            data-portrait=""
+            data-primary="#8F2D36" data-accent="#E6B83C"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="karibik" data-region-labels="Karibik"
+            data-search="Widerstand der Maroons in Jamaika &amp; der Karibik 17.–18. Jahrhundert Jamaika, Karibik &amp; Amerikas Widerstand &amp; Befreiung Versklavte Afrikaner:innen flohen ab dem 16. und 17. Jahrhundert vor kolonialen Plantagenregimen in unzugängliche Berg- und Waldregionen und gründeten autonome Gemeinschaften – die Maroons. In Jamaika zwangen sie unter strategischen Führungspersönlichkeiten wie Queen Nanny und Cudjoe das Britische Empire 1739/1740 zu offiziellen Friedens- und Autonomieverträgen. Karibik 13.–18. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Widerstand der Maroons in Jamaika &amp; der Karibik (17.–18. Jahrhundert) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1655</span>
+            </span>
+            <span class="map3d-pin__label">Widerstand der Maroon…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:392;--py:358;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
+            data-id="e-haitianische-revolution" data-type="event" data-x="392" data-y="358"
+            data-title="Haitianische Revolution &amp; erste unabhängige Schwarze Republik" data-short-title="Haitianische Revoluti…"
+            data-dates="1791–1804" data-location="Saint-Domingue (heute Haiti)"
+            data-desc="Die Haitianische Revolution (1791–1804) war der einzige dauerhaft erfolgreiche Aufstand versklavter Menschen in der modernen Weltgeschichte. Sie stürzte das brutalste koloniale Plantagensystem Frankreichs und gründete am 1. Jänner 1804 mit Haiti die erste unabhängige Schwarze Republik der Welt." data-href="../ereignisse/haitianische-revolution/"
+            data-portrait=""
+            data-primary="#8F2D36" data-accent="#E6B83C"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="karibik" data-region-labels="Karibik"
+            data-search="Haitianische Revolution &amp; erste unabhängige Schwarze Republik 1791–1804 Saint-Domingue (heute Haiti) Widerstand &amp; Befreiung Die Haitianische Revolution (1791–1804) war der einzige dauerhaft erfolgreiche Aufstand versklavter Menschen in der modernen Weltgeschichte. Sie stürzte das brutalste koloniale Plantagensystem Frankreichs und gründete am 1. Jänner 1804 mit Haiti die erste unabhängige Schwarze Republik der Welt. Karibik 13.–18. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Haitianische Revolution &amp; erste unabhängige Schwarze Republik (1791–1804) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1791</span>
+            </span>
+            <span class="map3d-pin__label">Haitianische Revoluti…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:306;--py:246;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
+            data-id="e-underground-railroad" data-type="event" data-x="306" data-y="246"
+            data-title="Die Underground Railroad" data-short-title="Die Underground Railr…"
+            data-dates="ca. 1800–1865" data-location="Süd- und Nordstaaten der USA, Kanada, Mexiko &amp; Karibik"
+            data-desc="Die Underground Railroad war kein Schienennetz, sondern ein geheimes, dezentrales Solidaritätsnetzwerk aus Fluchtrouten, Verstecken und Fluchthelfer:innen, über das zehntausende versklavte Menschen aus den US-Südstaaten in die Freiheit gelangten. Getragen vor allem von freien und ehemals versklavten Schwarzen Menschen wie Harriet Tubman und William Still, verband sie Mut, Logistik und zivilen Ungehorsam." data-href="../ereignisse/underground-railroad/"
+            data-portrait=""
+            data-primary="#8F2D36" data-accent="#E6B83C"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika,karibik" data-region-labels="Nordamerika|Karibik"
+            data-search="Die Underground Railroad ca. 1800–1865 Süd- und Nordstaaten der USA, Kanada, Mexiko &amp; Karibik Widerstand &amp; Befreiung Die Underground Railroad war kein Schienennetz, sondern ein geheimes, dezentrales Solidaritätsnetzwerk aus Fluchtrouten, Verstecken und Fluchthelfer:innen, über das zehntausende versklavte Menschen aus den US-Südstaaten in die Freiheit gelangten. Getragen vor allem von freien und ehemals versklavten Schwarzen Menschen wie Harriet Tubman und William Still, verband sie Mut, Logistik und zivilen Ungehorsam. Nordamerika Karibik 19. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Die Underground Railroad (ca. 1800–1865) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1800</span>
+            </span>
+            <span class="map3d-pin__label">Die Underground Railr…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:218;--py:326;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
+            data-id="e-juneteenth-und-abschaffung-sklaverei" data-type="event" data-x="218" data-y="326"
+            data-title="Emanzipation &amp; Juneteenth" data-short-title="Emanzipation &amp; Junete…"
+            data-dates="1863–1865" data-location="Galveston, Texas &amp; Vereinigte Staaten"
+            data-desc="Am 19. Juni 1865 – zweieinhalb Jahre nach Lincolns Emanzipationsproklamation – verkündeten Unionstruppen in Galveston (Texas) mit der General Order No. 3 das Ende der Sklaverei für rund 250.000 dort noch versklavte Menschen. Dieser Tag, bekannt als „Juneteenth“, entwickelte sich zur ältesten nationalen Freiheitsfeier Schwarzer Menschen in den USA." data-href="../ereignisse/juneteenth-und-abschaffung-sklaverei/"
+            data-portrait=""
+            data-primary="#8F2D36" data-accent="#E6B83C"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Emanzipation &amp; Juneteenth 1863–1865 Galveston, Texas &amp; Vereinigte Staaten Widerstand &amp; Befreiung Am 19. Juni 1865 – zweieinhalb Jahre nach Lincolns Emanzipationsproklamation – verkündeten Unionstruppen in Galveston (Texas) mit der General Order No. 3 das Ende der Sklaverei für rund 250.000 dort noch versklavte Menschen. Dieser Tag, bekannt als „Juneteenth“, entwickelte sich zur ältesten nationalen Freiheitsfeier Schwarzer Menschen in den USA. Nordamerika 19. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Emanzipation &amp; Juneteenth (1863–1865) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1863</span>
+            </span>
+            <span class="map3d-pin__label">Emanzipation &amp; Junete…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:294;--py:304;--pin-primary:#1E466E;--pin-accent:#E5B742;"
+            data-id="e-reconstruction-und-schwarze-demokratie" data-type="event" data-x="294" data-y="304"
+            data-title="Reconstruction &amp; Schwarze Demokratie in den USA" data-short-title="Reconstruction &amp; Schw…"
+            data-dates="1865–1877" data-location="Südstaaten &amp; Kongress der Vereinigten Staaten"
+            data-desc="Nach dem Bürgerkrieg erlebten die USA mit der Reconstruction (1865–1877) den ersten radikalen Versuch einer multirassischen Demokratie: Rund 2.000 Schwarze Amtsträger wurden gewählt, öffentliche Schulsysteme entstanden und drei historische Verfassungszusätze garantierten Staatsbürgerschaft und Wahlrecht. Doch weißer Terror, politische Gewalt und der Bundesabzug 1877 zerschlugen diese Errungenschaften gewaltsam." data-href="../ereignisse/reconstruction-und-schwarze-demokratie/"
+            data-portrait=""
+            data-primary="#1E466E" data-accent="#E5B742"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Reconstruction &amp; Schwarze Demokratie in den USA 1865–1877 Südstaaten &amp; Kongress der Vereinigten Staaten Bürgerrechte &amp; Gesetzgebung Nach dem Bürgerkrieg erlebten die USA mit der Reconstruction (1865–1877) den ersten radikalen Versuch einer multirassischen Demokratie: Rund 2.000 Schwarze Amtsträger wurden gewählt, öffentliche Schulsysteme entstanden und drei historische Verfassungszusätze garantierten Staatsbürgerschaft und Wahlrecht. Doch weißer Terror, politische Gewalt und der Bundesabzug 1877 zerschlugen diese Errungenschaften gewaltsam. Nordamerika 19. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Reconstruction &amp; Schwarze Demokratie in den USA (1865–1877) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1865</span>
+            </span>
+            <span class="map3d-pin__label">Reconstruction &amp; Schw…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:378;--py:198;--pin-primary:#1E466E;--pin-accent:#E5B742;"
+            data-id="e-gruendung-der-naacp" data-type="event" data-x="378" data-y="198"
+            data-title="Gründung der NAACP" data-short-title="Gründung der NAACP"
+            data-dates="1909" data-location="New York City (USA)"
+            data-desc="Nach einem brutalen rassistischen Pogrom in Springfield (Illinois) gründeten Schwarze und weiße Bürgerrechtler:innen – darunter W. E. B. Du Bois, Ida B. Wells und Mary Church Terrell – am 12. Februar 1909 die National Association for the Advancement of Colored People (NAACP). Als älteste und größte US-Bürgerrechtsorganisation führte sie über Jahrzehnte den juristischen, medialen und politischen Kampf gegen Lynchjustiz und Rassentrennung." data-href="../ereignisse/gruendung-der-naacp/"
+            data-portrait=""
+            data-primary="#1E466E" data-accent="#E5B742"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Gründung der NAACP 1909 New York City (USA) Bürgerrechte &amp; Gesetzgebung Nach einem brutalen rassistischen Pogrom in Springfield (Illinois) gründeten Schwarze und weiße Bürgerrechtler:innen – darunter W. E. B. Du Bois, Ida B. Wells und Mary Church Terrell – am 12. Februar 1909 die National Association for the Advancement of Colored People (NAACP). Als älteste und größte US-Bürgerrechtsorganisation führte sie über Jahrzehnte den juristischen, medialen und politischen Kampf gegen Lynchjustiz und Rassentrennung. Nordamerika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Gründung der NAACP (1909) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1909</span>
+            </span>
+            <span class="map3d-pin__label">Gründung der NAACP</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:402;--py:196;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="e-harlem-renaissance" data-type="event" data-x="402" data-y="196"
+            data-title="Die Harlem Renaissance" data-short-title="Die Harlem Renaissance"
+            data-dates="1920er–1930er Jahre" data-location="Harlem, New York City (USA)"
+            data-desc="Im Zuge der Great Migration entwickelte sich das New Yorker Viertel Harlem in den 1920er- und 1930er-Jahren zum pulsierenden intellektuellen und künstlerischen Zentrum Schwarzer Moderne. Schriftsteller:innen, Musiker:innen, bildende Künstler:innen und Denker:innen der „New Negro“-Bewegung schufen eine selbstbewusste Ästhetik jenseits weißer Stereotype." data-href="../ereignisse/harlem-renaissance/"
+            data-portrait=""
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Die Harlem Renaissance 1920er–1930er Jahre Harlem, New York City (USA) Kultur, Wissen &amp; Identität Im Zuge der Great Migration entwickelte sich das New Yorker Viertel Harlem in den 1920er- und 1930er-Jahren zum pulsierenden intellektuellen und künstlerischen Zentrum Schwarzer Moderne. Schriftsteller:innen, Musiker:innen, bildende Künstler:innen und Denker:innen der „New Negro“-Bewegung schufen eine selbstbewusste Ästhetik jenseits weißer Stereotype. Nordamerika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Die Harlem Renaissance (1920er–1930er Jahre) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1918</span>
+            </span>
+            <span class="map3d-pin__label">Die Harlem Renaissance</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:312;--py:224;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="e-entstehung-black-history-month" data-type="event" data-x="312" data-y="224"
+            data-title="Von der Negro History Week zum Black History Month" data-short-title="Von der Negro History…"
+            data-dates="1926 / 1976" data-location="USA (später weltweit, u. a. Deutschland &amp; Österreich)"
+            data-desc="1926 rief der Historiker Dr. Carter G. Woodson in den USA die „Negro History Week“ ins Leben, um das systematische Verschweigen Schwarzer Geschichte in Schulen und Universitäten zu durchbrechen. Aus dieser Grassroots-Initiative ging 1976 der offizielle Black History Month hervor, der seit den 1990er-Jahren auch in Deutschland und Österreich von Schwarzen Communities getragen wird." data-href="../ereignisse/entstehung-black-history-month/"
+            data-portrait=""
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika,dach,europa-uk" data-region-labels="Nordamerika|Österreich &amp; DACH|UK &amp; Westeuropa"
+            data-search="Von der Negro History Week zum Black History Month 1926 / 1976 USA (später weltweit, u. a. Deutschland &amp; Österreich) Kultur, Wissen &amp; Identität 1926 rief der Historiker Dr. Carter G. Woodson in den USA die „Negro History Week“ ins Leben, um das systematische Verschweigen Schwarzer Geschichte in Schulen und Universitäten zu durchbrechen. Aus dieser Grassroots-Initiative ging 1976 der offizielle Black History Month hervor, der seit den 1990er-Jahren auch in Deutschland und Österreich von Schwarzen Communities getragen wird. Nordamerika Österreich &amp; Deutschland (DACH) Großbritannien &amp; Westeuropa 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Von der Negro History Week zum Black History Month (1926 / 1976) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1926</span>
+            </span>
+            <span class="map3d-pin__label">Von der Negro History…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:634;--py:182;--pin-primary:#1E563B;--pin-accent:#E8AE33;"
+            data-id="e-windrush-generation" data-type="event" data-x="634" data-y="182"
+            data-title="Die Windrush-Generation &amp; Schwarzes Großbritannien" data-short-title="Die Windrush-Generati…"
+            data-dates="1948" data-location="Tilbury Docks / London &amp; Vereinigtes Königreich"
+            data-desc="Am 22. Juni 1948 legte das Schiff HMT Empire Windrush mit über 1.000 Passagier:innen – mehrheitlich aus der britischen Karibik – in Tilbury nahe London an. Die „Windrush-Generation“ half maßgeblich beim Wiederaufbau des Nachkriegs-Großbritanniens und des NHS, kämpfte gegen die rassistische „Colour Bar“ und prägte das moderne multikulturelle Großbritannien dauerhaft." data-href="../ereignisse/windrush-generation/"
+            data-portrait=""
+            data-primary="#1E563B" data-accent="#E8AE33"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="europa-uk,karibik" data-region-labels="UK &amp; Westeuropa|Karibik"
+            data-search="Die Windrush-Generation &amp; Schwarzes Großbritannien 1948 Tilbury Docks / London &amp; Vereinigtes Königreich Globale Solidarität &amp; Dekolonisierung Am 22. Juni 1948 legte das Schiff HMT Empire Windrush mit über 1.000 Passagier:innen – mehrheitlich aus der britischen Karibik – in Tilbury nahe London an. Die „Windrush-Generation“ half maßgeblich beim Wiederaufbau des Nachkriegs-Großbritanniens und des NHS, kämpfte gegen die rassistische „Colour Bar“ und prägte das moderne multikulturelle Großbritannien dauerhaft. Großbritannien &amp; Westeuropa Karibik 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Die Windrush-Generation &amp; Schwarzes Großbritannien (1948) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1948</span>
+            </span>
+            <span class="map3d-pin__label">Die Windrush-Generati…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:264;--py:350;--pin-primary:#1E466E;--pin-accent:#E5B742;"
+            data-id="e-montgomery-bus-boycott" data-type="event" data-x="264" data-y="350"
+            data-title="Der Montgomery Bus Boycott" data-short-title="Der Montgomery Bus Bo…"
+            data-dates="1955–1956" data-location="Montgomery, Alabama (USA)"
+            data-desc="Nach der Festnahme der NAACP-Aktivistin Rosa Parks am 1. Dezember 1955 boykottierte die Schwarze Bevölkerung von Montgomery 381 Tage lang geschlossen die städtischen Busse. Der hochorganisierte Massenprotest zwang den US-Supreme Court im Urteil Browder v. Gayle (1956) dazu, Rassentrennung im öffentlichen Nahverkehr für verfassungswidrig zu erklären." data-href="../ereignisse/montgomery-bus-boycott/"
+            data-portrait=""
+            data-primary="#1E466E" data-accent="#E5B742"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Der Montgomery Bus Boycott 1955–1956 Montgomery, Alabama (USA) Bürgerrechte &amp; Gesetzgebung Nach der Festnahme der NAACP-Aktivistin Rosa Parks am 1. Dezember 1955 boykottierte die Schwarze Bevölkerung von Montgomery 381 Tage lang geschlossen die städtischen Busse. Der hochorganisierte Massenprotest zwang den US-Supreme Court im Urteil Browder v. Gayle (1956) dazu, Rassentrennung im öffentlichen Nahverkehr für verfassungswidrig zu erklären. Nordamerika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Der Montgomery Bus Boycott (1955–1956) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1955</span>
+            </span>
+            <span class="map3d-pin__label">Der Montgomery Bus Bo…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:236;--py:308;--pin-primary:#1E466E;--pin-accent:#E5B742;"
+            data-id="e-little-rock-nine" data-type="event" data-x="236" data-y="308"
+            data-title="Die Little Rock Nine &amp; Schul-Desegregation" data-short-title="Die Little Rock Nine…"
+            data-dates="1957" data-location="Little Rock, Arkansas (USA)"
+            data-desc="Drei Jahre nach dem Supreme-Court-Urteil „Brown v. Board of Education“ versuchten im September 1957 neun Schwarze Jugendliche – die „Little Rock Nine“ – die zuvor ausschließlich weiße Central High School in Little Rock zu besuchen. Gegen gewaltbereite weiße Mobs und die Blockade des Gouverneurs erzwangen sie mit ihrem Mut das erste bundesstaatliche Eingreifen zum Schutz von Bürgerrechten seit der Reconstruction." data-href="../ereignisse/little-rock-nine/"
+            data-portrait=""
+            data-primary="#1E466E" data-accent="#E5B742"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Die Little Rock Nine &amp; Schul-Desegregation 1957 Little Rock, Arkansas (USA) Bürgerrechte &amp; Gesetzgebung Drei Jahre nach dem Supreme-Court-Urteil „Brown v. Board of Education“ versuchten im September 1957 neun Schwarze Jugendliche – die „Little Rock Nine“ – die zuvor ausschließlich weiße Central High School in Little Rock zu besuchen. Gegen gewaltbereite weiße Mobs und die Blockade des Gouverneurs erzwangen sie mit ihrem Mut das erste bundesstaatliche Eingreifen zum Schutz von Bürgerrechten seit der Reconstruction. Nordamerika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Die Little Rock Nine &amp; Schul-Desegregation (1957) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1957</span>
+            </span>
+            <span class="map3d-pin__label">Die Little Rock Nine…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:324;--py:314;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
+            data-id="e-sit-ins-und-freedom-rides" data-type="event" data-x="324" data-y="314"
+            data-title="Greensboro Sit-Ins &amp; Freedom Rides" data-short-title="Greensboro Sit-Ins &amp;…"
+            data-dates="1960–1961" data-location="Greensboro (NC) &amp; US-Südstaaten"
+            data-desc="Am 1. Februar 1960 setzten sich vier Schwarze Studenten an eine „Whites-Only“-Imbisstheke in Greensboro und lösten eine landesweite Sit-In-Welle aus, aus der das Student Nonviolent Coordinating Committee (SNCC) hervorging. Ein Jahr später setzten die Freedom Riders 1961 ihr Leben aufs Spiel, um die Rassentrennung im zwischenstaatlichen Busverkehr zu brechen." data-href="../ereignisse/sit-ins-und-freedom-rides/"
+            data-portrait=""
+            data-primary="#8F2D36" data-accent="#E6B83C"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Greensboro Sit-Ins &amp; Freedom Rides 1960–1961 Greensboro (NC) &amp; US-Südstaaten Widerstand &amp; Befreiung Am 1. Februar 1960 setzten sich vier Schwarze Studenten an eine „Whites-Only“-Imbisstheke in Greensboro und lösten eine landesweite Sit-In-Welle aus, aus der das Student Nonviolent Coordinating Committee (SNCC) hervorging. Ein Jahr später setzten die Freedom Riders 1961 ihr Leben aufs Spiel, um die Rassentrennung im zwischenstaatlichen Busverkehr zu brechen. Nordamerika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Greensboro Sit-Ins &amp; Freedom Rides (1960–1961) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1960</span>
+            </span>
+            <span class="map3d-pin__label">Greensboro Sit-Ins &amp;…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:358;--py:246;--pin-primary:#1E466E;--pin-accent:#E5B742;"
+            data-id="e-march-on-washington" data-type="event" data-x="358" data-y="246"
+            data-title="March on Washington for Jobs and Freedom" data-short-title="March on Washington f…"
+            data-dates="1963" data-location="Washington, D.C. (USA)"
+            data-desc="Am 28. August 1963 versammelten sich rund 250.000 Menschen vor dem Lincoln Memorial in Washington, D.C., zur bis dahin größten gewaltfreien Bürgerrechtsdemonstration der US-Geschichte. Hinter dem historischen Tag standen nicht nur Martin Luther King Jr.s Rede „I Have a Dream“, sondern auch radikale soziale Forderungen nach Arbeit und Mindestlohn sowie die logistische Meisterleistung von Bayard Rustin und A. Philip Randolph." data-href="../ereignisse/march-on-washington/"
+            data-portrait=""
+            data-primary="#1E466E" data-accent="#E5B742"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="March on Washington for Jobs and Freedom 1963 Washington, D.C. (USA) Bürgerrechte &amp; Gesetzgebung Am 28. August 1963 versammelten sich rund 250.000 Menschen vor dem Lincoln Memorial in Washington, D.C., zur bis dahin größten gewaltfreien Bürgerrechtsdemonstration der US-Geschichte. Hinter dem historischen Tag standen nicht nur Martin Luther King Jr.s Rede „I Have a Dream“, sondern auch radikale soziale Forderungen nach Arbeit und Mindestlohn sowie die logistische Meisterleistung von Bayard Rustin und A. Philip Randolph. Nordamerika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: March on Washington for Jobs and Freedom (1963) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1963</span>
+            </span>
+            <span class="map3d-pin__label">March on Washington f…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:296;--py:350;--pin-primary:#1E466E;--pin-accent:#E5B742;"
+            data-id="e-civil-rights-und-voting-rights-act" data-type="event" data-x="296" data-y="350"
+            data-title="Civil Rights Act (1964) &amp; Voting Rights Act (1965)" data-short-title="Civil Rights Act (196…"
+            data-dates="1964–1965" data-location="Selma (Alabama) &amp; Washington, D.C. (USA)"
+            data-desc="Der Civil Rights Act von 1964 und der Voting Rights Act von 1965 brachen das fast hundertjährige Rechtssystem der Jim-Crow-Rassentrennung und Wahlrechtsverweigerung in den USA. Beide Gesetze waren keine Geschenke aus Washington, sondern das direkte Ergebnis jahrelanger Basisarbeit, des Freedom Summer und der blutig niedergeschlagenen Wahlrechtsmärsche von Selma nach Montgomery." data-href="../ereignisse/civil-rights-und-voting-rights-act/"
+            data-portrait=""
+            data-primary="#1E466E" data-accent="#E5B742"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Civil Rights Act (1964) &amp; Voting Rights Act (1965) 1964–1965 Selma (Alabama) &amp; Washington, D.C. (USA) Bürgerrechte &amp; Gesetzgebung Der Civil Rights Act von 1964 und der Voting Rights Act von 1965 brachen das fast hundertjährige Rechtssystem der Jim-Crow-Rassentrennung und Wahlrechtsverweigerung in den USA. Beide Gesetze waren keine Geschenke aus Washington, sondern das direkte Ergebnis jahrelanger Basisarbeit, des Freedom Summer und der blutig niedergeschlagenen Wahlrechtsmärsche von Selma nach Montgomery. Nordamerika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Civil Rights Act (1964) &amp; Voting Rights Act (1965) (1964–1965) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1964</span>
+            </span>
+            <span class="map3d-pin__label">Civil Rights Act (196…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:386;--py:226;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
+            data-id="e-stonewall-und-schwarze-queer-befreiung" data-type="event" data-x="386" data-y="226"
+            data-title="Stonewall-Aufstand &amp; Schwarze Queer-Befreiung" data-short-title="Stonewall-Aufstand &amp;…"
+            data-dates="1969" data-location="Greenwich Village, New York City (USA)"
+            data-desc="In der Nacht zum 28. Juni 1969 wehrten sich queere Gäste – darunter Schwarze und Latinx trans Personen, Dragqueens, butch Lesben und obdachlose Jugendliche – gegen eine Polizeirazzia in der Bar Stonewall Inn in New York. Der mehrtägige Aufstand markierte den Beginn der modernen LGBTQ+-Befreiungsbewegung und der weltweiten Pride- und CSD-Demonstrationen." data-href="../ereignisse/stonewall-und-schwarze-queer-befreiung/"
+            data-portrait=""
+            data-primary="#8F2D36" data-accent="#E6B83C"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Stonewall-Aufstand &amp; Schwarze Queer-Befreiung 1969 Greenwich Village, New York City (USA) Widerstand &amp; Befreiung In der Nacht zum 28. Juni 1969 wehrten sich queere Gäste – darunter Schwarze und Latinx trans Personen, Dragqueens, butch Lesben und obdachlose Jugendliche – gegen eine Polizeirazzia in der Bar Stonewall Inn in New York. Der mehrtägige Aufstand markierte den Beginn der modernen LGBTQ+-Befreiungsbewegung und der weltweiten Pride- und CSD-Demonstrationen. Nordamerika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Stonewall-Aufstand &amp; Schwarze Queer-Befreiung (1969) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1969</span>
+            </span>
+            <span class="map3d-pin__label">Stonewall-Aufstand &amp;…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:782;--py:574;--pin-primary:#1E563B;--pin-accent:#E8AE33;"
+            data-id="e-soweto-aufstand" data-type="event" data-x="782" data-y="574"
+            data-title="Der Soweto-Aufstand &amp; Anti-Apartheid-Widerstand" data-short-title="Der Soweto-Aufstand &amp;…"
+            data-dates="1976" data-location="Soweto (Johannesburg) &amp; Südafrika"
+            data-desc="Am 16. Juni 1976 demonstrierten zwischen 10.000 und 20.000 Schwarze Schülerinnen und Schüler im Township Soweto friedlich gegen die Zwangsverordnung, im minderwertigen Bantu-Bildungssystem auf Afrikaans unterrichtet zu werden. Als die Apartheid-Polizei das Feuer auf die Kinder eröffnete, starben hunderte Menschen – doch der Aufstand wurde zum unumkehrbaren Wendepunkt gegen das Apartheid-Regime." data-href="../ereignisse/soweto-aufstand/"
+            data-portrait=""
+            data-primary="#1E563B" data-accent="#E8AE33"
+            data-epoch="ab-1970" data-epoch-label="ab 1970"
+            data-regions="ost-suedafrika" data-region-labels="Ost- &amp; Südafrika"
+            data-search="Der Soweto-Aufstand &amp; Anti-Apartheid-Widerstand 1976 Soweto (Johannesburg) &amp; Südafrika Globale Solidarität &amp; Dekolonisierung Am 16. Juni 1976 demonstrierten zwischen 10.000 und 20.000 Schwarze Schülerinnen und Schüler im Township Soweto friedlich gegen die Zwangsverordnung, im minderwertigen Bantu-Bildungssystem auf Afrikaans unterrichtet zu werden. Als die Apartheid-Polizei das Feuer auf die Kinder eröffnete, starben hunderte Menschen – doch der Aufstand wurde zum unumkehrbaren Wendepunkt gegen das Apartheid-Regime. Ost- &amp; Südafrika ab 1970 Ereignis Moment"
+            aria-label="Historischer Moment: Der Soweto-Aufstand &amp; Anti-Apartheid-Widerstand (1976) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1976</span>
+            </span>
+            <span class="map3d-pin__label">Der Soweto-Aufstand &amp;…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:744;--py:196;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="e-afrodeutsche-bewegung-isd-farbe-bekennen" data-type="event" data-x="744" data-y="196"
+            data-title="Gründung der ISD &amp; „Farbe bekennen“: Afrodeutsche Bewegung" data-short-title="Gründung der ISD &amp; „F…"
+            data-dates="1985–1986" data-location="West-Berlin &amp; Bundesrepublik Deutschland"
+            data-desc="Mitte der 1980er-Jahre durchbrachen Schwarze Menschen in Deutschland ihre jahrzehntelange Vereinzelung: Mit der Gründung der Initiative Schwarze Deutsche (ISD, 1985/1986), der Frauengruppe ADEFRA und dem Schlüsselbuch „Farbe bekennen“ (1986) schufen sie selbstbestimmte Begriffe, Sichtbarkeit und eine bis heute prägende Schwarze Bewegung im deutschsprachigen Raum." data-href="../ereignisse/afrodeutsche-bewegung-isd-farbe-bekennen/"
+            data-portrait=""
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="ab-1970" data-epoch-label="ab 1970"
+            data-regions="dach" data-region-labels="Österreich &amp; DACH"
+            data-search="Gründung der ISD &amp; „Farbe bekennen“: Afrodeutsche Bewegung 1985–1986 West-Berlin &amp; Bundesrepublik Deutschland Kultur, Wissen &amp; Identität Mitte der 1980er-Jahre durchbrachen Schwarze Menschen in Deutschland ihre jahrzehntelange Vereinzelung: Mit der Gründung der Initiative Schwarze Deutsche (ISD, 1985/1986), der Frauengruppe ADEFRA und dem Schlüsselbuch „Farbe bekennen“ (1986) schufen sie selbstbestimmte Begriffe, Sichtbarkeit und eine bis heute prägende Schwarze Bewegung im deutschsprachigen Raum. Österreich &amp; Deutschland (DACH) ab 1970 Ereignis Moment"
+            aria-label="Historischer Moment: Gründung der ISD &amp; „Farbe bekennen“: Afrodeutsche Bewegung (1985–1986) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1985</span>
+            </span>
+            <span class="map3d-pin__label">Gründung der ISD &amp; „F…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:798;--py:592;--pin-primary:#1E563B;--pin-accent:#E8AE33;"
+            data-id="e-ende-der-apartheid-suedafrika" data-type="event" data-x="798" data-y="592"
+            data-title="Ende der Apartheid &amp; erste freie Wahlen in Südafrika" data-short-title="Ende der Apartheid &amp;…"
+            data-dates="1990–1994" data-location="Südafrika"
+            data-desc="Nach jahrzehntelangem innerem Widerstand und weltweiten Sanktionen musste das südafrikanische Apartheid-Regime 1990 den ANC legalisieren und Nelson Mandela nach 27 Jahren Haft freilassen. Bei den ersten freien, allgemeinen Wahlen im April 1994 stimmten fast 20 Millionen Menschen ab und beendeten die gesetzliche Rassentrennung – ein historischer Triumph, dem jedoch bis heute tiefgreifende soziale Ungleichheit gegenübersteht." data-href="../ereignisse/ende-der-apartheid-suedafrika/"
+            data-portrait=""
+            data-primary="#1E563B" data-accent="#E8AE33"
+            data-epoch="ab-1970" data-epoch-label="ab 1970"
+            data-regions="ost-suedafrika" data-region-labels="Ost- &amp; Südafrika"
+            data-search="Ende der Apartheid &amp; erste freie Wahlen in Südafrika 1990–1994 Südafrika Globale Solidarität &amp; Dekolonisierung Nach jahrzehntelangem innerem Widerstand und weltweiten Sanktionen musste das südafrikanische Apartheid-Regime 1990 den ANC legalisieren und Nelson Mandela nach 27 Jahren Haft freilassen. Bei den ersten freien, allgemeinen Wahlen im April 1994 stimmten fast 20 Millionen Menschen ab und beendeten die gesetzliche Rassentrennung – ein historischer Triumph, dem jedoch bis heute tiefgreifende soziale Ungleichheit gegenübersteht. Ost- &amp; Südafrika ab 1970 Ereignis Moment"
+            aria-label="Historischer Moment: Ende der Apartheid &amp; erste freie Wahlen in Südafrika (1990–1994) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1990</span>
+            </span>
+            <span class="map3d-pin__label">Ende der Apartheid &amp;…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:760;--py:214;--pin-primary:#1E563B;--pin-accent:#E8AE33;"
+            data-id="e-black-lives-matter-und-schwarze-geschichte-dach" data-type="event" data-x="760" data-y="214"
+            data-title="Black Lives Matter &amp; Schwarze Selbstorganisation im deutschsprachigen Raum" data-short-title="Black Lives Matter &amp;…"
+            data-dates="ab 2013 / 2020" data-location="USA, weltweit, Deutschland &amp; Österreich"
+            data-desc="2013 entstand aus einem Solidaritätsaufruf dreier Schwarzer Aktivistinnen die Bewegung #BlackLivesMatter gegen rassistische Gewalt und Straflosigkeit; im Sommer 2020 löste der Mord an George Floyd die größten antirassistischen Proteste der jüngeren Geschichte aus. In Österreich und Deutschland knüpften zehntausende Demonstrierende an eine jahrzehntelange eigene Tradition Schwarzen Widerstands an – von Josefine Soliman über Marcus Omofuma und Oury Jalloh bis zum Afrozensus und 30 Jahren BHM Österreich." data-href="../ereignisse/black-lives-matter-und-schwarze-geschichte-dach/"
+            data-portrait=""
+            data-primary="#1E563B" data-accent="#E8AE33"
+            data-epoch="ab-1970" data-epoch-label="ab 1970"
+            data-regions="nordamerika,dach" data-region-labels="Nordamerika|Österreich &amp; DACH"
+            data-search="Black Lives Matter &amp; Schwarze Selbstorganisation im deutschsprachigen Raum ab 2013 / 2020 USA, weltweit, Deutschland &amp; Österreich Globale Solidarität &amp; Dekolonisierung 2013 entstand aus einem Solidaritätsaufruf dreier Schwarzer Aktivistinnen die Bewegung #BlackLivesMatter gegen rassistische Gewalt und Straflosigkeit; im Sommer 2020 löste der Mord an George Floyd die größten antirassistischen Proteste der jüngeren Geschichte aus. In Österreich und Deutschland knüpften zehntausende Demonstrierende an eine jahrzehntelange eigene Tradition Schwarzen Widerstands an – von Josefine Soliman über Marcus Omofuma und Oury Jalloh bis zum Afrozensus und 30 Jahren BHM Österreich. Nordamerika Österreich &amp; Deutschland (DACH) ab 1970 Ereignis Moment"
+            aria-label="Historischer Moment: Black Lives Matter &amp; Schwarze Selbstorganisation im deutschsprachigen Raum (ab 2013 / 2020) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">2013</span>
+            </span>
+            <span class="map3d-pin__label">Black Lives Matter &amp;…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hinweis bei 0 Treffern -->
+      <div id="map3d-empty-toast" class="map3d-empty-toast" hidden role="status">
+        <p>Keine Station passt zu dieser Kombination aus Epoche, Ort und Suche.</p>
+        <button type="button" id="map3d-empty-reset" class="btn btn--primary">Alle 76 wieder zeigen</button>
+      </div>
+
+      <!-- Rechte Daumen-Steuerung (Zoom, 3D-Neigung, Zufalls-Sprung) -->
+      <div class="map3d-rail" role="group" aria-label="Karten-Steuerung">
+        <button type="button" id="map3d-random-btn" class="map3d-rail__btn" aria-label="Zufällige Persönlichkeit oder Moment anfliegen" title="Zufällige Station entdecken">🎲</button>
+        <button type="button" id="map3d-tilt-btn" class="map3d-rail__btn map3d-rail__btn--text" aria-label="3D-Neigung umschalten (aktuell: 3D)" title="3D-Neigung umschalten">3D</button>
+        <button type="button" id="map3d-zoom-in" class="map3d-rail__btn" aria-label="Hineinzoomen" title="Hineinzoomen">+</button>
+        <button type="button" id="map3d-zoom-out" class="map3d-rail__btn" aria-label="Herauszoomen" title="Herauszoomen">−</button>
+      </div>
+
+      <!-- Aufklappbares Lupen-Such-Popover (nur bei Klick auf Lupe sichtbar!) -->
+      <div id="map3d-search-panel" class="map3d-search-panel" hidden role="dialog" aria-label="Auf der 3D-Weltkarte suchen">
+        <div class="map3d-search-panel__bar">
+          <label for="map3d-search-input" class="visually-hidden">Name, Ort, Erfindung oder Moment suchen</label>
+          <input type="search" id="map3d-search-input" class="map3d-search-panel__input" placeholder="Person, Ort oder Moment suchen (z. B. Wien, GPS) …" autocomplete="off">
+          <button type="button" id="map3d-search-clear" class="map3d-search-panel__close" hidden aria-label="Suchtext löschen">↺</button>
+          <button type="button" id="map3d-search-close" class="map3d-search-panel__close" aria-label="Suche schließen">✕</button>
+        </div>
+        <div id="map3d-search-results" class="map3d-search-panel__results" role="region" aria-label="Suchtreffer"></div>
+      </div>
+
+      <!-- Einhändiges Detail-Bottom-Sheet bei Klick auf Person / Moment -->
+      <aside id="map3d-sheet" class="map3d-sheet" hidden aria-label="Ausgewählte Station">
+        <div class="map3d-sheet__top">
+          <img id="map3d-sheet-img" class="map3d-sheet__portrait" src="../assets/portraits/rosa-parks.jpg" alt="" width="66" height="86" hidden>
+          <span id="map3d-sheet-emblem" class="map3d-sheet__emblem" hidden aria-hidden="true">★</span>
+          <div class="map3d-sheet__info">
+            <span id="map3d-sheet-type" class="map3d-sheet__type">Persönlichkeit</span>
+            <h2 id="map3d-sheet-title" class="map3d-sheet__title">Station</h2>
+            <p id="map3d-sheet-meta" class="map3d-sheet__meta"></p>
+          </div>
+        </div>
+        <p id="map3d-sheet-desc" class="map3d-sheet__desc"></p>
+        <div id="map3d-sheet-tags" class="map3d-sheet__tags"></div>
+        <div class="map3d-sheet__actions">
+          <a id="map3d-sheet-open" class="map3d-sheet__open" href="../p/rosa-parks/">Steckbrief öffnen →</a>
+          <button type="button" id="map3d-sheet-zoomout" class="map3d-sheet__zoomout">↺ Rauszoomen</button>
+          <div class="map3d-sheet__nav" role="group" aria-label="Zur vorherigen oder nächsten Station springen">
+            <button type="button" id="map3d-sheet-prev" class="map3d-sheet__step" aria-label="Vorherige Station">‹</button>
+            <button type="button" id="map3d-sheet-next" class="map3d-sheet__step" aria-label="Nächste Station">›</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Einhändiges Bottom Control Dock: Lupen-Icon + Epoche Dropdown + Ort Dropdown + Typ -->
+      <div class="map3d-dock" role="toolbar" aria-label="Kartenfilter und Suche">
+        <button type="button" id="map3d-search-btn" class="icon-search-btn" aria-label="Suche öffnen" aria-expanded="false" aria-controls="map3d-search-panel" title="Suchen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        </button>
+
+        <div class="map3d-dock__select-wrap">
+          <label for="map3d-epoch" class="visually-hidden">Nach Epoche filtern</label>
+          <select id="map3d-epoch" class="map3d-dock__select">
+            <option value="alle">Epoche: Alle</option>
+            <option value="13-18">13.–18. Jh.</option>
+            <option value="19">19. Jh.</option>
+            <option value="1900-1969">1900–1969</option>
+            <option value="ab-1970">ab 1970</option>
+          </select>
+        </div>
+
+        <div class="map3d-dock__select-wrap">
+          <label for="map3d-region" class="visually-hidden">Nach Ort oder Region filtern</label>
+          <select id="map3d-region" class="map3d-dock__select">
+            <option value="alle">Ort: Alle</option>
+            <option value="nordamerika">Nordamerika</option>
+            <option value="karibik">Karibik</option>
+            <option value="europa-uk">UK &amp; Westeuropa</option>
+            <option value="dach">Österreich &amp; DACH</option>
+            <option value="west-zentralafrika">West-/Zentralafrika</option>
+            <option value="ost-suedafrika">Ost-/Südafrika</option>
+          </select>
+        </div>
+
+        <button type="button" id="map3d-type-btn" class="map3d-dock__type" aria-pressed="false" title="Typ umschalten: Alle / Personen / Momente">Alle</button>
+        <button type="button" id="map3d-reset-btn" class="map3d-dock__reset" hidden aria-label="Alle Filter zurücksetzen" title="Filter zurücksetzen">↺</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

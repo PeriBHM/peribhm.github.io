@@ -50,6 +50,7 @@ def get_asset_sri() -> dict[str, str]:
         "guard": compute_sri_sha384(REPO_DIR / "assets" / "cyborg-guard.js"),
         "app": compute_sri_sha384(REPO_DIR / "assets" / "app.js"),
         "interactive": compute_sri_sha384(REPO_DIR / "assets" / "interactive.js"),
+        "worldmap3d": compute_sri_sha384(REPO_DIR / "assets" / "worldmap3d.js"),
     }
 
 POSTERS_EXTRACTED_PATH = Path("/tmp/posters_extracted.json")
@@ -981,6 +982,7 @@ def render_head(
     sri: dict[str, str] | None = None,
     privacy_mode: bool = False,
     include_interactive: bool = False,
+    include_worldmap3d: bool = False,
 ) -> str:
     esc = html.escape
     hashes = sri if sri is not None else get_asset_sri()
@@ -994,13 +996,18 @@ def render_head(
         if include_interactive
         else ""
     )
+    worldmap3d_tag = (
+        f'\n  <script defer src="{asset_prefix}assets/worldmap3d.js" integrity="{hashes["worldmap3d"]}" crossorigin="anonymous"></script>'
+        if include_worldmap3d
+        else ""
+    )
     privacy_href = f"{asset_prefix}datenschutz/"
     mode_attr = ' data-cyborg-mode="privacy"' if privacy_mode else ""
     return f"""<!DOCTYPE html>
 <html lang="de-AT">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="{CSP_POLICY}">
   <meta name="referrer" content="no-referrer">
   <title>{esc(title)}</title>
@@ -1016,7 +1023,7 @@ def render_head(
   <meta property="og:url" content="{esc(canonical_url)}">{og_image_tag}
   <link rel="stylesheet" href="{asset_prefix}assets/style.css" integrity="{hashes['style']}" crossorigin="anonymous">
   <script src="{asset_prefix}assets/cyborg-guard.js" integrity="{hashes['guard']}" crossorigin="anonymous" data-privacy-href="{privacy_href}"{mode_attr}></script>
-  <script defer src="{asset_prefix}assets/app.js" integrity="{hashes['app']}" crossorigin="anonymous"></script>{interactive_tag}
+  <script defer src="{asset_prefix}assets/app.js" integrity="{hashes['app']}" crossorigin="anonymous"></script>{interactive_tag}{worldmap3d_tag}
 </head>"""
 
 
@@ -1032,11 +1039,13 @@ def render_header(
     people_href = root_prefix if root_prefix else "./"
     events_href = f"{root_prefix}ereignisse/"
     explore_href = f"{root_prefix}entdecken/"
+    world3d_href = f"{root_prefix}weltkarte/"
     tours_href = f"{root_prefix}touren/"
 
     people_current = ' aria-current="page"' if active_section == "people" else ""
     events_current = ' aria-current="page"' if active_section == "events" else ""
     explore_current = ' aria-current="page"' if active_section == "explore" else ""
+    world3d_current = ' aria-current="page"' if active_section == "worldmap3d" else ""
     tours_current = ' aria-current="page"' if active_section == "tours" else ""
 
     actions_html = ""
@@ -1056,6 +1065,7 @@ def render_header(
         <a href="{people_href}" class="site-nav__link"{people_current}>Persönlichkeiten <span class="site-nav__count">{people_count}</span></a>
         <a href="{events_href}" class="site-nav__link"{events_current}>Momente <span class="site-nav__count">{events_count}</span></a>
         <a href="{explore_href}" class="site-nav__link"{explore_current}>Zeitreise &amp; Karte</a>
+        <a href="{world3d_href}" class="site-nav__link site-nav__link--3d"{world3d_current}>3D-Weltkarte</a>
         <a href="{tours_href}" class="site-nav__link"{tours_current}>Touren &amp; Quiz</a>
       </nav>
 {actions_html}
@@ -1068,6 +1078,7 @@ def render_footer(root_prefix: str, people_count: int, events_count: int, narrow
     people_href = root_prefix if root_prefix else "./"
     events_href = f"{root_prefix}ereignisse/"
     explore_href = f"{root_prefix}entdecken/"
+    world3d_href = f"{root_prefix}weltkarte/"
     tours_href = f"{root_prefix}touren/"
     privacy_href = f"{root_prefix}datenschutz/"
     return f"""  <footer class="site-footer">
@@ -1077,6 +1088,7 @@ def render_footer(root_prefix: str, people_count: int, events_count: int, narrow
         <a href="{people_href}">Persönlichkeiten ({people_count})</a>
         <a href="{events_href}">Momente ({events_count})</a>
         <a href="{explore_href}">Zeitreise &amp; Karte</a>
+        <a href="{world3d_href}">3D-Weltkarte</a>
         <a href="{tours_href}">Touren &amp; Quiz</a>
         <a href="{privacy_href}">Datenschutz &amp; Sicherheit</a>
       </span>
@@ -1244,9 +1256,12 @@ def render_index_page(people: list, events: list) -> str:
       </a>
       <div class="hero-callout">
         <p class="hero-callout__text">
-          <strong>Neu entdecken:</strong> Von Timbuktu (1235) über die Haitianische Revolution bis zur modernen Bürgerrechts- und afrodeutschen Bewegung – alle {n_events} historischen Momente im Überblick.
+          <strong>Neu entdecken:</strong> Erkunde alle {n_people} Persönlichkeiten mit Fotos und {n_events} historischen Momenten auf der neuen <strong>interaktiven 3D-Relief-Weltkarte</strong> oder im historischen Überblick.
         </p>
-        <a href="ereignisse/" class="btn btn--primary">Historische Momente ({n_events}) →</a>
+        <div class="hero-callout__actions">
+          <a href="weltkarte/" class="btn btn--primary">3D-Weltkarte entdecken →</a>
+          <a href="ereignisse/" class="btn btn--ghost">Historische Momente ({n_events}) →</a>
+        </div>
       </div>
     </section>
 
@@ -2238,9 +2253,9 @@ def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
         <p class="kicker kicker--bengara">Interaktives Entdecken · 1235 bis heute</p>
         <h1 id="main-content" tabindex="-1">Zeitreise &amp; Weltkarte</h1>
         <p class="home-hero__lead">
-          Schwarze Geschichte verbindet Kontinente und Jahrhunderte: Wähle eine der sechs Schwerpunktregionen direkt auf der
-          Weltkarte aus oder filtere den gemeinsamen Zeitstrahl über alle {n_total} Stationen ({n_people} Persönlichkeiten und
-          {n_events} historische Momente) nach Typ, Epoche und Stichwort – vollständig lokal, ohne Tracker und ohne externe Karten-APIs.
+          Schwarze Geschichte verbindet Kontinente und Jahrhunderte: Kombiniere <strong>Epoche &amp; Ort</strong> gemeinsam direkt auf
+          der Weltkarte, wechsle in die <strong>interaktive 3D-Relief-Weltkarte</strong> mit Porträtfotos &amp; Zoom oder filtere den
+          Gesamt-Zeitstrahl über alle {n_total} Stationen – 100 % lokal &amp; trackerfrei.
         </p>
       </div>
       <div class="dates-medallion" aria-label="{n_total} vereinte Ausstellungsstationen">
@@ -2251,15 +2266,66 @@ def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
     <section class="worldmap-card" aria-labelledby="map-heading">
       <div class="worldmap-card__head">
         <div>
-          <p class="kicker">6 Schwerpunktregionen · 100 % lokales Inline-SVG</p>
+          <p class="kicker">Gemeinsamer Filter: Epoche × Ort · 100 % lokal</p>
           <h2 id="map-heading">Interaktive Weltkarte</h2>
         </div>
-        <button type="button" id="reset-region-btn" class="btn btn--ghost" hidden>Alle Regionen zeigen</button>
+        <div class="worldmap-card__actions">
+          <a href="../weltkarte/" id="launch-3d-map-btn" class="btn btn--primary">3D-Relief-Weltkarte öffnen →</a>
+          <button type="button" id="reset-region-btn" class="btn btn--ghost" hidden>Filter zurücksetzen</button>
+        </div>
       </div>
+
+      <div class="map-filter-bar" role="region" aria-label="Karte und Zeitstrahl gemeinsam nach Epoche, Ort, Typ und Stichwort filtern">
+        <button type="button" id="explore-search-toggle" class="icon-search-btn" aria-label="Suche öffnen oder schließen" aria-expanded="false" aria-controls="explore-search-popover">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        </button>
+        <div class="map-select-wrap">
+          <label for="map-epoch-select" class="visually-hidden">Epoche wählen</label>
+          <select id="map-epoch-select" class="map-select">
+            <option value="alle">Epoche: Alle Epochen</option>
+            <option value="13-18">Epoche: 13.–18. Jh.</option>
+            <option value="19">Epoche: 19. Jahrhundert</option>
+            <option value="1900-1969">Epoche: 1900–1969</option>
+            <option value="ab-1970">Epoche: ab 1970</option>
+          </select>
+        </div>
+        <div class="map-select-wrap">
+          <label for="map-region-select" class="visually-hidden">Ort oder Region wählen</label>
+          <select id="map-region-select" class="map-select">
+            <option value="alle">Ort: Alle Regionen ({n_total})</option>
+            <option value="nordamerika">Ort: Nordamerika</option>
+            <option value="karibik">Ort: Karibik</option>
+            <option value="europa-uk">Ort: UK &amp; Westeuropa</option>
+            <option value="dach">Ort: Österreich &amp; DACH</option>
+            <option value="west-zentralafrika">Ort: West- &amp; Zentralafrika</option>
+            <option value="ost-suedafrika">Ort: Ost- &amp; Südafrika</option>
+          </select>
+        </div>
+        <div class="map-select-wrap">
+          <label for="map-type-select" class="visually-hidden">Typ wählen</label>
+          <select id="map-type-select" class="map-select">
+            <option value="alle">Typ: Alle ({n_total})</option>
+            <option value="person">Persönlichkeiten ({n_people})</option>
+            <option value="event">Momente ({n_events})</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="explore-search-popover" class="explore-search-popover" hidden>
+        <search>
+          <label for="explore-search" class="visually-hidden">Station, Name, Ort, Erfindung oder Thema suchen</label>
+          <div class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="explore-search" placeholder="76 Stationen suchen (z. B. Wien, GPS, 1963) …">
+          </div>
+        </search>
+        <button type="button" id="explore-search-close" class="map3d-search-panel__close" aria-label="Suche schließen">✕</button>
+      </div>
+
       <div class="worldmap-frame">
 {map_svg}
       </div>
-      <p id="map-region-status" class="map-region-status" aria-live="polite">Alle Regionen aktiv · Klicke auf eine Region auf der Karte oder einen Button, um den Zeitstrahl zu filtern.</p>
+      <p id="map-region-status" class="map-region-status" aria-live="polite">Alle Regionen &amp; Epochen aktiv · Kombiniere Epoche + Ort oder tippe direkt auf eine Region.</p>
       <div class="region-pills" role="group" aria-label="Region auswählen">
 {chr(10).join(region_pills)}
       </div>
@@ -2268,32 +2334,10 @@ def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
     <section aria-labelledby="combined-timeline-heading">
       <h2 id="combined-timeline-heading" class="poster-section-heading">Gesamt-Zeitstrahl · 1235 bis heute ({n_total} Stationen)</h2>
 
-      <div class="explore-toolbar" aria-label="Gesamt-Zeitstrahl filtern und durchsuchen">
-        <search>
-          <label for="explore-search" class="visually-hidden">Station, Name, Ort, Erfindung oder Thema suchen</label>
-          <div class="search-box">
-            <span aria-hidden="true">⌕</span>
-            <input type="search" id="explore-search" placeholder="76 Stationen suchen (z. B. Wien, GPS, 1963) …">
-          </div>
-        </search>
-        <div class="explore-filter-rows">
-          <div class="explore-filter-group" role="group" aria-label="Nach Stationstyp filtern">
-            <span class="explore-filter-label">Typ</span>
-            <button type="button" class="filter-pill type-pill" data-type="alle" aria-pressed="true">Alle ({n_total})</button>
-            <button type="button" class="filter-pill type-pill" data-type="person" aria-pressed="false">Persönlichkeiten ({n_people})</button>
-            <button type="button" class="filter-pill type-pill" data-type="event" aria-pressed="false">Ereignisse ({n_events})</button>
-          </div>
-          <div class="explore-filter-group" role="group" aria-label="Nach Epoche filtern">
-            <span class="explore-filter-label">Epoche</span>
-{chr(10).join(epoch_pills)}
-          </div>
-        </div>
-      </div>
-
       <p id="explore-status" class="results-status" aria-live="polite">Alle {n_total} Stationen ({n_people} Persönlichkeiten &amp; {n_events} Momente) im Überblick</p>
 
       <div id="explore-empty" class="empty-state" hidden>
-        <p>Keine Station entspricht deiner aktuellen Kombination aus Region, Typ, Epoche und Suche.</p>
+        <p>Keine Station entspricht deiner aktuellen Kombination aus Epoche, Ort, Typ und Suche.</p>
         <button type="button" id="reset-explore-btn" class="btn">Alle Filter zurücksetzen</button>
       </div>
 
@@ -2307,6 +2351,483 @@ def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
 </body>
 </html>
 """
+
+
+# ---------------------------------------------------------------------------
+# 6b. Feature C: Interaktive 3D-Relief-Weltkarte (weltkarte/index.html)
+# ---------------------------------------------------------------------------
+# Historisch-geografische Koordinaten (x, y) auf der 1400x760 3D-Relief-Weltkarte
+# mit dezenter optischer Entzerrung in Ballungsräumen (USA-Ostküste, DACH, Karibik).
+WORLDMAP3D_PEOPLE_COORDS: dict[str, tuple[int, int, str]] = {
+    # Nordamerika (Westküste, Mittlerer Westen, Süden, Ostküste)
+    "08-alice-ball": (132, 278, "Seattle & Honolulu (USA)"),
+    "12-jerry-lawson": (162, 244, "Silicon Valley / Kalifornien (USA)"),
+    "19-patricia-bath": (178, 286, "Los Angeles & Harlem (USA)"),
+    "17-frederick-mckinley-jones": (244, 198, "Minneapolis / Minnesota (USA)"),
+    "malcolm-x": (228, 240, "Omaha & Harlem (USA)"),
+    "18-garrett-morgan": (282, 218, "Cleveland / Ohio (USA)"),
+    "toni-morrison": (262, 248, "Lorain / Ohio & New York (USA)"),
+    "george-washington-carver": (248, 286, "Missouri & Tuskegee (USA)"),
+    "20-sister-rosetta-tharpe": (222, 304, "Cotton Plant / Arkansas (USA)"),
+    "mae-jemison": (212, 336, "Houston / NASA & Alabama (USA)"),
+    "ida-b-wells": (266, 318, "Memphis / Tennessee & Chicago (USA)"),
+    "fannie-lou-hamer": (246, 344, "Mississippi (USA)"),
+    "rosa-parks": (282, 346, "Montgomery / Alabama (USA)"),
+    "martin-luther-king-jr": (306, 332, "Atlanta / Georgia (USA)"),
+    "john-lewis": (292, 366, "Selma & Atlanta (USA)"),
+    "11-lonnie-johnson": (272, 368, "Mobile / Alabama & Atlanta (USA)"),
+    "25-mark-dean": (314, 308, "Tennessee & Boca Raton / IBM (USA)"),
+    "nina-simone": (334, 326, "North Carolina, Paris & Liberia"),
+    "maya-angelou": (316, 284, "St. Louis, New York & Ghana"),
+    "15-gladys-west": (338, 294, "Dahlgren / Virginia (USA)"),
+    "katherine-johnson": (356, 282, "Hampton / NASA Virginia (USA)"),
+    "carter-g-woodson": (322, 262, "Virginia & Washington, D.C. (USA)"),
+    "charles-r-drew": (346, 258, "Washington, D.C. (USA)"),
+    "24-mary-beatrice-davidson-kenner": (368, 260, "Washington, D.C. (USA)"),
+    "03-harriet-tubman": (334, 236, "Maryland & New York (USA)"),
+    "frederick-douglass": (356, 234, "Maryland & Rochester (USA)"),
+    "14-james-e-west": (376, 234, "New Jersey / Bell Labs (USA)"),
+    "16-marian-croak": (396, 238, "New Jersey & Kalifornien (USA)"),
+    "21-bayard-rustin": (346, 212, "Pennsylvania & New York (USA)"),
+    "marsha-p-johnson": (368, 210, "Greenwich Village / New York (USA)"),
+    "13-marie-und-albert-brown": (390, 214, "Queens / New York City (USA)"),
+    "shirley-chisholm": (408, 224, "Brooklyn / New York & Barbados"),
+    "sojourner-truth": (354, 188, "New York & Michigan (USA)"),
+    "23-lewis-latimer": (382, 184, "Boston & New York (USA)"),
+    "04-web-du-bois": (330, 182, "Massachusetts, Atlanta & Ghana"),
+    # Karibik
+    "06-nanny-of-the-maroons": (354, 384, "Blue Mountains / Jamaika"),
+    "mary-seacole": (376, 396, "Kingston / Jamaika & London"),
+    "02-toussaint-louverture": (398, 376, "Saint-Domingue / Haiti"),
+    "frantz-fanon": (428, 386, "Martinique, Frankreich & Algerien"),
+    "audre-lorde": (408, 404, "New York, St. Croix & Berlin"),
+    "07-claudia-jones": (446, 402, "Trinidad, New York & London"),
+    # Großbritannien & Westeuropa
+    "james-baldwin": (654, 226, "Harlem & Paris / Saint-Paul-de-Vence"),
+    # Österreich & Deutschland (DACH)
+    "fasia-jansen": (688, 192, "Hamburg & Oberhausen (Deutschland)"),
+    "anton-wilhelm-amo": (712, 210, "Ghana, Halle & Jena (Deutschland)"),
+    "22-may-ayim": (736, 178, "Hamburg & Berlin (Deutschland)"),
+    "angela-davis": (708, 168, "Birmingham/USA, Frankfurt & Berlin"),
+    "10-angelo-soliman": (756, 224, "Borno & Wien (Österreich)"),
+    "percy-lavon-julian": (726, 244, "Alabama/USA & Universität Wien"),
+    # West- & Zentralafrika
+    "01-mansa-musa": (646, 378, "Mali-Reich & Timbuktu"),
+    "thomas-sankara": (668, 404, "Ouagadougou / Burkina Faso"),
+    "yaa-asantewaa": (652, 434, "Kumasi / Aschanti-Reich (Ghana)"),
+    "patrice-lumumba": (738, 464, "Kinshasa / DR Kongo"),
+    "queen-nzinga": (728, 512, "Ndongo & Matamba (Angola)"),
+    # Ost- & Südafrika
+    "09-wangari-maathai": (826, 464, "Nairobi / Kenia"),
+    "miriam-makeba": (794, 558, "Johannesburg / Südafrika & Guinea"),
+    "05-nelson-mandela": (764, 594, "Robben Island & Südafrika"),
+}
+
+WORLDMAP3D_EVENT_COORDS: dict[str, tuple[int, int]] = {
+    "mali-reich-und-timbuktu": (668, 366),
+    "widerstand-der-maroons": (346, 366),
+    "haitianische-revolution": (392, 358),
+    "underground-railroad": (306, 246),
+    "juneteenth-und-abschaffung-sklaverei": (218, 326),
+    "reconstruction-und-schwarze-demokratie": (294, 304),
+    "gruendung-der-naacp": (378, 198),
+    "harlem-renaissance": (402, 196),
+    "entstehung-black-history-month": (312, 224),
+    "windrush-generation": (634, 182),
+    "montgomery-bus-boycott": (264, 350),
+    "little-rock-nine": (236, 308),
+    "sit-ins-und-freedom-rides": (324, 314),
+    "march-on-washington": (358, 246),
+    "civil-rights-und-voting-rights-act": (296, 350),
+    "stonewall-und-schwarze-queer-befreiung": (386, 226),
+    "soweto-aufstand": (782, 574),
+    "afrodeutsche-bewegung-isd-farbe-bekennen": (744, 196),
+    "ende-der-apartheid-suedafrika": (798, 592),
+    "black-lives-matter-und-schwarze-geschichte-dach": (760, 214),
+}
+
+
+def render_worldmap3d_relief_svgs() -> str:
+    """Erzeugt die 3 gestapelten 3D-Topografie-Relief-Schichten (1400x760, 100 % lokal)."""
+    # Gemeinsame präzise Kontinent-Pfade (1400 x 760 Weltkoordinaten)
+    land_context = """
+      <!-- Grönland -->
+      <path d="M430 48 L544 38 L572 94 L520 148 L458 140 L422 98 Z"/>
+      <!-- Island -->
+      <path d="M582 108 L614 102 L624 120 L590 124 Z"/>
+      <!-- Südamerika -->
+      <path d="M388 424 L448 418 L508 456 L544 508 L516 568 L478 618 L452 686 L422 714 L402 680 L396 608 L372 552 L364 486 Z"/>
+      <!-- Nordafrika -->
+      <path d="M618 292 L682 276 L746 286 L798 286 L838 308 L848 348 L762 358 L678 360 L612 346 Z"/>
+      <!-- Skandinavien & Nord-/Osteuropa -->
+      <path d="M694 74 L750 64 L788 94 L772 138 L740 152 L708 142 L688 114 Z"/>
+      <path d="M744 152 L808 142 L856 160 L866 226 L822 262 L778 260 L756 230 L754 184 Z"/>
+      <!-- Russland, Asien & Naher Osten -->
+      <path d="M852 158 L924 110 L1046 82 L1182 88 L1296 122 L1344 158 L1304 188 L1238 194 L1208 242 L1180 282 L1146 328 L1106 364 L1072 400 L1044 372 L1022 414 L992 406 L968 352 L934 336 L906 388 L866 394 L842 348 L828 308 L798 286 L814 248 L852 216 Z"/>
+      <!-- Japan (Washi-Hommage) -->
+      <path d="M1222 224 L1238 238 L1232 268 L1214 294 L1204 282 L1216 254 Z"/>
+      <!-- Südostasien-Inseln -->
+      <path d="M1104 414 L1140 408 L1160 430 L1116 442 Z"/>
+      <path d="M1170 424 L1234 436 L1248 458 L1180 452 Z"/>
+      <!-- Australien & Neuseeland -->
+      <path d="M1142 512 L1224 498 L1292 542 L1304 606 L1260 648 L1182 638 L1126 600 L1124 552 Z"/>
+      <path d="M1330 652 L1350 646 L1346 684 L1320 702 L1312 684 Z"/>
+      <!-- Madagaskar -->
+      <path d="M866 518 L888 514 L882 576 L858 582 L854 542 Z"/>
+    """
+
+    region_paths = {
+        "nordamerika": "M88 134 L182 104 L304 96 L406 108 L446 154 L418 192 L422 236 L376 284 L348 330 L318 356 L306 384 L334 410 L316 420 L274 382 L240 344 L194 314 L172 268 L154 220 L106 200 Z",
+        "karibik": "M336 364 C358 344, 418 344, 456 370 C470 384, 464 410, 434 416 C394 422, 344 410, 330 390 C324 380, 326 372, 336 364 Z",
+        "europa-uk": "M624 148 L650 144 L658 178 L642 196 L620 188 Z M606 168 L620 168 L618 188 L602 184 Z M614 206 L666 196 L690 206 L692 252 L660 272 L616 276 L598 248 Z",
+        "dach": "M688 168 L742 164 L766 202 L756 236 L734 252 L696 246 L686 208 Z",
+        "west-zentralafrika": "M604 346 L678 360 L762 358 L784 408 L776 482 L734 514 L702 484 L684 434 L636 434 L604 410 L588 380 Z",
+        "ost-suedafrika": "M764 356 L848 348 L886 392 L872 444 L854 504 L832 568 L798 618 L754 618 L728 568 L734 514 L776 482 L784 408 Z",
+    }
+
+    extrude_shapes = land_context + "\n".join(
+        f'      <path d="{d}"/>' for d in region_paths.values()
+    )
+
+    region_fills = {
+        "nordamerika": ("#D4DFDC", "#1E5650"),
+        "karibik": ("#E5D4D6", "#8F2D36"),
+        "europa-uk": ("#D6DCE7", "#1E3A68"),
+        "dach": ("#EBDDA8", "#7A5210"),
+        "west-zentralafrika": ("#DFD4BE", "#8F5A1C"),
+        "ost-suedafrika": ("#D2DEC8", "#2B6644"),
+    }
+
+    interactive_region_svg = []
+    for rid, d in region_paths.items():
+        fill_c, stroke_c = region_fills[rid]
+        interactive_region_svg.append(
+            f'      <path data-relief-region="{rid}" d="{d}" fill="{fill_c}" stroke="{stroke_c}" stroke-width="2.2" stroke-linejoin="round"/>'
+        )
+
+    return f"""        <!-- Schicht 1: Washi-Ozean & Bathymetrie -->
+        <svg class="map3d-layer map3d-layer--ocean" viewBox="0 0 1400 760" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="oceanGrad3d" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#DCE6E6"/>
+              <stop offset="48%" stop-color="#EAE6D5"/>
+              <stop offset="100%" stop-color="#D5E0E2"/>
+            </linearGradient>
+            <radialGradient id="oceanGlow3d" cx="50%" cy="44%" r="60%">
+              <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0.58"/>
+              <stop offset="100%" stop-color="#1C2440" stop-opacity="0.12"/>
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="1400" height="760" rx="22" fill="url(#oceanGrad3d)"/>
+          <rect x="0" y="0" width="1400" height="760" rx="22" fill="url(#oceanGlow3d)"/>
+          <!-- Feines Gradnetz & Äquator -->
+          <g stroke="#B8C4C2" stroke-width="1" fill="none" opacity="0.72">
+            <line x1="0" y1="148" x2="1400" y2="148" stroke-dasharray="5 8"/>
+            <line x1="0" y1="278" x2="1400" y2="278"/>
+            <line x1="0" y1="392" x2="1400" y2="392" stroke="#C8962E" stroke-width="1.5" stroke-dasharray="10 7"/>
+            <line x1="0" y1="510" x2="1400" y2="510" stroke-dasharray="5 8"/>
+            <line x1="0" y1="630" x2="1400" y2="630" stroke-dasharray="5 8"/>
+            <line x1="280" y1="0" x2="280" y2="760" stroke-dasharray="5 10"/>
+            <line x1="560" y1="0" x2="560" y2="760" stroke-dasharray="5 10"/>
+            <line x1="840" y1="0" x2="840" y2="760" stroke-dasharray="5 10"/>
+            <line x1="1120" y1="0" x2="1120" y2="760" stroke-dasharray="5 10"/>
+          </g>
+          <!-- Transatlantische & globale Verbindungsbögen -->
+          <g stroke="#C8962E" stroke-width="1.6" stroke-dasharray="4 6" fill="none" opacity="0.52">
+            <path d="M652 382 Q520 310 398 374"/>
+            <path d="M398 374 Q360 300 356 244"/>
+            <path d="M376 218 Q510 156 636 184"/>
+            <path d="M654 226 Q698 188 746 224"/>
+            <path d="M668 404 Q712 316 742 228"/>
+            <path d="M742 464 Q774 522 778 584"/>
+          </g>
+          <!-- Seigaiha-Wellenornamente -->
+          <g stroke="#B8B097" stroke-width="1.3" fill="none" opacity="0.72">
+            <path d="M70 656a28 28 0 0 1 56 0M84 656a14 14 0 0 1 28 0M126 656a28 28 0 0 1 56 0M140 656a14 14 0 0 1 28 0M98 674a28 28 0 0 1 56 0M112 674a14 14 0 0 1 28 0"/>
+            <path d="M960 598a26 26 0 0 1 52 0M1012 598a26 26 0 0 1 52 0M986 616a26 26 0 0 1 52 0"/>
+          </g>
+          <!-- Kompassrose -->
+          <g transform="translate(122, 578)" stroke="#1C2440" fill="none">
+            <circle cx="0" cy="0" r="28" stroke-width="1.6" fill="#FDF7E7" fill-opacity="0.86"/>
+            <circle cx="0" cy="0" r="22" stroke="#C8962E" stroke-width="1" stroke-dasharray="3 3"/>
+            <polygon points="0,-21 6,0 0,-5 -6,0" fill="#8F2D36" stroke="none"/>
+            <polygon points="0,21 6,0 0,5 -6,0" fill="#1C2440" stroke="none"/>
+            <polygon points="21,0 0,5 4,0 0,-5" fill="#C8962E" stroke="none"/>
+            <polygon points="-21,0 0,5 -4,0 0,-5" fill="#C8962E" stroke="none"/>
+            <text x="0" y="-33" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="900" fill="#1C2440" stroke="none">N</text>
+          </g>
+          <rect x="8" y="8" width="1384" height="744" rx="16" fill="none" stroke="#1C2440" stroke-width="2" opacity="0.5"/>
+        </svg>
+
+        <!-- Schicht 2: Extrudierte 3D-Kontinent-Kante (plastische Relief-Tiefe) -->
+        <svg class="map3d-layer map3d-layer--extrude" viewBox="0 0 1400 760" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(0, 7)" fill="#6C604B" stroke="#4D4334" stroke-width="2" stroke-linejoin="round">
+{extrude_shapes}
+          </g>
+        </svg>
+
+        <!-- Schicht 3: Modellierte Topografie-Relief-Oberfläche + Höhenlinien + 6 Regionen -->
+        <svg class="map3d-layer map3d-layer--relief" viewBox="0 0 1400 760" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="landContextGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#EDE2C7"/>
+              <stop offset="100%" stop-color="#D8C7A2"/>
+            </linearGradient>
+          </defs>
+          <!-- Kontext-Kontinente -->
+          <g fill="url(#landContextGrad)" stroke="#A79470" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+{land_context}
+          </g>
+          <!-- 6 interaktive Ausstellungs-Regionen als erhabene Relief-Plateaus -->
+          <g>
+{chr(10).join(interactive_region_svg)}
+          </g>
+          <!-- Topografische Höhenlinien & Gebirgs-Relief-Schraffuren (Rockies, Anden, Alpen, Atlas, Ostafrika, Himalaya) -->
+          <g fill="none" stroke="#7A6A4E" stroke-width="1.35" stroke-linecap="round" opacity="0.45" aria-hidden="true">
+            <!-- Rockies -->
+            <path d="M142 152 Q168 205 186 268 M156 168 Q178 214 196 262"/>
+            <!-- Appalachen -->
+            <path d="M342 222 Q326 262 298 296"/>
+            <!-- Anden -->
+            <path d="M388 456 Q384 548 416 664 M402 470 Q398 552 426 654"/>
+            <!-- Alpen (DACH) -->
+            <path d="M694 226 Q724 218 756 226 M704 234 Q726 228 748 234"/>
+            <!-- Atlas & Sahara-Plateaus -->
+            <path d="M626 306 Q664 298 702 308 M642 332 Q696 326 742 336"/>
+            <!-- Ostafrikanischer Grabenbruch & Drakensberge -->
+            <path d="M816 392 Q834 446 818 504 M796 544 Q784 578 764 602"/>
+            <!-- Himalaya -->
+            <path d="M982 268 Q1038 286 1094 274 M996 280 Q1042 294 1084 286"/>
+          </g>
+          <!-- Dezente Regions-Namen auf der Relief-Ebene -->
+          <g font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#1C2440" opacity="0.48" letter-spacing="1.2" aria-hidden="true">
+            <text x="206" y="160">NORDAMERIKA</text>
+            <text x="366" y="438">KARIBIK</text>
+            <text x="580" y="138">UK &amp; WESTEUROPA</text>
+            <text x="752" y="156">DACH</text>
+            <text x="614" y="468">WEST- &amp; ZENTRALAFRIKA</text>
+            <text x="794" y="534">OST- &amp; SÜDAFRIKA</text>
+          </g>
+        </svg>"""
+
+
+def render_worldmap3d_page(people: list, events: list, sri: dict[str, str]) -> str:
+    esc = html.escape
+    n_people = len(people)
+    n_events = len(events)
+    n_total = n_people + n_events
+    epoch_label_map = dict(EPOCHS)
+
+    pin_nodes = []
+    # 1. Alle 56 Persönlichkeiten als 3D-Porträtfoto-Medaillon-Pins
+    for p in people:
+        slug = p["slug"]
+        x, y, loc = WORLDMAP3D_PEOPLE_COORDS[slug]
+        pal = p["palette"]
+        region_labels = "|".join(REGION_BY_ID[rid]["short"] for rid in p["regions"])
+        regions_csv = ",".join(p["regions"])
+        ep_label = epoch_label_map.get(p["epoch"], "")
+        search_blob = " ".join([
+            p["name"], p["subtitle"], p["cat_label"], p["dates"], loc,
+            " ".join(REGION_BY_ID[rid]["label"] for rid in p["regions"]),
+            ep_label, "Persönlichkeit",
+        ])
+        short_name = p["name"].replace("Dr. ", "").replace("Königin ", "")
+        if len(short_name) > 20:
+            parts = short_name.split()
+            short_name = f"{parts[0]} {parts[-1]}" if len(parts) >= 2 else short_name[:20]
+
+        pin_nodes.append(
+            f"""          <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
+            style="--px:{x};--py:{y};--pin-primary:{pal['primary']};--pin-accent:{pal['accent']};"
+            data-id="p-{esc(slug)}" data-type="person" data-x="{x}" data-y="{y}"
+            data-title="{esc(p['name'])}" data-short-title="{esc(short_name)}"
+            data-dates="{esc(p['dates'])}" data-location="{esc(loc)}"
+            data-desc="{esc(p['subtitle'])}" data-href="../p/{esc(slug)}/"
+            data-portrait="../assets/portraits/{esc(slug)}.jpg"
+            data-primary="{esc(pal['primary'])}" data-accent="{esc(pal['accent'])}"
+            data-epoch="{esc(p['epoch'])}" data-epoch-label="{esc(ep_label)}"
+            data-regions="{esc(regions_csv)}" data-region-labels="{esc(region_labels)}"
+            data-search="{esc(search_blob)}"
+            aria-label="{esc(p['name'])} ({esc(loc)}) – auf der 3D-Karte heranzoomen">
+            <span class="map3d-pin__badge">
+              <img class="map3d-pin__photo" src="../assets/portraits/{esc(slug)}.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            </span>
+            <span class="map3d-pin__label">{esc(short_name)}</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>"""
+        )
+
+    # 2. Alle 20 historischen Momente als goldene 3D-Rauten-Marker
+    for ev in events:
+        slug = ev["slug"]
+        x, y = WORLDMAP3D_EVENT_COORDS[slug]
+        pal = ev["palette"]
+        region_labels = "|".join(REGION_BY_ID[rid]["short"] for rid in ev["regions"])
+        regions_csv = ",".join(ev["regions"])
+        ep_label = epoch_label_map.get(ev["epoch"], "")
+        search_blob = " ".join([
+            ev["title"], ev["period"], ev["location"], ev["cat_label"], ev["summary"],
+            " ".join(REGION_BY_ID[rid]["label"] for rid in ev["regions"]),
+            ep_label, "Ereignis Moment",
+        ])
+        short_title = ev["title"].split(":")[0].split("–")[0].strip()
+        if len(short_title) > 22:
+            short_title = short_title[:21].rstrip() + "…"
+
+        pin_nodes.append(
+            f"""          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:{x};--py:{y};--pin-primary:{pal['primary']};--pin-accent:{pal['accent']};"
+            data-id="e-{esc(slug)}" data-type="event" data-x="{x}" data-y="{y}"
+            data-title="{esc(ev['title'])}" data-short-title="{esc(short_title)}"
+            data-dates="{esc(ev['period'])}" data-location="{esc(ev['location'])}"
+            data-desc="{esc(ev['summary'])}" data-href="../ereignisse/{esc(slug)}/"
+            data-portrait=""
+            data-primary="{esc(pal['primary'])}" data-accent="{esc(pal['accent'])}"
+            data-epoch="{esc(ev['epoch'])}" data-epoch-label="{esc(ep_label)}"
+            data-regions="{esc(regions_csv)}" data-region-labels="{esc(region_labels)}"
+            data-search="{esc(search_blob)}"
+            aria-label="Historischer Moment: {esc(ev['title'])} ({esc(ev['period'])}) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">{esc(str(ev['sort_year']))}</span>
+            </span>
+            <span class="map3d-pin__label">{esc(short_title)}</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>"""
+        )
+
+    relief_svgs = render_worldmap3d_relief_svgs()
+    head = render_head(
+        title="Interaktive 3D-Relief-Weltkarte (76 Stationen) – Black History Month",
+        description="Spielerische interaktive 3D-Relief-Weltkarte mit allen 56 Persönlichkeiten (Fotos & Namen) und 20 historischen Momenten: gemeinsam nach Epoche & Ort filtern, anklicken, heranzoomen und einhändig bedienen.",
+        asset_prefix="../",
+        canonical_url=f"{BASE_URL}/weltkarte/",
+        og_type="website",
+        og_image=f"{BASE_URL}/assets/portraits/rosa-parks.jpg",
+        sri=sri,
+        include_worldmap3d=True,
+    )
+    header = render_header("../", "worldmap3d", n_people, n_events, narrow=False, show_detail_actions=False)
+
+    return f"""{head}
+<body class="worldmap3d-page">
+  <a href="#main-content" class="skip-link">Zur interaktiven 3D-Weltkarte springen</a>
+
+{header}
+
+  <main id="main-content" class="map3d-main" tabindex="-1">
+    <h1 class="visually-hidden">Interaktive 3D-Relief-Weltkarte – {n_people} Persönlichkeiten und {n_events} historische Momente</h1>
+
+    <section id="map3d-stage" class="map3d-stage" aria-label="Interaktive 3D-Relief-Weltkarte">
+      <!-- Minimalistisches Top-HUD -->
+      <div class="map3d-hud">
+        <div class="map3d-hud__pill" aria-live="polite">
+          <span id="map3d-hud-count" class="map3d-hud__count">{n_total} / {n_total} Stationen</span>
+          <span id="map3d-hud-sub" class="map3d-hud__sub">{n_people} Personen · {n_events} Momente</span>
+        </div>
+        <div class="map3d-hud__right">
+          <button type="button" id="map3d-back-btn" class="map3d-chip-btn" hidden>↺ Zurück rauszoomen</button>
+        </div>
+      </div>
+
+      <!-- Die 3D-Relief-Ebene -->
+      <div id="map3d-world" class="map3d-world">
+        <div class="map3d-plinth" aria-hidden="true"></div>
+{relief_svgs}
+        <div class="map3d-pins" role="group" aria-label="Alle 76 Persönlichkeiten und historischen Momente auf der 3D-Weltkarte">
+{chr(10).join(pin_nodes)}
+        </div>
+      </div>
+
+      <!-- Hinweis bei 0 Treffern -->
+      <div id="map3d-empty-toast" class="map3d-empty-toast" hidden role="status">
+        <p>Keine Station passt zu dieser Kombination aus Epoche, Ort und Suche.</p>
+        <button type="button" id="map3d-empty-reset" class="btn btn--primary">Alle 76 wieder zeigen</button>
+      </div>
+
+      <!-- Rechte Daumen-Steuerung (Zoom, 3D-Neigung, Zufalls-Sprung) -->
+      <div class="map3d-rail" role="group" aria-label="Karten-Steuerung">
+        <button type="button" id="map3d-random-btn" class="map3d-rail__btn" aria-label="Zufällige Persönlichkeit oder Moment anfliegen" title="Zufällige Station entdecken">🎲</button>
+        <button type="button" id="map3d-tilt-btn" class="map3d-rail__btn map3d-rail__btn--text" aria-label="3D-Neigung umschalten (aktuell: 3D)" title="3D-Neigung umschalten">3D</button>
+        <button type="button" id="map3d-zoom-in" class="map3d-rail__btn" aria-label="Hineinzoomen" title="Hineinzoomen">+</button>
+        <button type="button" id="map3d-zoom-out" class="map3d-rail__btn" aria-label="Herauszoomen" title="Herauszoomen">−</button>
+      </div>
+
+      <!-- Aufklappbares Lupen-Such-Popover (nur bei Klick auf Lupe sichtbar!) -->
+      <div id="map3d-search-panel" class="map3d-search-panel" hidden role="dialog" aria-label="Auf der 3D-Weltkarte suchen">
+        <div class="map3d-search-panel__bar">
+          <label for="map3d-search-input" class="visually-hidden">Name, Ort, Erfindung oder Moment suchen</label>
+          <input type="search" id="map3d-search-input" class="map3d-search-panel__input" placeholder="Person, Ort oder Moment suchen (z. B. Wien, GPS) …" autocomplete="off">
+          <button type="button" id="map3d-search-clear" class="map3d-search-panel__close" hidden aria-label="Suchtext löschen">↺</button>
+          <button type="button" id="map3d-search-close" class="map3d-search-panel__close" aria-label="Suche schließen">✕</button>
+        </div>
+        <div id="map3d-search-results" class="map3d-search-panel__results" role="region" aria-label="Suchtreffer"></div>
+      </div>
+
+      <!-- Einhändiges Detail-Bottom-Sheet bei Klick auf Person / Moment -->
+      <aside id="map3d-sheet" class="map3d-sheet" hidden aria-label="Ausgewählte Station">
+        <div class="map3d-sheet__top">
+          <img id="map3d-sheet-img" class="map3d-sheet__portrait" src="../assets/portraits/rosa-parks.jpg" alt="" width="66" height="86" hidden>
+          <span id="map3d-sheet-emblem" class="map3d-sheet__emblem" hidden aria-hidden="true">★</span>
+          <div class="map3d-sheet__info">
+            <span id="map3d-sheet-type" class="map3d-sheet__type">Persönlichkeit</span>
+            <h2 id="map3d-sheet-title" class="map3d-sheet__title">Station</h2>
+            <p id="map3d-sheet-meta" class="map3d-sheet__meta"></p>
+          </div>
+        </div>
+        <p id="map3d-sheet-desc" class="map3d-sheet__desc"></p>
+        <div id="map3d-sheet-tags" class="map3d-sheet__tags"></div>
+        <div class="map3d-sheet__actions">
+          <a id="map3d-sheet-open" class="map3d-sheet__open" href="../p/rosa-parks/">Steckbrief öffnen →</a>
+          <button type="button" id="map3d-sheet-zoomout" class="map3d-sheet__zoomout">↺ Rauszoomen</button>
+          <div class="map3d-sheet__nav" role="group" aria-label="Zur vorherigen oder nächsten Station springen">
+            <button type="button" id="map3d-sheet-prev" class="map3d-sheet__step" aria-label="Vorherige Station">‹</button>
+            <button type="button" id="map3d-sheet-next" class="map3d-sheet__step" aria-label="Nächste Station">›</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Einhändiges Bottom Control Dock: Lupen-Icon + Epoche Dropdown + Ort Dropdown + Typ -->
+      <div class="map3d-dock" role="toolbar" aria-label="Kartenfilter und Suche">
+        <button type="button" id="map3d-search-btn" class="icon-search-btn" aria-label="Suche öffnen" aria-expanded="false" aria-controls="map3d-search-panel" title="Suchen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        </button>
+
+        <div class="map3d-dock__select-wrap">
+          <label for="map3d-epoch" class="visually-hidden">Nach Epoche filtern</label>
+          <select id="map3d-epoch" class="map3d-dock__select">
+            <option value="alle">Epoche: Alle</option>
+            <option value="13-18">13.–18. Jh.</option>
+            <option value="19">19. Jh.</option>
+            <option value="1900-1969">1900–1969</option>
+            <option value="ab-1970">ab 1970</option>
+          </select>
+        </div>
+
+        <div class="map3d-dock__select-wrap">
+          <label for="map3d-region" class="visually-hidden">Nach Ort oder Region filtern</label>
+          <select id="map3d-region" class="map3d-dock__select">
+            <option value="alle">Ort: Alle</option>
+            <option value="nordamerika">Nordamerika</option>
+            <option value="karibik">Karibik</option>
+            <option value="europa-uk">UK &amp; Westeuropa</option>
+            <option value="dach">Österreich &amp; DACH</option>
+            <option value="west-zentralafrika">West-/Zentralafrika</option>
+            <option value="ost-suedafrika">Ost-/Südafrika</option>
+          </select>
+        </div>
+
+        <button type="button" id="map3d-type-btn" class="map3d-dock__type" aria-pressed="false" title="Typ umschalten: Alle / Personen / Momente">Alle</button>
+        <button type="button" id="map3d-reset-btn" class="map3d-dock__reset" hidden aria-label="Alle Filter zurücksetzen" title="Filter zurücksetzen">↺</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+"""
+
 
 
 # ---------------------------------------------------------------------------
@@ -2556,6 +3077,13 @@ def build_site():
         render_explore_page(people, events, sri), encoding="utf-8"
     )
 
+    # 4b. Feature C: Interaktive 3D-Relief-Weltkarte (weltkarte/index.html)
+    world3d_dir = REPO_DIR / "weltkarte"
+    world3d_dir.mkdir(parents=True, exist_ok=True)
+    (world3d_dir / "index.html").write_text(
+        render_worldmap3d_page(people, events, sri), encoding="utf-8"
+    )
+
     # 5. Feature B: Kuratierte Themen-Touren & Quiz (touren/index.html)
     tours_dir = REPO_DIR / "touren"
     tours_dir.mkdir(parents=True, exist_ok=True)
@@ -2575,12 +3103,13 @@ def build_site():
     # 6b. Optionale Druckseite qr-uebersicht.html ebenfalls härten (ohne Verlinkung)
     harden_qr_overview(sri)
 
-    # 7. Aktualisiertes manifest.json schreiben (56 Persönlichkeiten + 20 Ereignisse + Touren/Weltkarte)
+    # 7. Aktualisiertes manifest.json schreiben (56 Persönlichkeiten + 20 Ereignisse + Touren/Weltkarte/3D-Weltkarte)
     manifest = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "base_url": BASE_URL,
         "pages": {
             "explore_url": f"{BASE_URL}/entdecken/",
+            "worldmap3d_url": f"{BASE_URL}/weltkarte/",
             "tours_url": f"{BASE_URL}/touren/",
             "events_url": f"{BASE_URL}/ereignisse/",
             "privacy_url": f"{BASE_URL}/datenschutz/",
@@ -2646,7 +3175,7 @@ def build_site():
 
     print(
         f"BUILT: index.html + {n_people} person pages + ereignisse/index.html + "
-        f"{n_events} event pages + entdecken/index.html + touren/index.html + "
+        f"{n_events} event pages + entdecken/index.html + weltkarte/index.html + touren/index.html + "
         f"datenschutz/index.html + manifest.json + {integrity_path.relative_to(REPO_DIR)}"
     )
     verify_site(people, events, sri)
@@ -2658,10 +3187,14 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
         "entdecken/index.html",
         "touren/index.html",
     }
+    worldmap3d_pages = {
+        "weltkarte/index.html",
+    }
     html_files = [
         REPO_DIR / "index.html",
         REPO_DIR / "ereignisse" / "index.html",
         REPO_DIR / "entdecken" / "index.html",
+        REPO_DIR / "weltkarte" / "index.html",
         REPO_DIR / "touren" / "index.html",
         REPO_DIR / "datenschutz" / "index.html",
     ]
@@ -2721,6 +3254,8 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
         for key, digest in sri.items():
             if key == "interactive" and rel not in interactive_pages:
                 continue
+            if key == "worldmap3d" and rel not in worldmap3d_pages:
+                continue
             if f'integrity="{digest}"' not in content:
                 security_issues.append((rel, f"missing SRI for {key}"))
         if inline_script_re.search(content):
@@ -2743,11 +3278,13 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
     valid_region_ids = set(REGION_BY_ID.keys())
     for p in people:
         assert p["regions"] and set(p["regions"]).issubset(valid_region_ids), f"Ungültige Regionen bei {p['slug']}"
+        assert p["slug"] in WORLDMAP3D_PEOPLE_COORDS, f"3D-Karten-Koordinaten fehlen für {p['slug']}"
         assert 1200 <= p["sort_year"] <= 2026, f"Ungültiges Jahr bei {p['slug']}: {p['sort_year']}"
         wc = len(p["audio_script"].split())
         assert 95 <= wc <= 165, f"Audio-Skript Wortanzahl außerhalb Bereich bei {p['slug']}: {wc}"
     for ev in events:
         assert ev["regions"] and set(ev["regions"]).issubset(valid_region_ids), f"Ungültige Regionen bei {ev['slug']}"
+        assert ev["slug"] in WORLDMAP3D_EVENT_COORDS, f"3D-Karten-Koordinaten fehlen für {ev['slug']}"
 
     # Tour-Slugs prüfen
     p_slugs = {p["slug"] for p in people}
@@ -2779,7 +3316,7 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
         actual_hash = hashlib.sha256((REPO_DIR / rel_path).read_bytes()).hexdigest()
         if actual_hash != expected_hash:
             security_issues.append((rel_path, "integrity manifest hash mismatch"))
-    for required in ("assets/interactive.js", "entdecken/index.html", "touren/index.html"):
+    for required in ("assets/interactive.js", "assets/worldmap3d.js", "entdecken/index.html", "weltkarte/index.html", "touren/index.html"):
         if required not in manifest_paths:
             security_issues.append((required, "missing from integrity manifest"))
 

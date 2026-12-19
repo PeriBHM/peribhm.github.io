@@ -3284,3 +3284,1119 @@ details.audioguide-transcript[open] summary::after {
   }
 }
 
+
+/* ==========================================================================
+   Feature C: Kombinierte Karten-Filter (/entdecken/) & Interaktive 3D-Relief-
+   Weltkarte (/weltkarte/) – KAZUO Poster-to-Web · Einhändig & CYBORG-sicher
+   ========================================================================== */
+
+.hero-callout__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.site-nav__link--3d {
+  background: linear-gradient(135deg, var(--kachi) 0%, var(--tokiwa) 100%);
+  color: var(--washi) !important;
+  border-color: transparent !important;
+}
+.site-nav__link--3d:hover,
+.site-nav__link--3d:focus-visible {
+  filter: brightness(1.1);
+  color: var(--washi) !important;
+}
+.site-nav__link--3d[aria-current="page"] {
+  background: var(--bengara);
+  color: var(--washi) !important;
+  box-shadow: 0 3px 10px rgba(143, 45, 54, 0.28);
+}
+
+/* Kombinierte Dropdown- & Lupen-Leiste direkt auf /entdecken/ */
+.worldmap-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.map-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  margin-block: 0.85rem 0.9rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--torinoko);
+  border: 1.5px solid var(--torinoko-deep);
+  border-radius: var(--radius-md);
+}
+
+.map-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 155px;
+  min-inline-size: 0;
+}
+
+.map-select-wrap::after {
+  content: "▾";
+  position: absolute;
+  right: 0.78rem;
+  pointer-events: none;
+  color: var(--kachi);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.map-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-block-size: 44px;
+  padding: 0.5rem 2.1rem 0.5rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--torinoko-deep);
+  background: var(--washi-bright);
+  color: var(--kachi);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.map-select:hover {
+  border-color: var(--kachi);
+}
+.map-select:focus-visible {
+  outline: 2.5px solid var(--kachi);
+  outline-offset: 2px;
+}
+
+.icon-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--kachi);
+  background: var(--washi-bright);
+  color: var(--kachi);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 150ms ease, background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.icon-search-btn:hover {
+  background: var(--kachi);
+  color: var(--washi);
+  box-shadow: 0 3px 10px rgba(28, 36, 64, 0.18);
+}
+.icon-search-btn:active {
+  transform: scale(0.95);
+}
+.icon-search-btn[aria-expanded="true"],
+.icon-search-btn.has-query {
+  background: var(--bengara);
+  border-color: var(--bengara);
+  color: var(--washi);
+}
+
+.explore-search-popover {
+  margin-bottom: 0.85rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--washi-bright);
+  border: 1.5px solid var(--kachi);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lift);
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+.explore-search-popover[hidden] {
+  display: none;
+}
+.explore-search-popover .search-box {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+/* Dynamische Karten-Zustände auf /entdecken/ */
+.map-region.is-empty {
+  opacity: 0.34;
+}
+.map-region.is-filtered-match .map-region__ring {
+  stroke: var(--karashi);
+  stroke-width: 3;
+}
+
+/* ==========================================================================
+   3D-RELIEF-WELTKARTE (/weltkarte/)
+   ========================================================================== */
+
+body.worldmap3d-page {
+  background: #141B2D;
+  color: var(--washi);
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+body.worldmap3d-page .site-header {
+  position: relative;
+  z-index: 40;
+  flex: 0 0 auto;
+}
+
+body.worldmap3d-page .site-header__inner {
+  max-width: none;
+  padding-block: 0.55rem;
+  padding-inline: clamp(0.85rem, 2.5vw, 2rem);
+}
+
+main.map3d-main {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.map3d-stage {
+  position: relative;
+  width: 100%;
+  flex: 1 1 0;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  perspective: 1450px;
+  perspective-origin: 50% 46%;
+  background:
+    radial-gradient(ellipse 88% 72% at 50% 42%, #243352 0%, #172138 56%, #0E1525 100%);
+}
+
+.map3d-stage.is-dragging {
+  cursor: grabbing;
+}
+
+/* Subtiles Museums-Bühnenlicht im Hintergrund */
+.map3d-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 12%, rgba(229, 169, 59, 0.14), transparent 52%),
+    radial-gradient(circle at 18% 85%, rgba(30, 86, 80, 0.18), transparent 46%);
+  z-index: 1;
+}
+
+/* Die bewegte 3D-Relief-Ebene (1400 x 760 Weltkoordinaten) */
+.map3d-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1400px;
+  height: 760px;
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  z-index: 2;
+  --map-tilt: 34deg;
+  --pin-scale: 1;
+}
+
+/* Schicht 0: 3D-Museums-Tischsockel & weicher Tiefenschatten */
+.map3d-plinth {
+  position: absolute;
+  inset: 14px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #1E2842 0%, #111829 100%);
+  border: 2px solid rgba(229, 169, 59, 0.55);
+  transform: translateZ(-18px);
+  box-shadow:
+    0 36px 75px rgba(5, 8, 18, 0.72),
+    0 12px 24px rgba(5, 8, 18, 0.5),
+    inset 0 1px 0 rgba(253, 247, 231, 0.2);
+}
+
+/* Schicht 1–3: SVG-Relief-Ebenen exakt übereinander gestapelt */
+.map3d-layer {
+  position: absolute;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  border-radius: 22px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.map3d-layer--ocean {
+  transform: translateZ(0px);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px rgba(28, 36, 64, 0.35);
+}
+
+.map3d-layer--extrude {
+  transform: translateZ(7px);
+  filter: drop-shadow(0 8px 6px rgba(15, 22, 38, 0.42));
+}
+
+.map3d-layer--relief {
+  transform: translateZ(14px);
+  filter: drop-shadow(0 5px 5px rgba(20, 28, 48, 0.28));
+}
+
+.map3d-layer--relief [data-relief-region] {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 220ms ease, filter 220ms ease;
+}
+
+.map3d-layer--relief [data-relief-region]:hover {
+  filter: brightness(1.06);
+}
+
+.map3d-layer--relief [data-relief-region].is-active {
+  filter: brightness(1.12) drop-shadow(0 0 10px rgba(229, 169, 59, 0.7));
+}
+
+.map3d-layer--relief [data-relief-region].is-dimmed {
+  opacity: 0.36;
+}
+
+/* Schicht 4: 3D-Pins (stehen aufrecht über der Relief-Ebene dank Counter-RotateX!) */
+.map3d-pins {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.map3d-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  /* Positionierung + Gegen-Neigung + Zoom-Counter-Scale */
+  transform:
+    translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px), 16px)
+    translate(-50%, -100%)
+    rotateX(calc(var(--map-tilt) * -1))
+    scale(var(--pin-scale));
+  transition:
+    opacity 220ms ease,
+    filter 220ms ease,
+    z-index 0s;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-inline-size: 36px;
+  min-block-size: 36px;
+}
+
+.map3d-pin[hidden] {
+  display: none;
+}
+
+.map3d-stage.has-selection .map3d-pin:not(.is-selected) {
+  opacity: 0.56;
+  filter: saturate(0.75);
+}
+
+.map3d-pin:hover,
+.map3d-pin:focus-visible {
+  z-index: 40;
+  outline: none;
+}
+
+.map3d-pin:hover .map3d-pin__badge,
+.map3d-pin:focus-visible .map3d-pin__badge {
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 0 12px 24px rgba(10, 14, 28, 0.5), 0 0 0 3px var(--karashi);
+}
+
+.map3d-pin.is-selected {
+  z-index: 60;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+.map3d-pin.is-selected .map3d-pin__badge {
+  transform: translateY(-8px) scale(1.24);
+  box-shadow:
+    0 16px 32px rgba(10, 14, 28, 0.62),
+    0 0 0 3.5px var(--washi),
+    0 0 0 7px var(--pin-accent, var(--karashi));
+}
+
+/* Personen-Foto-Medaillon */
+.map3d-pin__badge {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2.5px solid var(--washi);
+  background: var(--pin-primary, var(--kachi));
+  box-shadow:
+    0 8px 18px rgba(12, 18, 34, 0.45),
+    0 0 0 2px var(--pin-primary, var(--kachi));
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+  flex-shrink: 0;
+}
+
+.map3d-pin__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  display: block;
+}
+
+/* Historische Momente: Gold-gerahmter 3D-Rauten-Marker */
+.map3d-pin--event .map3d-pin__badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  transform: rotate(45deg);
+  border: 2.5px solid var(--karashi);
+  background: linear-gradient(135deg, var(--pin-primary, var(--bengara)) 0%, var(--kachi) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map3d-pin--event:hover .map3d-pin__badge,
+.map3d-pin--event:focus-visible .map3d-pin__badge {
+  transform: translateY(-4px) rotate(45deg) scale(1.12);
+}
+
+.map3d-pin--event.is-selected .map3d-pin__badge {
+  transform: translateY(-8px) rotate(45deg) scale(1.24);
+}
+
+.map3d-pin__year {
+  transform: rotate(-45deg);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 900;
+  color: var(--washi);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* Feiner 3D-Pin-Stiel & Schattenpunkt auf der Relief-Fläche */
+.map3d-pin__stem {
+  width: 2.5px;
+  height: 14px;
+  background: linear-gradient(180deg, var(--washi) 0%, var(--pin-accent, var(--karashi)) 100%);
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(10, 14, 28, 0.45);
+}
+
+.map3d-pin__dot {
+  width: 9px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--pin-accent, var(--karashi)) 0%, rgba(12, 18, 34, 0.55) 100%);
+  margin-top: -2px;
+}
+
+/* Namens-Schild unter dem Medaillon */
+.map3d-pin__label {
+  margin-top: 3px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(253, 247, 231, 0.94);
+  color: var(--kachi);
+  border: 1px solid rgba(28, 36, 64, 0.25);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  max-width: 136px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 3px 8px rgba(10, 14, 28, 0.28);
+  pointer-events: none;
+}
+
+.map3d-pin--event .map3d-pin__label {
+  background: rgba(28, 36, 64, 0.94);
+  color: var(--washi);
+  border-color: rgba(229, 169, 59, 0.7);
+}
+
+.map3d-pin.is-selected .map3d-pin__label {
+  background: var(--kachi);
+  color: var(--washi);
+  border-color: var(--karashi);
+  max-width: 190px;
+}
+
+/* Minimalistisches Top-HUD (links oben, stört Karte nicht) */
+.map3d-hud {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top, 12px));
+  left: max(12px, env(safe-area-inset-left, 12px));
+  right: max(12px, env(safe-area-inset-right, 12px));
+  z-index: 25;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.55rem;
+  pointer-events: none;
+}
+
+.map3d-hud__pill {
+  pointer-events: auto;
+  background: rgba(253, 247, 231, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--kachi);
+  border: 1.5px solid rgba(229, 169, 59, 0.7);
+  border-radius: 16px;
+  padding: 0.45rem 0.85rem;
+  box-shadow: 0 8px 22px rgba(8, 12, 24, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-width: min(320px, 66vw);
+}
+
+.map3d-hud__count {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.map3d-hud__sub {
+  font-size: 0.74rem;
+  color: var(--kachi-soft);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.map3d-hud__right {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.map3d-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 40px;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(229, 169, 59, 0.85);
+  background: rgba(28, 36, 64, 0.92);
+  backdrop-filter: blur(10px);
+  color: var(--washi);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(8, 12, 24, 0.36);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.map3d-chip-btn:hover {
+  background: var(--bengara);
+}
+.map3d-chip-btn:active {
+  transform: scale(0.96);
+}
+.map3d-chip-btn[hidden] {
+  display: none;
+}
+
+/* Rechte Daumen-Steuerung (+ / - / 3D / Zufall) */
+.map3d-rail {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right, 12px));
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.map3d-rail__btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(229, 169, 59, 0.72);
+  background: rgba(253, 247, 231, 0.94);
+  backdrop-filter: blur(8px);
+  color: var(--kachi);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(8, 12, 24, 0.34);
+  transition: transform 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.map3d-rail__btn--text {
+  font-size: 0.76rem;
+}
+
+.map3d-rail__btn:hover {
+  background: var(--kachi);
+  color: var(--washi);
+}
+.map3d-rail__btn:active {
+  transform: scale(0.93);
+}
+
+/* Einhändiges Bottom Control Dock (Daumen-Zone unten!) */
+.map3d-dock {
+  position: absolute;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom, 12px));
+  transform: translateX(-50%);
+  z-index: 30;
+  width: min(680px, calc(100% - 20px));
+  background: rgba(253, 247, 231, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(229, 169, 59, 0.8);
+  border-radius: 22px;
+  padding: 0.48rem 0.55rem;
+  box-shadow: 0 14px 36px rgba(6, 10, 22, 0.52);
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.map3d-dock__select-wrap {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.map3d-dock__select-wrap::after {
+  content: "▾";
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--kachi);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.map3d-dock__select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-block-size: 44px;
+  padding: 0.42rem 1.7rem 0.42rem 0.72rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--torinoko-deep);
+  background: var(--washi-bright);
+  color: var(--kachi);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.map3d-dock__select:focus-visible {
+  outline: 2.5px solid var(--kachi);
+  outline-offset: 1px;
+}
+
+.map3d-dock__type {
+  min-block-size: 44px;
+  padding: 0.42rem 0.72rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--torinoko-deep);
+  background: var(--torinoko);
+  color: var(--kachi);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.map3d-dock__type[aria-pressed="true"] {
+  background: var(--tokiwa);
+  border-color: var(--tokiwa);
+  color: var(--washi);
+}
+
+.map3d-dock__reset {
+  min-inline-size: 40px;
+  min-block-size: 44px;
+  border-radius: 14px;
+  border: 1.5px solid var(--bengara);
+  background: rgba(143, 45, 54, 0.1);
+  color: var(--bengara);
+  font-weight: 900;
+  font-size: 0.95rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.map3d-dock__reset[hidden] {
+  display: none;
+}
+
+/* Aufklappbares Lupen-Such-Popover (nur bei Klick auf Lupe sichtbar!) */
+.map3d-search-panel {
+  position: absolute;
+  left: 50%;
+  bottom: calc(74px + env(safe-area-inset-bottom, 12px));
+  transform: translateX(-50%) translateY(10px) scale(0.97);
+  opacity: 0;
+  z-index: 35;
+  width: min(460px, calc(100% - 24px));
+  background: var(--washi-bright);
+  color: var(--kachi);
+  border: 2px solid var(--kachi);
+  border-radius: 20px;
+  box-shadow: 0 20px 44px rgba(6, 10, 22, 0.56);
+  padding: 0.75rem;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+
+.map3d-search-panel.is-open {
+  transform: translateX(-50%) translateY(0) scale(1);
+  opacity: 1;
+}
+
+.map3d-search-panel[hidden] {
+  display: none;
+}
+
+.map3d-search-panel__bar {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.map3d-search-panel__input {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 0.5rem 0.85rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--torinoko-deep);
+  background: var(--washi);
+  color: var(--kachi);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.map3d-search-panel__input:focus-visible {
+  outline: 2.5px solid var(--kachi);
+  outline-offset: 1px;
+}
+
+.map3d-search-panel__close {
+  min-inline-size: 40px;
+  min-block-size: 40px;
+  border-radius: 12px;
+  border: 1.5px solid var(--torinoko-deep);
+  background: var(--torinoko);
+  color: var(--kachi);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.map3d-search-panel__results {
+  margin-top: 0.6rem;
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.map3d-search__item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  border-radius: 12px;
+  border: 1px solid var(--torinoko-deep);
+  background: var(--washi);
+  color: var(--kachi);
+  text-align: left;
+  cursor: pointer;
+  min-block-size: 46px;
+}
+
+.map3d-search__item:hover,
+.map3d-search__item:focus-visible {
+  background: var(--torinoko);
+  border-color: var(--kachi);
+}
+
+.map3d-search__thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border: 1.5px solid var(--kachi);
+  flex-shrink: 0;
+}
+
+.map3d-search__emblem {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: var(--washi);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.map3d-search__body {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.map3d-search__body strong {
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.map3d-search__body small {
+  font-size: 0.74rem;
+  color: var(--kachi-soft);
+}
+
+.map3d-search__empty {
+  margin: 0.4rem 0;
+  font-size: 0.85rem;
+  color: var(--kachi-soft);
+  text-align: center;
+}
+
+/* Einhändiges Detail-Bottom-Sheet bei Klick auf Person / Ereignis */
+.map3d-sheet {
+  position: absolute;
+  left: 50%;
+  bottom: calc(74px + env(safe-area-inset-bottom, 12px));
+  transform: translateX(-50%) translateY(26px);
+  opacity: 0;
+  z-index: 32;
+  width: min(520px, calc(100% - 22px));
+  background: var(--washi-bright);
+  color: var(--kachi);
+  border-radius: 22px;
+  border: 2px solid var(--sheet-primary, var(--kachi));
+  border-top: 6px solid var(--sheet-primary, var(--kachi));
+  box-shadow: 0 22px 50px rgba(6, 10, 22, 0.62);
+  padding: 0.9rem 1rem;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+
+.map3d-sheet.is-open {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.map3d-sheet[hidden] {
+  display: none;
+}
+
+.map3d-sheet__top {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.map3d-sheet__portrait {
+  width: 66px;
+  height: 86px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: 2px solid var(--sheet-primary, var(--kachi));
+  box-shadow: 4px 4px 0 var(--sheet-accent, var(--karashi));
+  flex-shrink: 0;
+}
+
+.map3d-sheet__emblem {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: var(--sheet-primary, var(--bengara));
+  color: var(--washi);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 4px 4px 0 var(--sheet-accent, var(--karashi));
+  flex-shrink: 0;
+}
+
+.map3d-sheet__emblem[hidden],
+.map3d-sheet__portrait[hidden] {
+  display: none;
+}
+
+.map3d-sheet__info {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.map3d-sheet__type {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sheet-primary, var(--bengara));
+  margin-bottom: 2px;
+}
+
+.map3d-sheet__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  line-height: 1.2;
+  color: var(--kachi);
+  text-wrap: balance;
+}
+
+.map3d-sheet__meta {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--kachi-soft);
+}
+
+.map3d-sheet__desc {
+  margin: 0.5rem 0 0.65rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--kachi);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.map3d-sheet__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.map3d-sheet__tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--torinoko);
+  color: var(--kachi);
+  border: 1px solid var(--torinoko-deep);
+}
+
+.map3d-sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.map3d-sheet__open {
+  flex: 1 1 155px;
+  min-block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--sheet-primary, var(--kachi));
+  color: var(--washi);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.map3d-sheet__open:hover {
+  filter: brightness(1.1);
+}
+
+.map3d-sheet__zoomout {
+  min-block-size: 44px;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--kachi);
+  background: var(--washi);
+  color: var(--kachi);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.map3d-sheet__zoomout:hover {
+  background: var(--torinoko);
+}
+
+.map3d-sheet__nav {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.map3d-sheet__step {
+  min-inline-size: 40px;
+  min-block-size: 44px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--torinoko-deep);
+  background: var(--torinoko);
+  color: var(--kachi);
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* Leerer Treffer-Hinweis auf der 3D-Karte */
+.map3d-empty-toast {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  z-index: 28;
+  background: rgba(253, 247, 231, 0.96);
+  color: var(--kachi);
+  border: 2px solid var(--bengara);
+  border-radius: 18px;
+  padding: 0.9rem 1.2rem;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(6, 10, 22, 0.5);
+  max-width: min(340px, 88vw);
+}
+.map3d-empty-toast[hidden] {
+  display: none;
+}
+.map3d-empty-toast p {
+  margin: 0 0 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* Elegante Übersicht: bei >18 sichtbaren Pins im Welt-Überblick kompakte Foto-Medaillons;
+   Namen erscheinen sofort bei Hover/Fokus/Auswahl, ab leichtem Reinzoomen ODER bei jedem aktiven Filter! */
+.map3d-stage.is-dense-overview .map3d-pin:not(.is-selected):not(:hover):not(:focus-visible) .map3d-pin__label {
+  display: none;
+}
+.map3d-stage.is-dense-overview .map3d-pin:not(.is-selected) .map3d-pin__badge {
+  width: 34px;
+  height: 34px;
+}
+.map3d-stage.is-dense-overview .map3d-pin--event:not(.is-selected) .map3d-pin__badge {
+  width: 30px;
+  height: 30px;
+}
+.map3d-pin__label {
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+/* Mobil-Optimierung für einhändige Bedienung (1-Zeilen-Header -> 90%+ Karte + Dock immer im Daumenbereich!) */
+@media (max-width: 640px) {
+  body.worldmap3d-page .site-header__inner {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    padding-block: 0.38rem;
+    padding-inline: 0.65rem;
+  }
+  body.worldmap3d-page .brand-link span:last-child {
+    display: none;
+  }
+  body.worldmap3d-page .site-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.35rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.worldmap3d-page .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+  body.worldmap3d-page .site-nav__link {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.78rem;
+    padding: 0.32rem 0.62rem;
+    min-block-size: 36px;
+  }
+  .map3d-stage {
+    height: 100%;
+  }
+  .map3d-dock {
+    width: calc(100% - 14px);
+    padding: 0.42rem 0.45rem;
+    gap: 0.35rem;
+    border-radius: 18px;
+  }
+  .map3d-dock__select {
+    font-size: 0.78rem;
+    padding: 0.4rem 1.45rem 0.4rem 0.58rem;
+  }
+  .map3d-dock__type {
+    font-size: 0.74rem;
+    padding: 0.4rem 0.55rem;
+  }
+  .map3d-rail {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    right: 10px;
+  }
+  .map3d-sheet {
+    bottom: calc(70px + env(safe-area-inset-bottom, 10px));
+    padding: 0.8rem 0.85rem;
+  }
+  .map3d-sheet__portrait {
+    width: 56px;
+    height: 74px;
+  }
+}

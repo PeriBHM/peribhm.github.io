@@ -2,7 +2,7 @@
 <html lang="de-AT">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <title>Zeitreise &amp; Weltkarte (76 Stationen) – Black History Month</title>
@@ -16,10 +16,10 @@
   <meta property="og:title" content="Zeitreise &amp; Weltkarte (76 Stationen) – Black History Month">
   <meta property="og:description" content="Interaktive SVG-Weltkarte und chronologischer Gesamt-Zeitstrahl von 1235 bis heute: alle 56 Persönlichkeiten und 20 historischen Momente nach Region, Epoche und Stichwort entdecken.">
   <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/entdecken/">
-  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-u7/xNaxFw6MMiEscZg7lgqyJoWvFOLvUWhyN92fzYKs9csxHT6IA56ZzmpaNwxSA" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-uLjRXuvnX+T/CGnq1oXz4skwYv23FRNj/yEhVQGg23NYWVy+wHVhpfUd3OUU3Nll" crossorigin="anonymous">
   <script src="../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../datenschutz/"></script>
   <script defer src="../assets/app.js" integrity="sha384-nXZdj9if4C6P5wVI3XnkT89ogNNgYfYQgQQxNnrNPsij50Q3vSZH4ehenNRxUlEg" crossorigin="anonymous"></script>
-  <script defer src="../assets/interactive.js" integrity="sha384-X3pQ2LheWTWK1DLvK9Z8GUm8NTXYJKaDV97tFmwQYB4rduzthvGWZmlyMB43Kn1f" crossorigin="anonymous"></script>
+  <script defer src="../assets/interactive.js" integrity="sha384-tOodHSJyf5xVlwREhpvxRDJoiYCjKAuB14ZGJ4dhKGavwVJ3L2O5b91ROzqNXOQO" crossorigin="anonymous"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -34,6 +34,7 @@
         <a href="../" class="site-nav__link">Persönlichkeiten <span class="site-nav__count">56</span></a>
         <a href="../ereignisse/" class="site-nav__link">Momente <span class="site-nav__count">20</span></a>
         <a href="../entdecken/" class="site-nav__link" aria-current="page">Zeitreise &amp; Karte</a>
+        <a href="../weltkarte/" class="site-nav__link site-nav__link--3d">3D-Weltkarte</a>
         <a href="../touren/" class="site-nav__link">Touren &amp; Quiz</a>
       </nav>
 
@@ -46,9 +47,9 @@
         <p class="kicker kicker--bengara">Interaktives Entdecken · 1235 bis heute</p>
         <h1 id="main-content" tabindex="-1">Zeitreise &amp; Weltkarte</h1>
         <p class="home-hero__lead">
-          Schwarze Geschichte verbindet Kontinente und Jahrhunderte: Wähle eine der sechs Schwerpunktregionen direkt auf der
-          Weltkarte aus oder filtere den gemeinsamen Zeitstrahl über alle 76 Stationen (56 Persönlichkeiten und
-          20 historische Momente) nach Typ, Epoche und Stichwort – vollständig lokal, ohne Tracker und ohne externe Karten-APIs.
+          Schwarze Geschichte verbindet Kontinente und Jahrhunderte: Kombiniere <strong>Epoche &amp; Ort</strong> gemeinsam direkt auf
+          der Weltkarte, wechsle in die <strong>interaktive 3D-Relief-Weltkarte</strong> mit Porträtfotos &amp; Zoom oder filtere den
+          Gesamt-Zeitstrahl über alle 76 Stationen – 100 % lokal &amp; trackerfrei.
         </p>
       </div>
       <div class="dates-medallion" aria-label="76 vereinte Ausstellungsstationen">
@@ -59,11 +60,62 @@
     <section class="worldmap-card" aria-labelledby="map-heading">
       <div class="worldmap-card__head">
         <div>
-          <p class="kicker">6 Schwerpunktregionen · 100 % lokales Inline-SVG</p>
+          <p class="kicker">Gemeinsamer Filter: Epoche × Ort · 100 % lokal</p>
           <h2 id="map-heading">Interaktive Weltkarte</h2>
         </div>
-        <button type="button" id="reset-region-btn" class="btn btn--ghost" hidden>Alle Regionen zeigen</button>
+        <div class="worldmap-card__actions">
+          <a href="../weltkarte/" id="launch-3d-map-btn" class="btn btn--primary">3D-Relief-Weltkarte öffnen →</a>
+          <button type="button" id="reset-region-btn" class="btn btn--ghost" hidden>Filter zurücksetzen</button>
+        </div>
       </div>
+
+      <div class="map-filter-bar" role="region" aria-label="Karte und Zeitstrahl gemeinsam nach Epoche, Ort, Typ und Stichwort filtern">
+        <button type="button" id="explore-search-toggle" class="icon-search-btn" aria-label="Suche öffnen oder schließen" aria-expanded="false" aria-controls="explore-search-popover">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        </button>
+        <div class="map-select-wrap">
+          <label for="map-epoch-select" class="visually-hidden">Epoche wählen</label>
+          <select id="map-epoch-select" class="map-select">
+            <option value="alle">Epoche: Alle Epochen</option>
+            <option value="13-18">Epoche: 13.–18. Jh.</option>
+            <option value="19">Epoche: 19. Jahrhundert</option>
+            <option value="1900-1969">Epoche: 1900–1969</option>
+            <option value="ab-1970">Epoche: ab 1970</option>
+          </select>
+        </div>
+        <div class="map-select-wrap">
+          <label for="map-region-select" class="visually-hidden">Ort oder Region wählen</label>
+          <select id="map-region-select" class="map-select">
+            <option value="alle">Ort: Alle Regionen (76)</option>
+            <option value="nordamerika">Ort: Nordamerika</option>
+            <option value="karibik">Ort: Karibik</option>
+            <option value="europa-uk">Ort: UK &amp; Westeuropa</option>
+            <option value="dach">Ort: Österreich &amp; DACH</option>
+            <option value="west-zentralafrika">Ort: West- &amp; Zentralafrika</option>
+            <option value="ost-suedafrika">Ort: Ost- &amp; Südafrika</option>
+          </select>
+        </div>
+        <div class="map-select-wrap">
+          <label for="map-type-select" class="visually-hidden">Typ wählen</label>
+          <select id="map-type-select" class="map-select">
+            <option value="alle">Typ: Alle (76)</option>
+            <option value="person">Persönlichkeiten (56)</option>
+            <option value="event">Momente (20)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="explore-search-popover" class="explore-search-popover" hidden>
+        <search>
+          <label for="explore-search" class="visually-hidden">Station, Name, Ort, Erfindung oder Thema suchen</label>
+          <div class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="explore-search" placeholder="76 Stationen suchen (z. B. Wien, GPS, 1963) …">
+          </div>
+        </search>
+        <button type="button" id="explore-search-close" class="map3d-search-panel__close" aria-label="Suche schließen">✕</button>
+      </div>
+
       <div class="worldmap-frame">
         <svg class="worldmap-svg" viewBox="0 0 1000 500" role="group" aria-labelledby="worldmap-title worldmap-desc" xmlns="http://www.w3.org/2000/svg">
           <title id="worldmap-title">Interaktive Weltkarte der 6 Schwerpunktregionen</title>
@@ -187,7 +239,7 @@
           </g>
         </svg>
       </div>
-      <p id="map-region-status" class="map-region-status" aria-live="polite">Alle Regionen aktiv · Klicke auf eine Region auf der Karte oder einen Button, um den Zeitstrahl zu filtern.</p>
+      <p id="map-region-status" class="map-region-status" aria-live="polite">Alle Regionen &amp; Epochen aktiv · Kombiniere Epoche + Ort oder tippe direkt auf eine Region.</p>
       <div class="region-pills" role="group" aria-label="Region auswählen">
           <button type="button" class="filter-pill region-pill" data-region="alle" aria-pressed="true">Alle Regionen (76)</button>
           <button type="button" class="filter-pill region-pill" data-region="west-zentralafrika" aria-pressed="false">West- &amp; Zentralafrika (12)</button>
@@ -202,36 +254,10 @@
     <section aria-labelledby="combined-timeline-heading">
       <h2 id="combined-timeline-heading" class="poster-section-heading">Gesamt-Zeitstrahl · 1235 bis heute (76 Stationen)</h2>
 
-      <div class="explore-toolbar" aria-label="Gesamt-Zeitstrahl filtern und durchsuchen">
-        <search>
-          <label for="explore-search" class="visually-hidden">Station, Name, Ort, Erfindung oder Thema suchen</label>
-          <div class="search-box">
-            <span aria-hidden="true">⌕</span>
-            <input type="search" id="explore-search" placeholder="76 Stationen suchen (z. B. Wien, GPS, 1963) …">
-          </div>
-        </search>
-        <div class="explore-filter-rows">
-          <div class="explore-filter-group" role="group" aria-label="Nach Stationstyp filtern">
-            <span class="explore-filter-label">Typ</span>
-            <button type="button" class="filter-pill type-pill" data-type="alle" aria-pressed="true">Alle (76)</button>
-            <button type="button" class="filter-pill type-pill" data-type="person" aria-pressed="false">Persönlichkeiten (56)</button>
-            <button type="button" class="filter-pill type-pill" data-type="event" aria-pressed="false">Ereignisse (20)</button>
-          </div>
-          <div class="explore-filter-group" role="group" aria-label="Nach Epoche filtern">
-            <span class="explore-filter-label">Epoche</span>
-            <button type="button" class="filter-pill epoch-pill" data-epoch="alle" aria-pressed="true">Alle Epochen</button>
-            <button type="button" class="filter-pill epoch-pill" data-epoch="13-18" aria-pressed="false">13.–18. Jh.</button>
-            <button type="button" class="filter-pill epoch-pill" data-epoch="19" aria-pressed="false">19. Jh.</button>
-            <button type="button" class="filter-pill epoch-pill" data-epoch="1900-1969" aria-pressed="false">1900–1969</button>
-            <button type="button" class="filter-pill epoch-pill" data-epoch="ab-1970" aria-pressed="false">ab 1970</button>
-          </div>
-        </div>
-      </div>
-
       <p id="explore-status" class="results-status" aria-live="polite">Alle 76 Stationen (56 Persönlichkeiten &amp; 20 Momente) im Überblick</p>
 
       <div id="explore-empty" class="empty-state" hidden>
-        <p>Keine Station entspricht deiner aktuellen Kombination aus Region, Typ, Epoche und Suche.</p>
+        <p>Keine Station entspricht deiner aktuellen Kombination aus Epoche, Ort, Typ und Suche.</p>
         <button type="button" id="reset-explore-btn" class="btn">Alle Filter zurücksetzen</button>
       </div>
 
@@ -1546,6 +1572,7 @@
         <a href="../">Persönlichkeiten (56)</a>
         <a href="../ereignisse/">Momente (20)</a>
         <a href="../entdecken/">Zeitreise &amp; Karte</a>
+        <a href="../weltkarte/">3D-Weltkarte</a>
         <a href="../touren/">Touren &amp; Quiz</a>
         <a href="../datenschutz/">Datenschutz &amp; Sicherheit</a>
       </span>
