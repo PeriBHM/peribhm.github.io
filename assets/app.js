@@ -91,66 +91,205 @@ function initOverviewFilters() {
   }
 }
 
-function initReadAloud() {
-  const btn = document.getElementById("read-aloud-btn");
-  if (!btn) return;
+function pickGermanVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return null;
+  return (
+    voices.find((v) => v.lang && v.lang.toLowerCase() === "de-at") ||
+    voices.find((v) => v.lang && v.lang.toLowerCase() === "de-de") ||
+    voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("de")) ||
+    null
+  );
+}
 
-  if (!("speechSynthesis" in window)) {
-    btn.hidden = true;
+function collectFallbackReadAloudText() {
+  const article =
+    document.getElementById("person-content") ||
+    document.getElementById("event-content");
+  if (!article) return "";
+
+  const textParts = [];
+  const selectors = [
+    "h1",
+    ".person-subtitle",
+    ".quote-figure blockquote",
+    ".story-panel p",
+    ".bio-section__body p",
+    ".facts-list li",
+  ];
+  for (const sel of selectors) {
+    article.querySelectorAll(sel).forEach((el) => {
+      const t = el.textContent.trim();
+      if (t) textParts.push(t);
+    });
+  }
+  return textParts.join(". ");
+}
+
+function initReadAloud() {
+  const headerBtn = document.getElementById("read-aloud-btn");
+  const playBtn = document.getElementById("audioguide-play-btn");
+  const stopBtn = document.getElementById("audioguide-stop-btn");
+  const statusEl = document.getElementById("audioguide-status");
+  const scriptEl = document.getElementById("audioguide-script");
+
+  if (!headerBtn && !playBtn) return;
+
+  const hasSpeech =
+    "speechSynthesis" in window &&
+    typeof window.SpeechSynthesisUtterance !== "undefined";
+
+  if (!hasSpeech) {
+    if (headerBtn) headerBtn.hidden = true;
+    if (playBtn) {
+      playBtn.disabled = true;
+      playBtn.setAttribute("aria-disabled", "true");
+    }
+    if (stopBtn) {
+      stopBtn.disabled = true;
+      stopBtn.hidden = true;
+    }
+    if (statusEl) {
+      statusEl.textContent =
+        "Hinweis: Dein Browser unterstützt keine automatische Sprachausgabe. Du kannst den vollständigen 60-Sekunden-Hörtext direkt unten aufklappen und mitlesen.";
+    }
     return;
   }
 
-  let speaking = false;
+  let selectedVoice = pickGermanVoice();
+  if (typeof window.speechSynthesis.addEventListener === "function") {
+    window.speechSynthesis.addEventListener("voiceschanged", () => {
+      selectedVoice = pickGermanVoice();
+    });
+  }
 
-  const stopSpeech = () => {
-    window.speechSynthesis.cancel();
-    speaking = false;
-    btn.setAttribute("aria-pressed", "false");
-    btn.textContent = "Vorlesen";
-  };
+  let state = "idle"; // "idle" | "playing" | "paused"
+  let activeUtterance = null;
+  let currentLangLabel = "de-AT / de-DE";
 
-  btn.addEventListener("click", () => {
-    if (speaking) {
+  function syncUi() {
+    if (headerBtn) {
+      headerBtn.setAttribute("aria-pressed", String(state === "playing"));
+      if (state === "playing") headerBtn.textContent = "Pause";
+      else if (state === "paused") headerBtn.textContent = "Weiter";
+      else headerBtn.textContent = "Vorlesen";
+    }
+    if (playBtn) {
+      playBtn.setAttribute("aria-pressed", String(state === "playing"));
+      if (state === "playing") playBtn.textContent = "Pause";
+      else if (state === "paused") playBtn.textContent = "Fortsetzen";
+      else playBtn.textContent = "Hörtext abspielen";
+    }
+    if (stopBtn) {
+      stopBtn.disabled = state === "idle";
+    }
+    if (statusEl) {
+      if (state === "playing") {
+        statusEl.textContent = `Audio-Guide läuft (${currentLangLabel}) …`;
+      } else if (state === "paused") {
+        statusEl.textContent = "Audio-Guide pausiert.";
+      } else {
+        statusEl.textContent = "Bereit · Vorlesen lokal im Browser (de-AT / de-DE).";
+      }
+    }
+  }
+
+  function stopSpeech() {
+    activeUtterance = null;
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // ignorieren
+    }
+    state = "idle";
+    syncUi();
+  }
+
+  function startSpeech() {
+    const scriptText = scriptEl ? scriptEl.textContent.trim().replace(/\s+/g, " ") : "";
+    const textToRead = scriptText || collectFallbackReadAloudText();
+    if (!textToRead) return;
+
+    stopSpeech();
+
+    const utterance = new window.SpeechSynthesisUtterance(textToRead);
+    const voice = selectedVoice || pickGermanVoice();
+    if (voice) {
+      utterance.voice = voice;
+      utterance.lang = voice.lang || "de-AT";
+      currentLangLabel = voice.lang || "de-AT";
+    } else {
+      utterance.lang = "de-AT";
+      currentLangLabel = "de-AT / de-DE";
+    }
+    utterance.rate = 0.96;
+    utterance.pitch = 1;
+
+    utterance.onend = () => {
+      if (activeUtterance !== utterance) return;
+      activeUtterance = null;
+      state = "idle";
+      syncUi();
+      if (statusEl) {
+        statusEl.textContent = "Audio-Guide beendet · Erneut abspielbar.";
+      }
+    };
+    utterance.onerror = () => {
+      if (activeUtterance !== utterance) return;
+      activeUtterance = null;
+      state = "idle";
+      syncUi();
+      if (statusEl) {
+        statusEl.textContent =
+          "Sprachausgabe konnte nicht gestartet werden – du kannst den Hörtext unten mitlesen.";
+      }
+    };
+
+    activeUtterance = utterance;
+    try {
+      window.speechSynthesis.speak(utterance);
+      state = "playing";
+      syncUi();
+    } catch {
       stopSpeech();
+    }
+  }
+
+  function togglePlayPause() {
+    if (state === "idle") {
+      startSpeech();
       return;
     }
-
-    const article =
-      document.getElementById("person-content") ||
-      document.getElementById("event-content");
-    if (!article) return;
-
-    const textParts = [];
-    const selectors = [
-      "h1",
-      ".person-subtitle",
-      ".quote-figure blockquote",
-      ".story-panel p",
-      ".bio-section__body p",
-      ".facts-list li",
-    ];
-    for (const sel of selectors) {
-      article.querySelectorAll(sel).forEach((el) => {
-        const t = el.textContent.trim();
-        if (t) textParts.push(t);
-      });
+    if (state === "playing") {
+      try {
+        window.speechSynthesis.pause();
+        state = "paused";
+        syncUi();
+      } catch {
+        stopSpeech();
+      }
+      return;
     }
+    if (state === "paused") {
+      try {
+        window.speechSynthesis.resume();
+        state = "playing";
+        syncUi();
+      } catch {
+        startSpeech();
+      }
+    }
+  }
 
-    const utterance = new SpeechSynthesisUtterance(textParts.join(". "));
-    utterance.lang = "de-AT";
-    utterance.rate = 0.98;
-    utterance.onend = stopSpeech;
-    utterance.onerror = stopSpeech;
-
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
-    speaking = true;
-    btn.setAttribute("aria-pressed", "true");
-    btn.textContent = "Stopp";
-  });
+  if (headerBtn) headerBtn.addEventListener("click", togglePlayPause);
+  if (playBtn) playBtn.addEventListener("click", togglePlayPause);
+  if (stopBtn) stopBtn.addEventListener("click", stopSpeech);
 
   window.addEventListener("pagehide", stopSpeech);
   window.addEventListener("beforeunload", stopSpeech);
+
+  syncUi();
 }
 
 function initShareButton() {

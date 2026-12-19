@@ -1,26 +1,71 @@
 {
-  "generated_at": "2026-12-19T20:06:09Z",
+  "generated_at": "2026-12-19T20:58:43Z",
   "base_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung",
+  "pages": {
+    "explore_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/entdecken/",
+    "tours_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/touren/",
+    "events_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/",
+    "privacy_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/datenschutz/"
+  },
   "security": {
     "privacy_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/datenschutz/",
     "integrity_manifest": "security/integrity-manifest.sha256",
     "sri_sha384": {
-      "style": "sha384-3Bzbc4yHPD+xKAnvBnUQiIXdUOwVEo7cxdGLuO7Rz51vPdHX1ZAYDLO0heR4xE9S",
+      "style": "sha384-DW6xgNZeirfdrML0x6vzQwviqLMLL/rPXxVqAi1PcpueN7Dgw5zOhXI07MNOBypE",
       "guard": "sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2",
-      "app": "sha384-NvqIC+WAz4ZtZrr0mSF0HJek6qGp7fWt/SQIlAiwDjTHq8IwftVvUZBewqahkOqD"
+      "app": "sha384-nXZdj9if4C6P5wVI3XnkT89ogNNgYfYQgQQxNnrNPsij50Q3vSZH4ehenNRxUlEg",
+      "interactive": "sha384-m+u/ET7IfHrxgv5CwJaXrhvLscKjDTVpAdjGAQFK5Egg49yQYH3KC4p8p18hvOcr"
     }
   },
   "counts": {
     "people": 56,
     "poster_people": 26,
     "web_only_people": 30,
-    "events": 20
+    "events": 20,
+    "combined_stations": 76,
+    "tours": 4
   },
+  "regions": [
+    {
+      "id": "west-zentralafrika",
+      "label": "West- & Zentralafrika",
+      "desc": "Mali-Reich & Timbuktu, Ghana/Aschanti, Kongo, Burkina Faso, Angola/Ndongo & Borno."
+    },
+    {
+      "id": "ost-suedafrika",
+      "label": "Ost- & Südafrika",
+      "desc": "Kenia, Südafrika, Soweto-Aufstand & Überwindung der Apartheid."
+    },
+    {
+      "id": "karibik",
+      "label": "Karibik",
+      "desc": "Haiti, Jamaika/Maroons, Trinidad, Martinique & karibische Diaspora."
+    },
+    {
+      "id": "nordamerika",
+      "label": "Nordamerika",
+      "desc": "USA – Abolition, Bürgerrechtsbewegung, Harlem, NASA/STEM & Alltagserfindungen."
+    },
+    {
+      "id": "europa-uk",
+      "label": "Großbritannien & Westeuropa",
+      "desc": "London/Windrush/Notting Hill, Krimkrieg/Seacole, Paris & transatlantische Brücken."
+    },
+    {
+      "id": "dach",
+      "label": "Österreich & Deutschland (DACH)",
+      "desc": "Wien (Angelo Soliman, Percy Julian), Berlin (May Ayim, Audre Lorde, ISD), Halle (Amo) & Fasia Jansen."
+    }
+  ],
   "people": [
     {
       "slug": "rosa-parks",
       "name": "Rosa Parks",
       "dates": "✶ 1913 † 2005",
+      "sort_year": 1913,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Mutter der modernen Bürgerrechtsbewegung",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": true,
@@ -40,6 +85,10 @@
       "slug": "01-mansa-musa",
       "name": "Mansa Musa",
       "dates": "✶ ~1280 † ~1337",
+      "sort_year": 1280,
+      "regions": [
+        "west-zentralafrika"
+      ],
       "subtitle": "Herrscher des Malireiches & Förderer von Timbuktu",
       "category": "Globale Geschichte",
       "is_poster": true,
@@ -56,6 +105,11 @@
       "slug": "02-toussaint-louverture",
       "name": "Toussaint Louverture",
       "dates": "✶ ~1743 † 1803",
+      "sort_year": 1743,
+      "regions": [
+        "karibik",
+        "europa-uk"
+      ],
       "subtitle": "Anführer der Haitianischen Revolution",
       "category": "Globale Geschichte",
       "is_poster": true,
@@ -72,6 +126,10 @@
       "slug": "03-harriet-tubman",
       "name": "Harriet Tubman",
       "dates": "✶ ~1822 † 1913",
+      "sort_year": 1822,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Befreierin, Kundschafterin & Aktivistin",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": true,
@@ -88,6 +146,11 @@
       "slug": "04-web-du-bois",
       "name": "W. E. B. Du Bois",
       "dates": "✶ 1868 † 1963",
+      "sort_year": 1868,
+      "regions": [
+        "nordamerika",
+        "west-zentralafrika"
+      ],
       "subtitle": "Soziologe, Historiker & Bürgerrechtsaktivist",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": true,
@@ -106,6 +169,10 @@
       "slug": "05-nelson-mandela",
       "name": "Nelson Mandela",
       "dates": "✶ 1918 † 2013",
+      "sort_year": 1918,
+      "regions": [
+        "ost-suedafrika"
+      ],
       "subtitle": "Anti-Apartheid-Kämpfer & erster Schwarzer Präsident",
       "category": "Globale Geschichte",
       "is_poster": true,
@@ -122,6 +189,10 @@
       "slug": "06-nanny-of-the-maroons",
       "name": "Nanny of the Maroons",
       "dates": "✶ ~1686 † ~1755",
+      "sort_year": 1686,
+      "regions": [
+        "karibik"
+      ],
       "subtitle": "Freiheitskämpferin & Strategin auf Jamaika",
       "category": "Globale Geschichte",
       "is_poster": true,
@@ -138,6 +209,12 @@
       "slug": "07-claudia-jones",
       "name": "Claudia Jones",
       "dates": "✶ 1915 † 1964",
+      "sort_year": 1915,
+      "regions": [
+        "karibik",
+        "nordamerika",
+        "europa-uk"
+      ],
       "subtitle": "Kommunistin, Feministin & Kulturaktivistin",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": true,
@@ -154,6 +231,10 @@
       "slug": "08-alice-ball",
       "name": "Alice Ball",
       "dates": "✶ 1892 † 1916",
+      "sort_year": 1892,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Chemikerin & Pionierin der Lepra-Therapie",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
@@ -170,6 +251,10 @@
       "slug": "09-wangari-maathai",
       "name": "Wangari Maathai",
       "dates": "✶ 1940 † 2011",
+      "sort_year": 1940,
+      "regions": [
+        "ost-suedafrika"
+      ],
       "subtitle": "Biologin, Umweltaktivistin & Friedensnobelpreisträgerin",
       "category": "Globale Geschichte",
       "is_poster": true,
@@ -186,6 +271,11 @@
       "slug": "10-angelo-soliman",
       "name": "Angelo Soliman",
       "dates": "✶ ~1721 † 1796",
+      "sort_year": 1721,
+      "regions": [
+        "west-zentralafrika",
+        "dach"
+      ],
       "subtitle": "Gelehrter & Symbolfigur Schwarzer Wiener Geschichte",
       "category": "Globale Geschichte",
       "is_poster": true,
@@ -202,6 +292,10 @@
       "slug": "11-lonnie-johnson",
       "name": "Lonnie Johnson",
       "dates": "✶ 1949 USA",
+      "sort_year": 1949,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Erfinder des „Super Soaker“ & NASA-Ingenieur",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
@@ -218,6 +312,10 @@
       "slug": "12-jerry-lawson",
       "name": "Jerry Lawson",
       "dates": "✶ 1940 † 2011",
+      "sort_year": 1940,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Pionier wechselbarer Videospiel-Module (Cartridges)",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
@@ -234,6 +332,10 @@
       "slug": "13-marie-und-albert-brown",
       "name": "Marie Van Brittan Brown & Albert Brown",
       "dates": "Patent 1969",
+      "sort_year": 1969,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Erstes Video-Heimsicherheitssystem (Klingelkamera-Vorläufer)",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
@@ -250,6 +352,10 @@
       "slug": "14-james-e-west",
       "name": "James E. West",
       "dates": "✶ 1931 USA",
+      "sort_year": 1931,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Mit-Erfinder des Folien-Elektret-Mikrofons",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
@@ -266,6 +372,10 @@
       "slug": "15-gladys-west",
       "name": "Dr. Gladys West",
       "dates": "✶ 1930 † 2026",
+      "sort_year": 1930,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Mathematische Erdmodelle als Grundlage für GPS",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
@@ -282,6 +392,10 @@
       "slug": "16-marian-croak",
       "name": "Dr. Marian Croak",
       "dates": "✶ 1955 USA",
+      "sort_year": 1955,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Schlüsselfunktionen für VoIP & Spenden per SMS",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
@@ -298,6 +412,10 @@
       "slug": "17-frederick-mckinley-jones",
       "name": "Frederick McKinley Jones",
       "dates": "✶ 1893 † 1961",
+      "sort_year": 1893,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Mobile Kühlanlagen für Lkw (Basis der Kühlketten)",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
@@ -314,6 +432,10 @@
       "slug": "18-garrett-morgan",
       "name": "Garrett Morgan",
       "dates": "✶ 1877 † 1963",
+      "sort_year": 1877,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Warn-Zustand bei Ampeln & frühe Atemschutzhaube",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
@@ -330,6 +452,11 @@
       "slug": "19-patricia-bath",
       "name": "Dr. Patricia Bath",
       "dates": "✶ 1942 † 2019",
+      "sort_year": 1942,
+      "regions": [
+        "nordamerika",
+        "dach"
+      ],
       "subtitle": "Laser-Behandlung des Grauen Stars (Laserphaco-Sonde)",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
@@ -346,6 +473,10 @@
       "slug": "20-sister-rosetta-tharpe",
       "name": "Sister Rosetta Tharpe",
       "dates": "✶ 1915 † 1973",
+      "sort_year": 1915,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Pionierin & Wegbereiterin des Rock ’n’ Roll",
       "category": "Literatur & Kultur",
       "is_poster": true,
@@ -362,6 +493,10 @@
       "slug": "21-bayard-rustin",
       "name": "Bayard Rustin",
       "dates": "✶ 1912 † 1987",
+      "sort_year": 1912,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Stratege der Bürgerrechtsbewegung & Marsch-Organisator",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": true,
@@ -380,6 +515,10 @@
       "slug": "22-may-ayim",
       "name": "May Ayim",
       "dates": "✶ 1960 † 1996",
+      "sort_year": 1960,
+      "regions": [
+        "dach"
+      ],
       "subtitle": "Dichterin, Pädagogin & Aktivistin der Schwarzen Bewegung",
       "category": "Literatur & Kultur",
       "is_poster": true,
@@ -397,6 +536,11 @@
       "slug": "23-lewis-latimer",
       "name": "Lewis Latimer",
       "dates": "✶ 1848 † 1928",
+      "sort_year": 1848,
+      "regions": [
+        "nordamerika",
+        "europa-uk"
+      ],
       "subtitle": "Erfinder langlebiger Kohlefäden für Glühbirnen",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
@@ -413,6 +557,10 @@
       "slug": "24-mary-beatrice-davidson-kenner",
       "name": "Mary Beatrice Davidson Kenner",
       "dates": "✶ 1912 † 2006",
+      "sort_year": 1912,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Erfinderin des modernen Periodengürtels & vieler Alltagspatente",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
@@ -429,6 +577,10 @@
       "slug": "25-mark-dean",
       "name": "Mark Dean",
       "dates": "✶ 1957 USA",
+      "sort_year": 1957,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "IBM-Computerpionier, Farb-PC-Monitor & 1-GHz-Prozessor",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
@@ -445,6 +597,10 @@
       "slug": "carter-g-woodson",
       "name": "Carter G. Woodson",
       "dates": "✶ 1875 · † 1950",
+      "sort_year": 1875,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Historiker & Begründer des Black History Month",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
@@ -461,6 +617,10 @@
       "slug": "martin-luther-king-jr",
       "name": "Dr. Martin Luther King Jr.",
       "dates": "✶ 1929 · † 1968",
+      "sort_year": 1929,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Bürgerrechtler, Friedensnobelpreisträger & Sozialreformer",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
@@ -479,6 +639,10 @@
       "slug": "malcolm-x",
       "name": "Malcolm X",
       "dates": "✶ 1925 · † 1965",
+      "sort_year": 1925,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Menschenrechtsaktivist, Redner & Vordenker von Black Power",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
@@ -495,6 +659,11 @@
       "slug": "angela-davis",
       "name": "Angela Davis",
       "dates": "✶ 1944",
+      "sort_year": 1944,
+      "regions": [
+        "nordamerika",
+        "dach"
+      ],
       "subtitle": "Philosophin, Feministin & Vordenkerin des Gefängnis-Abolitionismus",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
@@ -510,6 +679,12 @@
       "slug": "audre-lorde",
       "name": "Audre Lorde",
       "dates": "✶ 1934 · † 1992",
+      "sort_year": 1934,
+      "regions": [
+        "nordamerika",
+        "karibik",
+        "dach"
+      ],
       "subtitle": "Dichterin, Theoretikerin & Wegbereiterin afrodeutscher Bewegung",
       "category": "Literatur & Kultur",
       "is_poster": false,
@@ -526,6 +701,11 @@
       "slug": "james-baldwin",
       "name": "James Baldwin",
       "dates": "✶ 1924 · † 1987",
+      "sort_year": 1924,
+      "regions": [
+        "nordamerika",
+        "europa-uk"
+      ],
       "subtitle": "Schriftsteller, Essayist & scharfsichtiger Chronist des Rassismus",
       "category": "Literatur & Kultur",
       "is_poster": false,
@@ -543,6 +723,10 @@
       "slug": "toni-morrison",
       "name": "Toni Morrison",
       "dates": "✶ 1931 · † 2019",
+      "sort_year": 1931,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Erste Schwarze Literaturnobelpreisträgerin & Lektorin",
       "category": "Literatur & Kultur",
       "is_poster": false,
@@ -559,6 +743,11 @@
       "slug": "maya-angelou",
       "name": "Maya Angelou",
       "dates": "✶ 1928 · † 2014",
+      "sort_year": 1928,
+      "regions": [
+        "nordamerika",
+        "west-zentralafrika"
+      ],
       "subtitle": "Dichterin, Autobiografin & internationale Bürgerrechtsaktivistin",
       "category": "Literatur & Kultur",
       "is_poster": false,
@@ -574,6 +763,10 @@
       "slug": "frederick-douglass",
       "name": "Frederick Douglass",
       "dates": "✶ ca. 1818 · † 1895",
+      "sort_year": 1818,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Abolitionist, Publizist & Vorkämpfer für Freiheit und Frauenrechte",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
@@ -591,6 +784,10 @@
       "slug": "sojourner-truth",
       "name": "Sojourner Truth",
       "dates": "✶ ca. 1797 · † 1883",
+      "sort_year": 1797,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Abolitionistin, Frauenrechtlerin & Pionierin der Intersektionalität",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
@@ -607,6 +804,10 @@
       "slug": "ida-b-wells",
       "name": "Ida B. Wells-Barnett",
       "dates": "✶ 1862 · † 1931",
+      "sort_year": 1862,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Investigativjournalistin, Anti-Lynching-Pionierin & Suffragette",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
@@ -622,6 +823,10 @@
       "slug": "fannie-lou-hamer",
       "name": "Fannie Lou Hamer",
       "dates": "✶ 1917 · † 1977",
+      "sort_year": 1917,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Graswurzel-Organisatorin für Wahlrecht & wirtschaftliche Befreiung",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
@@ -637,6 +842,11 @@
       "slug": "shirley-chisholm",
       "name": "Shirley Chisholm",
       "dates": "✶ 1924 · † 2005",
+      "sort_year": 1924,
+      "regions": [
+        "nordamerika",
+        "karibik"
+      ],
       "subtitle": "Erste Schwarze US-Kongressabgeordnete & Präsidentschaftskandidatin",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
@@ -652,6 +862,10 @@
       "slug": "john-lewis",
       "name": "John Lewis",
       "dates": "✶ 1940 · † 2020",
+      "sort_year": 1940,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "SNCC-Vorsitzender, Freedom Rider & „Gewissen des US-Kongresses“",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
@@ -668,6 +882,10 @@
       "slug": "marsha-p-johnson",
       "name": "Marsha P. Johnson",
       "dates": "✶ 1945 · † 1992",
+      "sort_year": 1945,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Schwarze trans Aktivistin, Stonewall-Ikone & STAR-Mitgründerin",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
@@ -683,6 +901,10 @@
       "slug": "katherine-johnson",
       "name": "Katherine Johnson",
       "dates": "✶ 1918 · † 2020",
+      "sort_year": 1918,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "NASA-Mathematikerin für Orbitalbahnen & Mondlandung",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
@@ -698,6 +920,10 @@
       "slug": "mae-jemison",
       "name": "Dr. Mae Jemison",
       "dates": "✶ 1956",
+      "sort_year": 1956,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Ärztin, Ingenieurin & erste Schwarze Frau im Weltraum",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
@@ -713,6 +939,10 @@
       "slug": "george-washington-carver",
       "name": "George Washington Carver",
       "dates": "✶ ca. 1864 · † 1943",
+      "sort_year": 1864,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Agrarwissenschaftler & Pionier nachhaltiger Bodenökologie",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
@@ -728,6 +958,10 @@
       "slug": "charles-r-drew",
       "name": "Dr. Charles R. Drew",
       "dates": "✶ 1904 · † 1950",
+      "sort_year": 1904,
+      "regions": [
+        "nordamerika"
+      ],
       "subtitle": "Chirurg & Pionier moderner Blutbanken und Blutplasma-Lagerung",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
@@ -743,6 +977,11 @@
       "slug": "percy-lavon-julian",
       "name": "Dr. Percy Lavon Julian",
       "dates": "✶ 1899 · † 1975",
+      "sort_year": 1899,
+      "regions": [
+        "nordamerika",
+        "dach"
+      ],
       "subtitle": "Chemiker mit Promotion in Wien & Pionier der Steroid-Synthese",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
@@ -758,6 +997,11 @@
       "slug": "frantz-fanon",
       "name": "Frantz Fanon",
       "dates": "✶ 1925 · † 1961",
+      "sort_year": 1925,
+      "regions": [
+        "karibik",
+        "europa-uk"
+      ],
       "subtitle": "Psychiater, Philosoph & Theoretiker der Dekolonisierung",
       "category": "Globale Geschichte",
       "is_poster": false,
@@ -774,6 +1018,10 @@
       "slug": "thomas-sankara",
       "name": "Thomas Sankara",
       "dates": "✶ 1949 · † 1987",
+      "sort_year": 1949,
+      "regions": [
+        "west-zentralafrika"
+      ],
       "subtitle": "Revolutionärer Präsident von Burkina Faso & Panafrikanist",
       "category": "Globale Geschichte",
       "is_poster": false,
@@ -789,6 +1037,10 @@
       "slug": "patrice-lumumba",
       "name": "Patrice Lumumba",
       "dates": "✶ 1925 · † 1961",
+      "sort_year": 1925,
+      "regions": [
+        "west-zentralafrika"
+      ],
       "subtitle": "Erster gewählter Premierminister des Kongo & Antikolonialist",
       "category": "Globale Geschichte",
       "is_poster": false,
@@ -804,6 +1056,10 @@
       "slug": "queen-nzinga",
       "name": "Königin Nzinga von Ndongo und Matamba",
       "dates": "✶ ca. 1583 · † 1663",
+      "sort_year": 1583,
+      "regions": [
+        "west-zentralafrika"
+      ],
       "subtitle": "Strategin, Diplomatin & Herrscherin im Widerstand gegen Portugal",
       "category": "Globale Geschichte",
       "is_poster": false,
@@ -819,6 +1075,10 @@
       "slug": "yaa-asantewaa",
       "name": "Yaa Asantewaa",
       "dates": "✶ ca. 1840 · † 1921",
+      "sort_year": 1840,
+      "regions": [
+        "west-zentralafrika"
+      ],
       "subtitle": "Königinmutter von Ejisu & Anführerin des Aschanti-Widerstands 1900",
       "category": "Globale Geschichte",
       "is_poster": false,
@@ -834,6 +1094,11 @@
       "slug": "mary-seacole",
       "name": "Mary Seacole",
       "dates": "✶ 1805 · † 1881",
+      "sort_year": 1805,
+      "regions": [
+        "karibik",
+        "europa-uk"
+      ],
       "subtitle": "Jamaikanische Heilkundige & Pionierin der Krankenpflege",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
@@ -849,6 +1114,13 @@
       "slug": "nina-simone",
       "name": "Nina Simone",
       "dates": "✶ 1933 · † 2003",
+      "sort_year": 1933,
+      "regions": [
+        "nordamerika",
+        "europa-uk",
+        "west-zentralafrika",
+        "karibik"
+      ],
       "subtitle": "Pianistin, Sängerin & kompromisslose Stimme der Bürgerrechte",
       "category": "Literatur & Kultur",
       "is_poster": false,
@@ -865,6 +1137,12 @@
       "slug": "miriam-makeba",
       "name": "Miriam Makeba",
       "dates": "✶ 1932 · † 2008",
+      "sort_year": 1932,
+      "regions": [
+        "ost-suedafrika",
+        "west-zentralafrika",
+        "nordamerika"
+      ],
       "subtitle": "„Mama Africa“, Grammy-Gewinnerin & Stimme gegen die Apartheid",
       "category": "Literatur & Kultur",
       "is_poster": false,
@@ -880,6 +1158,11 @@
       "slug": "anton-wilhelm-amo",
       "name": "Anton Wilhelm Amo",
       "dates": "✶ ca. 1703 · † ca. 1759",
+      "sort_year": 1703,
+      "regions": [
+        "west-zentralafrika",
+        "dach"
+      ],
       "subtitle": "Erster afrikanischer Aufklärungsphilosoph an deutschen Unis",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
@@ -895,6 +1178,10 @@
       "slug": "fasia-jansen",
       "name": "Fasia Jansen",
       "dates": "✶ 1929 · † 1997",
+      "sort_year": 1929,
+      "regions": [
+        "dach"
+      ],
       "subtitle": "Afrodeutsche Liedermacherin, NS-Überlebende & Friedensaktivistin",
       "category": "Literatur & Kultur",
       "is_poster": false,
@@ -913,6 +1200,9 @@
       "title": "Mali-Reich & Wissenszentrum Timbuktu",
       "period": "ca. 1235–1600",
       "sort_year": 1235,
+      "regions": [
+        "west-zentralafrika"
+      ],
       "location": "Westafrika (heutiges Mali & Sahelzone)",
       "category": "Kultur, Wissen & Identität",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/mali-reich-und-timbuktu/",
@@ -926,6 +1216,9 @@
       "title": "Widerstand der Maroons in Jamaika & der Karibik",
       "period": "17.–18. Jahrhundert",
       "sort_year": 1655,
+      "regions": [
+        "karibik"
+      ],
       "location": "Jamaika, Karibik & Amerikas",
       "category": "Widerstand & Befreiung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/widerstand-der-maroons/",
@@ -939,6 +1232,9 @@
       "title": "Haitianische Revolution & erste unabhängige Schwarze Republik",
       "period": "1791–1804",
       "sort_year": 1791,
+      "regions": [
+        "karibik"
+      ],
       "location": "Saint-Domingue (heute Haiti)",
       "category": "Widerstand & Befreiung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/haitianische-revolution/",
@@ -952,6 +1248,10 @@
       "title": "Die Underground Railroad",
       "period": "ca. 1800–1865",
       "sort_year": 1800,
+      "regions": [
+        "nordamerika",
+        "karibik"
+      ],
       "location": "Süd- und Nordstaaten der USA, Kanada, Mexiko & Karibik",
       "category": "Widerstand & Befreiung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/underground-railroad/",
@@ -967,6 +1267,9 @@
       "title": "Emanzipation & Juneteenth",
       "period": "1863–1865",
       "sort_year": 1863,
+      "regions": [
+        "nordamerika"
+      ],
       "location": "Galveston, Texas & Vereinigte Staaten",
       "category": "Widerstand & Befreiung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/juneteenth-und-abschaffung-sklaverei/",
@@ -982,6 +1285,9 @@
       "title": "Reconstruction & Schwarze Demokratie in den USA",
       "period": "1865–1877",
       "sort_year": 1865,
+      "regions": [
+        "nordamerika"
+      ],
       "location": "Südstaaten & Kongress der Vereinigten Staaten",
       "category": "Bürgerrechte & Gesetzgebung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/reconstruction-und-schwarze-demokratie/",
@@ -997,6 +1303,9 @@
       "title": "Gründung der NAACP",
       "period": "1909",
       "sort_year": 1909,
+      "regions": [
+        "nordamerika"
+      ],
       "location": "New York City (USA)",
       "category": "Bürgerrechte & Gesetzgebung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/gruendung-der-naacp/",
@@ -1012,6 +1321,9 @@
       "title": "Die Harlem Renaissance",
       "period": "1920er–1930er Jahre",
       "sort_year": 1918,
+      "regions": [
+        "nordamerika"
+      ],
       "location": "Harlem, New York City (USA)",
       "category": "Kultur, Wissen & Identität",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/harlem-renaissance/",
@@ -1027,6 +1339,11 @@
       "title": "Von der Negro History Week zum Black History Month",
       "period": "1926 / 1976",
       "sort_year": 1926,
+      "regions": [
+        "nordamerika",
+        "dach",
+        "europa-uk"
+      ],
       "location": "USA (später weltweit, u. a. Deutschland & Österreich)",
       "category": "Kultur, Wissen & Identität",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/entstehung-black-history-month/",
@@ -1043,6 +1360,10 @@
       "title": "Die Windrush-Generation & Schwarzes Großbritannien",
       "period": "1948",
       "sort_year": 1948,
+      "regions": [
+        "europa-uk",
+        "karibik"
+      ],
       "location": "Tilbury Docks / London & Vereinigtes Königreich",
       "category": "Globale Solidarität & Dekolonisierung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/windrush-generation/",
@@ -1056,6 +1377,9 @@
       "title": "Der Montgomery Bus Boycott",
       "period": "1955–1956",
       "sort_year": 1955,
+      "regions": [
+        "nordamerika"
+      ],
       "location": "Montgomery, Alabama (USA)",
       "category": "Bürgerrechte & Gesetzgebung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/montgomery-bus-boycott/",
@@ -1071,6 +1395,9 @@
       "title": "Die Little Rock Nine & Schul-Desegregation",
       "period": "1957",
       "sort_year": 1957,
+      "regions": [
+        "nordamerika"
+      ],
       "location": "Little Rock, Arkansas (USA)",
       "category": "Bürgerrechte & Gesetzgebung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/little-rock-nine/",
@@ -1085,6 +1412,9 @@
       "title": "Greensboro Sit-Ins & Freedom Rides",
       "period": "1960–1961",
       "sort_year": 1960,
+      "regions": [
+        "nordamerika"
+      ],
       "location": "Greensboro (NC) & US-Südstaaten",
       "category": "Widerstand & Befreiung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/sit-ins-und-freedom-rides/",
@@ -1100,6 +1430,9 @@
       "title": "March on Washington for Jobs and Freedom",
       "period": "1963",
       "sort_year": 1963,
+      "regions": [
+        "nordamerika"
+      ],
       "location": "Washington, D.C. (USA)",
       "category": "Bürgerrechte & Gesetzgebung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/march-on-washington/",
@@ -1117,6 +1450,9 @@
       "title": "Civil Rights Act (1964) & Voting Rights Act (1965)",
       "period": "1964–1965",
       "sort_year": 1964,
+      "regions": [
+        "nordamerika"
+      ],
       "location": "Selma (Alabama) & Washington, D.C. (USA)",
       "category": "Bürgerrechte & Gesetzgebung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/civil-rights-und-voting-rights-act/",
@@ -1133,6 +1469,9 @@
       "title": "Stonewall-Aufstand & Schwarze Queer-Befreiung",
       "period": "1969",
       "sort_year": 1969,
+      "regions": [
+        "nordamerika"
+      ],
       "location": "Greenwich Village, New York City (USA)",
       "category": "Widerstand & Befreiung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/stonewall-und-schwarze-queer-befreiung/",
@@ -1149,6 +1488,9 @@
       "title": "Der Soweto-Aufstand & Anti-Apartheid-Widerstand",
       "period": "1976",
       "sort_year": 1976,
+      "regions": [
+        "ost-suedafrika"
+      ],
       "location": "Soweto (Johannesburg) & Südafrika",
       "category": "Globale Solidarität & Dekolonisierung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/soweto-aufstand/",
@@ -1163,6 +1505,9 @@
       "title": "Gründung der ISD & „Farbe bekennen“: Afrodeutsche Bewegung",
       "period": "1985–1986",
       "sort_year": 1985,
+      "regions": [
+        "dach"
+      ],
       "location": "West-Berlin & Bundesrepublik Deutschland",
       "category": "Kultur, Wissen & Identität",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/afrodeutsche-bewegung-isd-farbe-bekennen/",
@@ -1179,6 +1524,9 @@
       "title": "Ende der Apartheid & erste freie Wahlen in Südafrika",
       "period": "1990–1994",
       "sort_year": 1990,
+      "regions": [
+        "ost-suedafrika"
+      ],
       "location": "Südafrika",
       "category": "Globale Solidarität & Dekolonisierung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/ende-der-apartheid-suedafrika/",
@@ -1193,6 +1541,10 @@
       "title": "Black Lives Matter & Schwarze Selbstorganisation im deutschsprachigen Raum",
       "period": "ab 2013 / 2020",
       "sort_year": 2013,
+      "regions": [
+        "nordamerika",
+        "dach"
+      ],
       "location": "USA, weltweit, Deutschland & Österreich",
       "category": "Globale Solidarität & Dekolonisierung",
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/black-lives-matter-und-schwarze-geschichte-dach/",

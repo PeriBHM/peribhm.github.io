@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <title>Themen-Touren &amp; Ausstellungs-Quiz – Black History Month</title>
+  <meta name="description" content="Vier kuratierte Themen-Touren durch die digitale Black-History-Month-Ausstellung (Alltagserfindungen, Starke Frauen, Wien &amp; DACH, Globale Freiheit) sowie ein interaktives 12-Fragen-Quiz ohne Cookies und Tracking.">
+  <meta name="theme-color" content="#FDF7E7">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="canonical" href="https://tobiasjana11-bot.github.io/bhm-ausstellung/touren/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_AT">
+  <meta property="og:site_name" content="Black History Month – Digitale Ausstellung">
+  <meta property="og:title" content="Themen-Touren &amp; Ausstellungs-Quiz – Black History Month">
+  <meta property="og:description" content="Vier kuratierte Themen-Touren durch die digitale Black-History-Month-Ausstellung (Alltagserfindungen, Starke Frauen, Wien &amp; DACH, Globale Freiheit) sowie ein interaktives 12-Fragen-Quiz ohne Cookies und Tracking.">
+  <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/touren/">
+  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-DW6xgNZeirfdrML0x6vzQwviqLMLL/rPXxVqAi1PcpueN7Dgw5zOhXI07MNOBypE" crossorigin="anonymous">
+  <script src="../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../datenschutz/"></script>
+  <script defer src="../assets/app.js" integrity="sha384-nXZdj9if4C6P5wVI3XnkT89ogNNgYfYQgQQxNnrNPsij50Q3vSZH4ehenNRxUlEg" crossorigin="anonymous"></script>
+  <script defer src="../assets/interactive.js" integrity="sha384-m+u/ET7IfHrxgv5CwJaXrhvLscKjDTVpAdjGAQFK5Egg49yQYH3KC4p8p18hvOcr" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="../" class="brand-link">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>BLACK HISTORY MONTH</span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="../" class="site-nav__link">Persönlichkeiten <span class="site-nav__count">56</span></a>
+        <a href="../ereignisse/" class="site-nav__link">Momente <span class="site-nav__count">20</span></a>
+        <a href="../entdecken/" class="site-nav__link">Zeitreise &amp; Karte</a>
+        <a href="../touren/" class="site-nav__link" aria-current="page">Touren &amp; Quiz</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main--wide">
+    <section class="home-hero">
+      <div class="home-hero__main">
+        <p class="kicker kicker--bengara">Kuratierte Rundgänge &amp; Wissenstest</p>
+        <h1 id="main-content" tabindex="-1">Themen-Touren &amp; Ausstellungs-Quiz</h1>
+        <p class="home-hero__lead">
+          Erkunde die Ausstellung auf vier kuratierten Themen-Routen – von Erfindungen in deinem Alltag über starke Frauen
+          des Widerstands bis zu Schwarzer Geschichte in Wien, Österreich und Deutschland. Teste anschließend dein Wissen in
+          unserem 12-Fragen-Quiz: respektvoll, faktengeprüft und 100&nbsp;% ohne Cookies oder Tracking.
+        </p>
+      </div>
+      <a href="#ausstellungs-quiz" class="home-hero__medallion" aria-label="Direkt zum Ausstellungs-Quiz mit 12 Fragen">
+        <strong>4 / 12</strong>
+        <span>Touren<br>&amp; Quiz</span>
+      </a>
+    </section>
+
+    <nav class="tours-jump" aria-label="Direktsprung zu den Touren und zum Quiz">
+        <a href="#tour-alltagserfindungen" class="btn btn--ghost">Tour 1: Erfindungen in deinem Alltag</a>
+        <a href="#tour-starke-frauen" class="btn btn--ghost">Tour 2: Starke Frauen des Widerstands &amp; der Wissenschaft</a>
+        <a href="#tour-dach-geschichte" class="btn btn--ghost">Tour 3: Schwarze Geschichte in Wien, Österreich &amp; Deutschland</a>
+        <a href="#tour-globale-freiheit" class="btn btn--ghost">Tour 4: Globale Freiheit, Wissen &amp; Dekolonisierung</a>
+        <a href="#ausstellungs-quiz" class="btn btn--primary">Zum Ausstellungs-Quiz (12 Fragen) ↓</a>
+    </nav>
+
+    <section aria-labelledby="tours-heading">
+      <h2 id="tours-heading" class="poster-section-heading">4 kuratierte Museums-Themen-Touren</h2>
+      <div class="tours-grid">
+      <article id="tour-alltagserfindungen" class="tour-card" style="--tour-primary: #1E5650; --tour-accent: #E5B543;">
+        <header class="tour-card__header">
+          <div class="tour-card__header-main">
+            <span class="tour-card__badge">Tour 1</span>
+            <h3>Erfindungen in deinem Alltag</h3>
+            <p class="tour-card__desc">Von GPS, Videokonferenzen und Smartphone-Mikrofonen über die Ampel und Spielkonsole bis zu Kühl-Lkw, Glühlampe und Personal Computer: Diese 8 Stationen zeigen, wie Schwarze Erfinder:innen unsere tägliche Technik geprägt haben.</p>
+          </div>
+          <span class="tour-card__count">8 Stationen</span>
+        </header>
+        <div class="tour-card__body">
+          <ul class="tour-stations-grid" role="list">
+              <li>
+                <a href="../p/15-gladys-west/" class="mini-person-card" style="--card-primary: #194B7A; --card-accent: #E5B543; --card-ink: #142338;">
+                  <img src="../assets/portraits/15-gladys-west.jpg" alt="Porträt von Dr. Gladys West" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Dr. Gladys West</span>
+                    <span class="mini-person-card__dates">✶ 1930 · † 2026</span>
+                    <span class="mini-person-card__sub">Mathematische Erdmodelle als Grundlage für GPS</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/16-marian-croak/" class="mini-person-card" style="--card-primary: #1C5675; --card-accent: #E8B844; --card-ink: #162636;">
+                  <img src="../assets/portraits/16-marian-croak.jpg" alt="Porträt von Dr. Marian Croak" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Dr. Marian Croak</span>
+                    <span class="mini-person-card__dates">✶ 1955 USA</span>
+                    <span class="mini-person-card__sub">Schlüsselfunktionen für VoIP &amp; Spenden per SMS</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/14-james-e-west/" class="mini-person-card" style="--card-primary: #3F3D7A; --card-accent: #E3AD45; --card-ink: #1C1B33;">
+                  <img src="../assets/portraits/14-james-e-west.jpg" alt="Porträt von James E. West" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">James E. West</span>
+                    <span class="mini-person-card__dates">✶ 1931 USA</span>
+                    <span class="mini-person-card__sub">Mit-Erfinder des Folien-Elektret-Mikrofons</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/18-garrett-morgan/" class="mini-person-card" style="--card-primary: #9C2F23; --card-accent: #EAB332; --card-ink: #241D1B;">
+                  <img src="../assets/portraits/18-garrett-morgan.jpg" alt="Porträt von Garrett Morgan" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Garrett Morgan</span>
+                    <span class="mini-person-card__dates">✶ 1877 · † 1963</span>
+                    <span class="mini-person-card__sub">Warn-Zustand bei Ampeln &amp; frühe Atemschutzhaube</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/12-jerry-lawson/" class="mini-person-card" style="--card-primary: #234185; --card-accent: #E7C048; --card-ink: #182038;">
+                  <img src="../assets/portraits/12-jerry-lawson.jpg" alt="Porträt von Jerry Lawson" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Jerry Lawson</span>
+                    <span class="mini-person-card__dates">✶ 1940 · † 2011</span>
+                    <span class="mini-person-card__sub">Pionier wechselbarer Videospiel-Module (Cartridges)</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/17-frederick-mckinley-jones/" class="mini-person-card" style="--card-primary: #19586E; --card-accent: #95CBE0; --card-ink: #152933;">
+                  <img src="../assets/portraits/17-frederick-mckinley-jones.jpg" alt="Porträt von Frederick McKinley Jones" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Frederick McKinley Jones</span>
+                    <span class="mini-person-card__dates">✶ 1893 · † 1961</span>
+                    <span class="mini-person-card__sub">Mobile Kühlanlagen für Lkw (Basis der Kühlketten)</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/23-lewis-latimer/" class="mini-person-card" style="--card-primary: #7F4812; --card-accent: #F0C24B; --card-ink: #211D18;">
+                  <img src="../assets/portraits/23-lewis-latimer.jpg" alt="Porträt von Lewis Latimer" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Lewis Latimer</span>
+                    <span class="mini-person-card__dates">✶ 1848 · † 1928</span>
+                    <span class="mini-person-card__sub">Erfinder langlebiger Kohlefäden für Glühbirnen</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/25-mark-dean/" class="mini-person-card" style="--card-primary: #1A3E7A; --card-accent: #E4B33E; --card-ink: #152038;">
+                  <img src="../assets/portraits/25-mark-dean.jpg" alt="Porträt von Mark Dean" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Mark Dean</span>
+                    <span class="mini-person-card__dates">✶ 1957 USA</span>
+                    <span class="mini-person-card__sub">IBM-Computerpionier, Farb-PC-Monitor &amp; 1-GHz-Prozessor</span>
+                  </span>
+                </a>
+              </li>
+          </ul>
+        </div>
+      </article>
+      <article id="tour-starke-frauen" class="tour-card" style="--tour-primary: #8F2D36; --tour-accent: #E5A93B;">
+        <header class="tour-card__header">
+          <div class="tour-card__header-main">
+            <span class="tour-card__badge">Tour 2</span>
+            <h3>Starke Frauen des Widerstands &amp; der Wissenschaft</h3>
+            <p class="tour-card__desc">Aktivistinnen, Befreiungsstrateginnen, Wissenschaftlerinnen, Journalistinnen und Dichterinnen aus fünf Jahrhunderten: Zehn außergewöhnliche Perspektiven auf Mut, Selbstbestimmung und Wissen.</p>
+          </div>
+          <span class="tour-card__count">10 Stationen</span>
+        </header>
+        <div class="tour-card__body">
+          <ul class="tour-stations-grid" role="list">
+              <li>
+                <a href="../p/rosa-parks/" class="mini-person-card" style="--card-primary: #8F2D36; --card-accent: #E5A93B; --card-ink: #1C2440;">
+                  <img src="../assets/portraits/rosa-parks.jpg" alt="Porträt von Rosa Parks" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Rosa Parks</span>
+                    <span class="mini-person-card__dates">✶ 1913 · † 2005</span>
+                    <span class="mini-person-card__sub">Mutter der modernen Bürgerrechtsbewegung</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/03-harriet-tubman/" class="mini-person-card" style="--card-primary: #1B3B4B; --card-accent: #E6C35C; --card-ink: #16242E;">
+                  <img src="../assets/portraits/03-harriet-tubman.jpg" alt="Porträt von Harriet Tubman" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Harriet Tubman</span>
+                    <span class="mini-person-card__dates">✶ ~1822 · † 1913</span>
+                    <span class="mini-person-card__sub">Befreierin, Kundschafterin &amp; Aktivistin</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/06-nanny-of-the-maroons/" class="mini-person-card" style="--card-primary: #28543C; --card-accent: #E6B83C; --card-ink: #192920;">
+                  <img src="../assets/portraits/06-nanny-of-the-maroons.jpg" alt="Porträt von Nanny of the Maroons" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Nanny of the Maroons</span>
+                    <span class="mini-person-card__dates">✶ ~1686 · † ~1755</span>
+                    <span class="mini-person-card__sub">Freiheitskämpferin &amp; Strategin auf Jamaika</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/07-claudia-jones/" class="mini-person-card" style="--card-primary: #5B2C6F; --card-accent: #E9C046; --card-ink: #261830;">
+                  <img src="../assets/portraits/07-claudia-jones.jpg" alt="Porträt von Claudia Jones" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Claudia Jones</span>
+                    <span class="mini-person-card__dates">✶ 1915 · † 1964</span>
+                    <span class="mini-person-card__sub">Kommunistin, Feministin &amp; Kulturaktivistin</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/09-wangari-maathai/" class="mini-person-card" style="--card-primary: #215B3E; --card-accent: #C4D15A; --card-ink: #16291F;">
+                  <img src="../assets/portraits/09-wangari-maathai.jpg" alt="Porträt von Wangari Maathai" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Wangari Maathai</span>
+                    <span class="mini-person-card__dates">✶ 1940 · † 2011</span>
+                    <span class="mini-person-card__sub">Biologin, Umweltaktivistin &amp; Friedensnobelpreisträgerin</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/angela-davis/" class="mini-person-card" style="--card-primary: #8F2D36; --card-accent: #E5A93B; --card-ink: #1C2440;">
+                  <img src="../assets/portraits/angela-davis.jpg" alt="Porträt von Angela Davis" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Angela Davis</span>
+                    <span class="mini-person-card__dates">✶ 1944</span>
+                    <span class="mini-person-card__sub">Philosophin, Feministin &amp; Vordenkerin des Gefängnis-Abolitionismus</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/audre-lorde/" class="mini-person-card" style="--card-primary: #5B2C6F; --card-accent: #E8B23B; --card-ink: #24182D;">
+                  <img src="../assets/portraits/audre-lorde.jpg" alt="Porträt von Audre Lorde" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Audre Lorde</span>
+                    <span class="mini-person-card__dates">✶ 1934 · † 1992</span>
+                    <span class="mini-person-card__sub">Dichterin, Theoretikerin &amp; Wegbereiterin afrodeutscher Bewegung</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/ida-b-wells/" class="mini-person-card" style="--card-primary: #8F2D36; --card-accent: #E5A93B; --card-ink: #1C2440;">
+                  <img src="../assets/portraits/ida-b-wells.jpg" alt="Porträt von Ida B. Wells-Barnett" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Ida B. Wells-Barnett</span>
+                    <span class="mini-person-card__dates">✶ 1862 · † 1931</span>
+                    <span class="mini-person-card__sub">Investigativjournalistin, Anti-Lynching-Pionierin &amp; Suffragette</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/katherine-johnson/" class="mini-person-card" style="--card-primary: #1E5650; --card-accent: #E5B543; --card-ink: #162636;">
+                  <img src="../assets/portraits/katherine-johnson.jpg" alt="Porträt von Katherine Johnson" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Katherine Johnson</span>
+                    <span class="mini-person-card__dates">✶ 1918 · † 2020</span>
+                    <span class="mini-person-card__sub">NASA-Mathematikerin für Orbitalbahnen &amp; Mondlandung</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/queen-nzinga/" class="mini-person-card" style="--card-primary: #7A5210; --card-accent: #E5A93B; --card-ink: #1F1E18;">
+                  <img src="../assets/portraits/queen-nzinga.jpg" alt="Porträt von Königin Nzinga von Ndongo und Matamba" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Königin Nzinga von Ndongo und Matamba</span>
+                    <span class="mini-person-card__dates">✶ ca. 1583 · † 1663</span>
+                    <span class="mini-person-card__sub">Strategin, Diplomatin &amp; Herrscherin im Widerstand gegen Portugal</span>
+                  </span>
+                </a>
+              </li>
+          </ul>
+        </div>
+      </article>
+      <article id="tour-dach-geschichte" class="tour-card" style="--tour-primary: #1E3A68; --tour-accent: #E5A93B;">
+        <header class="tour-card__header">
+          <div class="tour-card__header-main">
+            <span class="tour-card__badge">Tour 3</span>
+            <h3>Schwarze Geschichte in Wien, Österreich &amp; Deutschland</h3>
+            <p class="tour-card__desc">Von Angelo Soliman im Wien des 18. Jahrhunderts und Anton Wilhelm Amo in Halle über Dr. Percy Lavon Julians Promotion an der Universität Wien bis zu May Ayim, Fasia Jansen und der modernen Schwarzen Selbstorganisation im DACH-Raum.</p>
+          </div>
+          <span class="tour-card__count">7 Stationen</span>
+        </header>
+        <div class="tour-card__body">
+          <ul class="tour-stations-grid" role="list">
+              <li>
+                <a href="../p/10-angelo-soliman/" class="mini-person-card" style="--card-primary: #3A2E5C; --card-accent: #DFB04C; --card-ink: #201B2E;">
+                  <img src="../assets/portraits/10-angelo-soliman.jpg" alt="Porträt von Angelo Soliman" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Angelo Soliman</span>
+                    <span class="mini-person-card__dates">✶ ~1721 · † 1796</span>
+                    <span class="mini-person-card__sub">Gelehrter &amp; Symbolfigur Schwarzer Wiener Geschichte</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/anton-wilhelm-amo/" class="mini-person-card" style="--card-primary: #1E5650; --card-accent: #E5B543; --card-ink: #162636;">
+                  <img src="../assets/portraits/anton-wilhelm-amo.jpg" alt="Porträt von Anton Wilhelm Amo" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Anton Wilhelm Amo</span>
+                    <span class="mini-person-card__dates">✶ ca. 1703 · † ca. 1759</span>
+                    <span class="mini-person-card__sub">Erster afrikanischer Aufklärungsphilosoph an deutschen Unis</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/percy-lavon-julian/" class="mini-person-card" style="--card-primary: #1E5650; --card-accent: #E5B543; --card-ink: #162636;">
+                  <img src="../assets/portraits/percy-lavon-julian.jpg" alt="Porträt von Dr. Percy Lavon Julian" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Dr. Percy Lavon Julian</span>
+                    <span class="mini-person-card__dates">✶ 1899 · † 1975</span>
+                    <span class="mini-person-card__sub">Chemiker mit Promotion in Wien &amp; Pionier der Steroid-Synthese</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/22-may-ayim/" class="mini-person-card" style="--card-primary: #4A2B5B; --card-accent: #E5A952; --card-ink: #21172B;">
+                  <img src="../assets/portraits/22-may-ayim.jpg" alt="Porträt von May Ayim" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">May Ayim</span>
+                    <span class="mini-person-card__dates">✶ 1960 · † 1996</span>
+                    <span class="mini-person-card__sub">Dichterin, Pädagogin &amp; Aktivistin der Schwarzen Bewegung</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/fasia-jansen/" class="mini-person-card" style="--card-primary: #5B2C6F; --card-accent: #E8B23B; --card-ink: #24182D;">
+                  <img src="../assets/portraits/fasia-jansen.jpg" alt="Porträt von Fasia Jansen" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Fasia Jansen</span>
+                    <span class="mini-person-card__dates">✶ 1929 · † 1997</span>
+                    <span class="mini-person-card__sub">Afrodeutsche Liedermacherin, NS-Überlebende &amp; Friedensaktivistin</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../ereignisse/afrodeutsche-bewegung-isd-farbe-bekennen/" class="mini-event-card" style="--card-primary: #5B2C6F; --card-accent: #E8B23B; --card-ink: #24182D;">
+                  <span class="mini-event-card__top">
+                    <span class="mini-event-card__period">1985–1986</span>
+                    <span class="mini-event-card__type">Moment</span>
+                  </span>
+                  <span class="mini-event-card__title">Gründung der ISD &amp; „Farbe bekennen“: Afrodeutsche Bewegung</span>
+                  <span class="mini-event-card__loc">West-Berlin &amp; Bundesrepublik Deutschland</span>
+                </a>
+              </li>
+              <li>
+                <a href="../ereignisse/black-lives-matter-und-schwarze-geschichte-dach/" class="mini-event-card" style="--card-primary: #1E563B; --card-accent: #E8AE33; --card-ink: #172620;">
+                  <span class="mini-event-card__top">
+                    <span class="mini-event-card__period">ab 2013 / 2020</span>
+                    <span class="mini-event-card__type">Moment</span>
+                  </span>
+                  <span class="mini-event-card__title">Black Lives Matter &amp; Schwarze Selbstorganisation im deutschsprachigen Raum</span>
+                  <span class="mini-event-card__loc">USA, weltweit, Deutschland &amp; Österreich</span>
+                </a>
+              </li>
+          </ul>
+        </div>
+      </article>
+      <article id="tour-globale-freiheit" class="tour-card" style="--tour-primary: #7A5210; --tour-accent: #E8B23B;">
+        <header class="tour-card__header">
+          <div class="tour-card__header-main">
+            <span class="tour-card__badge">Tour 4</span>
+            <h3>Globale Freiheit, Wissen &amp; Dekolonisierung</h3>
+            <p class="tour-card__desc">Eine transatlantische Reise durch afrikanische Wissensmetropolen, karibische Befreiungskämpfe und den globalen Widerstand gegen Kolonialismus und Apartheid – vom Mali-Reich (1235) bis zum Ende der Apartheid (1994).</p>
+          </div>
+          <span class="tour-card__count">11 Stationen</span>
+        </header>
+        <div class="tour-card__body">
+          <ul class="tour-stations-grid" role="list">
+              <li>
+                <a href="../p/01-mansa-musa/" class="mini-person-card" style="--card-primary: #7A5210; --card-accent: #E8B238; --card-ink: #221B14;">
+                  <img src="../assets/portraits/01-mansa-musa.jpg" alt="Porträt von Mansa Musa" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Mansa Musa</span>
+                    <span class="mini-person-card__dates">✶ ~1280 · † ~1337</span>
+                    <span class="mini-person-card__sub">Herrscher des Malireiches &amp; Förderer von Timbuktu</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/02-toussaint-louverture/" class="mini-person-card" style="--card-primary: #1D3564; --card-accent: #E4BE54; --card-ink: #16203A;">
+                  <img src="../assets/portraits/02-toussaint-louverture.jpg" alt="Porträt von Toussaint Louverture" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Toussaint Louverture</span>
+                    <span class="mini-person-card__dates">✶ ~1743 · † 1803</span>
+                    <span class="mini-person-card__sub">Anführer der Haitianischen Revolution</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/05-nelson-mandela/" class="mini-person-card" style="--card-primary: #1E563B; --card-accent: #E8AE33; --card-ink: #172620;">
+                  <img src="../assets/portraits/05-nelson-mandela.jpg" alt="Porträt von Nelson Mandela" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Nelson Mandela</span>
+                    <span class="mini-person-card__dates">✶ 1918 · † 2013</span>
+                    <span class="mini-person-card__sub">Anti-Apartheid-Kämpfer &amp; erster Schwarzer Präsident</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/frantz-fanon/" class="mini-person-card" style="--card-primary: #7A5210; --card-accent: #E5A93B; --card-ink: #1F1E18;">
+                  <img src="../assets/portraits/frantz-fanon.jpg" alt="Porträt von Frantz Fanon" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Frantz Fanon</span>
+                    <span class="mini-person-card__dates">✶ 1925 · † 1961</span>
+                    <span class="mini-person-card__sub">Psychiater, Philosoph &amp; Theoretiker der Dekolonisierung</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/thomas-sankara/" class="mini-person-card" style="--card-primary: #7A5210; --card-accent: #E5A93B; --card-ink: #1F1E18;">
+                  <img src="../assets/portraits/thomas-sankara.jpg" alt="Porträt von Thomas Sankara" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Thomas Sankara</span>
+                    <span class="mini-person-card__dates">✶ 1949 · † 1987</span>
+                    <span class="mini-person-card__sub">Revolutionärer Präsident von Burkina Faso &amp; Panafrikanist</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/patrice-lumumba/" class="mini-person-card" style="--card-primary: #7A5210; --card-accent: #E5A93B; --card-ink: #1F1E18;">
+                  <img src="../assets/portraits/patrice-lumumba.jpg" alt="Porträt von Patrice Lumumba" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Patrice Lumumba</span>
+                    <span class="mini-person-card__dates">✶ 1925 · † 1961</span>
+                    <span class="mini-person-card__sub">Erster gewählter Premierminister des Kongo &amp; Antikolonialist</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../p/yaa-asantewaa/" class="mini-person-card" style="--card-primary: #7A5210; --card-accent: #E5A93B; --card-ink: #1F1E18;">
+                  <img src="../assets/portraits/yaa-asantewaa.jpg" alt="Porträt von Yaa Asantewaa" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">Yaa Asantewaa</span>
+                    <span class="mini-person-card__dates">✶ ca. 1840 · † 1921</span>
+                    <span class="mini-person-card__sub">Königinmutter von Ejisu &amp; Anführerin des Aschanti-Widerstands 1900</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../ereignisse/mali-reich-und-timbuktu/" class="mini-event-card" style="--card-primary: #5B2C6F; --card-accent: #E8B23B; --card-ink: #24182D;">
+                  <span class="mini-event-card__top">
+                    <span class="mini-event-card__period">ca. 1235–1600</span>
+                    <span class="mini-event-card__type">Moment</span>
+                  </span>
+                  <span class="mini-event-card__title">Mali-Reich &amp; Wissenszentrum Timbuktu</span>
+                  <span class="mini-event-card__loc">Westafrika (heutiges Mali &amp; Sahelzone)</span>
+                </a>
+              </li>
+              <li>
+                <a href="../ereignisse/haitianische-revolution/" class="mini-event-card" style="--card-primary: #8F2D36; --card-accent: #E6B83C; --card-ink: #1C2440;">
+                  <span class="mini-event-card__top">
+                    <span class="mini-event-card__period">1791–1804</span>
+                    <span class="mini-event-card__type">Moment</span>
+                  </span>
+                  <span class="mini-event-card__title">Haitianische Revolution &amp; erste unabhängige Schwarze Republik</span>
+                  <span class="mini-event-card__loc">Saint-Domingue (heute Haiti)</span>
+                </a>
+              </li>
+              <li>
+                <a href="../ereignisse/soweto-aufstand/" class="mini-event-card" style="--card-primary: #1E563B; --card-accent: #E8AE33; --card-ink: #172620;">
+                  <span class="mini-event-card__top">
+                    <span class="mini-event-card__period">1976</span>
+                    <span class="mini-event-card__type">Moment</span>
+                  </span>
+                  <span class="mini-event-card__title">Der Soweto-Aufstand &amp; Anti-Apartheid-Widerstand</span>
+                  <span class="mini-event-card__loc">Soweto (Johannesburg) &amp; Südafrika</span>
+                </a>
+              </li>
+              <li>
+                <a href="../ereignisse/ende-der-apartheid-suedafrika/" class="mini-event-card" style="--card-primary: #1E563B; --card-accent: #E8AE33; --card-ink: #172620;">
+                  <span class="mini-event-card__top">
+                    <span class="mini-event-card__period">1990–1994</span>
+                    <span class="mini-event-card__type">Moment</span>
+                  </span>
+                  <span class="mini-event-card__title">Ende der Apartheid &amp; erste freie Wahlen in Südafrika</span>
+                  <span class="mini-event-card__loc">Südafrika</span>
+                </a>
+              </li>
+          </ul>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section id="ausstellungs-quiz" class="quiz-section" aria-labelledby="quiz-heading">
+      <p class="kicker">12 faktengeprüfte Fragen · 0 Cookies · 0 Tracking</p>
+      <h2 id="quiz-heading" class="poster-section-heading">Interaktives Ausstellungs-Quiz</h2>
+      <div id="quiz-app" class="quiz-card">
+        <p>Das interaktive Quiz benötigt JavaScript. Entdecke alternativ oben alle vier kuratierten Themen-Touren sowie unsere 56 Persönlichkeiten und 20 historischen Momente direkt.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span class="site-footer__brand">★ BLACK HISTORY MONTH · DIGITALE AUSSTELLUNG ★</span>
+      <span class="site-footer__links">
+        <a href="../">Persönlichkeiten (56)</a>
+        <a href="../ereignisse/">Momente (20)</a>
+        <a href="../entdecken/">Zeitreise &amp; Karte</a>
+        <a href="../touren/">Touren &amp; Quiz</a>
+        <a href="../datenschutz/">Datenschutz &amp; Sicherheit</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

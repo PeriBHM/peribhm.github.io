@@ -17,9 +17,9 @@
   <meta property="og:description" content="Bayard Rustin: Stratege der Bürgerrechtsbewegung &amp; Marsch-Organisator. Porträt, vertiefte Biografie, Zeitstrahl, Fakten und geprüfte Quellen zum Black History Month.">
   <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/p/21-bayard-rustin/">
   <meta property="og:image" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/21-bayard-rustin.jpg">
-  <link rel="stylesheet" href="../../assets/style.css" integrity="sha384-3Bzbc4yHPD+xKAnvBnUQiIXdUOwVEo7cxdGLuO7Rz51vPdHX1ZAYDLO0heR4xE9S" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../assets/style.css" integrity="sha384-DW6xgNZeirfdrML0x6vzQwviqLMLL/rPXxVqAi1PcpueN7Dgw5zOhXI07MNOBypE" crossorigin="anonymous">
   <script src="../../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../../datenschutz/"></script>
-  <script defer src="../../assets/app.js" integrity="sha384-NvqIC+WAz4ZtZrr0mSF0HJek6qGp7fWt/SQIlAiwDjTHq8IwftVvUZBewqahkOqD" crossorigin="anonymous"></script>
+  <script defer src="../../assets/app.js" integrity="sha384-nXZdj9if4C6P5wVI3XnkT89ogNNgYfYQgQQxNnrNPsij50Q3vSZH4ehenNRxUlEg" crossorigin="anonymous"></script>
 </head>
 <body class="poster-page" style="--person-primary: #1E466E; --person-secondary: #8C4130; --person-accent: #E5B742; --person-ink: #172236;">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -32,7 +32,9 @@
       </a>
       <nav class="site-nav" aria-label="Hauptnavigation">
         <a href="../../" class="site-nav__link" aria-current="page">Persönlichkeiten <span class="site-nav__count">56</span></a>
-        <a href="../../ereignisse/" class="site-nav__link">Historische Momente <span class="site-nav__count">20</span></a>
+        <a href="../../ereignisse/" class="site-nav__link">Momente <span class="site-nav__count">20</span></a>
+        <a href="../../entdecken/" class="site-nav__link">Zeitreise &amp; Karte</a>
+        <a href="../../touren/" class="site-nav__link">Touren &amp; Quiz</a>
       </nav>
       <div class="header-actions">
         <button type="button" id="read-aloud-btn" class="btn btn--primary" aria-pressed="false">Vorlesen</button>
@@ -57,6 +59,34 @@
           ✶ 1912<br>† 1987
         </div>
       </header>
+
+      <section class="audioguide-bar" aria-label="60-Sekunden-Audio-Guide">
+        <div class="audioguide-bar__top">
+          <div class="audioguide-bar__meta">
+            <span class="audioguide-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </span>
+            <div>
+              <p class="audioguide-bar__label">Audio-Guide · ca. 60 Sek.</p>
+              <p id="audioguide-status" class="audioguide-status" aria-live="polite">Bereit · Vorlesen lokal im Browser (de-AT / de-DE).</p>
+            </div>
+          </div>
+          <div class="audioguide-bar__controls">
+            <button type="button" id="audioguide-play-btn" class="btn btn--primary audioguide-btn" aria-pressed="false">Hörtext abspielen</button>
+            <button type="button" id="audioguide-stop-btn" class="btn btn--ghost audioguide-btn" disabled>Stopp</button>
+          </div>
+        </div>
+        <details class="audioguide-transcript">
+          <summary>60-Sekunden-Hörtext mitlesen</summary>
+          <div id="audioguide-script" class="audioguide-transcript__body">
+            <p>Willkommen bei Bayard Rustin, geboren 1912, gestorben 1987. Als schwuler Bürgerrechtsorganisator und Quäker beriet Bayard Rustin Martin Luther King Jr. schon ab dem Busboykott in Montgomery in Gewaltfreiheit. Bayard Rustin (1912–1987) wuchs bei seinen Großeltern in West Chester, Pennsylvania, im Umfeld der Quäker:innen und früher NAACP-Aktivist:innen auf – schon in seinem Elternhaus verkehrten Gäste wie W. E. B. Du Bois und James Weldon Johnson. Er war 1963 der Hauptorganisator des historischen „March on Washington for Jobs and Freedom“ mit rund 250.000 Teilnehmenden – ein Meisterwerk der Logistik. Ein prägendes Zitat lautet: „Wir brauchen in jeder Gemeinschaft eine Gruppe engelsgleicher Unruhestifter!“ Wusstest du? Wegen seiner offenen Homosexualität wurde Bayard Rustin oft in die zweite Reihe gedrängt – heute wird er als Schlüsselfigur von Bewegung &amp; Queer-History geehrt! Entdecke jetzt unten den Zeitstrahl, die vertiefte Biografie und alle geprüften Quellen.</p>
+          </div>
+        </details>
+      </section>
 
       <section class="poster-stage" aria-label="Porträt, Zitat und Kurzüberblick">
         <div class="poster-left">
@@ -299,7 +329,9 @@
       <span class="site-footer__brand">★ BLACK HISTORY MONTH · DIGITALE AUSSTELLUNG ★</span>
       <span class="site-footer__links">
         <a href="../../">Persönlichkeiten (56)</a>
-        <a href="../../ereignisse/">Historische Momente (20)</a>
+        <a href="../../ereignisse/">Momente (20)</a>
+        <a href="../../entdecken/">Zeitreise &amp; Karte</a>
+        <a href="../../touren/">Touren &amp; Quiz</a>
         <a href="../../datenschutz/">Datenschutz &amp; Sicherheit</a>
       </span>
     </div>

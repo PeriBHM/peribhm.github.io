@@ -49,6 +49,7 @@ def get_asset_sri() -> dict[str, str]:
         "style": compute_sri_sha384(REPO_DIR / "assets" / "style.css"),
         "guard": compute_sri_sha384(REPO_DIR / "assets" / "cyborg-guard.js"),
         "app": compute_sri_sha384(REPO_DIR / "assets" / "app.js"),
+        "interactive": compute_sri_sha384(REPO_DIR / "assets" / "interactive.js"),
     }
 
 POSTERS_EXTRACTED_PATH = Path("/tmp/posters_extracted.json")
@@ -256,6 +257,427 @@ EVENT_CATEGORY_PALETTES = {
         "ink": "#172620",
     },
 }
+
+# ---------------------------------------------------------------------------
+# Feature A & B: 6 Schwerpunktregionen, Epochen & 4 kuratierte Themen-Touren
+# ---------------------------------------------------------------------------
+REGIONS = [
+    {
+        "id": "west-zentralafrika",
+        "label": "West- & Zentralafrika",
+        "short": "West- & Zentralafrika",
+        "desc": "Mali-Reich & Timbuktu, Ghana/Aschanti, Kongo, Burkina Faso, Angola/Ndongo & Borno.",
+        "fill": "#dfc999",
+        "hover": "#e5b543",
+        "active": "#7A5210",
+        "accent": "#7A5210",
+    },
+    {
+        "id": "ost-suedafrika",
+        "label": "Ost- & Südafrika",
+        "short": "Ost- & Südafrika",
+        "desc": "Kenia, Südafrika, Soweto-Aufstand & Überwindung der Apartheid.",
+        "fill": "#b9d4c4",
+        "hover": "#e5b543",
+        "active": "#215B3E",
+        "accent": "#215B3E",
+    },
+    {
+        "id": "karibik",
+        "label": "Karibik",
+        "short": "Karibik",
+        "desc": "Haiti, Jamaika/Maroons, Trinidad, Martinique & karibische Diaspora.",
+        "fill": "#d7c3df",
+        "hover": "#e5b543",
+        "active": "#5B2C6F",
+        "accent": "#5B2C6F",
+    },
+    {
+        "id": "nordamerika",
+        "label": "Nordamerika",
+        "short": "Nordamerika",
+        "desc": "USA – Abolition, Bürgerrechtsbewegung, Harlem, NASA/STEM & Alltagserfindungen.",
+        "fill": "#e4bdc0",
+        "hover": "#e5b543",
+        "active": "#8F2D36",
+        "accent": "#8F2D36",
+    },
+    {
+        "id": "europa-uk",
+        "label": "Großbritannien & Westeuropa",
+        "short": "UK & Westeuropa",
+        "desc": "London/Windrush/Notting Hill, Krimkrieg/Seacole, Paris & transatlantische Brücken.",
+        "fill": "#becce0",
+        "hover": "#e5b543",
+        "active": "#1E3A68",
+        "accent": "#1E3A68",
+    },
+    {
+        "id": "dach",
+        "label": "Österreich & Deutschland (DACH)",
+        "short": "Österreich & DACH",
+        "desc": "Wien (Angelo Soliman, Percy Julian), Berlin (May Ayim, Audre Lorde, ISD), Halle (Amo) & Fasia Jansen.",
+        "fill": "#b8d5d0",
+        "hover": "#e5b543",
+        "active": "#1E5650",
+        "accent": "#1E5650",
+    },
+]
+
+REGION_BY_ID = {r["id"]: r for r in REGIONS}
+
+# 100 % faktenbasierte Zuordnung aller 56 Persönlichkeiten zu den 6 Regionen
+PERSON_REGIONS = {
+    "rosa-parks": ["nordamerika"],
+    "01-mansa-musa": ["west-zentralafrika"],
+    "02-toussaint-louverture": ["karibik", "europa-uk"],
+    "03-harriet-tubman": ["nordamerika"],
+    "04-web-du-bois": ["nordamerika", "west-zentralafrika"],
+    "05-nelson-mandela": ["ost-suedafrika"],
+    "06-nanny-of-the-maroons": ["karibik"],
+    "07-claudia-jones": ["karibik", "nordamerika", "europa-uk"],
+    "08-alice-ball": ["nordamerika"],
+    "09-wangari-maathai": ["ost-suedafrika"],
+    "10-angelo-soliman": ["west-zentralafrika", "dach"],
+    "11-lonnie-johnson": ["nordamerika"],
+    "12-jerry-lawson": ["nordamerika"],
+    "13-marie-und-albert-brown": ["nordamerika"],
+    "14-james-e-west": ["nordamerika"],
+    "15-gladys-west": ["nordamerika"],
+    "16-marian-croak": ["nordamerika"],
+    "17-frederick-mckinley-jones": ["nordamerika"],
+    "18-garrett-morgan": ["nordamerika"],
+    "19-patricia-bath": ["nordamerika", "dach"],
+    "20-sister-rosetta-tharpe": ["nordamerika"],
+    "21-bayard-rustin": ["nordamerika"],
+    "22-may-ayim": ["dach"],
+    "23-lewis-latimer": ["nordamerika", "europa-uk"],
+    "24-mary-beatrice-davidson-kenner": ["nordamerika"],
+    "25-mark-dean": ["nordamerika"],
+    "carter-g-woodson": ["nordamerika"],
+    "martin-luther-king-jr": ["nordamerika"],
+    "malcolm-x": ["nordamerika"],
+    "angela-davis": ["nordamerika", "dach"],
+    "audre-lorde": ["nordamerika", "karibik", "dach"],
+    "james-baldwin": ["nordamerika", "europa-uk"],
+    "toni-morrison": ["nordamerika"],
+    "maya-angelou": ["nordamerika", "west-zentralafrika"],
+    "frederick-douglass": ["nordamerika"],
+    "sojourner-truth": ["nordamerika"],
+    "ida-b-wells": ["nordamerika"],
+    "fannie-lou-hamer": ["nordamerika"],
+    "shirley-chisholm": ["nordamerika", "karibik"],
+    "john-lewis": ["nordamerika"],
+    "marsha-p-johnson": ["nordamerika"],
+    "katherine-johnson": ["nordamerika"],
+    "mae-jemison": ["nordamerika"],
+    "george-washington-carver": ["nordamerika"],
+    "charles-r-drew": ["nordamerika"],
+    "percy-lavon-julian": ["nordamerika", "dach"],
+    "frantz-fanon": ["karibik", "europa-uk"],
+    "thomas-sankara": ["west-zentralafrika"],
+    "patrice-lumumba": ["west-zentralafrika"],
+    "queen-nzinga": ["west-zentralafrika"],
+    "yaa-asantewaa": ["west-zentralafrika"],
+    "mary-seacole": ["karibik", "europa-uk"],
+    "nina-simone": ["nordamerika", "europa-uk", "west-zentralafrika", "karibik"],
+    "miriam-makeba": ["ost-suedafrika", "west-zentralafrika", "nordamerika"],
+    "anton-wilhelm-amo": ["west-zentralafrika", "dach"],
+    "fasia-jansen": ["dach"],
+}
+
+# 100 % faktenbasierte Zuordnung aller 20 historischen Ereignisse
+EVENT_REGIONS = {
+    "mali-reich-und-timbuktu": ["west-zentralafrika"],
+    "widerstand-der-maroons": ["karibik"],
+    "haitianische-revolution": ["karibik"],
+    "underground-railroad": ["nordamerika", "karibik"],
+    "juneteenth-und-abschaffung-sklaverei": ["nordamerika"],
+    "reconstruction-und-schwarze-demokratie": ["nordamerika"],
+    "gruendung-der-naacp": ["nordamerika"],
+    "harlem-renaissance": ["nordamerika"],
+    "entstehung-black-history-month": ["nordamerika", "dach", "europa-uk"],
+    "windrush-generation": ["europa-uk", "karibik"],
+    "montgomery-bus-boycott": ["nordamerika"],
+    "little-rock-nine": ["nordamerika"],
+    "sit-ins-und-freedom-rides": ["nordamerika"],
+    "march-on-washington": ["nordamerika"],
+    "civil-rights-und-voting-rights-act": ["nordamerika"],
+    "stonewall-und-schwarze-queer-befreiung": ["nordamerika"],
+    "soweto-aufstand": ["ost-suedafrika"],
+    "afrodeutsche-bewegung-isd-farbe-bekennen": ["dach"],
+    "ende-der-apartheid-suedafrika": ["ost-suedafrika"],
+    "black-lives-matter-und-schwarze-geschichte-dach": ["nordamerika", "dach"],
+}
+
+EPOCHS = [
+    ("13-18", "13.–18. Jh."),
+    ("19", "19. Jh."),
+    ("1900-1969", "1900–1969"),
+    ("ab-1970", "ab 1970"),
+]
+
+# 4 kuratierte Museums-Themen-Touren
+TOURS = [
+    {
+        "id": "tour-alltagserfindungen",
+        "num": "Tour 1",
+        "title": "Erfindungen in deinem Alltag",
+        "description": "Von GPS, Videokonferenzen und Smartphone-Mikrofonen über die Ampel und Spielkonsole bis zu Kühl-Lkw, Glühlampe und Personal Computer: Diese 8 Stationen zeigen, wie Schwarze Erfinder:innen unsere tägliche Technik geprägt haben.",
+        "primary": "#1E5650",
+        "accent": "#E5B543",
+        "stations": [
+            ("person", "15-gladys-west"),
+            ("person", "16-marian-croak"),
+            ("person", "14-james-e-west"),
+            ("person", "18-garrett-morgan"),
+            ("person", "12-jerry-lawson"),
+            ("person", "17-frederick-mckinley-jones"),
+            ("person", "23-lewis-latimer"),
+            ("person", "25-mark-dean"),
+        ],
+    },
+    {
+        "id": "tour-starke-frauen",
+        "num": "Tour 2",
+        "title": "Starke Frauen des Widerstands & der Wissenschaft",
+        "description": "Aktivistinnen, Befreiungsstrateginnen, Wissenschaftlerinnen, Journalistinnen und Dichterinnen aus fünf Jahrhunderten: Zehn außergewöhnliche Perspektiven auf Mut, Selbstbestimmung und Wissen.",
+        "primary": "#8F2D36",
+        "accent": "#E5A93B",
+        "stations": [
+            ("person", "rosa-parks"),
+            ("person", "03-harriet-tubman"),
+            ("person", "06-nanny-of-the-maroons"),
+            ("person", "07-claudia-jones"),
+            ("person", "09-wangari-maathai"),
+            ("person", "angela-davis"),
+            ("person", "audre-lorde"),
+            ("person", "ida-b-wells"),
+            ("person", "katherine-johnson"),
+            ("person", "queen-nzinga"),
+        ],
+    },
+    {
+        "id": "tour-dach-geschichte",
+        "num": "Tour 3",
+        "title": "Schwarze Geschichte in Wien, Österreich & Deutschland",
+        "description": "Von Angelo Soliman im Wien des 18. Jahrhunderts und Anton Wilhelm Amo in Halle über Dr. Percy Lavon Julians Promotion an der Universität Wien bis zu May Ayim, Fasia Jansen und der modernen Schwarzen Selbstorganisation im DACH-Raum.",
+        "primary": "#1E3A68",
+        "accent": "#E5A93B",
+        "stations": [
+            ("person", "10-angelo-soliman"),
+            ("person", "anton-wilhelm-amo"),
+            ("person", "percy-lavon-julian"),
+            ("person", "22-may-ayim"),
+            ("person", "fasia-jansen"),
+            ("event", "afrodeutsche-bewegung-isd-farbe-bekennen"),
+            ("event", "black-lives-matter-und-schwarze-geschichte-dach"),
+        ],
+    },
+    {
+        "id": "tour-globale-freiheit",
+        "num": "Tour 4",
+        "title": "Globale Freiheit, Wissen & Dekolonisierung",
+        "description": "Eine transatlantische Reise durch afrikanische Wissensmetropolen, karibische Befreiungskämpfe und den globalen Widerstand gegen Kolonialismus und Apartheid – vom Mali-Reich (1235) bis zum Ende der Apartheid (1994).",
+        "primary": "#7A5210",
+        "accent": "#E8B23B",
+        "stations": [
+            ("person", "01-mansa-musa"),
+            ("person", "02-toussaint-louverture"),
+            ("person", "05-nelson-mandela"),
+            ("person", "frantz-fanon"),
+            ("person", "thomas-sankara"),
+            ("person", "patrice-lumumba"),
+            ("person", "yaa-asantewaa"),
+            ("event", "mali-reich-und-timbuktu"),
+            ("event", "haitianische-revolution"),
+            ("event", "soweto-aufstand"),
+            ("event", "ende-der-apartheid-suedafrika"),
+        ],
+    },
+]
+
+
+def extract_person_sort_year(dates_str: str) -> int:
+    """Liest das Geburts- bzw. Schlüssel-Jahr einer Persönlichkeit aus dem Datums-Feld."""
+    match = re.search(r"\b(1[2-9]\d{2}|20[0-2]\d)\b", dates_str or "")
+    if match:
+        return int(match.group(1))
+    raise ValueError(f"Kein gültiges Jahr gefunden in: {dates_str!r}")
+
+
+def get_epoch_id(year: int) -> str:
+    if year < 1800:
+        return "13-18"
+    if year < 1900:
+        return "19"
+    if year < 1970:
+        return "1900-1969"
+    return "ab-1970"
+
+
+def _strip_md_and_normalize_spoken(text: str) -> str:
+    """Bereinigt Text für flüssiges Vorlesen über die Web Speech API."""
+    s = clean_text(text or "")
+    # Markdown-Kursiv entfernen, Gender-Sternchen (Aktivist*innen) nicht antasten
+    s = re.sub(r"(?<!\w)\*([^*]+?)\*(?!\w)", r"\1", s)
+    # Häufige Abkürzungen sprechfreundlich ausschreiben
+    replacements = [
+        ("z. B.", "zum Beispiel"),
+        ("z.B.", "zum Beispiel"),
+        ("u. a.", "unter anderem"),
+        ("u.a.", "unter anderem"),
+        ("bzw.", "beziehungsweise"),
+        ("ca.", "etwa"),
+        ("v. a.", "vor allem"),
+        ("Jh.", "Jahrhundert"),
+        ("Nr.", "Nummer"),
+        ("Mio.", "Millionen"),
+        ("Mrd.", "Milliarden"),
+    ]
+    for old, new in replacements:
+        s = s.replace(old, new)
+    s = s.replace("~", "etwa ")
+    s = s.replace("·", ",")
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def _format_spoken_dates(dates_str: str) -> str:
+    s = clean_text(dates_str or "")
+    if s.startswith("Patent "):
+        return f"bekannt durch das Patent aus dem Jahr {s.replace('Patent ', '').strip()}"
+    s = s.replace("✶", "geboren ").replace("†", ", gestorben ")
+    s = s.replace("·", ",")
+    s = s.replace("~", "etwa ").replace("ca.", "etwa ")
+    s = re.sub(r",\s*,", ",", s)
+    # „geboren 1957 USA“ glätten
+    s = re.sub(r"\bUSA\b", "in den Vereinigten Staaten", s)
+    s = re.sub(r"\s+,", ",", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def _split_german_sentences(text: str) -> list[str]:
+    """Teilt deutschen Text nur an echten Satzenden (schützt Daten wie '7. März', 'Dr.', 'geb.', 'E.')."""
+    protected = text
+    # Geschützte Abkürzungen & Ordinalzahlen temporär maskieren
+    protected = re.sub(r"\b(\d{1,2})\.\s", r"\1<DOT> ", protected)
+    protected = re.sub(r"\b(Dr|Prof|St|Nr|geb|bzw|ca|usw|vgl|Mio|Mrd|Inc|Jr|Sr|Ltd|Co|vs)\.\s", r"\1<DOT> ", protected)
+    protected = re.sub(r"\b([A-ZÄÖÜ])\.\s", r"\1<DOT> ", protected)
+    protected = re.sub(r"\b(u|z)\.\s*(a|B)\.\s", lambda m: f"{m.group(1)}<DOT> {m.group(2)}<DOT> ", protected)
+    sents = [seg.strip().replace("<DOT>", ".") for seg in re.split(r"(?<=[.!?])\s+(?=[A-ZÄÖÜ„])", protected) if seg.strip()]
+    return sents
+
+
+def _trim_to_sentence_words(text: str, max_words: int, hard_limit: bool = False) -> str:
+    """Wählt vollständige deutsche Sätze bis max_words ohne Abkürzungs- oder Datumsbrüche."""
+    text = text.strip()
+    if not text:
+        return ""
+    if len(text.split()) <= max_words:
+        return text if text.endswith((".", "!", "?")) else text + "."
+    sentences = _split_german_sentences(text)
+    if not sentences:
+        return text if text.endswith((".", "!", "?")) else text + "."
+    picked: list[str] = []
+    count = 0
+    for sent in sentences:
+        sw = len(sent.split())
+        if count + sw <= max_words or not picked:
+            picked.append(sent)
+            count += sw
+        else:
+            break
+    out = " ".join(picked)
+    if hard_limit and len(out.split()) > max_words + 16:
+        # Nur als letzter Ausweg an Gedankenstrich/Semikolon/Komma kürzen
+        for sep in (" – ", "; ", ", "):
+            if sep in out:
+                head = out.split(sep, 1)[0].strip()
+                if len(head.split()) >= 12:
+                    return head.rstrip(".,;:") + "."
+    return out if out.endswith((".", "!", "?")) else out + "."
+
+
+def _format_quote_line(quote_txt: str, max_words: int = 24) -> str:
+    q = _trim_to_sentence_words(quote_txt, max_words, hard_limit=True).strip()
+    # Doppelte Satzzeichen vor schließendem Anführungszeichen vermeiden
+    q_inner = q.rstrip(".,;:")
+    if not q_inner.endswith(("!", "?")):
+        q_inner += "."
+    return f"Ein prägendes Zitat lautet: „{q_inner}“"
+
+
+def generate_audio_guide_script(p: dict) -> str:
+    """Erzeugt ein flüssig sprechbares 60-Sekunden-Museums-Audio-Guide-Skript (~115–155 Wörter)."""
+    name = _strip_md_and_normalize_spoken(p["name"])
+    dates_spoken = _format_spoken_dates(p["dates"])
+    intro = f"Willkommen bei {name}, {dates_spoken}."
+
+    leben = _strip_md_and_normalize_spoken(p["leben"])
+    # Knappe Poster-Stichpunktanfänge flüssig anmoderieren
+    if leben.startswith(("Wuchs ", "Erwarb ")):
+        leben = f"{name} {leben[0].lower()}{leben[1:]}"
+    leistung = _strip_md_and_normalize_spoken(p["leistung"])
+    quote_txt = _strip_md_and_normalize_spoken(p["verified_quote"]["text"])
+    wusstest = _strip_md_and_normalize_spoken(p["wusstest"])
+    outro = "Entdecke jetzt unten den Zeitstrahl, die vertiefte Biografie und alle geprüften Quellen."
+
+    leben_short = _trim_to_sentence_words(leben, 36)
+    leistung_short = _trim_to_sentence_words(leistung, 40)
+    quote_line = _format_quote_line(quote_txt, 22)
+    wusstest_short = _trim_to_sentence_words(wusstest, 34)
+    wusstest_line = f"Wusstest du? {wusstest_short}"
+
+    parts = [intro, leben_short, leistung_short, quote_line, wusstest_line, outro]
+    script = " ".join(parts)
+
+    # Wenn zu kurz (< 115 Wörter), vollständigen ersten Satz der Leistung/Wusstest/Bio großzügiger behalten
+    if len(script.split()) < 115:
+        leben_short = _trim_to_sentence_words(leben, 50)
+        leistung_short = _trim_to_sentence_words(leistung, 54)
+        wusstest_short = _trim_to_sentence_words(wusstest, 42)
+        parts = [intro, leben_short, leistung_short, quote_line, f"Wusstest du? {wusstest_short}", outro]
+        script = " ".join(parts)
+
+    # Falls noch < 115 Wörter (knappe Poster-Kurztexte), vollständige Sätze aus expanded_bio ergänzen
+    if len(script.split()) < 115 and p.get("expanded_bio"):
+        first_bio = (
+            p["expanded_bio"][0]
+            if isinstance(p["expanded_bio"], list)
+            else re.split(r"\n\s*\n", p["expanded_bio"].strip())[0]
+        )
+        bio_clean = _strip_md_and_normalize_spoken(first_bio)
+        bio_sents = _split_german_sentences(bio_clean)
+        insert_pos = 2
+        for extra_raw in bio_sents[:2]:
+            extra = extra_raw.strip()
+            if not extra.endswith((".", "!", "?")):
+                extra += "."
+            if extra.lower()[:28] not in leben_short.lower() and extra.lower()[:28] not in leistung_short.lower():
+                if len(script.split()) + len(extra.split()) <= 156:
+                    parts.insert(insert_pos, extra)
+                    insert_pos += 1
+                    script = " ".join(parts)
+            if len(script.split()) >= 115:
+                break
+
+    # Falls über 156 Wörter, sauber an Satz- oder Nebensatzgrenzen straffen (kein Wortabbruch)
+    if len(script.split()) > 156:
+        leben_short = _trim_to_sentence_words(leben, 28, hard_limit=True)
+        leistung_short = _trim_to_sentence_words(leistung, 30, hard_limit=True)
+        quote_line = _format_quote_line(quote_txt, 18)
+        wusstest_short = _trim_to_sentence_words(wusstest, 24, hard_limit=True)
+        parts = [intro, leben_short, leistung_short, quote_line, f"Wusstest du? {wusstest_short}", outro]
+        script = " ".join(parts)
+
+    if len(script.split()) > 162:
+        # Falls ein einzelner Satz immer noch sehr lang ist, Zitat knapp weglassen (steht direkt links neben dem Porträt)
+        parts = [intro, leben_short, leistung_short, f"Wusstest du? {wusstest_short}", outro]
+        script = " ".join(parts)
+
+    return re.sub(r"\s+", " ", script).strip()
 
 
 # ---------------------------------------------------------------------------
@@ -531,8 +953,17 @@ def load_all_data():
                 people_by_slug[ps]["related_events"].append(ev["slug"])
 
     # Verknüpfte Ereignisse je Person chronologisch nach sort_year ordnen
+    # sowie Regionen, sort_year, Epoche & 60-Sekunden-Audio-Guide-Skript ergänzen
     for p in people:
         p["related_events"].sort(key=lambda es: (events_by_slug[es]["sort_year"], es))
+        p["regions"] = list(PERSON_REGIONS[p["slug"]])
+        p["sort_year"] = extract_person_sort_year(p["dates"])
+        p["epoch"] = get_epoch_id(p["sort_year"])
+        p["audio_script"] = generate_audio_guide_script(p)
+
+    for ev in events:
+        ev["regions"] = list(EVENT_REGIONS[ev["slug"]])
+        ev["epoch"] = get_epoch_id(ev["sort_year"])
 
     return people, people_by_slug, events, events_by_slug
 
@@ -549,12 +980,18 @@ def render_head(
     og_image: str | None = None,
     sri: dict[str, str] | None = None,
     privacy_mode: bool = False,
+    include_interactive: bool = False,
 ) -> str:
     esc = html.escape
     hashes = sri if sri is not None else get_asset_sri()
     og_image_tag = (
         f'\n  <meta property="og:image" content="{esc(og_image)}">'
         if og_image
+        else ""
+    )
+    interactive_tag = (
+        f'\n  <script defer src="{asset_prefix}assets/interactive.js" integrity="{hashes["interactive"]}" crossorigin="anonymous"></script>'
+        if include_interactive
         else ""
     )
     privacy_href = f"{asset_prefix}datenschutz/"
@@ -579,7 +1016,7 @@ def render_head(
   <meta property="og:url" content="{esc(canonical_url)}">{og_image_tag}
   <link rel="stylesheet" href="{asset_prefix}assets/style.css" integrity="{hashes['style']}" crossorigin="anonymous">
   <script src="{asset_prefix}assets/cyborg-guard.js" integrity="{hashes['guard']}" crossorigin="anonymous" data-privacy-href="{privacy_href}"{mode_attr}></script>
-  <script defer src="{asset_prefix}assets/app.js" integrity="{hashes['app']}" crossorigin="anonymous"></script>
+  <script defer src="{asset_prefix}assets/app.js" integrity="{hashes['app']}" crossorigin="anonymous"></script>{interactive_tag}
 </head>"""
 
 
@@ -594,8 +1031,13 @@ def render_header(
     inner_cls = "site-header__inner site-header__inner--narrow" if narrow else "site-header__inner"
     people_href = root_prefix if root_prefix else "./"
     events_href = f"{root_prefix}ereignisse/"
+    explore_href = f"{root_prefix}entdecken/"
+    tours_href = f"{root_prefix}touren/"
+
     people_current = ' aria-current="page"' if active_section == "people" else ""
     events_current = ' aria-current="page"' if active_section == "events" else ""
+    explore_current = ' aria-current="page"' if active_section == "explore" else ""
+    tours_current = ' aria-current="page"' if active_section == "tours" else ""
 
     actions_html = ""
     if show_detail_actions:
@@ -612,7 +1054,9 @@ def render_header(
       </a>
       <nav class="site-nav" aria-label="Hauptnavigation">
         <a href="{people_href}" class="site-nav__link"{people_current}>Persönlichkeiten <span class="site-nav__count">{people_count}</span></a>
-        <a href="{events_href}" class="site-nav__link"{events_current}>Historische Momente <span class="site-nav__count">{events_count}</span></a>
+        <a href="{events_href}" class="site-nav__link"{events_current}>Momente <span class="site-nav__count">{events_count}</span></a>
+        <a href="{explore_href}" class="site-nav__link"{explore_current}>Zeitreise &amp; Karte</a>
+        <a href="{tours_href}" class="site-nav__link"{tours_current}>Touren &amp; Quiz</a>
       </nav>
 {actions_html}
     </div>
@@ -623,13 +1067,17 @@ def render_footer(root_prefix: str, people_count: int, events_count: int, narrow
     inner_cls = "site-footer__inner site-footer__inner--narrow" if narrow else "site-footer__inner"
     people_href = root_prefix if root_prefix else "./"
     events_href = f"{root_prefix}ereignisse/"
+    explore_href = f"{root_prefix}entdecken/"
+    tours_href = f"{root_prefix}touren/"
     privacy_href = f"{root_prefix}datenschutz/"
     return f"""  <footer class="site-footer">
     <div class="{inner_cls}">
       <span class="site-footer__brand">★ BLACK HISTORY MONTH · DIGITALE AUSSTELLUNG ★</span>
       <span class="site-footer__links">
         <a href="{people_href}">Persönlichkeiten ({people_count})</a>
-        <a href="{events_href}">Historische Momente ({events_count})</a>
+        <a href="{events_href}">Momente ({events_count})</a>
+        <a href="{explore_href}">Zeitreise &amp; Karte</a>
+        <a href="{tours_href}">Touren &amp; Quiz</a>
         <a href="{privacy_href}">Datenschutz &amp; Sicherheit</a>
       </span>
     </div>
@@ -922,6 +1370,34 @@ def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict
           {medallion_html}
         </div>
       </header>
+
+      <section class="audioguide-bar" aria-label="60-Sekunden-Audio-Guide">
+        <div class="audioguide-bar__top">
+          <div class="audioguide-bar__meta">
+            <span class="audioguide-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </span>
+            <div>
+              <p class="audioguide-bar__label">Audio-Guide · ca. 60 Sek.</p>
+              <p id="audioguide-status" class="audioguide-status" aria-live="polite">Bereit · Vorlesen lokal im Browser (de-AT / de-DE).</p>
+            </div>
+          </div>
+          <div class="audioguide-bar__controls">
+            <button type="button" id="audioguide-play-btn" class="btn btn--primary audioguide-btn" aria-pressed="false">Hörtext abspielen</button>
+            <button type="button" id="audioguide-stop-btn" class="btn btn--ghost audioguide-btn" disabled>Stopp</button>
+          </div>
+        </div>
+        <details class="audioguide-transcript">
+          <summary>60-Sekunden-Hörtext mitlesen</summary>
+          <div id="audioguide-script" class="audioguide-transcript__body">
+            <p>{esc(p['audio_script'])}</p>
+          </div>
+        </details>
+      </section>
 
       <section class="poster-stage" aria-label="Porträt, Zitat und Kurzüberblick">
         <div class="poster-left">
@@ -1476,6 +1952,498 @@ def render_privacy_page(n_people: int, n_events: int, sri: dict[str, str]) -> st
 """
 
 
+# ---------------------------------------------------------------------------
+# 6. Feature A: Interaktive SVG-Weltkarte & Gesamt-Zeitstrahl (entdecken/index.html)
+# ---------------------------------------------------------------------------
+def render_world_map_svg(region_counts: dict[str, int]) -> str:
+    """100 % lokales Inline-SVG im Washi-/Ukiyo-e-Stil (0 externe APIs, CYBORG-CSP-sicher)."""
+    esc = html.escape
+
+    def style_vars(rid: str) -> str:
+        r = REGION_BY_ID[rid]
+        return (
+            f"--region-fill: {r['fill']}; "
+            f"--region-hover: {r['hover']}; "
+            f"--region-active: {r['active']}; "
+            f"--region-accent: {r['accent']};"
+        )
+
+    def aria_lbl(rid: str) -> str:
+        r = REGION_BY_ID[rid]
+        c = region_counts[rid]
+        return esc(f"{r['label']}: {c} Stationen filtern")
+
+    return f"""        <svg class="worldmap-svg" viewBox="0 0 1000 500" role="group" aria-labelledby="worldmap-title worldmap-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="worldmap-title">Interaktive Weltkarte der 6 Schwerpunktregionen</title>
+          <desc id="worldmap-desc">Stilisierte Weltkarte im japanischen Washi-Stil mit sechs anklickbaren Regionen: Nordamerika, Karibik, Großbritannien und Westeuropa, Österreich und Deutschland (DACH), West- und Zentralafrika sowie Ost- und Südafrika.</desc>
+
+          <!-- Washi-Ozean & feines Ukiyo-e-Gradnetz -->
+          <rect x="0" y="0" width="1000" height="500" fill="#F5EEDB"/>
+          <g aria-hidden="true" stroke="#E4D6B5" stroke-width="1" fill="none">
+            <line x1="0" y1="100" x2="1000" y2="100" stroke-dasharray="4 6"/>
+            <line x1="0" y1="185" x2="1000" y2="185"/>
+            <line x1="0" y1="258" x2="1000" y2="258" stroke="#D8C8A2" stroke-width="1.4" stroke-dasharray="8 6"/>
+            <line x1="0" y1="335" x2="1000" y2="335" stroke-dasharray="4 6"/>
+            <line x1="0" y1="410" x2="1000" y2="410" stroke-dasharray="4 6"/>
+            <line x1="250" y1="0" x2="250" y2="500" stroke-dasharray="4 8"/>
+            <line x1="500" y1="0" x2="500" y2="500" stroke-dasharray="4 8"/>
+            <line x1="750" y1="0" x2="750" y2="500" stroke-dasharray="4 8"/>
+            <!-- Dezente Seigaiha-Wellenornamente im Pazifik -->
+            <path d="M40 435a24 24 0 0 1 48 0M52 435a12 12 0 0 1 24 0M88 435a24 24 0 0 1 48 0M100 435a12 12 0 0 1 24 0M64 450a24 24 0 0 1 48 0M76 450a12 12 0 0 1 24 0" stroke="#D8C8A2" stroke-width="1.2"/>
+            <!-- Dezente Wellenlinien im Indischen Ozean -->
+            <path d="M685 385a20 20 0 0 1 40 0M725 385a20 20 0 0 1 40 0M705 398a20 20 0 0 1 40 0" stroke="#D8C8A2" stroke-width="1.2"/>
+          </g>
+
+          <!-- Äußerer Holzblock-Rahmen -->
+          <rect x="6" y="6" width="988" height="488" rx="8" fill="none" stroke="#1C2440" stroke-width="2" aria-hidden="true"/>
+
+          <!-- Nicht-interaktive Kontinente als geografischer Kontext (#E8DCBE) -->
+          <g aria-hidden="true" fill="#E8DCBE" stroke="#B7A57E" stroke-width="1.3" stroke-linejoin="round">
+            <!-- Grönland -->
+            <path d="M312 36 L388 30 L405 64 L368 102 L328 96 L304 68 Z"/>
+            <!-- Südamerika -->
+            <path d="M276 286 L318 282 L356 308 L378 338 L360 374 L334 404 L318 446 L298 468 L284 446 L282 400 L264 366 L258 326 Z"/>
+            <!-- Nordafrika (Kontext nördlich von West-/Zentralafrika) -->
+            <path d="M442 204 L486 192 L528 198 L560 198 L586 212 L592 238 L536 244 L482 246 L438 238 Z"/>
+            <!-- Skandinavien & Nord-/Osteuropa -->
+            <path d="M492 52 L530 46 L556 64 L544 92 L524 102 L502 96 L488 78 Z"/>
+            <path d="M524 102 L566 96 L596 108 L602 152 L572 178 L544 176 L530 156 L530 124 Z"/>
+            <!-- Russland, Asien & Arabische Halbinsel -->
+            <path d="M594 106 L644 74 L728 56 L826 60 L908 82 L944 104 L916 124 L868 128 L848 158 L830 184 L808 214 L782 236 L758 260 L740 242 L724 268 L704 264 L688 228 L664 218 L644 252 L614 256 L594 226 L584 200 L562 186 L572 162 L596 142 Z"/>
+            <!-- Japan (Washi-Hommage) -->
+            <path d="M858 148 L868 156 L864 176 L852 192 L846 184 L854 166 Z"/>
+            <!-- Philippinen & Südostasien-Inseln -->
+            <path d="M778 268 L802 264 L816 278 L786 286 Z"/>
+            <path d="M824 274 L868 282 L878 296 L830 292 Z"/>
+            <!-- Australien & Neuseeland -->
+            <path d="M806 332 L862 324 L908 352 L916 394 L886 420 L832 414 L794 390 L792 358 Z"/>
+            <path d="M936 422 L950 418 L948 442 L930 454 L924 442 Z"/>
+            <!-- Madagaskar -->
+            <path d="M614 336 L628 334 L624 374 L608 378 L606 352 Z"/>
+            <!-- Kleine Inseln / Island -->
+            <path d="M418 76 L440 72 L446 84 L424 88 Z"/>
+          </g>
+
+          <!-- 1. Nordamerika -->
+          <g class="map-region" role="button" tabindex="0" aria-pressed="false" data-region-select="nordamerika" aria-label="{aria_lbl('nordamerika')}" style="{style_vars('nordamerika')}">
+            <path class="map-region__shape" d="M66 96 L128 74 L214 68 L286 76 L312 106 L292 128 L296 156 L264 188 L244 218 L224 234 L216 254 L236 272 L224 278 L194 252 L170 226 L138 206 L124 176 L112 146 L78 134 Z"/>
+            <circle class="map-region__ring" cx="196" cy="148" r="15"/>
+            <text class="map-region__count" x="196" y="152" text-anchor="middle">{region_counts['nordamerika']}</text>
+            <rect class="map-region__pill" x="136" y="172" width="120" height="26" rx="13"/>
+            <text class="map-region__text" x="196" y="189" text-anchor="middle">Nordamerika</text>
+          </g>
+
+          <!-- 2. Karibik -->
+          <g class="map-region" role="button" tabindex="0" aria-pressed="false" data-region-select="karibik" aria-label="{aria_lbl('karibik')}" style="{style_vars('karibik')}">
+            <ellipse class="map-region__shape" cx="270" cy="248" rx="34" ry="18" fill-opacity="0.72"/>
+            <circle class="map-region__shape" cx="248" cy="246" r="4.2"/>
+            <circle class="map-region__shape" cx="294" cy="242" r="3.6"/>
+            <circle class="map-region__shape" cx="297" cy="254" r="3.2"/>
+            <line x1="286" y1="248" x2="310" y2="248" stroke="#1C2440" stroke-width="1.5"/>
+            <circle class="map-region__ring" cx="270" cy="248" r="14"/>
+            <text class="map-region__count" x="270" y="252" text-anchor="middle">{region_counts['karibik']}</text>
+            <rect class="map-region__pill" x="308" y="235" width="84" height="26" rx="13"/>
+            <text class="map-region__text" x="350" y="252" text-anchor="middle">Karibik</text>
+          </g>
+
+          <!-- 3. Großbritannien & Westeuropa -->
+          <g class="map-region" role="button" tabindex="0" aria-pressed="false" data-region-select="europa-uk" aria-label="{aria_lbl('europa-uk')}" style="{style_vars('europa-uk')}">
+            <path class="map-region__shape" d="M454 102 L468 98 L474 116 L464 128 L450 124 Z M440 112 L450 112 L449 124 L438 122 Z M442 138 L474 130 L492 136 L496 164 L474 176 L444 180 L432 162 Z"/>
+            <line x1="464" y1="130" x2="438" y2="112" stroke="#1C2440" stroke-width="1.5"/>
+            <circle class="map-region__ring" cx="464" cy="136" r="14"/>
+            <text class="map-region__count" x="464" y="140" text-anchor="middle">{region_counts['europa-uk']}</text>
+            <rect class="map-region__pill" x="308" y="96" width="136" height="26" rx="13"/>
+            <text class="map-region__text" x="376" y="113" text-anchor="middle">UK &amp; Westeuropa</text>
+          </g>
+
+          <!-- 4. Österreich & Deutschland (DACH) -->
+          <g class="map-region" role="button" tabindex="0" aria-pressed="false" data-region-select="dach" aria-label="{aria_lbl('dach')}" style="{style_vars('dach')}">
+            <path class="map-region__shape" d="M494 114 L526 112 L538 134 L532 154 L518 164 L496 160 L492 138 Z"/>
+            <line x1="528" y1="126" x2="556" y2="114" stroke="#1C2440" stroke-width="1.5"/>
+            <circle class="map-region__ring" cx="516" cy="134" r="14"/>
+            <text class="map-region__count" x="516" y="138" text-anchor="middle">{region_counts['dach']}</text>
+            <rect class="map-region__pill" x="548" y="100" width="144" height="26" rx="13"/>
+            <text class="map-region__text" x="620" y="117" text-anchor="middle">Österreich &amp; DACH</text>
+          </g>
+
+          <!-- 5. West- & Zentralafrika -->
+          <g class="map-region" role="button" tabindex="0" aria-pressed="false" data-region-select="west-zentralafrika" aria-label="{aria_lbl('west-zentralafrika')}" style="{style_vars('west-zentralafrika')}">
+            <path class="map-region__shape" d="M428 238 L482 246 L536 244 L548 274 L544 318 L516 336 L496 318 L484 288 L452 288 L428 274 L418 256 Z"/>
+            <line x1="482" y1="286" x2="452" y2="308" stroke="#1C2440" stroke-width="1.5"/>
+            <circle class="map-region__ring" cx="486" cy="278" r="15"/>
+            <text class="map-region__count" x="486" y="282" text-anchor="middle">{region_counts['west-zentralafrika']}</text>
+            <rect class="map-region__pill" x="308" y="302" width="154" height="26" rx="13"/>
+            <text class="map-region__text" x="385" y="319" text-anchor="middle">West- &amp; Zentralafrika</text>
+          </g>
+
+          <!-- 6. Ost- & Südafrika -->
+          <g class="map-region" role="button" tabindex="0" aria-pressed="false" data-region-select="ost-suedafrika" aria-label="{aria_lbl('ost-suedafrika')}" style="{style_vars('ost-suedafrika')}">
+            <path class="map-region__shape" d="M538 242 L592 238 L618 264 L608 296 L596 332 L582 372 L560 402 L530 402 L512 372 L516 336 L544 318 L548 274 Z"/>
+            <line x1="580" y1="342" x2="612" y2="342" stroke="#1C2440" stroke-width="1.5"/>
+            <circle class="map-region__ring" cx="566" cy="342" r="14"/>
+            <text class="map-region__count" x="566" y="346" text-anchor="middle">{region_counts['ost-suedafrika']}</text>
+            <rect class="map-region__pill" x="608" y="329" width="136" height="26" rx="13"/>
+            <text class="map-region__text" x="676" y="346" text-anchor="middle">Ost- &amp; Südafrika</text>
+          </g>
+
+          <!-- Dezente Kompassrose unten links -->
+          <g aria-hidden="true" transform="translate(86, 392)" stroke="#1C2440" fill="none">
+            <circle cx="0" cy="0" r="19" stroke-width="1.4" fill="#FFFDF7" fill-opacity="0.8"/>
+            <polygon points="0,-15 4,0 0,-3 -4,0" fill="#8F2D36" stroke="none"/>
+            <polygon points="0,15 4,0 0,3 -4,0" fill="#1C2440" stroke="none"/>
+            <text x="0" y="-23" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="900" fill="#1C2440" stroke="none">N</text>
+          </g>
+        </svg>"""
+
+
+def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
+    esc = html.escape
+    n_people = len(people)
+    n_events = len(events)
+    n_total = n_people + n_events
+
+    # Kompakte Regionenzähler über alle 76 Stationen
+    region_counts = {r["id"]: 0 for r in REGIONS}
+    for p in people:
+        for rid in p["regions"]:
+            region_counts[rid] += 1
+    for ev in events:
+        for rid in ev["regions"]:
+            region_counts[rid] += 1
+
+    region_pills = [
+        f'          <button type="button" class="filter-pill region-pill" data-region="alle" aria-pressed="true">Alle Regionen ({n_total})</button>'
+    ]
+    for r in REGIONS:
+        region_pills.append(
+            f'          <button type="button" class="filter-pill region-pill" data-region="{esc(r["id"])}" aria-pressed="false">{esc(r["label"])} ({region_counts[r["id"]]})</button>'
+        )
+
+    epoch_pills = [
+        '            <button type="button" class="filter-pill epoch-pill" data-epoch="alle" aria-pressed="true">Alle Epochen</button>'
+    ]
+    for eid, elabel in EPOCHS:
+        epoch_pills.append(
+            f'            <button type="button" class="filter-pill epoch-pill" data-epoch="{esc(eid)}" aria-pressed="false">{esc(elabel)}</button>'
+        )
+
+    # Alle 76 Stationen chronologisch nach sort_year vereinen
+    combined = []
+    for p in people:
+        combined.append({
+            "type": "person",
+            "sort_year": p["sort_year"],
+            "year_display": str(p["sort_year"]),
+            "title": p["name"],
+            "meta": p["dates"],
+            "desc": p["subtitle"],
+            "href": f"../p/{p['slug']}/",
+            "regions": p["regions"],
+            "epoch": p["epoch"],
+            "palette": p["palette"],
+            "portrait_slug": p["slug"],
+            "search": " ".join([
+                p["name"], p["subtitle"], p["cat_label"], p["dates"], p["zeitraum"],
+                p["wirkungsfeld"], p["leben"], p["leistung"],
+                " ".join(REGION_BY_ID[rid]["label"] for rid in p["regions"]),
+                "Persönlichkeit",
+            ]),
+        })
+    for ev in events:
+        combined.append({
+            "type": "event",
+            "sort_year": ev["sort_year"],
+            "year_display": str(ev["sort_year"]),
+            "title": ev["title"],
+            "meta": f"{ev['period']} · {ev['location']}",
+            "desc": ev["summary"],
+            "href": f"../ereignisse/{ev['slug']}/",
+            "regions": ev["regions"],
+            "epoch": ev["epoch"],
+            "palette": ev["palette"],
+            "portrait_slug": None,
+            "search": " ".join([
+                ev["title"], ev["period"], ev["location"], ev["cat_label"], ev["summary"],
+                " ".join(REGION_BY_ID[rid]["label"] for rid in ev["regions"]),
+                "Ereignis Moment",
+            ]),
+        })
+
+    combined.sort(key=lambda s: (s["sort_year"], 0 if s["type"] == "event" else 1, s["title"].lower()))
+
+    station_items = []
+    for st in combined:
+        pal = st["palette"]
+        card_style = (
+            f"--card-primary: {pal['primary']}; "
+            f"--card-accent: {pal['accent']}; "
+            f"--card-ink: {pal['ink']};"
+        )
+        regions_attr = ",".join(st["regions"])
+        region_tags = "\n".join(
+            f'                <span class="station-region-tag">{esc(REGION_BY_ID[rid]["short"])}</span>'
+            for rid in st["regions"]
+        )
+        is_event = st["type"] == "event"
+        card_cls = "explore-station__card explore-station__card--event" if is_event else "explore-station__card"
+        type_badge = (
+            '<span class="station-type-badge station-type-badge--event">Moment</span>'
+            if is_event
+            else '<span class="station-type-badge station-type-badge--person">Persönlichkeit</span>'
+        )
+        thumb_html = (
+            f'\n              <img class="explore-station__thumb" src="../assets/portraits/{esc(st["portrait_slug"])}.jpg" alt="Porträt von {esc(st["title"])}" width="56" height="76" loading="lazy" decoding="async">'
+            if not is_event and st["portrait_slug"]
+            else ""
+        )
+        station_items.append(f"""        <li class="explore-station" data-station data-type="{st['type']}" data-epoch="{esc(st['epoch'])}" data-regions="{esc(regions_attr)}" data-search="{esc(st['search'])}">
+          <div class="explore-station__node" aria-hidden="true">
+            <span class="explore-station__year">{esc(st['year_display'])}</span>
+          </div>
+          <article class="{card_cls}" style="{card_style}">{thumb_html}
+            <div class="explore-station__body">
+              <div class="explore-station__badges">
+                {type_badge}
+{region_tags}
+              </div>
+              <h3><a href="{esc(st['href'])}" class="card-link">{esc(st['title'])}</a></h3>
+              <p class="explore-station__meta">{esc(st['meta'])}</p>
+              <p class="explore-station__desc">{esc(st['desc'])}</p>
+            </div>
+          </article>
+        </li>""")
+
+    map_svg = render_world_map_svg(region_counts)
+    head = render_head(
+        title="Zeitreise & Weltkarte (76 Stationen) – Black History Month",
+        description="Interaktive SVG-Weltkarte und chronologischer Gesamt-Zeitstrahl von 1235 bis heute: alle 56 Persönlichkeiten und 20 historischen Momente nach Region, Epoche und Stichwort entdecken.",
+        asset_prefix="../",
+        canonical_url=f"{BASE_URL}/entdecken/",
+        og_type="website",
+        sri=sri,
+        include_interactive=True,
+    )
+    header = render_header("../", "explore", n_people, n_events, narrow=False, show_detail_actions=False)
+    footer = render_footer("../", n_people, n_events, narrow=False)
+
+    return f"""{head}
+<body>
+  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+{header}
+
+  <main class="main--wide">
+    <section class="home-hero">
+      <div class="home-hero__main">
+        <p class="kicker kicker--bengara">Interaktives Entdecken · 1235 bis heute</p>
+        <h1 id="main-content" tabindex="-1">Zeitreise &amp; Weltkarte</h1>
+        <p class="home-hero__lead">
+          Schwarze Geschichte verbindet Kontinente und Jahrhunderte: Wähle eine der sechs Schwerpunktregionen direkt auf der
+          Weltkarte aus oder filtere den gemeinsamen Zeitstrahl über alle {n_total} Stationen ({n_people} Persönlichkeiten und
+          {n_events} historische Momente) nach Typ, Epoche und Stichwort – vollständig lokal, ohne Tracker und ohne externe Karten-APIs.
+        </p>
+      </div>
+      <div class="dates-medallion" aria-label="{n_total} vereinte Ausstellungsstationen">
+        {n_total}<br>Stationen
+      </div>
+    </section>
+
+    <section class="worldmap-card" aria-labelledby="map-heading">
+      <div class="worldmap-card__head">
+        <div>
+          <p class="kicker">6 Schwerpunktregionen · 100 % lokales Inline-SVG</p>
+          <h2 id="map-heading">Interaktive Weltkarte</h2>
+        </div>
+        <button type="button" id="reset-region-btn" class="btn btn--ghost" hidden>Alle Regionen zeigen</button>
+      </div>
+      <div class="worldmap-frame">
+{map_svg}
+      </div>
+      <p id="map-region-status" class="map-region-status" aria-live="polite">Alle Regionen aktiv · Klicke auf eine Region auf der Karte oder einen Button, um den Zeitstrahl zu filtern.</p>
+      <div class="region-pills" role="group" aria-label="Region auswählen">
+{chr(10).join(region_pills)}
+      </div>
+    </section>
+
+    <section aria-labelledby="combined-timeline-heading">
+      <h2 id="combined-timeline-heading" class="poster-section-heading">Gesamt-Zeitstrahl · 1235 bis heute ({n_total} Stationen)</h2>
+
+      <div class="explore-toolbar" aria-label="Gesamt-Zeitstrahl filtern und durchsuchen">
+        <search>
+          <label for="explore-search" class="visually-hidden">Station, Name, Ort, Erfindung oder Thema suchen</label>
+          <div class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="explore-search" placeholder="76 Stationen suchen (z. B. Wien, GPS, 1963) …">
+          </div>
+        </search>
+        <div class="explore-filter-rows">
+          <div class="explore-filter-group" role="group" aria-label="Nach Stationstyp filtern">
+            <span class="explore-filter-label">Typ</span>
+            <button type="button" class="filter-pill type-pill" data-type="alle" aria-pressed="true">Alle ({n_total})</button>
+            <button type="button" class="filter-pill type-pill" data-type="person" aria-pressed="false">Persönlichkeiten ({n_people})</button>
+            <button type="button" class="filter-pill type-pill" data-type="event" aria-pressed="false">Ereignisse ({n_events})</button>
+          </div>
+          <div class="explore-filter-group" role="group" aria-label="Nach Epoche filtern">
+            <span class="explore-filter-label">Epoche</span>
+{chr(10).join(epoch_pills)}
+          </div>
+        </div>
+      </div>
+
+      <p id="explore-status" class="results-status" aria-live="polite">Alle {n_total} Stationen ({n_people} Persönlichkeiten &amp; {n_events} Momente) im Überblick</p>
+
+      <div id="explore-empty" class="empty-state" hidden>
+        <p>Keine Station entspricht deiner aktuellen Kombination aus Region, Typ, Epoche und Suche.</p>
+        <button type="button" id="reset-explore-btn" class="btn">Alle Filter zurücksetzen</button>
+      </div>
+
+      <ol id="explore-timeline" class="explore-timeline" role="list">
+{chr(10).join(station_items)}
+      </ol>
+    </section>
+  </main>
+
+{footer}
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------------------
+# 7. Feature B: Kuratierte Themen-Touren & Quiz (touren/index.html)
+# ---------------------------------------------------------------------------
+def render_tours_page(
+    people_by_slug: dict,
+    events_by_slug: dict,
+    n_people: int,
+    n_events: int,
+    sri: dict[str, str],
+) -> str:
+    esc = html.escape
+
+    jump_links = []
+    tour_cards = []
+    for tour in TOURS:
+        jump_links.append(f'        <a href="#{esc(tour["id"])}" class="btn btn--ghost">{esc(tour["num"])}: {esc(tour["title"])}</a>')
+
+        station_html = []
+        for st_type, slug in tour["stations"]:
+            if st_type == "person":
+                person = people_by_slug[slug]
+                ppal = person["palette"]
+                p_style = (
+                    f"--card-primary: {ppal['primary']}; "
+                    f"--card-accent: {ppal['accent']}; "
+                    f"--card-ink: {ppal['ink']};"
+                )
+                station_html.append(f"""              <li>
+                <a href="../p/{esc(person['slug'])}/" class="mini-person-card" style="{p_style}">
+                  <img src="../assets/portraits/{esc(person['slug'])}.jpg" alt="Porträt von {esc(person['name'])}" width="56" height="76" loading="lazy" decoding="async">
+                  <span class="mini-person-card__text">
+                    <span class="mini-person-card__name">{esc(person['name'])}</span>
+                    <span class="mini-person-card__dates">{esc(format_card_dates(person['dates']))}</span>
+                    <span class="mini-person-card__sub">{esc(person['subtitle'])}</span>
+                  </span>
+                </a>
+              </li>""")
+            else:
+                ev = events_by_slug[slug]
+                epal = ev["palette"]
+                e_style = (
+                    f"--card-primary: {epal['primary']}; "
+                    f"--card-accent: {epal['accent']}; "
+                    f"--card-ink: {epal['ink']};"
+                )
+                station_html.append(f"""              <li>
+                <a href="../ereignisse/{esc(ev['slug'])}/" class="mini-event-card" style="{e_style}">
+                  <span class="mini-event-card__top">
+                    <span class="mini-event-card__period">{esc(ev['period'])}</span>
+                    <span class="mini-event-card__type">Moment</span>
+                  </span>
+                  <span class="mini-event-card__title">{esc(ev['title'])}</span>
+                  <span class="mini-event-card__loc">{esc(ev['location'])}</span>
+                </a>
+              </li>""")
+
+        tour_style = f"--tour-primary: {tour['primary']}; --tour-accent: {tour['accent']};"
+        tour_cards.append(f"""      <article id="{esc(tour['id'])}" class="tour-card" style="{tour_style}">
+        <header class="tour-card__header">
+          <div class="tour-card__header-main">
+            <span class="tour-card__badge">{esc(tour['num'])}</span>
+            <h3>{esc(tour['title'])}</h3>
+            <p class="tour-card__desc">{esc(tour['description'])}</p>
+          </div>
+          <span class="tour-card__count">{len(tour['stations'])} Stationen</span>
+        </header>
+        <div class="tour-card__body">
+          <ul class="tour-stations-grid" role="list">
+{chr(10).join(station_html)}
+          </ul>
+        </div>
+      </article>""")
+
+    head = render_head(
+        title="Themen-Touren & Ausstellungs-Quiz – Black History Month",
+        description="Vier kuratierte Themen-Touren durch die digitale Black-History-Month-Ausstellung (Alltagserfindungen, Starke Frauen, Wien & DACH, Globale Freiheit) sowie ein interaktives 12-Fragen-Quiz ohne Cookies und Tracking.",
+        asset_prefix="../",
+        canonical_url=f"{BASE_URL}/touren/",
+        og_type="website",
+        sri=sri,
+        include_interactive=True,
+    )
+    header = render_header("../", "tours", n_people, n_events, narrow=False, show_detail_actions=False)
+    footer = render_footer("../", n_people, n_events, narrow=False)
+
+    return f"""{head}
+<body>
+  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+{header}
+
+  <main class="main--wide">
+    <section class="home-hero">
+      <div class="home-hero__main">
+        <p class="kicker kicker--bengara">Kuratierte Rundgänge &amp; Wissenstest</p>
+        <h1 id="main-content" tabindex="-1">Themen-Touren &amp; Ausstellungs-Quiz</h1>
+        <p class="home-hero__lead">
+          Erkunde die Ausstellung auf vier kuratierten Themen-Routen – von Erfindungen in deinem Alltag über starke Frauen
+          des Widerstands bis zu Schwarzer Geschichte in Wien, Österreich und Deutschland. Teste anschließend dein Wissen in
+          unserem 12-Fragen-Quiz: respektvoll, faktengeprüft und 100&nbsp;% ohne Cookies oder Tracking.
+        </p>
+      </div>
+      <a href="#ausstellungs-quiz" class="home-hero__medallion" aria-label="Direkt zum Ausstellungs-Quiz mit 12 Fragen">
+        <strong>4 / 12</strong>
+        <span>Touren<br>&amp; Quiz</span>
+      </a>
+    </section>
+
+    <nav class="tours-jump" aria-label="Direktsprung zu den Touren und zum Quiz">
+{chr(10).join(jump_links)}
+        <a href="#ausstellungs-quiz" class="btn btn--primary">Zum Ausstellungs-Quiz (12 Fragen) ↓</a>
+    </nav>
+
+    <section aria-labelledby="tours-heading">
+      <h2 id="tours-heading" class="poster-section-heading">4 kuratierte Museums-Themen-Touren</h2>
+      <div class="tours-grid">
+{chr(10).join(tour_cards)}
+      </div>
+    </section>
+
+    <section id="ausstellungs-quiz" class="quiz-section" aria-labelledby="quiz-heading">
+      <p class="kicker">12 faktengeprüfte Fragen · 0 Cookies · 0 Tracking</p>
+      <h2 id="quiz-heading" class="poster-section-heading">Interaktives Ausstellungs-Quiz</h2>
+      <div id="quiz-app" class="quiz-card">
+        <p>Das interaktive Quiz benötigt JavaScript. Entdecke alternativ oben alle vier kuratierten Themen-Touren sowie unsere 56 Persönlichkeiten und 20 historischen Momente direkt.</p>
+      </div>
+    </section>
+  </main>
+
+{footer}
+</body>
+</html>
+"""
+
+
 def harden_qr_overview(sri: dict[str, str]):
     """Härtet den <head> der optionalen Druckseite qr-uebersicht.html mit CSP, no-referrer, SRI & 0 Google Fonts (ohne sie irgendwo zu verlinken)."""
     qr_page = REPO_DIR / "qr-uebersicht.html"
@@ -1581,7 +2549,22 @@ def build_site():
             encoding="utf-8",
         )
 
-    # 4. DSGVO-konforme Datenschutz- & Sicherheitsseite schreiben
+    # 4. Feature A: Interaktive Weltkarte & Gesamt-Zeitstrahl (entdecken/index.html)
+    explore_dir = REPO_DIR / "entdecken"
+    explore_dir.mkdir(parents=True, exist_ok=True)
+    (explore_dir / "index.html").write_text(
+        render_explore_page(people, events, sri), encoding="utf-8"
+    )
+
+    # 5. Feature B: Kuratierte Themen-Touren & Quiz (touren/index.html)
+    tours_dir = REPO_DIR / "touren"
+    tours_dir.mkdir(parents=True, exist_ok=True)
+    (tours_dir / "index.html").write_text(
+        render_tours_page(people_by_slug, events_by_slug, n_people, n_events, sri),
+        encoding="utf-8",
+    )
+
+    # 6. DSGVO-konforme Datenschutz- & Sicherheitsseite schreiben
     privacy_dir = REPO_DIR / "datenschutz"
     privacy_dir.mkdir(parents=True, exist_ok=True)
     (privacy_dir / "index.html").write_text(
@@ -1589,13 +2572,19 @@ def build_site():
         encoding="utf-8",
     )
 
-    # 4b. Optionale Druckseite qr-uebersicht.html ebenfalls härten (ohne Verlinkung)
+    # 6b. Optionale Druckseite qr-uebersicht.html ebenfalls härten (ohne Verlinkung)
     harden_qr_overview(sri)
 
-    # 5. Aktualisiertes manifest.json schreiben (56 Persönlichkeiten + 20 Ereignisse)
+    # 7. Aktualisiertes manifest.json schreiben (56 Persönlichkeiten + 20 Ereignisse + Touren/Weltkarte)
     manifest = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "base_url": BASE_URL,
+        "pages": {
+            "explore_url": f"{BASE_URL}/entdecken/",
+            "tours_url": f"{BASE_URL}/touren/",
+            "events_url": f"{BASE_URL}/ereignisse/",
+            "privacy_url": f"{BASE_URL}/datenschutz/",
+        },
         "security": {
             "privacy_url": f"{BASE_URL}/datenschutz/",
             "integrity_manifest": "security/integrity-manifest.sha256",
@@ -1606,12 +2595,20 @@ def build_site():
             "poster_people": sum(1 for p in people if p["is_poster"]),
             "web_only_people": sum(1 for p in people if not p["is_poster"]),
             "events": n_events,
+            "combined_stations": n_people + n_events,
+            "tours": len(TOURS),
         },
+        "regions": [
+            {"id": r["id"], "label": r["label"], "desc": r["desc"]}
+            for r in REGIONS
+        ],
         "people": [
             {
                 "slug": p["slug"],
                 "name": p["name"],
                 "dates": p["dates"],
+                "sort_year": p["sort_year"],
+                "regions": p["regions"],
                 "subtitle": p["subtitle"],
                 "category": p["cat_label"],
                 "is_poster": p["is_poster"],
@@ -1629,6 +2626,7 @@ def build_site():
                 "title": ev["title"],
                 "period": ev["period"],
                 "sort_year": ev["sort_year"],
+                "regions": ev["regions"],
                 "location": ev["location"],
                 "category": ev["cat_label"],
                 "url": ev["url"],
@@ -1643,22 +2641,28 @@ def build_site():
         encoding="utf-8",
     )
 
-    # 6. Kryptografisches SHA-256-Integritätsmanifest erstellen
+    # 8. Kryptografisches SHA-256-Integritätsmanifest erstellen
     integrity_path = write_integrity_manifest()
 
     print(
         f"BUILT: index.html + {n_people} person pages + ereignisse/index.html + "
-        f"{n_events} event pages + datenschutz/index.html + manifest.json + "
-        f"{integrity_path.relative_to(REPO_DIR)}"
+        f"{n_events} event pages + entdecken/index.html + touren/index.html + "
+        f"datenschutz/index.html + manifest.json + {integrity_path.relative_to(REPO_DIR)}"
     )
     verify_site(people, events, sri)
 
 
 def verify_site(people: list, events: list, sri: dict[str, str]):
-    """Prüft alle generierten HTML-Dateien auf Links, Assets, verbotene Inhalte, Heading-Hierarchie & CYBORG-Sicherheitsinvarianten."""
+    """Prüft alle generierten HTML-Dateien auf Links, Assets, verbotene Inhalte, Heading-Hierarchie, Audio-Scripts, Touren & CYBORG-Sicherheitsinvarianten."""
+    interactive_pages = {
+        "entdecken/index.html",
+        "touren/index.html",
+    }
     html_files = [
         REPO_DIR / "index.html",
         REPO_DIR / "ereignisse" / "index.html",
+        REPO_DIR / "entdecken" / "index.html",
+        REPO_DIR / "touren" / "index.html",
         REPO_DIR / "datenschutz" / "index.html",
     ]
     for p in people:
@@ -1715,6 +2719,8 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
         if '<meta name="referrer" content="no-referrer">' not in content:
             security_issues.append((rel, "missing referrer=no-referrer"))
         for key, digest in sri.items():
+            if key == "interactive" and rel not in interactive_pages:
+                continue
             if f'integrity="{digest}"' not in content:
                 security_issues.append((rel, f"missing SRI for {key}"))
         if inline_script_re.search(content):
@@ -1733,6 +2739,26 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
             if cur_l > prev_l + 1:
                 heading_skips.append((rel, f"h{prev_l}->h{cur_l}"))
 
+    # Regionen, sort_year & Audio-Guide-Skripte validieren
+    valid_region_ids = set(REGION_BY_ID.keys())
+    for p in people:
+        assert p["regions"] and set(p["regions"]).issubset(valid_region_ids), f"Ungültige Regionen bei {p['slug']}"
+        assert 1200 <= p["sort_year"] <= 2026, f"Ungültiges Jahr bei {p['slug']}: {p['sort_year']}"
+        wc = len(p["audio_script"].split())
+        assert 95 <= wc <= 165, f"Audio-Skript Wortanzahl außerhalb Bereich bei {p['slug']}: {wc}"
+    for ev in events:
+        assert ev["regions"] and set(ev["regions"]).issubset(valid_region_ids), f"Ungültige Regionen bei {ev['slug']}"
+
+    # Tour-Slugs prüfen
+    p_slugs = {p["slug"] for p in people}
+    e_slugs = {ev["slug"] for ev in events}
+    for tour in TOURS:
+        for st_type, slug in tour["stations"]:
+            if st_type == "person":
+                assert slug in p_slugs, f"Tour {tour['id']}: fehlende Person {slug}"
+            else:
+                assert slug in e_slugs, f"Tour {tour['id']}: fehlendes Ereignis {slug}"
+
     # Rückverlinkungs-Invariante: Jede Event -> Person Verknüpfung existiert auch als Person -> Event
     people_map = {p["slug"]: set(p["related_events"]) for p in people}
     missing_backlinks = [
@@ -1746,11 +2772,16 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
     manifest_file = REPO_DIR / "security" / "integrity-manifest.sha256"
     assert manifest_file.exists(), "security/integrity-manifest.sha256 fehlt"
     manifest_lines = [ln for ln in manifest_file.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    manifest_paths = set()
     for ln in manifest_lines:
         expected_hash, rel_path = ln.split("  ", 1)
+        manifest_paths.add(rel_path)
         actual_hash = hashlib.sha256((REPO_DIR / rel_path).read_bytes()).hexdigest()
         if actual_hash != expected_hash:
             security_issues.append((rel_path, "integrity manifest hash mismatch"))
+    for required in ("assets/interactive.js", "entdecken/index.html", "touren/index.html"):
+        if required not in manifest_paths:
+            security_issues.append((required, "missing from integrity manifest"))
 
     # Prüfe, dass alle 26 QR-Codes noch vorhanden sind
     qr_files = list((REPO_DIR / "qr").glob("*.png"))
@@ -1760,7 +2791,9 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
     portrait_files = list((REPO_DIR / "assets" / "portraits").glob("*.jpg"))
     assert len(portrait_files) == 56, f"Erwartet 56 Portraits, gefunden {len(portrait_files)}"
 
+    audio_wcs = [len(p["audio_script"].split()) for p in people]
     print(f"VERIFIED {len(html_files)} generated HTML files (+ {len(manifest_lines)} files in SHA-256 manifest):")
+    print(f"  Audio-Guide words     : min={min(audio_wcs)}, avg={sum(audio_wcs)/len(audio_wcs):.1f}, max={max(audio_wcs)}")
     print(f"  Broken internal links : {len(broken_links)}")
     print(f"  Missing local assets  : {len(missing_assets)}")
     print(f"  Forbidden string hits : {len(forbidden_hits)}")
@@ -1789,4 +2822,5 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
 
 if __name__ == "__main__":
     build_site()
+
 
