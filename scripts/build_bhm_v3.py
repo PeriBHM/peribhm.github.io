@@ -51,6 +51,7 @@ def get_asset_sri() -> dict[str, str]:
         "app": compute_sri_sha384(REPO_DIR / "assets" / "app.js"),
         "interactive": compute_sri_sha384(REPO_DIR / "assets" / "interactive.js"),
         "worldmap3d": compute_sri_sha384(REPO_DIR / "assets" / "worldmap3d.js"),
+        "quizapp": compute_sri_sha384(REPO_DIR / "assets" / "quizapp.js"),
     }
 
 POSTERS_EXTRACTED_PATH = Path("/tmp/posters_extracted.json")
@@ -1042,6 +1043,7 @@ def render_head(
     privacy_mode: bool = False,
     include_interactive: bool = False,
     include_worldmap3d: bool = False,
+    include_quizapp: bool = False,
 ) -> str:
     esc = html.escape
     hashes = sri if sri is not None else get_asset_sri()
@@ -1058,6 +1060,11 @@ def render_head(
     worldmap3d_tag = (
         f'\n  <script defer src="{asset_prefix}assets/worldmap3d.js" integrity="{hashes["worldmap3d"]}" crossorigin="anonymous"></script>'
         if include_worldmap3d
+        else ""
+    )
+    quizapp_tag = (
+        f'\n  <script defer src="{asset_prefix}assets/quizapp.js" integrity="{hashes["quizapp"]}" crossorigin="anonymous"></script>'
+        if include_quizapp
         else ""
     )
     privacy_href = f"{asset_prefix}datenschutz/"
@@ -1082,7 +1089,7 @@ def render_head(
   <meta property="og:url" content="{esc(canonical_url)}">{og_image_tag}
   <link rel="stylesheet" href="{asset_prefix}assets/style.css" integrity="{hashes['style']}" crossorigin="anonymous">
   <script src="{asset_prefix}assets/cyborg-guard.js" integrity="{hashes['guard']}" crossorigin="anonymous" data-privacy-href="{privacy_href}"{mode_attr}></script>
-  <script defer src="{asset_prefix}assets/app.js" integrity="{hashes['app']}" crossorigin="anonymous"></script>{interactive_tag}{worldmap3d_tag}
+  <script defer src="{asset_prefix}assets/app.js" integrity="{hashes['app']}" crossorigin="anonymous"></script>{interactive_tag}{worldmap3d_tag}{quizapp_tag}
 </head>"""
 
 
@@ -1106,6 +1113,8 @@ def render_header(
     explore_current = ' aria-current="page"' if active_section == "explore" else ""
     world3d_current = ' aria-current="page"' if active_section == "worldmap3d" else ""
     tours_current = ' aria-current="page"' if active_section == "tours" else ""
+    quiz_href = f"{root_prefix}quiz/"
+    quiz_current = ' aria-current="page"' if active_section == "quiz" else ""
 
     actions_html = ""
     if show_detail_actions:
@@ -1125,7 +1134,8 @@ def render_header(
         <a href="{events_href}" class="site-nav__link"{events_current}>Momente <span class="site-nav__count">{events_count}</span></a>
         <a href="{explore_href}" class="site-nav__link"{explore_current}>Zeitreise</a>
         <a href="{world3d_href}" class="site-nav__link site-nav__link--3d"{world3d_current}>3D-Weltkarte</a>
-        <a href="{tours_href}" class="site-nav__link"{tours_current}>Touren &amp; Quiz</a>
+        <a href="{tours_href}" class="site-nav__link"{tours_current}>Touren</a>
+        <a href="{quiz_href}" class="site-nav__link site-nav__link--quiz"{quiz_current}>Quiz</a>
       </nav>
 {actions_html}
     </div>
@@ -1139,6 +1149,7 @@ def render_footer(root_prefix: str, people_count: int, events_count: int, narrow
     explore_href = f"{root_prefix}entdecken/"
     world3d_href = f"{root_prefix}weltkarte/"
     tours_href = f"{root_prefix}touren/"
+    quiz_href = f"{root_prefix}quiz/"
     privacy_href = f"{root_prefix}datenschutz/"
     return f"""  <footer class="site-footer">
     <div class="{inner_cls}">
@@ -1148,7 +1159,8 @@ def render_footer(root_prefix: str, people_count: int, events_count: int, narrow
         <a href="{events_href}">Momente ({events_count})</a>
         <a href="{explore_href}">Zeitreise</a>
         <a href="{world3d_href}">3D-Weltkarte</a>
-        <a href="{tours_href}">Touren &amp; Quiz</a>
+        <a href="{tours_href}">Touren</a>
+        <a href="{quiz_href}">Quiz-App</a>
         <a href="{privacy_href}">Datenschutz &amp; Sicherheit</a>
       </span>
     </div>
@@ -1319,6 +1331,7 @@ def render_index_page(people: list, events: list) -> str:
         </p>
         <div class="hero-callout__actions">
           <a href="weltkarte/" class="btn btn--primary">3D-Weltkarte entdecken →</a>
+          <a href="quiz/" class="btn btn--ghost">Quiz-App starten →</a>
           <a href="ereignisse/" class="btn btn--ghost">Historische Momente ({n_events}) →</a>
         </div>
       </div>
@@ -1995,6 +2008,13 @@ def render_privacy_page(n_people: int, n_events: int, sri: dict[str, str]) -> st
       <div id="cyborg-local-log-summary" class="privacy-log-box" aria-live="polite">
         <p class="privacy-log-box__stats">Lokales Browser-Protokoll wird geladen …</p>
       </div>
+      <p>
+        Die <strong>Quiz-App</strong> (<code>quiz/</code>) merkt sich in deinem Browser nur deinen persönlichen
+        Rekord (XP und Anzahl richtiger Antworten) sowie, ob die Soundeffekte an- oder ausgeschaltet sind
+        (<code>bhm_quiz_app</code> im <code>localStorage</code>). Es gibt dabei kein Konto, keine Namen und keine
+        Übertragung an Server – die Daten bleiben ausschließlich auf deinem Gerät. Du kannst sie jederzeit über
+        die Browser-Einstellungen („Websitedaten löschen“) entfernen.
+      </p>
     </section>
 
     <section class="privacy-section" aria-labelledby="sec-rechte">
@@ -2790,13 +2810,12 @@ def render_tours_page(
       </article>""")
 
     head = render_head(
-        title="Themen-Touren & Ausstellungs-Quiz – Black History Month",
-        description=f"{len(TOURS)} kuratierte Themen-Touren durch die digitale Black-History-Month-Ausstellung (Alltagserfindungen, Starke Frauen, Wien & DACH, Globale Freiheit, Bürgerrechte USA, Musik & Literatur, Wissenschaft & Medizin) sowie ein interaktives 12-Fragen-Quiz.",
+        title="Themen-Touren – Black History Month",
+        description=f"{len(TOURS)} kuratierte Themen-Touren durch die digitale Black-History-Month-Ausstellung (Alltagserfindungen, Starke Frauen, Wien & DACH, Globale Freiheit, Bürgerrechte USA, Musik & Literatur, Wissenschaft & Medizin) – plus direkter Einstieg in die Quiz-App.",
         asset_prefix="../",
         canonical_url=f"{BASE_URL}/touren/",
         og_type="website",
         sri=sri,
-        include_interactive=True,
     )
     header = render_header("../", "tours", n_people, n_events, narrow=False, show_detail_actions=False)
     footer = render_footer("../", n_people, n_events, narrow=False)
@@ -2810,23 +2829,23 @@ def render_tours_page(
   <main class="main--wide">
     <section class="home-hero">
       <div class="home-hero__main">
-        <p class="kicker kicker--bengara">Kuratierte Rundgänge &amp; Wissenstest</p>
-        <h1 id="main-content" tabindex="-1">Themen-Touren &amp; Ausstellungs-Quiz</h1>
+        <p class="kicker kicker--bengara">Kuratierte Rundgänge</p>
+        <h1 id="main-content" tabindex="-1">Themen-Touren</h1>
         <p class="home-hero__lead">
           Erkunde die Ausstellung auf {n_tours} kuratierten Themen-Routen – von Erfindungen in deinem Alltag über starke Frauen,
           Schwarze Geschichte in Wien und die US-Bürgerrechtsbewegung bis zu Musik, Literatur und Forschung.
-          Teste anschließend dein Wissen in unserem Quiz mit 12 Fragen.
+          Danach kannst du dein Wissen in der Quiz-App testen.
         </p>
       </div>
-      <a href="#ausstellungs-quiz" class="home-hero__medallion" aria-label="Direkt zum Ausstellungs-Quiz mit 12 Fragen">
-        <strong>{n_tours} / 12</strong>
-        <span>Touren<br>&amp; Quiz</span>
+      <a href="../quiz/" class="home-hero__medallion" aria-label="Zur Quiz-App">
+        <strong>{n_tours}</strong>
+        <span>Touren<br>+ Quiz</span>
       </a>
     </section>
 
-    <nav class="tours-jump" aria-label="Direktsprung zu den Touren und zum Quiz">
+    <nav class="tours-jump" aria-label="Direktsprung zu den Touren und zur Quiz-App">
 {chr(10).join(jump_links)}
-        <a href="#ausstellungs-quiz" class="btn btn--primary">Zum Ausstellungs-Quiz (12 Fragen) ↓</a>
+        <a href="../quiz/" class="btn btn--primary">Zur Quiz-App →</a>
     </nav>
 
     <section aria-labelledby="tours-heading">
@@ -2836,15 +2855,57 @@ def render_tours_page(
       </div>
     </section>
 
-    <section id="ausstellungs-quiz" class="quiz-section" aria-labelledby="quiz-heading">
-      <h2 id="quiz-heading" class="poster-section-heading">Interaktives Ausstellungs-Quiz</h2>
-      <div id="quiz-app" class="quiz-card">
-        <p>Das interaktive Quiz benötigt JavaScript. Entdecke alternativ oben alle {n_tours} kuratierten Themen-Touren sowie unsere 56 Persönlichkeiten und 20 historischen Momente direkt.</p>
+    <section id="ausstellungs-quiz" class="quiz-cta" aria-labelledby="quiz-heading">
+      <div class="quiz-cta__logo" aria-hidden="true"><span>BHM</span><span>Quiz</span></div>
+      <div class="quiz-cta__body">
+        <h2 id="quiz-heading" class="quiz-cta__title">Bereit für die Quiz-App?</h2>
+        <p class="quiz-cta__lead">Zwölf Fragen zu Gaming, Musik, Weltraum, Mut und Wien. Du sammelst XP, holst dir Abzeichen und hast Tipps, eine 2. Chance und drei Joker.</p>
+        <a href="../quiz/" class="btn btn--primary quiz-cta__btn">Quiz-App starten →</a>
       </div>
     </section>
   </main>
 
 {footer}
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------------------
+# 7b. Feature D: Eigenständige Quiz-App (quiz/index.html)
+# ---------------------------------------------------------------------------
+def render_quiz_page(n_people: int, n_events: int, sri: dict[str, str]) -> str:
+    head = render_head(
+        title="Quiz-App – Black History Month",
+        description="Die Quiz-App zur digitalen Black-History-Month-Ausstellung: 12 Fragen zu Gaming, Musik, Weltraum, Mut und Wien – mit XP, Serien, Abzeichen, Tipps, 2. Chance und 50:50-Joker.",
+        asset_prefix="../",
+        canonical_url=f"{BASE_URL}/quiz/",
+        og_type="website",
+        og_image=f"{BASE_URL}/assets/portraits/rosa-parks.jpg",
+        sri=sri,
+        include_quizapp=True,
+    )
+    return f"""{head}
+<body class="quizapp-page">
+  <a href="#qa-screen" class="skip-link">Direkt zum Quiz springen</a>
+
+  <header class="qa-appbar">
+    <a href="../" class="qa-appbar__back"><span aria-hidden="true">←</span> Ausstellung</a>
+    <p class="qa-appbar__brand"><span class="brand-mark" aria-hidden="true"></span> BHM Quiz</p>
+    <button type="button" id="qa-sound" class="qa-appbar__sound" aria-pressed="false" aria-label="Soundeffekte">
+      <span class="qa-appbar__sound-icon" aria-hidden="true">🔇</span>
+    </button>
+  </header>
+
+  <main id="qa-shell" class="qa-shell">
+    <h1 class="visually-hidden">Ausstellungs-Quiz zu {n_people} Persönlichkeiten und {n_events} historischen Momenten</h1>
+    <div id="qa-screen" class="qa-screen" tabindex="-1">
+      <section class="qa-card qa-start">
+        <h2>Ausstellungs-Quiz</h2>
+        <p>Die Quiz-App benötigt JavaScript. Entdecke die Ausstellung alternativ über die <a href="../touren/">Themen-Touren</a>.</p>
+      </section>
+    </div>
+  </main>
 </body>
 </html>
 """
@@ -2977,6 +3038,14 @@ def build_site():
         encoding="utf-8",
     )
 
+    # 5b. Feature D: Eigenständige Quiz-App (quiz/index.html)
+    quiz_dir = REPO_DIR / "quiz"
+    quiz_dir.mkdir(parents=True, exist_ok=True)
+    (quiz_dir / "index.html").write_text(
+        render_quiz_page(n_people, n_events, sri),
+        encoding="utf-8",
+    )
+
     # 6. DSGVO-konforme Datenschutz- & Sicherheitsseite schreiben
     privacy_dir = REPO_DIR / "datenschutz"
     privacy_dir.mkdir(parents=True, exist_ok=True)
@@ -2996,6 +3065,7 @@ def build_site():
             "explore_url": f"{BASE_URL}/entdecken/",
             "worldmap3d_url": f"{BASE_URL}/weltkarte/",
             "tours_url": f"{BASE_URL}/touren/",
+            "quiz_url": f"{BASE_URL}/quiz/",
             "events_url": f"{BASE_URL}/ereignisse/",
             "privacy_url": f"{BASE_URL}/datenschutz/",
         },
@@ -3060,7 +3130,7 @@ def build_site():
 
     print(
         f"BUILT: index.html + {n_people} person pages + ereignisse/index.html + "
-        f"{n_events} event pages + entdecken/index.html + weltkarte/index.html + touren/index.html + "
+        f"{n_events} event pages + entdecken/index.html + weltkarte/index.html + touren/index.html + quiz/index.html + "
         f"datenschutz/index.html + manifest.json + {integrity_path.relative_to(REPO_DIR)}"
     )
     verify_site(people, events, sri)
@@ -3070,10 +3140,12 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
     """Prüft alle generierten HTML-Dateien auf Links, Assets, verbotene Inhalte, Heading-Hierarchie, Audio-Scripts, Touren & CYBORG-Sicherheitsinvarianten."""
     interactive_pages = {
         "entdecken/index.html",
-        "touren/index.html",
     }
     worldmap3d_pages = {
         "weltkarte/index.html",
+    }
+    quizapp_pages = {
+        "quiz/index.html",
     }
     html_files = [
         REPO_DIR / "index.html",
@@ -3081,6 +3153,7 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
         REPO_DIR / "entdecken" / "index.html",
         REPO_DIR / "weltkarte" / "index.html",
         REPO_DIR / "touren" / "index.html",
+        REPO_DIR / "quiz" / "index.html",
         REPO_DIR / "datenschutz" / "index.html",
     ]
     for p in people:
@@ -3140,6 +3213,8 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
             if key == "interactive" and rel not in interactive_pages:
                 continue
             if key == "worldmap3d" and rel not in worldmap3d_pages:
+                continue
+            if key == "quizapp" and rel not in quizapp_pages:
                 continue
             if f'integrity="{digest}"' not in content:
                 security_issues.append((rel, f"missing SRI for {key}"))
@@ -3201,7 +3276,7 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
         actual_hash = hashlib.sha256((REPO_DIR / rel_path).read_bytes()).hexdigest()
         if actual_hash != expected_hash:
             security_issues.append((rel_path, "integrity manifest hash mismatch"))
-    for required in ("assets/interactive.js", "assets/worldmap3d.js", "entdecken/index.html", "weltkarte/index.html", "touren/index.html"):
+    for required in ("assets/interactive.js", "assets/worldmap3d.js", "entdecken/index.html", "weltkarte/index.html", "touren/index.html", "assets/quizapp.js", "quiz/index.html"):
         if required not in manifest_paths:
             security_issues.append((required, "missing from integrity manifest"))
 
