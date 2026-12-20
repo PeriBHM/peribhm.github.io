@@ -2782,6 +2782,11 @@ def render_explore_page(people: list, events: list, memorials: list, sri: dict[s
 {chr(10).join(station_items)}
       </ol>
     </section>
+
+    <button type="button" id="scroll-top-btn" class="scroll-top-fab" aria-label="Schnell nach oben scrollen" hidden>
+      <span class="scroll-top-fab__icon" aria-hidden="true">↑</span>
+      <span class="scroll-top-fab__label">Nach oben</span>
+    </button>
   </main>
 
 {footer}
@@ -3378,11 +3383,14 @@ def render_tours_page(
             <a href="{esc(tour['id'])}/" class="btn btn--primary tour-card__start" aria-label="{esc(tour['num'])} interaktiv starten: {esc(tour['title'])}">▶ Interaktive Tour starten →</a>
           </div>
         </header>
-        <div class="tour-card__body">
-          <ul class="tour-stations-grid" role="list">
+        <details class="tour-card__details">
+          <summary class="tour-card__summary">Alle {len(tour['stations'])} Stationen im Überblick anzeigen</summary>
+          <div class="tour-card__body">
+            <ul class="tour-stations-grid" role="list">
 {chr(10).join(station_html)}
-          </ul>
-        </div>
+            </ul>
+          </div>
+        </details>
       </article>""")
 
     head = render_head(
@@ -3410,7 +3418,7 @@ def render_tours_page(
         <p class="home-hero__lead">
           Erkunde die Ausstellung auf {n_tours} kuratierten Themen-Routen – von Erfindungen in deinem Alltag über starke Frauen,
           Schwarze Geschichte in Wien und die US-Bürgerrechtsbewegung bis zu Musik, Literatur und Forschung.
-          Danach kannst du dein Wissen in der Quiz-App testen.
+          Jede Tour startet als eigener interaktiver Zeitstrahl.
         </p>
       </div>
       <a href="../quiz/" class="home-hero__medallion" aria-label="Zur Quiz-App">
@@ -3418,11 +3426,6 @@ def render_tours_page(
         <span>Touren<br>+ Quiz</span>
       </a>
     </section>
-
-    <nav class="tours-jump" aria-label="Direktsprung zu den Touren und zur Quiz-App">
-{chr(10).join(jump_links)}
-        <a href="../quiz/" class="btn btn--primary">Zur Quiz-App →</a>
-    </nav>
 
     <section aria-labelledby="tours-heading">
       <h2 id="tours-heading" class="poster-section-heading">{n_tours} kuratierte Themen-Touren</h2>
@@ -3439,6 +3442,8 @@ def render_tours_page(
         <a href="../quiz/" class="btn btn--primary quiz-cta__btn">Quiz-App starten →</a>
       </div>
     </section>
+
+{render_journey_strip("../", "tours", n_people, n_events, 30)}
   </main>
 
 {footer}

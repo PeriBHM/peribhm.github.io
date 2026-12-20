@@ -374,7 +374,37 @@
     applyFilters();
   }
 
+  function initScrollTopButton() {
+    const btn = document.getElementById("scroll-top-btn");
+    if (!btn) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const syncVisibility = () => {
+      const show = window.scrollY > 320;
+      if (show) {
+        btn.hidden = false;
+        window.requestAnimationFrame(() => btn.classList.add("is-visible"));
+      } else {
+        btn.classList.remove("is-visible");
+        window.setTimeout(() => {
+          if (window.scrollY <= 320) btn.hidden = true;
+        }, 220);
+      }
+    };
+
+    btn.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: reduced.matches ? "auto" : "smooth",
+      });
+    });
+
+    window.addEventListener("scroll", syncVisibility, { passive: true });
+    syncVisibility();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initExploreWorldMapAndTimeline();
+    initScrollTopButton();
   });
 })();

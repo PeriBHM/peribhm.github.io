@@ -599,7 +599,7 @@
   }
 
   /* =========================================================================
-     4. SEITEN-ÜBERGÄNGE (Cross-Document Directional View Transitions)
+     4. SEITEN-ÜBERGÄNGE (Cross-Document View Transitions + Universal-Fallback)
      ========================================================================= */
   const SECTION_ORDER = ["/", "/ereignisse/", "/gedenken/", "/entdecken/", "/weltkarte/", "/touren/", "/quiz/", "/datenschutz/"];
   function sectionRank(pathname) {
@@ -611,9 +611,11 @@
     return 0;
   }
 
+  let nativeVTUsed = false;
   if ("onpagereveal" in window) {
     window.addEventListener("pagereveal", (ev) => {
       if (!ev.viewTransition || prefersReducedMotion.matches) return;
+      nativeVTUsed = true;
       try {
         const fromUrl = window.navigation?.activation?.from?.url;
         if (fromUrl) {
@@ -624,8 +626,68 @@
           ev.viewTransition.types.add("nav-fade");
         }
       } catch {
-        // Fallback auf CSS Standard-Crossfade
+        // Fallback auf CSS Standard-Übergang
       }
+    });
+  }
+
+  function initUniversalPageTransitions() {
+    if (prefersReducedMotion.matches) return;
+
+    // Sanfter Gold-Fortschrittsbalken am oberen Rand + sanfter Seiten-Einblend-Glide
+    // (greift auch in Android Chrome Custom Tabs, Firefox & WebViews ohne Cross-Document-VT)
+    let navBar = document.getElementById("bhm-nav-bar");
+    if (!navBar) {
+      navBar = el("div", { id: "bhm-nav-bar", class: "bhm-nav-bar", "aria-hidden": "true" });
+      document.body.appendChild(navBar);
+    }
+
+    if (!nativeVTUsed) {
+      const mainEl = document.querySelector("main");
+      if (mainEl) {
+        let dir = "fade";
+        try {
+          dir = window.sessionStorage.getItem("bhm_nav_dir") || "fade";
+          window.sessionStorage.removeItem("bhm_nav_dir");
+        } catch {
+          // ignorieren
+        }
+        mainEl.classList.add("bhm-enter", `bhm-enter--${dir}`);
+        mainEl.addEventListener("animationend", () => {
+          mainEl.classList.remove("bhm-enter", "bhm-enter--forward", "bhm-enter--back", "bhm-enter--fade");
+        }, { once: true });
+      }
+    }
+
+    // Bei Klick auf interne Links: Richtung merken & dezenten Gold-Balken starten
+    document.addEventListener("click", (ev) => {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      const a = ev.target instanceof Element ? ev.target.closest("a[href]") : null;
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      const href = a.getAttribute("href") || "";
+      if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+      let dest;
+      try {
+        dest = new URL(a.href, window.location.href);
+      } catch {
+        return;
+      }
+      if (dest.origin !== window.location.origin) return;
+      if (dest.pathname === window.location.pathname && dest.search === window.location.search) return;
+
+      const fromRank = sectionRank(window.location.pathname);
+      const toRank = sectionRank(dest.pathname);
+      const dir = toRank >= fromRank ? "forward" : "back";
+      try {
+        window.sessionStorage.setItem("bhm_nav_dir", dir);
+      } catch {
+        // ignorieren
+      }
+      navBar.classList.add("is-active");
+    });
+
+    window.addEventListener("pageshow", () => {
+      navBar.classList.remove("is-active");
     });
   }
 
@@ -634,10 +696,12 @@
       initPhotoProtection();
       initZoomTriggers();
       initSlideshows();
+      initUniversalPageTransitions();
     });
   } else {
     initPhotoProtection();
     initZoomTriggers();
     initSlideshows();
+    initUniversalPageTransitions();
   }
 })();

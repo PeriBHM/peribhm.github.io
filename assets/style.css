@@ -6470,58 +6470,151 @@ dialog.ta-popup::backdrop {
    ========================================================================= */
 
 /* ---------- 1. Professionelle Seiten-Übergänge ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
+@view-transition {
+  navigation: auto;
+}
 
+@media (prefers-reduced-motion: no-preference) {
   .site-header {
     view-transition-name: bhm-site-header;
   }
+  main {
+    view-transition-name: bhm-main;
+  }
 
   ::view-transition-group(bhm-site-header) {
-    animation-duration: 0.22s;
+    animation-duration: 0.24s;
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  ::view-transition-old(root) {
-    animation: 0.26s cubic-bezier(0.4, 0, 0.2, 1) both bhm-page-out;
+  ::view-transition-old(bhm-main) {
+    animation: 0.3s cubic-bezier(0.4, 0, 0.2, 1) both bhm-page-out;
   }
-  ::view-transition-new(root) {
-    animation: 0.34s cubic-bezier(0.22, 1, 0.36, 1) both bhm-page-in;
+  ::view-transition-new(bhm-main) {
+    animation: 0.42s cubic-bezier(0.22, 1, 0.36, 1) both bhm-page-in;
   }
 
-  html:active-view-transition-type(nav-forward)::view-transition-old(root) {
+  html:active-view-transition-type(nav-forward)::view-transition-old(bhm-main) {
     animation-name: bhm-slide-out-left;
   }
-  html:active-view-transition-type(nav-forward)::view-transition-new(root) {
+  html:active-view-transition-type(nav-forward)::view-transition-new(bhm-main) {
     animation-name: bhm-slide-in-right;
   }
-  html:active-view-transition-type(nav-back)::view-transition-old(root) {
+  html:active-view-transition-type(nav-back)::view-transition-old(bhm-main) {
     animation-name: bhm-slide-out-right;
   }
-  html:active-view-transition-type(nav-back)::view-transition-new(root) {
+  html:active-view-transition-type(nav-back)::view-transition-new(bhm-main) {
     animation-name: bhm-slide-in-left;
   }
+
+  /* Universal-Fallback für Android Chrome Custom Tabs, Firefox & WebViews */
+  .bhm-enter--forward {
+    animation: 0.38s cubic-bezier(0.22, 1, 0.36, 1) both bhm-slide-in-right;
+  }
+  .bhm-enter--back {
+    animation: 0.38s cubic-bezier(0.22, 1, 0.36, 1) both bhm-slide-in-left;
+  }
+  .bhm-enter--fade {
+    animation: 0.34s cubic-bezier(0.22, 1, 0.36, 1) both bhm-page-in;
+  }
+}
+
+.bhm-nav-bar {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 3.5px;
+  background: linear-gradient(90deg, var(--karashi) 0%, var(--bengara) 55%, var(--karashi) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+.bhm-nav-bar.is-active {
+  transform: scaleX(0.88);
+  opacity: 1;
 }
 
 @keyframes bhm-page-out {
-  to { opacity: 0; transform: scale(0.988); }
+  to { opacity: 0; transform: scale(0.975); }
 }
 @keyframes bhm-page-in {
-  from { opacity: 0; transform: translateY(10px) scale(0.994); }
+  from { opacity: 0; transform: translateY(16px) scale(0.988); }
 }
 @keyframes bhm-slide-out-left {
-  to { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 0; transform: translateX(-52px) scale(0.985); }
 }
 @keyframes bhm-slide-in-right {
-  from { opacity: 0; transform: translateX(28px); }
+  from { opacity: 0; transform: translateX(52px) scale(0.988); }
 }
 @keyframes bhm-slide-out-right {
-  to { opacity: 0; transform: translateX(28px); }
+  to { opacity: 0; transform: translateX(52px) scale(0.985); }
 }
 @keyframes bhm-slide-in-left {
-  from { opacity: 0; transform: translateX(-28px); }
+  from { opacity: 0; transform: translateX(-52px) scale(0.988); }
+}
+
+/* Schwebender „Nach oben“-Button auf /entdecken/ (Zeitreise) */
+.scroll-top-fab {
+  position: fixed;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  inset-block-end: max(1.1rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-block-size: 48px;
+  padding: 0.62rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 2.5px solid var(--karashi);
+  background: var(--kachi);
+  color: var(--washi);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(28, 36, 64, 0.28);
+  opacity: 0;
+  transform: translateY(14px) scale(0.94);
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.scroll-top-fab.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.scroll-top-fab__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.45rem;
+  block-size: 1.45rem;
+  border-radius: 50%;
+  background: var(--karashi);
+  color: var(--kachi);
+  font-size: 0.95rem;
+  font-weight: 900;
+  line-height: 1;
+}
+@media (hover: hover) {
+  .scroll-top-fab.is-visible:hover {
+    transform: translateY(-4px) scale(1.04);
+    background: #141B33;
+    box-shadow: 0 12px 28px rgba(28, 36, 64, 0.36), 0 0 0 3px rgba(232, 174, 51, 0.45);
+  }
+}
+.scroll-top-fab:focus-visible {
+  outline: 3px solid var(--karashi);
+  outline-offset: 3px;
+}
+@media (max-width: 520px) {
+  .scroll-top-fab {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.8rem;
+  }
 }
 
 /* ---------- 2. Überarbeitete Dock-Navigation & Reiter „Gedenken“ ---------- */
@@ -7457,5 +7550,41 @@ html.marcel-mirror-mode .story-panel {
     min-block-size: 32px;
     padding: 0.22rem 0.68rem;
     font-size: 0.76rem;
+  }
+}
+
+/* Eingeklappte Stationen-Übersicht in Tour-Karten (/touren/) */
+.tour-card__details {
+  border-top: 2px solid rgba(28, 36, 64, 0.14);
+  background: var(--washi-bright);
+}
+.tour-card__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--kachi);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.tour-card__summary::-webkit-details-marker {
+  display: none;
+}
+.tour-card__summary::after {
+  content: "▾";
+  font-size: 1rem;
+  transition: transform 0.2s ease;
+}
+.tour-card__details[open] > .tour-card__summary::after {
+  transform: rotate(180deg);
+}
+@media (hover: hover) {
+  .tour-card__summary:hover {
+    background: var(--torinoko);
   }
 }
