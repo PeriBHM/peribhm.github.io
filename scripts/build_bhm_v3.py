@@ -1242,7 +1242,7 @@ def render_header(
     actions_html = ""
     if show_detail_actions:
         actions_html = """      <div class="header-actions">
-        <button type="button" id="share-btn" class="btn btn--ghost">Teilen</button>
+        <button type="button" id="share-btn" class="btn btn--ghost header-share-btn" aria-label="Diese Seite teilen">↗ Teilen</button>
       </div>"""
 
     return f"""  <header class="site-header">
@@ -1924,9 +1924,9 @@ def render_event_detail_page(
         heading_id="sec-slideshow",
     ) if ev_gallery else ""
 
-    # Verknüpfte Persönlichkeiten (Mini-Poster-Karten mit individueller japanischer Palette)
+    # Verknüpfte Persönlichkeiten nur anzeigen, wenn keine Bildergalerie oben bereits alle Porträts & Bio-Links zeigt
     related_people_html = ""
-    if ev["related_people"]:
+    if ev["related_people"] and not slideshow_html:
         p_cards = []
         for ps in ev["related_people"]:
             person = people_by_slug[ps]
@@ -2238,7 +2238,7 @@ def render_memorial_detail_page(
     ) if m_gallery else ""
 
     related_people_html = ""
-    if m["related_people"]:
+    if m["related_people"] and not slideshow_html:
         p_cards = []
         for ps in m["related_people"]:
             person = people_by_slug[ps]

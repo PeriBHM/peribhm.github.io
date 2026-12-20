@@ -7417,3 +7417,45 @@ html.marcel-mirror-mode .story-panel {
     display: inline;
   }
 }
+
+/* ============================================================================
+   VISITOR-AUDIT UX UPGRADE (Punkt 1: Teilen auf Brand-Zeile, Punkt 2: Nav-Fade)
+   ============================================================================ */
+.header-share-btn {
+  min-block-size: 36px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.site-nav.has-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 34px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 34px), transparent 100%);
+}
+.site-nav.has-scroll-left {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 100%);
+}
+.site-nav.has-scroll-left.has-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 26px, #000 calc(100% - 34px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 26px, #000 calc(100% - 34px), transparent 100%);
+}
+
+@media (max-width: 720px) {
+  .site-header__inner .brand-link {
+    order: 1;
+  }
+  .site-header__inner .header-actions {
+    order: 2;
+    margin-inline-start: auto;
+  }
+  .site-header__inner .site-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .header-share-btn {
+    min-block-size: 32px;
+    padding: 0.22rem 0.68rem;
+    font-size: 0.76rem;
+  }
+}

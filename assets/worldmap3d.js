@@ -184,9 +184,71 @@
     stage.classList.toggle("is-close", zoom > 2.15);
     stage.classList.toggle("is-dense-overview", zoom < 1.5 && visCount > 18 && !selectedRecord);
 
+    // Zoom-abhängige Anti-Overlap-Verteilung für dichte Regionen (US-Ostküste / Europa)
+    spreadVisiblePins(false);
+
     if (backOverviewBtn) {
       const showBack = zoom > 1.28 || !!selectedRecord || activeRegion !== "alle";
       backOverviewBtn.hidden = !showBack;
+    }
+  }
+
+  let lastSpreadZoom = -1;
+  function spreadVisiblePins(force) {
+    if (!force && Math.abs(zoom - lastSpreadZoom) < 0.22) return;
+    lastSpreadZoom = zoom;
+
+    const vis = pinRecords.filter((r) => r.visible);
+    const n = vis.length;
+    if (!n) return;
+
+    // Bei Zoom 1.0 großzügig entzerren (~30 px), beim Hineinzoomen präzise zu Original-Koordinaten zurückziehen
+    const minDist = clamp(31 / Math.pow(Math.max(zoom, 0.85), 0.72), 10, 32);
+    const maxShiftX = clamp(44 / Math.pow(Math.max(zoom, 0.85), 0.65), 14, 46);
+    const maxShiftY = clamp(34 / Math.pow(Math.max(zoom, 0.85), 0.65), 11, 36);
+
+    const xs = new Float32Array(n);
+    const ys = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      xs[i] = vis[i].x;
+      ys[i] = vis[i].y;
+    }
+
+    const minDistSq = minDist * minDist;
+    const iters = n > 60 ? 8 : 6;
+    for (let it = 0; it < iters; it++) {
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          let dx = xs[j] - xs[i];
+          let dy = ys[j] - ys[i];
+          const dSq = dx * dx + dy * dy;
+          if (dSq >= minDistSq) continue;
+
+          if (dSq < 0.01) {
+            // Deterministischer Goldener-Winkel-Versatz bei exakt gleichen Koordinaten
+            const angle = (i * 2.39996 + j * 1.1) % (Math.PI * 2);
+            dx = Math.cos(angle);
+            dy = Math.sin(angle);
+          }
+          const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          const push = (minDist - dist) * 0.52;
+          const ux = (dx / dist) * push;
+          const uy = (dy / dist) * push;
+
+          xs[i] = clamp(xs[i] - ux, vis[i].x - maxShiftX, vis[i].x + maxShiftX);
+          ys[i] = clamp(ys[i] - uy, vis[i].y - maxShiftY, vis[i].y + maxShiftY);
+          xs[j] = clamp(xs[j] + ux, vis[j].x - maxShiftX, vis[j].x + maxShiftX);
+          ys[j] = clamp(ys[j] + uy, vis[j].y - maxShiftY, vis[j].y + maxShiftY);
+        }
+      }
+    }
+
+    for (let i = 0; i < n; i++) {
+      const r = vis[i];
+      r.renderX = clamp(xs[i], 36, WORLD_W - 36);
+      r.renderY = clamp(ys[i], 42, WORLD_H - 28);
+      r.el.style.setProperty("--px", r.renderX.toFixed(1));
+      r.el.style.setProperty("--py", r.renderY.toFixed(1));
     }
   }
 
@@ -292,6 +354,7 @@
     }
 
     updateRegionHighlights();
+    spreadVisiblePins(true);
     applyTransformNow();
 
     // HUD aktualisieren

@@ -12,9 +12,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function initActiveNavCentering() {
   const nav = document.querySelector(".site-nav");
-  const active = nav ? nav.querySelector('.site-nav__link[aria-current="page"]') : null;
-  if (!nav || !active) return;
-  if (nav.scrollWidth > nav.clientWidth + 4) {
+  if (!nav) return;
+
+  const syncFade = () => {
+    const maxScroll = nav.scrollWidth - nav.clientWidth;
+    if (maxScroll <= 4) {
+      nav.classList.remove("has-scroll-left", "has-scroll-right");
+      return;
+    }
+    nav.classList.toggle("has-scroll-left", nav.scrollLeft > 8);
+    nav.classList.toggle("has-scroll-right", nav.scrollLeft < maxScroll - 8);
+  };
+
+  const active = nav.querySelector('.site-nav__link[aria-current="page"]');
+  if (active && nav.scrollWidth > nav.clientWidth + 4) {
     try {
       active.scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
     } catch {
@@ -22,6 +33,10 @@ function initActiveNavCentering() {
       nav.scrollLeft = Math.max(0, targetLeft);
     }
   }
+
+  syncFade();
+  nav.addEventListener("scroll", syncFade, { passive: true });
+  window.addEventListener("resize", syncFade, { passive: true });
 }
 
 function initPrintButton() {
