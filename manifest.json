@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T16:19:46Z",
+  "generated_at": "2026-12-20T16:36:14Z",
   "base_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung",
   "pages": {
     "explore_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/entdecken/",
@@ -14,7 +14,7 @@
     "privacy_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/datenschutz/",
     "integrity_manifest": "security/integrity-manifest.sha256",
     "sri_sha384": {
-      "style": "sha384-dSRk3GfBthA9ah6lG89Q2ejJOkRKsAZghkHo8PSWfn8rc0TsI4IPhE/4zjcQginP",
+      "style": "sha384-3kWBLQ6D8FWFdFUt3LPHkrv3Tlg0uoGFdiZhKoah7iMHwRfm9H7MqCyFVETmlVlL",
       "guard": "sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2",
       "app": "sha384-Ha5TgK9f0m2cbpsr1YoJgObX/h2PjmOb7wMRySNmyCKLIq+Q/V9/ro6B6BlVME/2",
       "interactive": "sha384-dCXiMPTTRm2hXG3FC2QwP4Nx+0Hv7Csw7bhXMar8gVz+rZ/ghhp2H2ZGmBoPUnBY",
@@ -22,7 +22,7 @@
       "quizapp": "sha384-hoGqJts11DkJHFyGL4oB0UVsKANnB3uFO4b8oI0N+ZUrwY9Vg5fJghmfm0gTvG0H",
       "tourdata": "sha384-oKUFIN1DedJyOJG0ogpqu3L2A5reketnZyK8MqBNp+zGpNdPBXrgTPy6lfuDvY/X",
       "tourapp": "sha384-k+en/FvY8/H17RO5Ho9eSMPfw+mor0ToUDf6ESRf8ayHoC98W/oolMkvJMisLgpc",
-      "cyborg_media": "sha384-6FjRYZKjO6WqItkWLOZLYLos6YvQBbLjzyI9vTllKiflMsxpbJLHQp/agmPmlyka"
+      "cyborg_media": "sha384-dabed/m0E6C6qaWj5L5J2RCv2GYjO1xVDNLPGAyetyR8BAuBazknl7AL1m4I9sJ/"
     }
   },
   "counts": {

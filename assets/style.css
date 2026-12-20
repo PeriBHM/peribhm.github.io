@@ -7588,3 +7588,112 @@ html.marcel-mirror-mode .story-panel {
     background: var(--torinoko);
   }
 }
+
+/* ============================================================================
+   FOTOS ÜBERALL, KLICKBARE BILDQUELLEN & NAHTLOSES GPU-ZOOMEN
+   ============================================================================ */
+.photo-credit {
+  margin: 0.45rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.38;
+  color: var(--kachi-soft);
+  word-break: break-word;
+}
+.photo-credit a {
+  color: var(--person-primary, var(--kachi));
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.photo-credit a:hover {
+  color: var(--kachi);
+}
+.photo-credit--card {
+  position: relative;
+  z-index: 3;
+  margin: 0.3rem 0 0;
+  font-size: 0.7rem;
+  opacity: 0.88;
+}
+
+.event-card__media {
+  margin: -0.25rem -0.25rem 0.65rem;
+}
+.event-card__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid rgba(28, 36, 64, 0.18);
+  background: var(--torinoko);
+}
+.event-card__photo--portrait {
+  object-position: center 20%;
+}
+
+.bhm-slideshow__slide {
+  grid-template-columns: minmax(180px, 250px) minmax(0, 1fr);
+}
+.bhm-slideshow__img-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inline-size: 100%;
+  max-inline-size: 250px;
+  min-inline-size: 0;
+}
+.bhm-slideshow__img-col .photo-credit {
+  inline-size: 100%;
+  text-align: center;
+}
+.bhm-slideshow__img--wide {
+  inline-size: 100%;
+  max-inline-size: 250px;
+  block-size: 168px;
+  object-fit: cover;
+}
+@media (max-width: 640px) {
+  .bhm-slideshow__slide {
+    grid-template-columns: 1fr;
+  }
+  .bhm-slideshow__img-col {
+    max-inline-size: 320px;
+  }
+  .bhm-slideshow__img--wide {
+    inline-size: 100%;
+    max-inline-size: 320px;
+    block-size: 190px;
+  }
+}
+
+.explore-station__thumb--photo {
+  inline-size: 76px;
+  block-size: 58px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Nahtloses 60/120fps GPU-Zoomen & Bildquelle im Vollbild-Viewer */
+.cyborg-lb__stage {
+  touch-action: none;
+  overflow: hidden;
+}
+.cyborg-lb__canvas {
+  will-change: transform;
+  transform-origin: center center;
+}
+.cyborg-lb__source {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  color: rgba(253, 247, 231, 0.85);
+}
+.cyborg-lb__source-link {
+  color: var(--karashi);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cyborg-lb__source-link:hover {
+  color: #FFFFFF;
+}

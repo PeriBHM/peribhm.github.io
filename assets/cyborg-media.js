@@ -17,7 +17,7 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const PHOTO_SELECTOR =
-    "img[src*='assets/portraits/'], .portrait-frame img, .person-card__media img, .mini-person-card img, .bhm-slideshow__img, .ta-popup__photo, .tl-node__img, .qa-sheet__portrait, .map3d-pin__avatar img, .map3d-sheet__portrait";
+    "img[src*='assets/portraits/'], img[src*='assets/photos/'], .event-card__photo, .portrait-frame img, .person-card__media img, .mini-person-card img, .bhm-slideshow__img, .ta-popup__photo, .tl-node__img, .qa-sheet__portrait, .map3d-pin__avatar img, .map3d-sheet__portrait";
 
   function el(tag, attrs, ...children) {
     const node = document.createElement(tag);
@@ -182,11 +182,12 @@
   }
 
   /* =========================================================================
-     2. VOLLBILD-FOTO-VIEWER (<dialog>) MIT STUFENLOSEM ZOOM & 2D-PANNING
+     2. VOLLBILD-FOTO-VIEWER (<dialog>) MIT NAHTLOSEM GPU-ZOOM, PINCH & QUELLE
      ========================================================================= */
   let lightbox = null;
   let lbCanvas = null;
   let lbCaption = null;
+  let lbSourceWrap = null;
   let lbCounter = null;
   let lbZoomOutBtn = null;
   let lbZoomInBtn = null;
@@ -195,91 +196,201 @@
   let lbNextBtn = null;
   let lbStage = null;
 
-  let lbItems = []; // [{ src, alt, caption }]
+  let lbItems = []; // [{ src, alt, caption, sourceUrl, sourceLabel }]
   let lbIndex = 0;
-  let lbZoom = 1;
-  let lbPanX = 0;
-  let lbPanY = 0;
   let lbImgObj = null;
+
+  // Nahtloser 60/120fps GPU-Zoom-State (Current -> Target mit weicher Lerp-Interpolation)
+  let curZoom = 1;
+  let targetZoom = 1;
+  let curPanX = 0;
+  let targetPanX = 0;
+  let curPanY = 0;
+  let targetPanY = 0;
+  let baseDrawW = 400;
+  let baseDrawH = 400;
+  let stageW = 400;
+  let stageH = 400;
+  let lbRafId = null;
+
+  // Multi-Touch Pinch & Single-Pointer Pan
+  const activePointers = new Map();
   let isPanning = false;
   let panStartX = 0;
   let panStartY = 0;
+  let pinchStartDist = 0;
+  let pinchStartZoom = 1;
 
   const MIN_ZOOM = 1;
-  const MAX_ZOOM = 4;
+  const MAX_ZOOM = 4.5;
 
-  function drawProtectedCanvas() {
+  function clampTargetPan(z, px, py) {
+    if (z <= 1.01) return { x: 0, y: 0 };
+    const scaledW = baseDrawW * z;
+    const scaledH = baseDrawH * z;
+    const maxPanX = Math.max(0, (scaledW - stageW + 48) / 2);
+    const maxPanY = Math.max(0, (scaledH - stageH + 48) / 2);
+    return {
+      x: Math.max(-maxPanX, Math.min(maxPanX, px)),
+      y: Math.max(-maxPanY, Math.min(maxPanY, py)),
+    };
+  }
+
+  function applyCanvasTransform() {
+    if (!lbCanvas || !lbStage) return;
+    lbCanvas.style.transform = `translate3d(${curPanX.toFixed(2)}px, ${curPanY.toFixed(2)}px, 0) scale(${curZoom.toFixed(4)})`;
+    if (lbZoomResetBtn) lbZoomResetBtn.textContent = `${Math.round(targetZoom * 100)} %`;
+    if (lbZoomOutBtn) lbZoomOutBtn.disabled = targetZoom <= MIN_ZOOM + 0.02;
+    if (lbZoomInBtn) lbZoomInBtn.disabled = targetZoom >= MAX_ZOOM - 0.02;
+    lbStage.classList.toggle("is-zoomed", targetZoom > 1.03);
+  }
+
+  function tickZoomAnimation() {
+    const ease = prefersReducedMotion.matches || isPanning || activePointers.size >= 2 ? 0.52 : 0.22;
+    curZoom += (targetZoom - curZoom) * ease;
+    curPanX += (targetPanX - curPanX) * ease;
+    curPanY += (targetPanY - curPanY) * ease;
+
+    const done =
+      Math.abs(targetZoom - curZoom) < 0.002 &&
+      Math.abs(targetPanX - curPanX) < 0.25 &&
+      Math.abs(targetPanY - curPanY) < 0.25;
+
+    if (done) {
+      curZoom = targetZoom;
+      curPanX = targetPanX;
+      curPanY = targetPanY;
+      applyCanvasTransform();
+      lbRafId = null;
+    } else {
+      applyCanvasTransform();
+      lbRafId = window.requestAnimationFrame(tickZoomAnimation);
+    }
+  }
+
+  function scheduleZoomTick(instant) {
+    const clamped = clampTargetPan(targetZoom, targetPanX, targetPanY);
+    targetPanX = clamped.x;
+    targetPanY = clamped.y;
+    if (instant || prefersReducedMotion.matches) {
+      curZoom = targetZoom;
+      curPanX = targetPanX;
+      curPanY = targetPanY;
+      applyCanvasTransform();
+      if (lbRafId) {
+        window.cancelAnimationFrame(lbRafId);
+        lbRafId = null;
+      }
+      return;
+    }
+    if (!lbRafId) {
+      lbRafId = window.requestAnimationFrame(tickZoomAnimation);
+    }
+  }
+
+  // Fokus-Zoom: Hält exakt den Pixel unter Mauszeiger / Pinch-Mitte verankert!
+  function zoomAroundPoint(nextZoom, clientX, clientY, instant) {
+    const prevZ = targetZoom;
+    const clampedZ = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextZoom));
+    if (clampedZ <= 1.02) {
+      targetZoom = 1;
+      targetPanX = 0;
+      targetPanY = 0;
+      scheduleZoomTick(instant);
+      return;
+    }
+
+    if (lbStage && typeof clientX === "number" && typeof clientY === "number") {
+      const rect = lbStage.getBoundingClientRect();
+      const ox = clientX - (rect.left + rect.width / 2);
+      const oy = clientY - (rect.top + rect.height / 2);
+      const ratio = clampedZ / prevZ;
+      targetPanX = ox - (ox - targetPanX) * ratio;
+      targetPanY = oy - (oy - targetPanY) * ratio;
+    } else {
+      const ratio = clampedZ / prevZ;
+      targetPanX *= ratio;
+      targetPanY *= ratio;
+    }
+    targetZoom = clampedZ;
+    scheduleZoomTick(instant);
+  }
+
+  // Zeichnet das geschützte High-DPI-Canvas EINMAL pro Bild-Load; danach läuft Zoom 100 % auf der GPU!
+  function renderHighResCanvasBase() {
     if (!lbCanvas || !lbStage || !lbImgObj || !lbImgObj.complete) return;
     const rect = lbStage.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(280, Math.floor(rect.width));
-    const h = Math.max(240, Math.floor(rect.height));
-    lbCanvas.width = Math.floor(w * dpr);
-    lbCanvas.height = Math.floor(h * dpr);
-    lbCanvas.style.width = `${w}px`;
-    lbCanvas.style.height = `${h}px`;
+    stageW = Math.max(280, Math.floor(rect.width));
+    stageH = Math.max(240, Math.floor(rect.height));
+
+    const iw = lbImgObj.naturalWidth || 600;
+    const ih = lbImgObj.naturalHeight || 800;
+    const fitScale = Math.min((stageW - 24) / iw, (stageH - 24) / ih);
+    baseDrawW = Math.max(120, Math.round(iw * fitScale));
+    baseDrawH = Math.max(120, Math.round(ih * fitScale));
+
+    // Bis zu 2.5× Supersampling damit das Bild auch bei 300–450 % Zoom gestochen scharf bleibt
+    const dpr = Math.min((window.devicePixelRatio || 1) * 1.6, 3);
+    lbCanvas.width = Math.floor(baseDrawW * dpr);
+    lbCanvas.height = Math.floor(baseDrawH * dpr);
+    lbCanvas.style.width = `${baseDrawW}px`;
+    lbCanvas.style.height = `${baseDrawH}px`;
 
     const ctx = lbCanvas.getContext("2d");
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-
-    const iw = lbImgObj.naturalWidth || 600;
-    const ih = lbImgObj.naturalHeight || 800;
-    const baseScale = Math.min((w - 24) / iw, (h - 24) / ih);
-    const drawW = iw * baseScale * lbZoom;
-    const drawH = ih * baseScale * lbZoom;
-
-    // Pan-Grenzen weich klemmen
-    const maxPanX = Math.max(0, (drawW - w + 40) / 2);
-    const maxPanY = Math.max(0, (drawH - h + 40) / 2);
-    lbPanX = Math.max(-maxPanX, Math.min(maxPanX, lbPanX));
-    lbPanY = Math.max(-maxPanY, Math.min(maxPanY, lbPanY));
-
-    const x = (w - drawW) / 2 + lbPanX;
-    const y = (h - drawH) / 2 + lbPanY;
-
-    ctx.save();
+    ctx.clearRect(0, 0, baseDrawW, baseDrawH);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(lbImgObj, x, y, drawW, drawH);
+    ctx.drawImage(lbImgObj, 0, 0, baseDrawW, baseDrawH);
 
     // Dezenter CYBORG-Ausstellungs-Schutzstempel unten rechts auf der Canvas-Fläche
+    const badgeW = Math.min(194, baseDrawW - 12);
+    const badgeH = 22;
+    const bx = Math.max(6, baseDrawW - badgeW - 6);
+    const by = Math.max(6, baseDrawH - badgeH - 6);
     ctx.fillStyle = "rgba(20, 27, 45, 0.62)";
-    const badgeW = 196;
-    const badgeH = 24;
-    const bx = Math.max(8, Math.min(w - badgeW - 8, x + drawW - badgeW - 8));
-    const by = Math.max(8, Math.min(h - badgeH - 8, y + drawH - badgeH - 8));
     ctx.fillRect(bx, by, badgeW, badgeH);
     ctx.fillStyle = "#FDF7E7";
-    ctx.font = "700 11px system-ui, -apple-system, sans-serif";
-    ctx.fillText("🛡️ BHM Ausstellung · Geschützt", bx + 8, by + 16);
-    ctx.restore();
+    ctx.font = "700 10.5px system-ui, -apple-system, sans-serif";
+    ctx.fillText("🛡️ BHM Ausstellung · Geschützt", bx + 7, by + 15);
 
-    if (lbZoomResetBtn) lbZoomResetBtn.textContent = `${Math.round(lbZoom * 100)} %`;
-    if (lbZoomOutBtn) lbZoomOutBtn.disabled = lbZoom <= MIN_ZOOM + 0.01;
-    if (lbZoomInBtn) lbZoomInBtn.disabled = lbZoom >= MAX_ZOOM - 0.01;
-    lbStage.classList.toggle("is-zoomed", lbZoom > 1.02);
-  }
-
-  function setLightboxZoom(nextZoom) {
-    lbZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Math.round(nextZoom * 100) / 100));
-    if (lbZoom <= 1.02) {
-      lbPanX = 0;
-      lbPanY = 0;
-    }
-    drawProtectedCanvas();
+    scheduleZoomTick(true);
   }
 
   function loadLightboxSlide(idx) {
     if (!lbItems.length) return;
     lbIndex = ((idx % lbItems.length) + lbItems.length) % lbItems.length;
     const item = lbItems[lbIndex];
-    lbZoom = 1;
-    lbPanX = 0;
-    lbPanY = 0;
+    targetZoom = 1;
+    targetPanX = 0;
+    targetPanY = 0;
+    curZoom = 1;
+    curPanX = 0;
+    curPanY = 0;
 
     if (lbCaption) lbCaption.textContent = item.caption || item.alt || "Ausstellungsfoto";
+    if (lbSourceWrap) {
+      lbSourceWrap.textContent = "";
+      if (item.sourceUrl) {
+        lbSourceWrap.hidden = false;
+        lbSourceWrap.appendChild(document.createTextNode("Bildquelle: "));
+        lbSourceWrap.appendChild(
+          el(
+            "a",
+            {
+              href: item.sourceUrl,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              class: "cyborg-lb__source-link",
+            },
+            `${item.sourceLabel || "Quelle öffnen"} ↗`
+          )
+        );
+      } else {
+        lbSourceWrap.hidden = true;
+      }
+    }
     if (lbCounter) {
       lbCounter.textContent = lbItems.length > 1 ? `Foto ${lbIndex + 1} / ${lbItems.length}` : "Vollbild · Geschützte Ansicht";
     }
@@ -290,7 +401,7 @@
     img.decoding = "async";
     img.onload = () => {
       lbImgObj = img;
-      drawProtectedCanvas();
+      renderHighResCanvasBase();
     };
     img.src = item.src;
     if (lbCanvas) lbCanvas.setAttribute("aria-label", item.alt || item.caption || "Ausstellungsfoto");
@@ -305,9 +416,9 @@
     lbZoomInBtn = el("button", { type: "button", class: "cyborg-lb__ctrl", "aria-label": "Vergrößern" }, "＋");
     const closeBtn = el("button", { type: "button", class: "cyborg-lb__close", "aria-label": "Vollbild schließen" }, "✕");
 
-    lbZoomOutBtn.addEventListener("click", () => setLightboxZoom(lbZoom - 0.35));
-    lbZoomInBtn.addEventListener("click", () => setLightboxZoom(lbZoom + 0.35));
-    lbZoomResetBtn.addEventListener("click", () => setLightboxZoom(1));
+    lbZoomOutBtn.addEventListener("click", () => zoomAroundPoint(targetZoom / 1.35));
+    lbZoomInBtn.addEventListener("click", () => zoomAroundPoint(targetZoom * 1.35));
+    lbZoomResetBtn.addEventListener("click", () => zoomAroundPoint(1));
     closeBtn.addEventListener("click", () => lightbox.close());
 
     const bar = el(
@@ -338,9 +449,10 @@
 
     lbStage = el("div", { class: "cyborg-lb__stage" }, lbPrevBtn, lbCanvas, lbNextBtn, shieldOverlay);
     lbCaption = el("p", { id: "cyborg-lb-title", class: "cyborg-lb__caption" }, "");
-    const hint = el("p", { class: "cyborg-lb__hint" }, "Tipp: Mausrad, ＋/− oder Doppeltipp zum Zoomen · bei Zoom mit Maus/Finger verschieben");
+    lbSourceWrap = el("p", { class: "cyborg-lb__source", hidden: true });
+    const hint = el("p", { class: "cyborg-lb__hint" }, "Nahtlos zoomen: Mausrad, 2-Finger-Pinch, ＋/− oder Doppeltipp · bei Zoom ziehen");
 
-    const foot = el("div", { class: "cyborg-lb__foot" }, lbCaption, hint);
+    const foot = el("div", { class: "cyborg-lb__foot" }, lbCaption, lbSourceWrap, hint);
 
     lightbox = el(
       "dialog",
@@ -355,52 +467,78 @@
       foot
     );
 
-    // Mausrad-Zoom
+    // Stufenloser Mausrad- & Trackpad-Zoom exakt zum Cursor
     lbStage.addEventListener(
       "wheel",
       (ev) => {
         ev.preventDefault();
-        const delta = ev.deltaY < 0 ? 0.25 : -0.25;
-        setLightboxZoom(lbZoom + delta);
+        const factor = Math.exp(-ev.deltaY * 0.0022);
+        zoomAroundPoint(targetZoom * factor, ev.clientX, ev.clientY, false);
       },
       { passive: false }
     );
 
-    // Doppeltipp / Doppelklick toggelt 1x <-> 2.2x
-    let lastTap = 0;
+    // Doppeltipp / Doppelklick toggelt weich 1x <-> 2.4x auf den angetippten Punkt
+    let lastTapTime = 0;
     lbStage.addEventListener("dblclick", (ev) => {
-      if (ev.target instanceof Element && ev.target.closest("button")) return;
-      setLightboxZoom(lbZoom > 1.1 ? 1 : 2.2);
+      if (ev.target instanceof Element && ev.target.closest("button, a")) return;
+      zoomAroundPoint(targetZoom > 1.15 ? 1 : 2.4, ev.clientX, ev.clientY, false);
     });
-    lbStage.addEventListener("touchend", (ev) => {
-      if (ev.target instanceof Element && ev.target.closest("button")) return;
-      const now = Date.now();
-      if (now - lastTap < 280) {
-        setLightboxZoom(lbZoom > 1.1 ? 1 : 2.2);
-        lastTap = 0;
-      } else {
-        lastTap = now;
+
+    // Multi-Touch 2-Finger-Pinch + 1-Finger-Panning
+    lbStage.addEventListener("pointerdown", (ev) => {
+      if (ev.target instanceof Element && ev.target.closest("button, a")) return;
+      activePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      lbStage.setPointerCapture?.(ev.pointerId);
+
+      if (activePointers.size === 2) {
+        isPanning = false;
+        const pts = Array.from(activePointers.values());
+        pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+        pinchStartZoom = targetZoom;
+      } else if (activePointers.size === 1) {
+        if (ev.pointerType === "touch") {
+          const now = Date.now();
+          if (now - lastTapTime < 280) {
+            zoomAroundPoint(targetZoom > 1.15 ? 1 : 2.4, ev.clientX, ev.clientY, false);
+            lastTapTime = 0;
+            return;
+          }
+          lastTapTime = now;
+        }
+        if (targetZoom > 1.03) {
+          isPanning = true;
+          panStartX = ev.clientX - targetPanX;
+          panStartY = ev.clientY - targetPanY;
+        }
       }
     });
 
-    // 2D-Panning bei Zoom > 1
-    lbStage.addEventListener("pointerdown", (ev) => {
-      if (lbZoom <= 1.02) return;
-      if (ev.target instanceof Element && ev.target.closest("button")) return;
-      isPanning = true;
-      panStartX = ev.clientX - lbPanX;
-      panStartY = ev.clientY - lbPanY;
-      lbStage.setPointerCapture?.(ev.pointerId);
-    });
     lbStage.addEventListener("pointermove", (ev) => {
-      if (!isPanning) return;
-      lbPanX = ev.clientX - panStartX;
-      lbPanY = ev.clientY - panStartY;
-      drawProtectedCanvas();
+      if (!activePointers.has(ev.pointerId)) return;
+      activePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+      if (activePointers.size === 2) {
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+        const midX = (pts[0].x + pts[1].x) / 2;
+        const midY = (pts[0].y + pts[1].y) / 2;
+        const nextZ = pinchStartZoom * (dist / pinchStartDist);
+        zoomAroundPoint(nextZ, midX, midY, false);
+      } else if (isPanning && activePointers.size === 1) {
+        targetPanX = ev.clientX - panStartX;
+        targetPanY = ev.clientY - panStartY;
+        scheduleZoomTick(false);
+      }
     });
-    const stopPan = () => { isPanning = false; };
-    lbStage.addEventListener("pointerup", stopPan);
-    lbStage.addEventListener("pointercancel", stopPan);
+
+    const endPointer = (ev) => {
+      activePointers.delete(ev.pointerId);
+      if (activePointers.size < 2) pinchStartDist = 0;
+      if (activePointers.size === 0) isPanning = false;
+    };
+    lbStage.addEventListener("pointerup", endPointer);
+    lbStage.addEventListener("pointercancel", endPointer);
 
     // Safari closedby="any" Fallback
     if (!("closedBy" in window.HTMLDialogElement.prototype)) {
@@ -420,34 +558,54 @@
     lightbox.addEventListener("close", () => {
       lightbox.returnValue = "";
       isPanning = false;
+      activePointers.clear();
+      if (lbRafId) {
+        window.cancelAnimationFrame(lbRafId);
+        lbRafId = null;
+      }
     });
 
     // Tastatur im Vollbild: +/- Zoom, Pfeile für Slides
     lightbox.addEventListener("keydown", (ev) => {
       if (ev.key === "+" || ev.key === "=") {
         ev.preventDefault();
-        setLightboxZoom(lbZoom + 0.35);
+        zoomAroundPoint(targetZoom * 1.3);
       } else if (ev.key === "-" || ev.key === "_") {
         ev.preventDefault();
-        setLightboxZoom(lbZoom - 0.35);
+        zoomAroundPoint(targetZoom / 1.3);
       } else if (ev.key === "0") {
         ev.preventDefault();
-        setLightboxZoom(1);
-      } else if (ev.key === "ArrowRight" && lbItems.length > 1 && lbZoom <= 1.02) {
+        zoomAroundPoint(1);
+      } else if (ev.key === "ArrowRight" && lbItems.length > 1 && targetZoom <= 1.03) {
         ev.preventDefault();
         loadLightboxSlide(lbIndex + 1);
-      } else if (ev.key === "ArrowLeft" && lbItems.length > 1 && lbZoom <= 1.02) {
+      } else if (ev.key === "ArrowLeft" && lbItems.length > 1 && targetZoom <= 1.03) {
         ev.preventDefault();
         loadLightboxSlide(lbIndex - 1);
       }
     });
 
     window.addEventListener("resize", () => {
-      if (lightbox && lightbox.open) drawProtectedCanvas();
+      if (lightbox && lightbox.open) renderHighResCanvasBase();
     });
 
     document.body.appendChild(lightbox);
     return lightbox;
+  }
+
+  function extractSourceMeta(imgEl) {
+    const url = imgEl.getAttribute("data-source-url") || "";
+    const label = imgEl.getAttribute("data-source-label") || "";
+    if (url) return { sourceUrl: url, sourceLabel: label || "Bildquelle" };
+    const fig = imgEl.closest("figure, .bhm-slideshow__slide");
+    const link = fig ? fig.querySelector(".photo-credit a[href]") : null;
+    if (link) {
+      return {
+        sourceUrl: link.getAttribute("href") || "",
+        sourceLabel: link.textContent.replace(/\s*↗\s*$/, "").trim(),
+      };
+    }
+    return { sourceUrl: "", sourceLabel: "" };
   }
 
   function openLightboxForImage(imgEl) {
@@ -462,20 +620,26 @@
       const slideImgs = Array.from(slideshow.querySelectorAll(".bhm-slideshow__img"));
       items = slideImgs.map((si) => {
         const capEl = si.closest(".bhm-slideshow__slide")?.querySelector(".bhm-slideshow__caption");
+        const meta = extractSourceMeta(si);
         return {
           src: si.getAttribute("src"),
           alt: si.getAttribute("alt") || "Ausstellungsfoto",
           caption: capEl ? capEl.textContent.trim() : si.getAttribute("alt") || "",
+          sourceUrl: meta.sourceUrl,
+          sourceLabel: meta.sourceLabel,
         };
       });
       startIdx = Math.max(0, slideImgs.indexOf(imgEl));
     } else {
-      const figCap = imgEl.closest("figure")?.querySelector("figcaption");
+      const figCap = imgEl.closest("figure")?.querySelector("figcaption:not(.photo-credit)");
+      const meta = extractSourceMeta(imgEl);
       items = [
         {
           src,
           alt: imgEl.getAttribute("alt") || "Ausstellungsfoto",
           caption: figCap ? figCap.textContent.trim() : imgEl.getAttribute("alt") || "Ausstellungsfoto",
+          sourceUrl: meta.sourceUrl,
+          sourceLabel: meta.sourceLabel,
         },
       ];
     }

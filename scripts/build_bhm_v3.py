@@ -1122,16 +1122,27 @@ def load_all_data():
 
     # Verknüpfte Ereignisse je Person chronologisch nach sort_year ordnen
     # sowie Regionen, sort_year, Epoche & 60-Sekunden-Audio-Guide-Skript ergänzen
+    photo_sources_path = REPO_DIR / "data" / "photo_sources.json"
+    photo_map = {}
+    if photo_sources_path.exists():
+        photo_map = json.loads(photo_sources_path.read_text(encoding="utf-8")).get("events_and_memorials", {})
+
     for p in people:
         p["related_events"].sort(key=lambda es: (events_by_slug[es]["sort_year"], es))
         p["regions"] = list(PERSON_REGIONS[p["slug"]])
         p["sort_year"] = extract_person_sort_year(p["dates"])
         p["epoch"] = get_epoch_id(p["sort_year"])
         p["audio_script"] = generate_audio_guide_script(p)
+        src0 = p["sources"][0] if p["sources"] else ["Archiv & Quellen", BASE_URL, "Archiv"]
+        p["portrait_source"] = {"label": f"{src0[0]} ({extract_domain(src0[1])})", "url": src0[1]}
 
     for ev in events:
         ev["regions"] = list(EVENT_REGIONS[ev["slug"]])
         ev["epoch"] = get_epoch_id(ev["sort_year"])
+        ev["photo"] = photo_map.get(ev["slug"])
+
+    for m in memorials:
+        m["photo"] = photo_map.get(m["slug"])
 
     return people, people_by_slug, events, events_by_slug, memorials, memorials_by_slug
 
@@ -1340,14 +1351,52 @@ def render_slideshow_html(
         return ""
     slides = []
     for idx, gi in enumerate(gallery_items):
-        ps = gi["person_slug"]
+        if gi.get("photo_rel"):
+            img_src = f"{asset_prefix}{gi['photo_rel']}"
+            img_alt = gi.get("alt") or gi.get("title") or "Historisches Ausstellungsfoto"
+            name_html = esc(gi.get("title") or "Historische Aufnahme")
+            caption = gi.get("caption") or img_alt
+            src_url = gi.get("source_url") or ""
+            src_label = gi.get("source_label") or "Wikimedia Commons"
+            credit_html = (
+                f'\n            <p class="photo-credit">Bildquelle: <a href="{esc(src_url)}" target="_blank" rel="noopener noreferrer">{esc(src_label)} ↗</a></p>'
+                if src_url
+                else ""
+            )
+            slides.append(
+                f'''        <figure class="bhm-slideshow__slide bhm-slideshow__slide--photo" data-slide-index="{idx}">
+          <div class="bhm-slideshow__img-col">
+            <img class="bhm-slideshow__img bhm-slideshow__img--wide" src="{esc(img_src)}" alt="{esc(img_alt)}" data-source-url="{esc(src_url)}" data-source-label="{esc(src_label)}" width="240" height="170" loading="lazy" decoding="async">{credit_html}
+          </div>
+          <figcaption class="bhm-slideshow__meta">
+            <p class="bhm-slideshow__name">{name_html}</p>
+            <p class="bhm-slideshow__caption">{esc(caption)}</p>
+            <div class="bhm-slideshow__actions">
+              <button type="button" class="btn btn--primary" data-cyborg-zoom>🔍 Vollbild &amp; Zoom</button>
+            </div>
+          </figcaption>
+        </figure>'''
+            )
+            continue
+
+        ps = gi.get("person_slug", "")
         if ps not in people_by_slug:
             continue
         person = people_by_slug[ps]
         caption = gi.get("caption") or f"{person['name']} ({person['dates']}): {person['subtitle']}"
+        psrc = person.get("portrait_source") or {}
+        src_url = psrc.get("url", "")
+        src_label = psrc.get("label", "Archivquelle")
+        credit_html = (
+            f'\n            <p class="photo-credit">Bildquelle: <a href="{esc(src_url)}" target="_blank" rel="noopener noreferrer">{esc(src_label)} ↗</a></p>'
+            if src_url
+            else ""
+        )
         slides.append(
             f'''        <figure class="bhm-slideshow__slide" data-slide-index="{idx}">
-          <img class="bhm-slideshow__img" src="{asset_prefix}assets/portraits/{esc(ps)}.jpg" alt="Porträt von {esc(person['name'])}" width="180" height="240" loading="lazy" decoding="async">
+          <div class="bhm-slideshow__img-col">
+            <img class="bhm-slideshow__img" src="{asset_prefix}assets/portraits/{esc(ps)}.jpg" alt="Porträt von {esc(person['name'])}" data-source-url="{esc(src_url)}" data-source-label="{esc(src_label)}" width="180" height="240" loading="lazy" decoding="async">{credit_html}
+          </div>
           <figcaption class="bhm-slideshow__meta">
             <p class="bhm-slideshow__name">{esc(person['name'])} <span aria-hidden="true">·</span> {esc(format_card_dates(person['dates']))}</p>
             <p class="bhm-slideshow__caption">{esc(caption)}</p>
@@ -1672,8 +1721,9 @@ def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict
       <section class="poster-stage" aria-label="Porträt, Zitat und Kurzüberblick">
         <div class="poster-left">
           <figure class="person-portrait portrait-frame">
-            <img src="../../assets/portraits/{esc(p['slug'])}.jpg" alt="Porträt von {esc(p['name'])}" width="454" height="701" fetchpriority="high" decoding="async">
+            <img src="../../assets/portraits/{esc(p['slug'])}.jpg" alt="Porträt von {esc(p['name'])}" data-source-url="{esc(p['portrait_source']['url'])}" data-source-label="{esc(p['portrait_source']['label'])}" width="454" height="701" fetchpriority="high" decoding="async">
             <button type="button" class="portrait-zoom-btn" data-cyborg-zoom aria-label="Porträt von {esc(p['name'])} im Vollbild öffnen und zoomen">🔍 Vollbild</button>
+            <figcaption class="photo-credit">Bildquelle: <a href="{esc(p['portrait_source']['url'])}" target="_blank" rel="noopener noreferrer">{esc(p['portrait_source']['label'])} ↗</a></figcaption>
           </figure>
 {quote_html}
         </div>
@@ -1805,8 +1855,22 @@ def render_events_index_page(events: list, people_by_slug: dict, n_people: int) 
         ])
         n_rel = len(ev["related_people"])
         rel_label = f"{n_rel} verknüpfte Persönlichkeit" if n_rel == 1 else f"{n_rel} verknüpfte Persönlichkeiten"
+        ev_photo = ev.get("photo")
+        if ev_photo:
+            ev_img_html = f'''        <figure class="event-card__media">
+          <img class="event-card__photo" src="../{esc(ev_photo['photo_rel'])}" alt="{esc(ev['title'])}" data-source-url="{esc(ev_photo['url'])}" data-source-label="{esc(ev_photo['label'])}" width="420" height="236" loading="lazy" decoding="async">
+          <figcaption class="photo-credit photo-credit--card">Quelle: <a href="{esc(ev_photo['url'])}" target="_blank" rel="noopener noreferrer">{esc(ev_photo['license'])} ↗</a></figcaption>
+        </figure>\n'''
+        elif ev["related_people"]:
+            rp = people_by_slug[ev["related_people"][0]]
+            ev_img_html = f'''        <figure class="event-card__media">
+          <img class="event-card__photo event-card__photo--portrait" src="../assets/portraits/{esc(rp['slug'])}.jpg" alt="Porträt von {esc(rp['name'])}" data-source-url="{esc(rp['portrait_source']['url'])}" data-source-label="{esc(rp['portrait_source']['label'])}" width="420" height="236" loading="lazy" decoding="async">
+          <figcaption class="photo-credit photo-credit--card">Quelle: <a href="{esc(rp['portrait_source']['url'])}" target="_blank" rel="noopener noreferrer">{esc(extract_domain(rp['portrait_source']['url']))} ↗</a></figcaption>
+        </figure>\n'''
+        else:
+            ev_img_html = ""
         cards.append(f"""      <article class="event-card" data-filter-item data-category="{esc(ev['cat_id'])}" data-search="{esc(search_blob)}" style="{ev_style}">
-        <div class="event-card__top">
+{ev_img_html}        <div class="event-card__top">
           <span class="event-card__period">{esc(ev['period'])}</span>
           <span class="event-card__cat">{esc(ev['cat_label'])}</span>
         </div>
@@ -1913,11 +1977,22 @@ def render_event_detail_page(
     facts_html = "\n".join(f"              <li>{render_inline_html(f)}</li>" for f in ev["key_facts"])
     sources_html = render_sources_list(ev["sources"])
 
-    # Bildergalerie / Slideshow aus verknüpften Persönlichkeiten
-    ev_gallery = ev.get("gallery") or [
+    # Bildergalerie / Slideshow: historisches Hauptfoto + verknüpfte Persönlichkeiten
+    ev_gallery = []
+    if ev.get("photo"):
+        ph = ev["photo"]
+        ev_gallery.append({
+            "photo_rel": ph["photo_rel"],
+            "title": ev["title"],
+            "alt": f"{ev['title']} – {ph['caption']}",
+            "caption": f"{ev['location']} ({ev['period']}): {ph['caption']}",
+            "source_url": ph["url"],
+            "source_label": ph["label"],
+        })
+    ev_gallery.extend(ev.get("gallery") or [
         {"person_slug": ps, "caption": f"{people_by_slug[ps]['name']} ({people_by_slug[ps]['dates']}): {people_by_slug[ps]['subtitle']}"}
         for ps in ev["related_people"]
-    ]
+    ])
     slideshow_html = render_slideshow_html(
         ev_gallery, people_by_slug, "../../",
         section_title="Bildergalerie & Zeitzeug:innen",
@@ -2117,8 +2192,22 @@ def render_memorials_index_page(memorials: list, people_by_slug: dict, n_people:
         ])
         n_rel = len(m["related_people"])
         rel_label = f"{n_rel} verknüpfte Persönlichkeit" if n_rel == 1 else f"{n_rel} verknüpfte Persönlichkeiten"
+        m_photo = m.get("photo")
+        if m_photo:
+            m_img_html = f'''        <figure class="event-card__media">
+          <img class="event-card__photo" src="../{esc(m_photo['photo_rel'])}" alt="{esc(m['title'])}" data-source-url="{esc(m_photo['url'])}" data-source-label="{esc(m_photo['label'])}" width="420" height="236" loading="lazy" decoding="async">
+          <figcaption class="photo-credit photo-credit--card">Quelle: <a href="{esc(m_photo['url'])}" target="_blank" rel="noopener noreferrer">{esc(m_photo['license'])} ↗</a></figcaption>
+        </figure>\n'''
+        elif m["related_people"]:
+            rp = people_by_slug[m["related_people"][0]]
+            m_img_html = f'''        <figure class="event-card__media">
+          <img class="event-card__photo event-card__photo--portrait" src="../assets/portraits/{esc(rp['slug'])}.jpg" alt="Porträt von {esc(rp['name'])}" data-source-url="{esc(rp['portrait_source']['url'])}" data-source-label="{esc(rp['portrait_source']['label'])}" width="420" height="236" loading="lazy" decoding="async">
+          <figcaption class="photo-credit photo-credit--card">Quelle: <a href="{esc(rp['portrait_source']['url'])}" target="_blank" rel="noopener noreferrer">{esc(extract_domain(rp['portrait_source']['url']))} ↗</a></figcaption>
+        </figure>\n'''
+        else:
+            m_img_html = ""
         cards.append(f"""      <article class="event-card" data-filter-item data-category="{esc(m['cat_id'])}" data-search="{esc(search_blob)}" style="{m_style}">
-        <div class="event-card__top">
+{m_img_html}        <div class="event-card__top">
           <span class="event-card__period">{esc(m['period'])}</span>
           <span class="event-card__cat">{esc(m['cat_label'])}</span>
         </div>
@@ -2227,10 +2316,21 @@ def render_memorial_detail_page(
     facts_html = "\n".join(f"              <li>{render_inline_html(f)}</li>" for f in m["key_facts"])
     sources_html = render_sources_list(m["sources"])
 
-    m_gallery = m.get("gallery") or [
+    m_gallery = []
+    if m.get("photo"):
+        ph = m["photo"]
+        m_gallery.append({
+            "photo_rel": ph["photo_rel"],
+            "title": m["title"],
+            "alt": f"{m['title']} – {ph['caption']}",
+            "caption": f"{m['location']} ({m['period']}): {ph['caption']}",
+            "source_url": ph["url"],
+            "source_label": ph["label"],
+        })
+    m_gallery.extend(m.get("gallery") or [
         {"person_slug": ps, "caption": f"{people_by_slug[ps]['name']} ({people_by_slug[ps]['dates']}): {people_by_slug[ps]['subtitle']}"}
         for ps in m["related_people"]
-    ]
+    ])
     slideshow_html = render_slideshow_html(
         m_gallery, people_by_slug, "../../",
         section_title="Bildergalerie: Menschen, Stimmen & Widerstand",
@@ -2594,6 +2694,7 @@ def render_explore_page(people: list, events: list, memorials: list, sri: dict[s
             "epoch": ev["epoch"],
             "palette": ev["palette"],
             "portrait_slug": None,
+            "photo_rel": ev["photo"]["photo_rel"] if ev.get("photo") else None,
             "search": " ".join([
                 ev["title"], ev["period"], ev["location"], ev["cat_label"], ev["summary"],
                 " ".join(REGION_BY_ID[rid]["label"] for rid in ev["regions"]),
@@ -2614,6 +2715,7 @@ def render_explore_page(people: list, events: list, memorials: list, sri: dict[s
             "epoch": m["epoch"],
             "palette": m["palette"],
             "portrait_slug": None,
+            "photo_rel": m["photo"]["photo_rel"] if m.get("photo") else None,
             "search": " ".join([
                 m["title"], m["period"], m["location"], m["cat_label"], m["summary"],
                 " ".join(REGION_BY_ID[rid]["label"] for rid in m["regions"]),
@@ -2652,11 +2754,12 @@ def render_explore_page(people: list, events: list, memorials: list, sri: dict[s
                 else '<span class="station-type-badge station-type-badge--person">Persönlichkeit</span>'
             )
         )
-        thumb_html = (
-            f'\n              <img class="explore-station__thumb" src="../assets/portraits/{esc(st["portrait_slug"])}.jpg" alt="Porträt von {esc(st["title"])}" width="56" height="76" loading="lazy" decoding="async">'
-            if st["type"] == "person" and st["portrait_slug"]
-            else ""
-        )
+        if st["type"] == "person" and st["portrait_slug"]:
+            thumb_html = f'\n              <img class="explore-station__thumb" src="../assets/portraits/{esc(st["portrait_slug"])}.jpg" alt="Porträt von {esc(st["title"])}" width="56" height="76" loading="lazy" decoding="async">'
+        elif st.get("photo_rel"):
+            thumb_html = f'\n              <img class="explore-station__thumb explore-station__thumb--photo" src="../{esc(st["photo_rel"])}" alt="{esc(st["title"])}" width="76" height="58" loading="lazy" decoding="async">'
+        else:
+            thumb_html = "" 
         station_items.append(f"""        <li class="explore-station" data-station data-type="{st['type']}" data-epoch="{esc(st['epoch'])}" data-regions="{esc(regions_attr)}" data-search="{esc(st['search'])}">
           <div class="explore-station__node" aria-hidden="true">
             <span class="explore-station__year">{esc(st['year_display'])}</span>
