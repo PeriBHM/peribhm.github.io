@@ -2905,13 +2905,36 @@ TOUR_BADGE_TITLES = {
 }
 
 
+def _to_paragraphs(val) -> list[str]:
+    if not val:
+        return []
+    if isinstance(val, list):
+        return [_strip_md_and_normalize_spoken(str(x)) for x in val if str(x).strip()]
+    parts = [x.strip() for x in re.split(r"\n\s*\n+", str(val)) if x.strip()]
+    return [_strip_md_and_normalize_spoken(x) for x in parts]
+
+
+def _norm_sources(items) -> list[list[str]]:
+    out = []
+    for it in (items or [])[:4]:
+        if isinstance(it, dict):
+            lbl = str(it.get("title") or it.get("label") or it.get("name") or "")
+            url = str(it.get("url") or "")
+        elif isinstance(it, (list, tuple)) and len(it) >= 2:
+            lbl, url = str(it[0]), str(it[1])
+        else:
+            continue
+        if lbl and url.startswith(("http://", "https://")):
+            out.append([lbl, url])
+    return out
+
+
 def write_tour_data_js(people_by_slug: dict, events_by_slug: dict) -> Path:
-    """Generiert assets/tour-data.js für alle 7 interaktiven Erlebnis-Touren (CSP-sicher, inkl. Mini-Checks)."""
+    """Generiert assets/tour-data.js für alle 7 interaktiven Zeitstrahl-Touren (chronologisch + volle Tiefen-Infos)."""
     catalog_path = REPO_DIR / "data" / "quiz-katalog-100.json"
     quiz_by_slug: dict[str, dict] = {}
     if catalog_path.exists():
         catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
-        # Bevorzuge leichte Fragen für teen-freundliche Erfolgserlebnisse
         for q in sorted(catalog, key=lambda item: 0 if item.get("difficulty") == "leicht" else 1):
             slug = q.get("slug")
             if slug and slug not in quiz_by_slug:
@@ -2932,50 +2955,88 @@ def write_tour_data_js(people_by_slug: dict, events_by_slug: dict) -> Path:
             if st_type == "person":
                 p = people_by_slug[slug]
                 vq = p.get("verified_quote") or {}
+                leben = _strip_md_and_normalize_spoken(p.get("leben") or "")
+                leistung = _strip_md_and_normalize_spoken(p.get("leistung") or "")
+                story = f"{leben} {leistung}".strip() if (leben and leistung and leben != leistung) else (leistung or leben)
+                bio_paras = _to_paragraphs(p.get("expanded_bio"))
+                facts = [_strip_md_and_normalize_spoken(str(f)) for f in (p.get("expanded_facts") or []) if str(f).strip()]
+                tl = [[str(y), _strip_md_and_normalize_spoken(str(txt))] for y, txt in (p.get("timeline") or [])]
+                sources = _norm_sources(p.get("sources"))
                 stations_out.append({
                     "type": "person",
                     "slug": slug,
+                    "year": int(p["sort_year"]),
+                    "yearLabel": str(p["sort_year"]),
                     "name": p["name"],
                     "dates": format_card_dates(p["dates"]),
                     "subtitle": p["subtitle"],
                     "location": p.get("zeitraum", ""),
-                    "story": _strip_md_and_normalize_spoken(p.get("leistung") or p.get("leben") or ""),
+                    "story": story,
                     "wowFact": _strip_md_and_normalize_spoken(p.get("wusstest") or ""),
+                    "bio": bio_paras,
+                    "facts": facts,
+                    "timeline": tl,
+                    "context": _strip_md_and_normalize_spoken(p.get("historical_context") or ""),
+                    "legacy": _strip_md_and_normalize_spoken(p.get("legacy_impact") or ""),
                     "quote": _strip_md_and_normalize_spoken(vq.get("text") or ""),
                     "quoteAttr": _strip_md_and_normalize_spoken(vq.get("attribution") or ""),
                     "reflection": _strip_md_and_normalize_spoken(p.get("reflection") or ""),
-                    "audioText": p.get("audio_script") or "",
+                    "sources": sources,
+                    "audioText": p.get("audio_script") or story,
                     "detailHref": f"../../p/{slug}/",
                     "portraitSrc": f"../../assets/portraits/{slug}.jpg",
+                    "portraitAlt": f"Porträt von {p['name']}",
                     "miniCheck": mc,
                 })
             else:
                 ev = events_by_slug[slug]
                 vq = ev.get("verified_quote") or {}
-                kf = ev.get("key_facts") or []
-                wow = kf[0] if kf else (ev.get("impact") or "")
+                kf = [_strip_md_and_normalize_spoken(str(f)) for f in (ev.get("key_facts") or []) if str(f).strip()]
+                wow = kf[0] if kf else _strip_md_and_normalize_spoken(ev.get("impact") or "")
+                tl = [[str(y), _strip_md_and_normalize_spoken(str(txt))] for y, txt in (ev.get("timeline") or [])]
+                sources = _norm_sources(ev.get("sources"))
+                rel_portrait = ""
+                rel_alt = ""
+                for rslug in (ev.get("related_people") or []):
+                    if rslug in people_by_slug:
+                        rel_portrait = f"../../assets/portraits/{rslug}.jpg"
+                        rel_alt = f"Porträt von {people_by_slug[rslug]['name']} (verbunden mit {ev['title']})"
+                        break
                 stations_out.append({
                     "type": "event",
                     "slug": slug,
+                    "year": int(ev["sort_year"]),
+                    "yearLabel": str(ev["sort_year"]),
                     "name": ev["title"],
                     "dates": ev["period"],
                     "subtitle": ev["cat_label"],
                     "location": ev.get("location", ""),
                     "story": _strip_md_and_normalize_spoken(ev.get("summary") or ""),
-                    "wowFact": _strip_md_and_normalize_spoken(wow),
+                    "wowFact": wow,
+                    "bio": _to_paragraphs(ev.get("narrative")),
+                    "facts": kf,
+                    "timeline": tl,
+                    "context": "",
+                    "legacy": _strip_md_and_normalize_spoken(ev.get("impact") or ""),
                     "quote": _strip_md_and_normalize_spoken(vq.get("text") or ""),
                     "quoteAttr": _strip_md_and_normalize_spoken(vq.get("attribution") or ""),
                     "reflection": _strip_md_and_normalize_spoken(ev.get("reflection") or ""),
+                    "sources": sources,
                     "audioText": _strip_md_and_normalize_spoken(f"{ev['title']}. {ev.get('summary', '')} {ev.get('impact', '')}"),
                     "detailHref": f"../../ereignisse/{slug}/",
-                    "portraitSrc": "",
+                    "portraitSrc": rel_portrait,
+                    "portraitAlt": rel_alt,
                     "miniCheck": mc,
                 })
+
+        stations_out.sort(key=lambda item: (item["year"], item["name"]))
+        span = f"{stations_out[0]['year']}–{stations_out[-1]['year']}" if stations_out else ""
 
         tours_payload[tour["id"]] = {
             "id": tour["id"],
             "num": tour["num"],
             "title": tour["title"],
+            "span": span,
             "badgeTitle": TOUR_BADGE_TITLES.get(tour["id"], "Entdecker:in"),
             "description": tour["description"],
             "primary": tour["primary"],
@@ -2987,7 +3048,7 @@ def write_tour_data_js(people_by_slug: dict, events_by_slug: dict) -> Path:
 
     out_path = REPO_DIR / "assets" / "tour-data.js"
     js_body = (
-        "/* Automatisch generierte Daten für die 7 interaktiven Erlebnis-Touren (build_bhm_v3.py). */\n"
+        "/* Automatisch generierte Zeitstrahl-Daten für die 7 interaktiven Touren (build_bhm_v3.py). */\n"
         "window.BHM_TOURS_DATA = "
         + json.dumps(tours_payload, ensure_ascii=False, separators=(",", ":"))
         + ";\n"
@@ -3005,7 +3066,7 @@ def render_interactive_tour_page(
     esc = html.escape
     head = render_head(
         title=f"{tour['num']}: {tour['title']} (Interaktive Tour) – Black History Month",
-        description=f"Interaktive Erlebnis-Tour „{tour['title']}“ ({len(tour['stations'])} Stationen) mit Aha-Fakten zum Aufdecken, Mini-Checks, Stempeln, Vorlesen und Merkliste.",
+        description=f"Interaktiver Zeitstrahl zur Tour „{tour['title']}“ ({len(tour['stations'])} Stationen): Station anklicken, Pop-up mit Foto & Infos öffnen, vertiefende Biografie, Fakten & Mini-Check entdecken.",
         asset_prefix="../../",
         canonical_url=f"{BASE_URL}/touren/{tour['id']}/",
         og_type="website",
@@ -3015,14 +3076,16 @@ def render_interactive_tour_page(
         include_tourapp=True,
     )
 
-    fallback_items = []
+    fallback_rows = []
     for st_type, slug in tour["stations"]:
         if st_type == "person":
             p = people_by_slug[slug]
-            fallback_items.append(f'          <li><a href="../../p/{esc(slug)}/">{esc(p["name"])}</a></li>')
+            fallback_rows.append((int(p["sort_year"]), p["name"], f'          <li><a href="../../p/{esc(slug)}/">{esc(str(p["sort_year"]))} – {esc(p["name"])}</a></li>'))
         else:
             ev = events_by_slug[slug]
-            fallback_items.append(f'          <li><a href="../../ereignisse/{esc(slug)}/">{esc(ev["title"])}</a></li>')
+            fallback_rows.append((int(ev["sort_year"]), ev["title"], f'          <li><a href="../../ereignisse/{esc(slug)}/">{esc(str(ev["sort_year"]))} – {esc(ev["title"])}</a></li>'))
+    fallback_rows.sort(key=lambda r: (r[0], r[1]))
+    fallback_items = [row[2] for row in fallback_rows]
 
     return f"""{head}
 <body class="tourapp-page" style="--tour-primary: {esc(tour['primary'])}; --tour-accent: {esc(tour['accent'])};">
@@ -3050,6 +3113,10 @@ def render_interactive_tour_page(
       </section>
     </div>
   </main>
+
+  <dialog id="ta-popup" class="ta-popup" closedby="any" aria-labelledby="ta-popup-title">
+    <div id="ta-popup-content" class="ta-popup__content"></div>
+  </dialog>
 </body>
 </html>
 """
