@@ -111,6 +111,7 @@
     { id: "alle", label: "Alle" },
     { id: "person", label: "Personen" },
     { id: "event", label: "Momente" },
+    { id: "memorial", label: "Gedenken" },
   ];
   let typeIndex = 0;
   let activeEpoch = "alle";
@@ -265,6 +266,7 @@
     let visTotal = 0;
     let visPeople = 0;
     let visEvents = 0;
+    let visMemorials = 0;
 
     for (const rec of pinRecords) {
       const matchEpoch = activeEpoch === "alle" || rec.epoch === activeEpoch;
@@ -279,6 +281,7 @@
       if (rec.visible) {
         visTotal++;
         if (rec.type === "person") visPeople++;
+        else if (rec.type === "memorial") visMemorials++;
         else visEvents++;
       }
     }
@@ -303,7 +306,9 @@
       if (activeQuery.trim()) parts.push(`„${activeQuery.trim()}“`);
       hudSubEl.textContent = parts.length
         ? parts.join(" · ")
-        : `${visPeople} Personen · ${visEvents} Momente`;
+        : (visMemorials > 0
+            ? `${visPeople} Personen · ${visEvents} Momente · ${visMemorials} Gedenken`
+            : `${visPeople} Personen · ${visEvents} Momente`);
     }
 
     const hasAnyFilter =
@@ -366,7 +371,12 @@
         }
       }
       if (sheetType) {
-        sheetType.textContent = rec.type === "person" ? "Persönlichkeit" : "Historischer Moment";
+        sheetType.textContent =
+          rec.type === "person"
+            ? "Persönlichkeit"
+            : rec.type === "memorial"
+              ? "Mahnmal & Gedenken"
+              : "Historischer Moment";
       }
       if (sheetTitle) sheetTitle.textContent = rec.title;
       if (sheetMeta) {
@@ -391,7 +401,11 @@
       if (sheetOpenLink) {
         sheetOpenLink.setAttribute("href", rec.href);
         sheetOpenLink.textContent =
-          rec.type === "person" ? "Steckbrief öffnen →" : "Moment öffnen →";
+          rec.type === "person"
+            ? "Steckbrief öffnen →"
+            : rec.type === "memorial"
+              ? "Gedenkseite öffnen →"
+              : "Moment öffnen →";
       }
       sheet.hidden = false;
       window.requestAnimationFrame(() => sheet.classList.add("is-open"));

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T00:55:49Z",
+  "generated_at": "2026-12-20T15:42:57Z",
   "base_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung",
   "pages": {
     "explore_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/entdecken/",
@@ -7,28 +7,32 @@
     "tours_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/touren/",
     "quiz_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/quiz/",
     "events_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/",
+    "gedenken_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/gedenken/",
     "privacy_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/datenschutz/"
   },
   "security": {
     "privacy_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/datenschutz/",
     "integrity_manifest": "security/integrity-manifest.sha256",
     "sri_sha384": {
-      "style": "sha384-+jA+KP5p4PPRASXsS1mjLs+zjokxDvlumrO/aEfTMoUMDlEy3kBzk2m21n8CJZLr",
+      "style": "sha384-39xrr/9dn3q1TodWZPFf9kXS/aycJG1dtgx0h9p1fF+T6lJ4jZsDY1q4CIH/sUss",
       "guard": "sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2",
       "app": "sha384-Z0OeE2fngbSx/hX6vdTkVQ5gdwyEUfHvORCDc8TWe0nH2pULrHDWtGsuxut5op8z",
-      "interactive": "sha384-v811UBK77+hKB/fYU/8SpnvP4tSglj79LGgebp2bxpDVBvcumEp8yyZqi2d1MckA",
-      "worldmap3d": "sha384-UcP6CfOIsjVzE3fM5OWmoIDmWcb2lk6cwzgwIKxAroCZHtYX822tLORB+dgucN4J",
+      "interactive": "sha384-YxmYnMq5O+KSsSaBka0ppUBT66KsiG1OhlKEqCgjXOZXB6+FrsxIaxewcbtXtsre",
+      "worldmap3d": "sha384-dqvB7rRZNbGuxr6qYKHoazXmJK34yegoydOfeDsJlEa9Viyfz/Atv78noXQM0iHp",
       "quizapp": "sha384-uMOmXVxV/896alHZMLbDEdPqpNVRvZcRPYSrK+S2NsMtEllwDCvu4RON5EnTisEn",
       "tourdata": "sha384-oKUFIN1DedJyOJG0ogpqu3L2A5reketnZyK8MqBNp+zGpNdPBXrgTPy6lfuDvY/X",
-      "tourapp": "sha384-O7q0Vba9lDt4SVHToB4ySjjsq02PcQipcMGF3u7JOBrfQhxS6eSacg9GKhBzWVWu"
+      "tourapp": "sha384-O7q0Vba9lDt4SVHToB4ySjjsq02PcQipcMGF3u7JOBrfQhxS6eSacg9GKhBzWVWu",
+      "cyborg_media": "sha384-KU6TXXS0mPQRbZG+oonMhE2iH6AyDp6X9zzyJx1V2SBeunmByrH5Mv7HfMxFuz4v",
+      "marcel": "sha384-eAT3dR/VAZ5131S34tIhLzpZJsEwZMXOe0NHUG06eE3zbtj43OzDXd6k1l5rpGZS"
     }
   },
   "counts": {
     "people": 56,
     "poster_people": 26,
     "web_only_people": 30,
-    "events": 20,
-    "combined_stations": 76,
+    "events": 50,
+    "memorials": 30,
+    "combined_stations": 136,
     "tours": 7
   },
   "regions": [
@@ -80,10 +84,16 @@
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/rosa-parks.png",
       "related_events": [
         "gruendung-der-naacp",
+        "tuskegee-airmen-und-double-v",
+        "brown-v-board-of-education",
         "montgomery-bus-boycott",
         "little-rock-nine",
+        "bristol-bus-boycott-1963",
         "march-on-washington",
-        "civil-rights-und-voting-rights-act"
+        "civil-rights-und-voting-rights-act",
+        "selma-nach-montgomery-maersche",
+        "loving-v-virginia-1967",
+        "eroeffnung-nmaahc-smithsonian-2016"
       ],
       "sources_count": 6
     },
@@ -103,6 +113,9 @@
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/01-mansa-musa.png",
       "related_events": [
         "mali-reich-und-timbuktu",
+        "great-zimbabwe-steinmetropole",
+        "swahili-kuestenstaedte-kilwa",
+        "koenigreich-benin-und-bronzekunst",
         "entstehung-black-history-month"
       ],
       "sources_count": 6
@@ -123,6 +136,7 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/02-toussaint-louverture.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/02-toussaint-louverture.png",
       "related_events": [
+        "quilombo-dos-palmares",
         "widerstand-der-maroons",
         "haitianische-revolution"
       ],
@@ -143,8 +157,11 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/03-harriet-tubman.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/03-harriet-tubman.png",
       "related_events": [
+        "sierra-leone-freetown-gruendung",
         "underground-railroad",
-        "juneteenth-und-abschaffung-sklaverei"
+        "amstad-rechtsstreit-freiheit",
+        "juneteenth-und-abschaffung-sklaverei",
+        "eroeffnung-nmaahc-smithsonian-2016"
       ],
       "sources_count": 6
     },
@@ -164,10 +181,21 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/04-web-du-bois.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/04-web-du-bois.png",
       "related_events": [
+        "freedom-s-journal-erste-schwarze-zeitung",
+        "gruendung-hbcu-universitaeten",
         "reconstruction-und-schwarze-demokratie",
+        "schlacht-von-adwa-1896",
+        "erster-panafrikanischer-kongress-1900",
         "gruendung-der-naacp",
         "harlem-renaissance",
-        "entstehung-black-history-month"
+        "entstehung-black-history-month",
+        "negritude-bewegung-paris",
+        "jesse-owens-olympia-1936",
+        "brown-v-board-of-education",
+        "unabhaengigkeit-ghanas-1957",
+        "afrikanisches-jahr-1960",
+        "festac-77-lagos-kulturfestival",
+        "un-dekade-menschen-afrikanischer-herkunft"
       ],
       "sources_count": 6
     },
@@ -186,8 +214,11 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/05-nelson-mandela.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/05-nelson-mandela.png",
       "related_events": [
+        "great-zimbabwe-steinmetropole",
+        "schlacht-von-adwa-1896",
         "soweto-aufstand",
-        "ende-der-apartheid-suedafrika"
+        "ende-der-apartheid-suedafrika",
+        "un-dekade-menschen-afrikanischer-herkunft"
       ],
       "sources_count": 6
     },
@@ -206,8 +237,11 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/06-nanny-of-the-maroons.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/06-nanny-of-the-maroons.png",
       "related_events": [
+        "quilombo-dos-palmares",
         "widerstand-der-maroons",
-        "haitianische-revolution"
+        "haitianische-revolution",
+        "sierra-leone-freetown-gruendung",
+        "britische-sklaverei-abschaffung-1833"
       ],
       "sources_count": 6
     },
@@ -228,8 +262,12 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/07-claudia-jones.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/07-claudia-jones.png",
       "related_events": [
+        "britische-sklaverei-abschaffung-1833",
+        "erster-panafrikanischer-kongress-1900",
         "harlem-renaissance",
-        "windrush-generation"
+        "windrush-generation",
+        "bristol-bus-boycott-1963",
+        "notting-hill-carnival-kulturbewegung"
       ],
       "sources_count": 6
     },
@@ -268,7 +306,9 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/09-wangari-maathai.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/09-wangari-maathai.png",
       "related_events": [
+        "swahili-kuestenstaedte-kilwa",
         "entstehung-black-history-month",
+        "green-belt-movement-kenia-1977",
         "ende-der-apartheid-suedafrika"
       ],
       "sources_count": 6
@@ -290,7 +330,10 @@
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/10-angelo-soliman.png",
       "related_events": [
         "afrodeutsche-bewegung-isd-farbe-bekennen",
-        "black-lives-matter-und-schwarze-geschichte-dach"
+        "black-history-month-oesterreich-pamo",
+        "black-lives-matter-und-schwarze-geschichte-dach",
+        "un-dekade-menschen-afrikanischer-herkunft",
+        "restitution-benin-bronzen-kulturgueter"
       ],
       "sources_count": 6
     },
@@ -491,7 +534,8 @@
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/20-sister-rosetta-tharpe.png",
       "related_events": [
         "harlem-renaissance",
-        "entstehung-black-history-month"
+        "entstehung-black-history-month",
+        "entstehung-von-hip-hop-bronx"
       ],
       "sources_count": 6
     },
@@ -510,9 +554,11 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/21-bayard-rustin.jpg",
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/21-bayard-rustin.png",
       "related_events": [
+        "tuskegee-airmen-und-double-v",
         "montgomery-bus-boycott",
         "sit-ins-und-freedom-rides",
         "march-on-washington",
+        "selma-nach-montgomery-maersche",
         "stonewall-und-schwarze-queer-befreiung"
       ],
       "sources_count": 6
@@ -533,8 +579,11 @@
       "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/22-may-ayim.png",
       "related_events": [
         "entstehung-black-history-month",
+        "jesse-owens-olympia-1936",
         "afrodeutsche-bewegung-isd-farbe-bekennen",
-        "black-lives-matter-und-schwarze-geschichte-dach"
+        "black-history-month-oesterreich-pamo",
+        "black-lives-matter-und-schwarze-geschichte-dach",
+        "un-dekade-menschen-afrikanischer-herkunft"
       ],
       "sources_count": 6
     },
@@ -613,9 +662,12 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/carter-g-woodson/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/carter-g-woodson.jpg",
       "related_events": [
+        "gruendung-hbcu-universitaeten",
         "reconstruction-und-schwarze-demokratie",
         "harlem-renaissance",
-        "entstehung-black-history-month"
+        "entstehung-black-history-month",
+        "black-history-month-oesterreich-pamo",
+        "eroeffnung-nmaahc-smithsonian-2016"
       ],
       "sources_count": 5
     },
@@ -633,11 +685,19 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/martin-luther-king-jr/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/martin-luther-king-jr.jpg",
       "related_events": [
+        "gruendung-hbcu-universitaeten",
+        "brown-v-board-of-education",
         "montgomery-bus-boycott",
         "little-rock-nine",
+        "unabhaengigkeit-ghanas-1957",
         "sit-ins-und-freedom-rides",
+        "bristol-bus-boycott-1963",
         "march-on-washington",
-        "civil-rights-und-voting-rights-act"
+        "civil-rights-und-voting-rights-act",
+        "selma-nach-montgomery-maersche",
+        "loving-v-virginia-1967",
+        "black-power-salute-mexiko-1968",
+        "wahl-barack-obama-2008"
       ],
       "sources_count": 5
     },
@@ -657,6 +717,7 @@
       "related_events": [
         "march-on-washington",
         "civil-rights-und-voting-rights-act",
+        "black-power-salute-mexiko-1968",
         "black-lives-matter-und-schwarze-geschichte-dach"
       ],
       "sources_count": 5
@@ -677,6 +738,7 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/angela-davis.jpg",
       "related_events": [
         "civil-rights-und-voting-rights-act",
+        "black-power-salute-mexiko-1968",
         "black-lives-matter-und-schwarze-geschichte-dach"
       ],
       "sources_count": 5
@@ -697,8 +759,11 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/audre-lorde/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/audre-lorde.jpg",
       "related_events": [
+        "negritude-bewegung-paris",
         "stonewall-und-schwarze-queer-befreiung",
+        "festac-77-lagos-kulturfestival",
         "afrodeutsche-bewegung-isd-farbe-bekennen",
+        "black-history-month-oesterreich-pamo",
         "black-lives-matter-und-schwarze-geschichte-dach"
       ],
       "sources_count": 5
@@ -718,9 +783,12 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/james-baldwin/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/james-baldwin.jpg",
       "related_events": [
+        "negritude-bewegung-paris",
         "march-on-washington",
         "civil-rights-und-voting-rights-act",
+        "black-power-salute-mexiko-1968",
         "stonewall-und-schwarze-queer-befreiung",
+        "entstehung-von-hip-hop-bronx",
         "black-lives-matter-und-schwarze-geschichte-dach"
       ],
       "sources_count": 5
@@ -741,6 +809,7 @@
       "related_events": [
         "underground-railroad",
         "juneteenth-und-abschaffung-sklaverei",
+        "wahl-barack-obama-2008",
         "black-lives-matter-und-schwarze-geschichte-dach"
       ],
       "sources_count": 5
@@ -760,8 +829,12 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/maya-angelou/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/maya-angelou.jpg",
       "related_events": [
+        "unabhaengigkeit-ghanas-1957",
         "march-on-washington",
-        "civil-rights-und-voting-rights-act"
+        "civil-rights-und-voting-rights-act",
+        "entstehung-von-hip-hop-bronx",
+        "wahl-barack-obama-2008",
+        "eroeffnung-nmaahc-smithsonian-2016"
       ],
       "sources_count": 5
     },
@@ -780,6 +853,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/frederick-douglass.jpg",
       "related_events": [
         "underground-railroad",
+        "freedom-s-journal-erste-schwarze-zeitung",
+        "amstad-rechtsstreit-freiheit",
         "juneteenth-und-abschaffung-sklaverei",
         "reconstruction-und-schwarze-demokratie",
         "entstehung-black-history-month"
@@ -801,6 +876,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/sojourner-truth.jpg",
       "related_events": [
         "underground-railroad",
+        "freedom-s-journal-erste-schwarze-zeitung",
+        "amstad-rechtsstreit-freiheit",
         "juneteenth-und-abschaffung-sklaverei",
         "reconstruction-und-schwarze-demokratie"
       ],
@@ -820,6 +897,7 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/ida-b-wells/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/ida-b-wells.jpg",
       "related_events": [
+        "freedom-s-journal-erste-schwarze-zeitung",
         "reconstruction-und-schwarze-demokratie",
         "gruendung-der-naacp"
       ],
@@ -840,7 +918,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/fannie-lou-hamer.jpg",
       "related_events": [
         "sit-ins-und-freedom-rides",
-        "civil-rights-und-voting-rights-act"
+        "civil-rights-und-voting-rights-act",
+        "wahl-barack-obama-2008"
       ],
       "sources_count": 5
     },
@@ -860,6 +939,7 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/shirley-chisholm.jpg",
       "related_events": [
         "civil-rights-und-voting-rights-act",
+        "wahl-barack-obama-2008",
         "black-lives-matter-und-schwarze-geschichte-dach"
       ],
       "sources_count": 5
@@ -878,9 +958,14 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/john-lewis/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/john-lewis.jpg",
       "related_events": [
+        "brown-v-board-of-education",
         "sit-ins-und-freedom-rides",
         "march-on-washington",
-        "civil-rights-und-voting-rights-act"
+        "civil-rights-und-voting-rights-act",
+        "selma-nach-montgomery-maersche",
+        "loving-v-virginia-1967",
+        "wahl-barack-obama-2008",
+        "eroeffnung-nmaahc-smithsonian-2016"
       ],
       "sources_count": 5
     },
@@ -917,6 +1002,7 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/katherine-johnson/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/katherine-johnson.jpg",
       "related_events": [
+        "gruendung-hbcu-universitaeten",
         "entstehung-black-history-month",
         "civil-rights-und-voting-rights-act"
       ],
@@ -955,8 +1041,10 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/george-washington-carver/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/george-washington-carver.jpg",
       "related_events": [
+        "gruendung-hbcu-universitaeten",
         "juneteenth-und-abschaffung-sklaverei",
-        "reconstruction-und-schwarze-demokratie"
+        "reconstruction-und-schwarze-demokratie",
+        "tuskegee-airmen-und-double-v"
       ],
       "sources_count": 5
     },
@@ -975,6 +1063,7 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/charles-r-drew.jpg",
       "related_events": [
         "gruendung-der-naacp",
+        "tuskegee-airmen-und-double-v",
         "civil-rights-und-voting-rights-act"
       ],
       "sources_count": 5
@@ -1015,6 +1104,9 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/frantz-fanon.jpg",
       "related_events": [
         "haitianische-revolution",
+        "negritude-bewegung-paris",
+        "unabhaengigkeit-ghanas-1957",
+        "afrikanisches-jahr-1960",
         "soweto-aufstand",
         "ende-der-apartheid-suedafrika"
       ],
@@ -1035,6 +1127,8 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/thomas-sankara.jpg",
       "related_events": [
         "haitianische-revolution",
+        "erster-panafrikanischer-kongress-1900",
+        "green-belt-movement-kenia-1977",
         "ende-der-apartheid-suedafrika"
       ],
       "sources_count": 5
@@ -1054,6 +1148,9 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/patrice-lumumba.jpg",
       "related_events": [
         "haitianische-revolution",
+        "erster-panafrikanischer-kongress-1900",
+        "unabhaengigkeit-ghanas-1957",
+        "afrikanisches-jahr-1960",
         "ende-der-apartheid-suedafrika"
       ],
       "sources_count": 5
@@ -1073,7 +1170,10 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/queen-nzinga.jpg",
       "related_events": [
         "mali-reich-und-timbuktu",
-        "widerstand-der-maroons"
+        "koenigreich-benin-und-bronzekunst",
+        "quilombo-dos-palmares",
+        "widerstand-der-maroons",
+        "restitution-benin-bronzen-kulturgueter"
       ],
       "sources_count": 5
     },
@@ -1092,7 +1192,10 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/yaa-asantewaa.jpg",
       "related_events": [
         "mali-reich-und-timbuktu",
-        "widerstand-der-maroons"
+        "koenigreich-benin-und-bronzekunst",
+        "widerstand-der-maroons",
+        "schlacht-von-adwa-1896",
+        "restitution-benin-bronzen-kulturgueter"
       ],
       "sources_count": 4
     },
@@ -1112,7 +1215,9 @@
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/mary-seacole.jpg",
       "related_events": [
         "widerstand-der-maroons",
-        "windrush-generation"
+        "britische-sklaverei-abschaffung-1833",
+        "windrush-generation",
+        "notting-hill-carnival-kulturbewegung"
       ],
       "sources_count": 5
     },
@@ -1135,6 +1240,8 @@
       "related_events": [
         "march-on-washington",
         "civil-rights-und-voting-rights-act",
+        "selma-nach-montgomery-maersche",
+        "entstehung-von-hip-hop-bronx",
         "black-lives-matter-und-schwarze-geschichte-dach"
       ],
       "sources_count": 5
@@ -1155,7 +1262,9 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/miriam-makeba/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/miriam-makeba.jpg",
       "related_events": [
+        "afrikanisches-jahr-1960",
         "soweto-aufstand",
+        "festac-77-lagos-kulturfestival",
         "ende-der-apartheid-suedafrika"
       ],
       "sources_count": 5
@@ -1175,6 +1284,7 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/anton-wilhelm-amo/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/anton-wilhelm-amo.jpg",
       "related_events": [
+        "sierra-leone-freetown-gruendung",
         "afrodeutsche-bewegung-isd-farbe-bekennen",
         "black-lives-matter-und-schwarze-geschichte-dach"
       ],
@@ -1194,6 +1304,7 @@
       "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/fasia-jansen/",
       "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/fasia-jansen.jpg",
       "related_events": [
+        "jesse-owens-olympia-1936",
         "afrodeutsche-bewegung-isd-farbe-bekennen",
         "black-lives-matter-und-schwarze-geschichte-dach"
       ],
@@ -1216,6 +1327,76 @@
         "01-mansa-musa"
       ],
       "sources_count": 5
+    },
+    {
+      "slug": "great-zimbabwe-steinmetropole",
+      "title": "Steinmetropole Great Zimbabwe",
+      "period": "11.–15. Jahrhundert",
+      "sort_year": 1300,
+      "regions": [
+        "ost-suedafrika"
+      ],
+      "location": "Südliches Afrika (Hochland nahe Masvingo, heutiges Simbabwe)",
+      "category": "Kultur, Wissen & Identität",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/great-zimbabwe-steinmetropole/",
+      "related_people": [
+        "01-mansa-musa",
+        "05-nelson-mandela"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "swahili-kuestenstaedte-kilwa",
+      "title": "Swahili-Küstenmetropolen & Kilwa Kisiwani",
+      "period": "12.–16. Jahrhundert",
+      "sort_year": 1331,
+      "regions": [
+        "ost-suedafrika"
+      ],
+      "location": "Ostafrikanische Küste am Indischen Ozean (u. a. Kilwa Kisiwani & Mombasa, heutiges Tansania & Kenia)",
+      "category": "Kultur, Wissen & Identität",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/swahili-kuestenstaedte-kilwa/",
+      "related_people": [
+        "01-mansa-musa",
+        "09-wangari-maathai"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "koenigreich-benin-und-bronzekunst",
+      "title": "Königreich Benin: Stadtplanung & Bronzekunst",
+      "period": "13.–19. Jahrhundert",
+      "sort_year": 1440,
+      "regions": [
+        "west-zentralafrika"
+      ],
+      "location": "Benin City (Edo-Königreich, heutiges Süd-Nigeria)",
+      "category": "Kultur, Wissen & Identität",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/koenigreich-benin-und-bronzekunst/",
+      "related_people": [
+        "01-mansa-musa",
+        "queen-nzinga",
+        "yaa-asantewaa"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "quilombo-dos-palmares",
+      "title": "Quilombo dos Palmares – Freie Gemeinschaft in Brasilien",
+      "period": "ca. 1605–1694",
+      "sort_year": 1605,
+      "regions": [
+        "karibik"
+      ],
+      "location": "Serra da Barriga (heutiger Bundesstaat Alagoas, Nordost-Brasilien)",
+      "category": "Widerstand & Befreiung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/quilombo-dos-palmares/",
+      "related_people": [
+        "queen-nzinga",
+        "06-nanny-of-the-maroons",
+        "02-toussaint-louverture"
+      ],
+      "sources_count": 3
     },
     {
       "slug": "widerstand-der-maroons",
@@ -1250,6 +1431,25 @@
       "sources_count": 4
     },
     {
+      "slug": "sierra-leone-freetown-gruendung",
+      "title": "Gründung von Freetown & Bildungszentrum Sierra Leone",
+      "period": "1787–1808",
+      "sort_year": 1792,
+      "regions": [
+        "west-zentralafrika",
+        "nordamerika"
+      ],
+      "location": "Freetown (Halbinsel Sierra Leone, Westafrika)",
+      "category": "Widerstand & Befreiung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/sierra-leone-freetown-gruendung/",
+      "related_people": [
+        "06-nanny-of-the-maroons",
+        "anton-wilhelm-amo",
+        "03-harriet-tubman"
+      ],
+      "sources_count": 3
+    },
+    {
       "slug": "underground-railroad",
       "title": "Die Underground Railroad",
       "period": "ca. 1800–1865",
@@ -1267,6 +1467,83 @@
         "sojourner-truth"
       ],
       "sources_count": 5
+    },
+    {
+      "slug": "freedom-s-journal-erste-schwarze-zeitung",
+      "title": "Freedom’s Journal – Erste Schwarze Zeitung der USA",
+      "period": "1827",
+      "sort_year": 1827,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "New York City, USA",
+      "category": "Kultur, Wissen & Identität",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/freedom-s-journal-erste-schwarze-zeitung/",
+      "related_people": [
+        "frederick-douglass",
+        "ida-b-wells",
+        "sojourner-truth",
+        "04-web-du-bois"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "britische-sklaverei-abschaffung-1833",
+      "title": "Karibischer Widerstand & Britischer Slavery Abolition Act",
+      "period": "1831–1838",
+      "sort_year": 1833,
+      "regions": [
+        "karibik",
+        "europa-uk"
+      ],
+      "location": "Karibik (u. a. Jamaika, Barbados, Antigua) & London, Vereinigtes Königreich",
+      "category": "Bürgerrechte & Gesetzgebung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/britische-sklaverei-abschaffung-1833/",
+      "related_people": [
+        "mary-seacole",
+        "06-nanny-of-the-maroons",
+        "07-claudia-jones"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "gruendung-hbcu-universitaeten",
+      "title": "Aufbau der HBCUs – Historisch Schwarze Hochschulen",
+      "period": "ab 1837 / 1867",
+      "sort_year": 1837,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Vereinigte Staaten (u. a. Pennsylvania, Ohio, Nashville, Washington, D.C., Atlanta & Tuskegee)",
+      "category": "Kultur, Wissen & Identität",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/gruendung-hbcu-universitaeten/",
+      "related_people": [
+        "04-web-du-bois",
+        "george-washington-carver",
+        "carter-g-woodson",
+        "katherine-johnson",
+        "martin-luther-king-jr"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "amstad-rechtsstreit-freiheit",
+      "title": "Selbstbefreiung auf der „La Amistad“ & Sieg vor dem Supreme Court",
+      "period": "1839–1841",
+      "sort_year": 1839,
+      "regions": [
+        "nordamerika",
+        "west-zentralafrika"
+      ],
+      "location": "Atlantik, Kuba, Connecticut & Washington, D.C. (Rückkehr nach Sierra Leone)",
+      "category": "Widerstand & Befreiung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/amstad-rechtsstreit-freiheit/",
+      "related_people": [
+        "frederick-douglass",
+        "sojourner-truth",
+        "03-harriet-tubman"
+      ],
+      "sources_count": 3
     },
     {
       "slug": "juneteenth-und-abschaffung-sklaverei",
@@ -1303,6 +1580,45 @@
         "ida-b-wells"
       ],
       "sources_count": 5
+    },
+    {
+      "slug": "schlacht-von-adwa-1896",
+      "title": "Adwa 1896 – Äthiopiens Verteidigung seiner Unabhängigkeit",
+      "period": "1. März 1896",
+      "sort_year": 1896,
+      "regions": [
+        "ost-suedafrika"
+      ],
+      "location": "Adwa (Region Tigray, Nordäthiopien)",
+      "category": "Widerstand & Befreiung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/schlacht-von-adwa-1896/",
+      "related_people": [
+        "yaa-asantewaa",
+        "04-web-du-bois",
+        "05-nelson-mandela"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "erster-panafrikanischer-kongress-1900",
+      "title": "Erste Panafrikanische Konferenz 1900 & Kongressbewegung",
+      "period": "1900 / 1919–1945",
+      "sort_year": 1900,
+      "regions": [
+        "europa-uk",
+        "karibik",
+        "west-zentralafrika"
+      ],
+      "location": "London (1900), Paris (1919) & Manchester (1945), Vereinigtes Königreich / Frankreich",
+      "category": "Globale Solidarität & Dekolonisierung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/erster-panafrikanischer-kongress-1900/",
+      "related_people": [
+        "04-web-du-bois",
+        "07-claudia-jones",
+        "patrice-lumumba",
+        "thomas-sankara"
+      ],
+      "sources_count": 3
     },
     {
       "slug": "gruendung-der-naacp",
@@ -1362,6 +1678,66 @@
       "sources_count": 5
     },
     {
+      "slug": "negritude-bewegung-paris",
+      "title": "Négritude-Bewegung in Paris – Poesie, Philosophie & Dekolonisierung",
+      "period": "1930er–1940er Jahre",
+      "sort_year": 1935,
+      "regions": [
+        "europa-uk",
+        "karibik",
+        "west-zentralafrika"
+      ],
+      "location": "Paris & Clamart, Frankreich (vernetzt mit Martinique, Französisch-Guayana & Senegal)",
+      "category": "Kultur, Wissen & Identität",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/negritude-bewegung-paris/",
+      "related_people": [
+        "frantz-fanon",
+        "04-web-du-bois",
+        "james-baldwin",
+        "audre-lorde"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "jesse-owens-olympia-1936",
+      "title": "Jesse Owens bei Olympia 1936 in Berlin",
+      "period": "August 1936",
+      "sort_year": 1936,
+      "regions": [
+        "dach",
+        "nordamerika"
+      ],
+      "location": "Olympiastadion Berlin, Deutsches Reich (und Rückkehr in die USA)",
+      "category": "Widerstand & Befreiung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/jesse-owens-olympia-1936/",
+      "related_people": [
+        "04-web-du-bois",
+        "22-may-ayim",
+        "fasia-jansen"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "tuskegee-airmen-und-double-v",
+      "title": "Tuskegee Airmen, „Double V“-Kampagne & Ende der Militärsegregation",
+      "period": "1941–1948",
+      "sort_year": 1941,
+      "regions": [
+        "nordamerika",
+        "europa-uk"
+      ],
+      "location": "Tuskegee (Alabama), Europa / Nordafrika & Washington, D.C.",
+      "category": "Bürgerrechte & Gesetzgebung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/tuskegee-airmen-und-double-v/",
+      "related_people": [
+        "21-bayard-rustin",
+        "charles-r-drew",
+        "george-washington-carver",
+        "rosa-parks"
+      ],
+      "sources_count": 3
+    },
+    {
       "slug": "windrush-generation",
       "title": "Die Windrush-Generation & Schwarzes Großbritannien",
       "period": "1948",
@@ -1377,6 +1753,25 @@
         "07-claudia-jones"
       ],
       "sources_count": 5
+    },
+    {
+      "slug": "brown-v-board-of-education",
+      "title": "Brown v. Board of Education – Ende der Schulsegregation per Verfassungsurteil",
+      "period": "17. Mai 1954",
+      "sort_year": 1954,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Topeka (Kansas), Farmville (Virginia), Clarendon County (South Carolina), Delaware & Washington, D.C.",
+      "category": "Bürgerrechte & Gesetzgebung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/brown-v-board-of-education/",
+      "related_people": [
+        "04-web-du-bois",
+        "rosa-parks",
+        "martin-luther-king-jr",
+        "john-lewis"
+      ],
+      "sources_count": 3
     },
     {
       "slug": "montgomery-bus-boycott",
@@ -1414,6 +1809,46 @@
       "sources_count": 5
     },
     {
+      "slug": "unabhaengigkeit-ghanas-1957",
+      "title": "Unabhängigkeit Ghanas & Aufbruch Subsahara-Afrikas",
+      "period": "6. März 1957",
+      "sort_year": 1957,
+      "regions": [
+        "west-zentralafrika"
+      ],
+      "location": "Accra, Ghana (Westafrika)",
+      "category": "Globale Solidarität & Dekolonisierung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/unabhaengigkeit-ghanas-1957/",
+      "related_people": [
+        "04-web-du-bois",
+        "maya-angelou",
+        "patrice-lumumba",
+        "frantz-fanon",
+        "martin-luther-king-jr"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "afrikanisches-jahr-1960",
+      "title": "Das „Afrikanische Jahr“ 1960 & der Wandel der Vereinten Nationen",
+      "period": "1960",
+      "sort_year": 1960,
+      "regions": [
+        "west-zentralafrika",
+        "ost-suedafrika"
+      ],
+      "location": "West-, Zentral- und Ostafrika & UNO New York",
+      "category": "Globale Solidarität & Dekolonisierung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/afrikanisches-jahr-1960/",
+      "related_people": [
+        "patrice-lumumba",
+        "frantz-fanon",
+        "miriam-makeba",
+        "04-web-du-bois"
+      ],
+      "sources_count": 3
+    },
+    {
       "slug": "sit-ins-und-freedom-rides",
       "title": "Greensboro Sit-Ins & Freedom Rides",
       "period": "1960–1961",
@@ -1430,6 +1865,25 @@
         "martin-luther-king-jr"
       ],
       "sources_count": 5
+    },
+    {
+      "slug": "bristol-bus-boycott-1963",
+      "title": "Der Bristol Bus Boycott & das Ende der „Colour Bar“",
+      "period": "April–August 1963",
+      "sort_year": 1963,
+      "regions": [
+        "europa-uk",
+        "karibik"
+      ],
+      "location": "Bristol, Vereinigtes Königreich",
+      "category": "Bürgerrechte & Gesetzgebung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/bristol-bus-boycott-1963/",
+      "related_people": [
+        "07-claudia-jones",
+        "rosa-parks",
+        "martin-luther-king-jr"
+      ],
+      "sources_count": 3
     },
     {
       "slug": "march-on-washington",
@@ -1471,6 +1925,81 @@
       "sources_count": 5
     },
     {
+      "slug": "selma-nach-montgomery-maersche",
+      "title": "Die Wahlrechtsmärsche von Selma nach Montgomery",
+      "period": "März 1965",
+      "sort_year": 1965,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Selma bis Montgomery, Alabama (USA)",
+      "category": "Bürgerrechte & Gesetzgebung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/selma-nach-montgomery-maersche/",
+      "related_people": [
+        "john-lewis",
+        "martin-luther-king-jr",
+        "rosa-parks",
+        "21-bayard-rustin",
+        "nina-simone"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "notting-hill-carnival-kulturbewegung",
+      "title": "Vom Caribbean Carnival zum Notting Hill Carnival in London",
+      "period": "ab 1959 / 1966",
+      "sort_year": 1966,
+      "regions": [
+        "europa-uk",
+        "karibik"
+      ],
+      "location": "London (St Pancras & Notting Hill), Vereinigtes Königreich",
+      "category": "Kultur, Wissen & Identität",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/notting-hill-carnival-kulturbewegung/",
+      "related_people": [
+        "07-claudia-jones",
+        "mary-seacole"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "loving-v-virginia-1967",
+      "title": "Loving v. Virginia & das Recht auf freie Partnerwahl",
+      "period": "12. Juni 1967",
+      "sort_year": 1967,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Virginia & Washington, D.C. (USA)",
+      "category": "Bürgerrechte & Gesetzgebung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/loving-v-virginia-1967/",
+      "related_people": [
+        "martin-luther-king-jr",
+        "john-lewis",
+        "rosa-parks"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "black-power-salute-mexiko-1968",
+      "title": "Stiller Menschenrechtsprotest bei Olympia 1968 in Mexiko-Stadt",
+      "period": "16. Oktober 1968",
+      "sort_year": 1968,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Mexiko-Stadt, Mexiko",
+      "category": "Widerstand & Befreiung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/black-power-salute-mexiko-1968/",
+      "related_people": [
+        "martin-luther-king-jr",
+        "malcolm-x",
+        "angela-davis",
+        "james-baldwin"
+      ],
+      "sources_count": 3
+    },
+    {
       "slug": "stonewall-und-schwarze-queer-befreiung",
       "title": "Stonewall-Aufstand & Schwarze Queer-Befreiung",
       "period": "1969",
@@ -1490,6 +2019,26 @@
       "sources_count": 5
     },
     {
+      "slug": "entstehung-von-hip-hop-bronx",
+      "title": "Entstehung von Hip-Hop in der Bronx (1520 Sedgwick Avenue)",
+      "period": "ab 11. August 1973",
+      "sort_year": 1973,
+      "regions": [
+        "nordamerika",
+        "karibik"
+      ],
+      "location": "Bronx, New York City (USA)",
+      "category": "Kultur, Wissen & Identität",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/entstehung-von-hip-hop-bronx/",
+      "related_people": [
+        "20-sister-rosetta-tharpe",
+        "nina-simone",
+        "james-baldwin",
+        "maya-angelou"
+      ],
+      "sources_count": 3
+    },
+    {
       "slug": "soweto-aufstand",
       "title": "Der Soweto-Aufstand & Anti-Apartheid-Widerstand",
       "period": "1976",
@@ -1505,6 +2054,43 @@
         "miriam-makeba"
       ],
       "sources_count": 4
+    },
+    {
+      "slug": "festac-77-lagos-kulturfestival",
+      "title": "FESTAC ’77 in Lagos – Weltfestival Schwarzer & afrikanischer Kultur",
+      "period": "Jänner–Februar 1977",
+      "sort_year": 1977,
+      "regions": [
+        "west-zentralafrika",
+        "karibik",
+        "nordamerika"
+      ],
+      "location": "Lagos & Kaduna, Nigeria",
+      "category": "Kultur, Wissen & Identität",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/festac-77-lagos-kulturfestival/",
+      "related_people": [
+        "miriam-makeba",
+        "audre-lorde",
+        "04-web-du-bois"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "green-belt-movement-kenia-1977",
+      "title": "Das Green Belt Movement in Kenia – Bäume für Umwelt & Demokratie",
+      "period": "ab 5. Juni 1977",
+      "sort_year": 1977,
+      "regions": [
+        "ost-suedafrika"
+      ],
+      "location": "Nairobi & ländliche Regionen Kenias (Ostafrika)",
+      "category": "Globale Solidarität & Dekolonisierung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/green-belt-movement-kenia-1977/",
+      "related_people": [
+        "09-wangari-maathai",
+        "thomas-sankara"
+      ],
+      "sources_count": 3
     },
     {
       "slug": "afrodeutsche-bewegung-isd-farbe-bekennen",
@@ -1543,6 +2129,46 @@
       "sources_count": 5
     },
     {
+      "slug": "black-history-month-oesterreich-pamo",
+      "title": "Black History Month in Österreich – Aufbau durch PAMOJA & Schwarze Selbstorganisation",
+      "period": "seit 1997",
+      "sort_year": 1997,
+      "regions": [
+        "dach"
+      ],
+      "location": "Wien & bundesweit in Österreich",
+      "category": "Kultur, Wissen & Identität",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/black-history-month-oesterreich-pamo/",
+      "related_people": [
+        "10-angelo-soliman",
+        "22-may-ayim",
+        "carter-g-woodson",
+        "audre-lorde"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "wahl-barack-obama-2008",
+      "title": "Wahl von Barack Obama zum ersten Schwarzen US-Präsidenten",
+      "period": "4. November 2008",
+      "sort_year": 2008,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Chicago, Illinois & Washington, D.C. (USA)",
+      "category": "Bürgerrechte & Gesetzgebung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/wahl-barack-obama-2008/",
+      "related_people": [
+        "shirley-chisholm",
+        "john-lewis",
+        "martin-luther-king-jr",
+        "fannie-lou-hamer",
+        "maya-angelou",
+        "toni-morrison"
+      ],
+      "sources_count": 3
+    },
+    {
       "slug": "black-lives-matter-und-schwarze-geschichte-dach",
       "title": "Black Lives Matter & Schwarze Selbstorganisation im deutschsprachigen Raum",
       "period": "ab 2013 / 2020",
@@ -1562,6 +2188,68 @@
         "fasia-jansen"
       ],
       "sources_count": 5
+    },
+    {
+      "slug": "un-dekade-menschen-afrikanischer-herkunft",
+      "title": "UN-Dekaden für Menschen afrikanischer Herkunft (2015–2024 & 2025–2034)",
+      "period": "2015–2024 / ab 2025",
+      "sort_year": 2015,
+      "regions": [
+        "dach",
+        "europa-uk",
+        "west-zentralafrika",
+        "nordamerika"
+      ],
+      "location": "Vereinte Nationen (Genf & New York) & weltweit",
+      "category": "Globale Solidarität & Dekolonisierung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/un-dekade-menschen-afrikanischer-herkunft/",
+      "related_people": [
+        "04-web-du-bois",
+        "05-nelson-mandela",
+        "22-may-ayim",
+        "10-angelo-soliman"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "eroeffnung-nmaahc-smithsonian-2016",
+      "title": "Eröffnung des National Museum of African American History and Culture",
+      "period": "24. September 2016",
+      "sort_year": 2016,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "National Mall, Washington, D.C. (USA)",
+      "category": "Kultur, Wissen & Identität",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/eroeffnung-nmaahc-smithsonian-2016/",
+      "related_people": [
+        "john-lewis",
+        "carter-g-woodson",
+        "03-harriet-tubman",
+        "rosa-parks",
+        "maya-angelou"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "restitution-benin-bronzen-kulturgueter",
+      "title": "Restitution der Benin-Bronzen & neue Provenienzforschung",
+      "period": "ab 2021 / 2022",
+      "sort_year": 2021,
+      "regions": [
+        "west-zentralafrika",
+        "dach",
+        "europa-uk"
+      ],
+      "location": "Benin City (Nigeria), Cotonou (Benin), Berlin, Wien & London",
+      "category": "Globale Solidarität & Dekolonisierung",
+      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/restitution-benin-bronzen-kulturgueter/",
+      "related_people": [
+        "yaa-asantewaa",
+        "queen-nzinga",
+        "10-angelo-soliman"
+      ],
+      "sources_count": 3
     }
   ]
 }

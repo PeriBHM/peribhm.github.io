@@ -54,6 +54,8 @@ def get_asset_sri() -> dict[str, str]:
         "quizapp": compute_sri_sha384(REPO_DIR / "assets" / "quizapp.js"),
         "tourdata": compute_sri_sha384(REPO_DIR / "assets" / "tour-data.js"),
         "tourapp": compute_sri_sha384(REPO_DIR / "assets" / "tourapp.js"),
+        "cyborg_media": compute_sri_sha384(REPO_DIR / "assets" / "cyborg-media.js"),
+        "marcel": compute_sri_sha384(REPO_DIR / "assets" / "marcel.js"),
     }
 
 POSTERS_EXTRACTED_PATH = Path("/tmp/posters_extracted.json")
@@ -62,6 +64,9 @@ JP_PALETTES_26_PATH = Path("/tmp/bhm_26_jp_palettes.json")
 EXPANDED_26_PATH = Path("/home/antigravity/peri-agents/wissenspakete/work/expanded_26.json")
 NEW_30_PATH = Path("/home/antigravity/peri-agents/wissenspakete/work/new_30_people.json")
 EVENTS_20_PATH = Path("/home/antigravity/peri-agents/wissenspakete/work/bhm_events_20.json")
+EVENTS_EXTRA_30_PATH = REPO_DIR / "data" / "events_30_extra.json"
+GEDENKEN_30_PATH = REPO_DIR / "data" / "gedenken_30.json"
+
 
 # ---------------------------------------------------------------------------
 # Feste 26 Plakat-Slugs (KRITISCH: 100 % unverändert für alle QR-Codes!)
@@ -259,6 +264,42 @@ EVENT_CATEGORY_PALETTES = {
         "secondary": "#1E2E58",
         "accent": "#E8AE33",
         "ink": "#172620",
+    },
+}
+
+MEMORIAL_CATEGORIES = [
+    ("versklavung", "Versklavung & Entrechtung"),
+    ("kolonialismus", "Kolonialismus & Ausbeutung"),
+    ("rassismus", "Rassistische Gewalt & Ausschluss"),
+    ("aufarbeitung", "Erinnerung, Aufarbeitung & Mahnmale"),
+]
+
+MEMORIAL_CAT_BY_LABEL = {label: cid for cid, label in MEMORIAL_CATEGORIES}
+
+MEMORIAL_CATEGORY_PALETTES = {
+    "versklavung": {
+        "primary": "#3A204B",
+        "secondary": "#1E2D45",
+        "accent": "#D4A43C",
+        "ink": "#1C1829",
+    },
+    "kolonialismus": {
+        "primary": "#4A2530",
+        "secondary": "#203A43",
+        "accent": "#D9A84E",
+        "ink": "#21161C",
+    },
+    "rassismus": {
+        "primary": "#2C2E4F",
+        "secondary": "#542736",
+        "accent": "#E0B24C",
+        "ink": "#181A2E",
+    },
+    "aufarbeitung": {
+        "primary": "#1F424A",
+        "secondary": "#3A204B",
+        "accent": "#E2B548",
+        "ink": "#142429",
     },
 }
 
@@ -960,9 +1001,11 @@ def load_all_data():
 
     people_by_slug = {p["slug"]: p for p in people}
 
-    # 3) Die 20 historischen Ereignisse (chronologisch nach sort_year)
+    # 3) Alle 50 historischen Ereignisse (20 Basis + 30 Erweiterung, chronologisch nach sort_year)
+    events_extra_30_raw = json.loads(EVENTS_EXTRA_30_PATH.read_text(encoding="utf-8"))
+    all_events_raw = list(events20_raw) + list(events_extra_30_raw)
     events = []
-    for e in sorted(events20_raw, key=lambda x: (x["sort_year"], x["slug"])):
+    for e in sorted(all_events_raw, key=lambda x: (int(x["sort_year"]), x["slug"])):
         slug = e["slug"].strip()
         cat_label = clean_text(e["category"])
         cat_id = EVENT_CAT_BY_LABEL[cat_label]
@@ -973,6 +1016,17 @@ def load_all_data():
         for ps in e.get("related_people", []):
             if ps in people_by_slug and ps not in valid_related_people:
                 valid_related_people.append(ps)
+
+        if "coords" in e and isinstance(e["coords"], (list, tuple)) and len(e["coords"]) == 2:
+            WORLDMAP3D_EVENT_COORDS[slug] = (int(e["coords"][0]), int(e["coords"][1]))
+        if "regions" in e and e["regions"]:
+            EVENT_REGIONS[slug] = list(e["regions"])
+
+        valid_gallery = []
+        for gi in e.get("gallery", []):
+            ps = gi.get("person_slug", "")
+            if ps in people_by_slug:
+                valid_gallery.append({"person_slug": ps, "caption": clean_text(gi.get("caption", ""))})
 
         events.append({
             "slug": slug,
@@ -988,6 +1042,7 @@ def load_all_data():
             "key_facts": [clean_text(x) for x in e["key_facts"]],
             "timeline": [[clean_text(y), clean_text(d)] for y, d in e["timeline"]],
             "related_people": valid_related_people,
+            "gallery": valid_gallery,
             "impact": clean_text(e["impact"]),
             "reflection": clean_text(e["reflection"]),
             "verified_quote": {
@@ -1001,7 +1056,58 @@ def load_all_data():
 
     events_by_slug = {e["slug"]: e for e in events}
 
-    # Auch related_events bei allen 56 Personen gegen existierende 20 Event-Slugs absichern
+    # 4) Die 30 Kapitel „Mahnmale & Gedenken“ (streng FSK 0, würdevoll & historisch fundiert)
+    gedenken_30_raw = json.loads(GEDENKEN_30_PATH.read_text(encoding="utf-8"))
+    memorials = []
+    for g in sorted(gedenken_30_raw, key=lambda x: (int(x["sort_year"]), x["slug"])):
+        slug = g["slug"].strip()
+        cat_label = clean_text(g["category"])
+        cat_id = MEMORIAL_CAT_BY_LABEL[cat_label]
+        pal = MEMORIAL_CATEGORY_PALETTES[cat_id]
+
+        valid_related_people = []
+        for ps in g.get("related_people", []):
+            if ps in people_by_slug and ps not in valid_related_people:
+                valid_related_people.append(ps)
+
+        valid_gallery = []
+        for gi in g.get("gallery", []):
+            ps = gi.get("person_slug", "")
+            if ps in people_by_slug:
+                valid_gallery.append({"person_slug": ps, "caption": clean_text(gi.get("caption", ""))})
+
+        memorials.append({
+            "slug": slug,
+            "title": clean_text(g["title"]),
+            "url": f"{BASE_URL}/gedenken/{slug}/",
+            "period": clean_text(g["period"]),
+            "sort_year": int(g["sort_year"]),
+            "location": clean_text(g["location"]),
+            "cat_id": cat_id,
+            "cat_label": cat_label,
+            "regions": list(g["regions"]),
+            "coords": (int(g["coords"][0]), int(g["coords"][1])),
+            "epoch": get_epoch_id(int(g["sort_year"])),
+            "summary": clean_text(g["summary"]),
+            "narrative": g["narrative"],
+            "key_facts": [clean_text(x) for x in g["key_facts"]],
+            "timeline": [[clean_text(y), clean_text(d)] for y, d in g["timeline"]],
+            "related_people": valid_related_people,
+            "gallery": valid_gallery,
+            "impact": clean_text(g["impact"]),
+            "reflection": clean_text(g["reflection"]),
+            "verified_quote": {
+                "text": clean_text(g["verified_quote"]["text"]),
+                "attribution": clean_text(g["verified_quote"]["attribution"]),
+                "source_url": g["verified_quote"]["source_url"].strip(),
+            },
+            "sources": [[clean_text(t), u.strip(), clean_text(c)] for t, u, c in g["sources"]],
+            "palette": pal,
+        })
+
+    memorials_by_slug = {m["slug"]: m for m in memorials}
+
+    # Auch related_events bei allen 56 Personen gegen existierende 50 Event-Slugs absichern
     # sowie jede Verknüpfung Event -> Person bidirektional auf Person -> Event spiegeln
     for p in people:
         seen = []
@@ -1028,7 +1134,7 @@ def load_all_data():
         ev["regions"] = list(EVENT_REGIONS[ev["slug"]])
         ev["epoch"] = get_epoch_id(ev["sort_year"])
 
-    return people, people_by_slug, events, events_by_slug
+    return people, people_by_slug, events, events_by_slug, memorials, memorials_by_slug
 
 
 # ---------------------------------------------------------------------------
@@ -1103,7 +1209,9 @@ def render_head(
   <meta property="og:url" content="{esc(canonical_url)}">{og_image_tag}
   <link rel="stylesheet" href="{asset_prefix}assets/style.css" integrity="{hashes['style']}" crossorigin="anonymous">
   <script src="{asset_prefix}assets/cyborg-guard.js" integrity="{hashes['guard']}" crossorigin="anonymous" data-privacy-href="{privacy_href}"{mode_attr}></script>
-  <script defer src="{asset_prefix}assets/app.js" integrity="{hashes['app']}" crossorigin="anonymous"></script>{interactive_tag}{worldmap3d_tag}{quizapp_tag}{tourdata_tag}{tourapp_tag}
+  <script defer src="{asset_prefix}assets/app.js" integrity="{hashes['app']}" crossorigin="anonymous"></script>
+  <script defer src="{asset_prefix}assets/cyborg-media.js" integrity="{hashes['cyborg_media']}" crossorigin="anonymous"></script>
+  <script defer src="{asset_prefix}assets/marcel.js" integrity="{hashes['marcel']}" crossorigin="anonymous"></script>{interactive_tag}{worldmap3d_tag}{quizapp_tag}{tourdata_tag}{tourapp_tag}
 </head>"""
 
 
@@ -1114,16 +1222,19 @@ def render_header(
     events_count: int,
     narrow: bool = False,
     show_detail_actions: bool = False,
+    memorials_count: int = 30,
 ) -> str:
     inner_cls = "site-header__inner site-header__inner--narrow" if narrow else "site-header__inner"
     people_href = root_prefix if root_prefix else "./"
     events_href = f"{root_prefix}ereignisse/"
+    memorials_href = f"{root_prefix}gedenken/"
     explore_href = f"{root_prefix}entdecken/"
     world3d_href = f"{root_prefix}weltkarte/"
     tours_href = f"{root_prefix}touren/"
 
     people_current = ' aria-current="page"' if active_section == "people" else ""
     events_current = ' aria-current="page"' if active_section == "events" else ""
+    memorials_current = ' aria-current="page"' if active_section == "memorials" else ""
     explore_current = ' aria-current="page"' if active_section == "explore" else ""
     world3d_current = ' aria-current="page"' if active_section == "worldmap3d" else ""
     tours_current = ' aria-current="page"' if active_section == "tours" else ""
@@ -1146,6 +1257,7 @@ def render_header(
       <nav class="site-nav" aria-label="Hauptnavigation">
         <a href="{people_href}" class="site-nav__link"{people_current}>Persönlichkeiten <span class="site-nav__count">{people_count}</span></a>
         <a href="{events_href}" class="site-nav__link"{events_current}>Momente <span class="site-nav__count">{events_count}</span></a>
+        <a href="{memorials_href}" class="site-nav__link site-nav__link--memorial"{memorials_current}>Gedenken <span class="site-nav__count">{memorials_count}</span></a>
         <a href="{explore_href}" class="site-nav__link"{explore_current}>Zeitreise</a>
         <a href="{world3d_href}" class="site-nav__link site-nav__link--3d"{world3d_current}>3D-Weltkarte</a>
         <a href="{tours_href}" class="site-nav__link"{tours_current}>Touren</a>
@@ -1156,10 +1268,11 @@ def render_header(
   </header>"""
 
 
-def render_footer(root_prefix: str, people_count: int, events_count: int, narrow: bool = False) -> str:
+def render_footer(root_prefix: str, people_count: int, events_count: int, narrow: bool = False, memorials_count: int = 30) -> str:
     inner_cls = "site-footer__inner site-footer__inner--narrow" if narrow else "site-footer__inner"
     people_href = root_prefix if root_prefix else "./"
     events_href = f"{root_prefix}ereignisse/"
+    memorials_href = f"{root_prefix}gedenken/"
     explore_href = f"{root_prefix}entdecken/"
     world3d_href = f"{root_prefix}weltkarte/"
     tours_href = f"{root_prefix}touren/"
@@ -1171,6 +1284,7 @@ def render_footer(root_prefix: str, people_count: int, events_count: int, narrow
       <span class="site-footer__links">
         <a href="{people_href}">Persönlichkeiten ({people_count})</a>
         <a href="{events_href}">Momente ({events_count})</a>
+        <a href="{memorials_href}">Gedenken ({memorials_count})</a>
         <a href="{explore_href}">Zeitreise</a>
         <a href="{world3d_href}">3D-Weltkarte</a>
         <a href="{tours_href}">Touren</a>
@@ -1179,6 +1293,93 @@ def render_footer(root_prefix: str, people_count: int, events_count: int, narrow
       </span>
     </div>
   </footer>"""
+
+
+def render_journey_strip(
+    root_prefix: str,
+    active_section: str,
+    people_count: int,
+    events_count: int,
+    memorials_count: int = 30,
+) -> str:
+    people_href = root_prefix if root_prefix else "./"
+    items = [
+        ("people", people_href, f"Persönlichkeiten ({people_count})", "Porträts, Biografien & 60-Sek.-Audio-Guides"),
+        ("events", f"{root_prefix}ereignisse/", f"Momente ({events_count})", "Meilensteine von 1235 bis heute"),
+        ("memorials", f"{root_prefix}gedenken/", f"Mahnmale & Gedenken ({memorials_count})", "Schwere Kapitel · würdevoll & FSK 0"),
+        ("worldmap3d", f"{root_prefix}weltkarte/", "3D-Weltkarte", f"{people_count + events_count + memorials_count} Stationen interaktiv anfliegen"),
+        ("tours", f"{root_prefix}touren/", "7 Touren", "Klickbare Zeitstrahl-Entdeckungsreisen"),
+        ("quiz", f"{root_prefix}quiz/", "Quiz-App", "100 Fragen · Zufallsmodus & Rekorde"),
+    ]
+    cards = []
+    for sec_id, href, title, sub in items:
+        cur = ' aria-current="page"' if sec_id == active_section else ""
+        cards.append(
+            f'''        <a href="{href}" class="journey-card"{cur}>
+          <span class="journey-card__top"><span>{title}</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">{sub}</span>
+        </a>'''
+        )
+    return f"""    <nav class="journey-strip" aria-label="Weiter durch die Ausstellung">
+      <div class="journey-strip__head">
+        <h2 class="journey-strip__title">Weiter durch die Ausstellung</h2>
+        <span class="journey-strip__fsk">FSK 0 · Für alle Altersgruppen</span>
+      </div>
+      <div class="journey-strip__grid">
+{chr(10).join(cards)}
+      </div>
+    </nav>"""
+
+
+def render_slideshow_html(
+    gallery_items: list,
+    people_by_slug: dict,
+    asset_prefix: str,
+    section_title: str = "Bildergalerie & Zeitzeug:innen",
+    heading_id: str = "sec-slideshow",
+) -> str:
+    esc = html.escape
+    if not gallery_items:
+        return ""
+    slides = []
+    for idx, gi in enumerate(gallery_items):
+        ps = gi["person_slug"]
+        if ps not in people_by_slug:
+            continue
+        person = people_by_slug[ps]
+        caption = gi.get("caption") or f"{person['name']} ({person['dates']}): {person['subtitle']}"
+        slides.append(
+            f'''        <figure class="bhm-slideshow__slide" data-slide-index="{idx}">
+          <img class="bhm-slideshow__img" src="{asset_prefix}assets/portraits/{esc(ps)}.jpg" alt="Porträt von {esc(person['name'])}" width="180" height="240" loading="lazy" decoding="async">
+          <figcaption class="bhm-slideshow__meta">
+            <p class="bhm-slideshow__name">{esc(person['name'])} <span aria-hidden="true">·</span> {esc(format_card_dates(person['dates']))}</p>
+            <p class="bhm-slideshow__caption">{esc(caption)}</p>
+            <div class="bhm-slideshow__actions">
+              <button type="button" class="btn btn--primary" data-cyborg-zoom>🔍 Vollbild &amp; Zoom</button>
+              <a href="{asset_prefix}p/{esc(ps)}/" class="btn btn--ghost">Biografie öffnen →</a>
+            </div>
+          </figcaption>
+        </figure>'''
+        )
+    if not slides:
+        return ""
+    controls = ""
+    if len(slides) > 1:
+        controls = '''        <div class="bhm-slideshow__controls">
+          <button type="button" class="bhm-slideshow__btn" data-slide-dir="prev" aria-label="Vorheriges Bild">‹</button>
+          <button type="button" class="bhm-slideshow__btn" data-slide-dir="next" aria-label="Nächstes Bild">›</button>
+        </div>'''
+    return f"""      <section class="bhm-slideshow" aria-labelledby="{esc(heading_id)}" aria-roledescription="carousel">
+        <div class="bhm-slideshow__head">
+          <h2 id="{esc(heading_id)}" class="bhm-slideshow__title">{esc(section_title)} ({len(slides)})</h2>
+{controls}
+        </div>
+        <div class="bhm-slideshow__track" tabindex="0">
+{chr(10).join(slides)}
+        </div>
+        <div class="bhm-slideshow__markers" aria-label="Folienauswahl"></div>
+        <p class="bhm-slideshow__status visually-hidden" aria-live="polite">Bild 1 von {len(slides)}</p>
+      </section>"""
 
 
 def render_quote_block(quote: dict) -> str:
@@ -1390,6 +1591,8 @@ def render_index_page(people: list, events: list) -> str:
 {chr(10).join(teaser_cards)}
       </div>
     </section>
+
+{render_journey_strip("", "people", n_people, n_events, 30)}
   </main>
 
 {footer}
@@ -1502,8 +1705,9 @@ def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict
 
       <section class="poster-stage" aria-label="Porträt, Zitat und Kurzüberblick">
         <div class="poster-left">
-          <figure class="person-portrait">
+          <figure class="person-portrait portrait-frame">
             <img src="../../assets/portraits/{esc(p['slug'])}.jpg" alt="Porträt von {esc(p['name'])}" width="454" height="701" fetchpriority="high" decoding="async">
+            <button type="button" class="portrait-zoom-btn" data-cyborg-zoom aria-label="Porträt von {esc(p['name'])} im Vollbild öffnen und zoomen">🔍 Vollbild</button>
           </figure>
 {quote_html}
         </div>
@@ -1650,8 +1854,8 @@ def render_events_index_page(events: list, people_by_slug: dict, n_people: int) 
       </article>""")
 
     head = render_head(
-        title="Historische Momente & Ereignisse (20) – Black History Month",
-        description="Chronologische Übersicht über 20 zentrale historische Ereignisse, Widerstandsbewegungen und Wendepunkte in der Geschichte Schwarzer Menschen von 1235 bis heute.",
+        title=f"Historische Momente & Ereignisse ({n_events}) – Black History Month",
+        description=f"Chronologische Übersicht über {n_events} zentrale historische Ereignisse, Widerstandsbewegungen und Wendepunkte in der Geschichte Schwarzer Menschen von 1235 bis heute (FSK 0).",
         asset_prefix="../",
         canonical_url=f"{BASE_URL}/ereignisse/",
         og_type="website",
@@ -1707,6 +1911,8 @@ def render_events_index_page(events: list, people_by_slug: dict, n_people: int) 
 {chr(10).join(cards)}
       </div>
     </section>
+
+{render_journey_strip("../", "events", n_people, n_events, 30)}
   </main>
 
 {footer}
@@ -1741,6 +1947,17 @@ def render_event_detail_page(
     tl_html = render_timeline_items(ev["timeline"], highlight_idx=min(2, len(ev["timeline"]) - 1))
     facts_html = "\n".join(f"              <li>{render_inline_html(f)}</li>" for f in ev["key_facts"])
     sources_html = render_sources_list(ev["sources"])
+
+    # Bildergalerie / Slideshow aus verknüpften Persönlichkeiten
+    ev_gallery = ev.get("gallery") or [
+        {"person_slug": ps, "caption": f"{people_by_slug[ps]['name']} ({people_by_slug[ps]['dates']}): {people_by_slug[ps]['subtitle']}"}
+        for ps in ev["related_people"]
+    ]
+    slideshow_html = render_slideshow_html(
+        ev_gallery, people_by_slug, "../../",
+        section_title="Bildergalerie & Zeitzeug:innen",
+        heading_id="sec-slideshow",
+    ) if ev_gallery else ""
 
     # Verknüpfte Persönlichkeiten (Mini-Poster-Karten mit individueller japanischer Palette)
     related_people_html = ""
@@ -1823,6 +2040,8 @@ def render_event_detail_page(
         </div>
       </header>
 
+{slideshow_html}
+
       <section class="poster-stage poster-stage--event" aria-label="Zusammenfassung, Zitat, Schlüsselfakten und Wirkung">
         <div class="poster-left poster-left--stacked">
           <section class="story-panel story-panel--primary" aria-labelledby="sec-zusammenfassung">
@@ -1888,6 +2107,304 @@ def render_event_detail_page(
         <a href="../{esc(next_ev['slug'])}/" class="pager-link pager-link--next">
           <span class="pager-link__dir">Nächstes Ereignis ({esc(next_ev['period'])}) →</span>
           <span class="pager-link__name">{esc(next_ev['title'])}</span>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+{footer}
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------------------
+# 4b. Bereich „Mahnmale & Gedenken“ (gedenken/index.html + 30 Detailseiten, FSK 0)
+# ---------------------------------------------------------------------------
+def render_memorials_index_page(memorials: list, people_by_slug: dict, n_people: int, n_events: int) -> str:
+    esc = html.escape
+    n_memorials = len(memorials)
+
+    cat_counts = {cid: 0 for cid, _ in MEMORIAL_CATEGORIES}
+    for m in memorials:
+        cat_counts[m["cat_id"]] += 1
+
+    pills_html = [
+        f'        <button type="button" class="filter-pill" data-filter="alle" aria-pressed="true">Alle ({n_memorials})</button>'
+    ]
+    for cid, clabel in MEMORIAL_CATEGORIES:
+        pills_html.append(
+            f'        <button type="button" class="filter-pill" data-filter="{esc(cid)}" aria-pressed="false">{esc(clabel)} ({cat_counts[cid]})</button>'
+        )
+
+    cards = []
+    for m in memorials:
+        pal = m["palette"]
+        m_style = (
+            f'--card-primary: {pal["primary"]}; '
+            f'--card-secondary: {pal["secondary"]}; '
+            f'--card-accent: {pal["accent"]}; '
+            f'--card-ink: {pal["ink"]};'
+        )
+        rel_names = [people_by_slug[s]["name"] for s in m["related_people"] if s in people_by_slug]
+        search_blob = " ".join([
+            m["title"], m["period"], m["location"], m["cat_label"],
+            m["summary"], m["impact"], " ".join(rel_names),
+        ])
+        n_rel = len(m["related_people"])
+        rel_label = f"{n_rel} verknüpfte Persönlichkeit" if n_rel == 1 else f"{n_rel} verknüpfte Persönlichkeiten"
+        cards.append(f"""      <article class="event-card" data-filter-item data-category="{esc(m['cat_id'])}" data-search="{esc(search_blob)}" style="{m_style}">
+        <div class="event-card__top">
+          <span class="event-card__period">{esc(m['period'])}</span>
+          <span class="event-card__cat">{esc(m['cat_label'])}</span>
+        </div>
+        <h3><a href="{esc(m['slug'])}/" class="card-link">{esc(m['title'])}</a></h3>
+        <p class="event-card__location">{esc(m['location'])}</p>
+        <p class="event-card__summary">{esc(m['summary'])}</p>
+        <div class="event-card__foot">
+          <span>{esc(rel_label)}</span>
+          <span aria-hidden="true">Gedenken &amp; Fakten →</span>
+        </div>
+      </article>""")
+
+    head = render_head(
+        title=f"Mahnmale & Gedenken ({n_memorials}) – Black History Month",
+        description=f"Würdevoller, FSK-0-geprüfter Überblick über {n_memorials} schmerzhafte historische Kapitel, Unrechtssysteme und Orte des Gedenkens von 1482 bis heute.",
+        asset_prefix="../",
+        canonical_url=f"{BASE_URL}/gedenken/",
+        og_type="website",
+    )
+    header = render_header("../", "memorials", n_people, n_events, narrow=False, show_detail_actions=False, memorials_count=n_memorials)
+    footer = render_footer("../", n_people, n_events, narrow=False, memorials_count=n_memorials)
+
+    return f"""{head}
+<body>
+  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+{header}
+
+  <main class="main--wide">
+    <section class="home-hero">
+      <div class="home-hero__main">
+        <p class="kicker">Erinnerungskultur · 1482 bis heute · FSK 0</p>
+        <h1 id="main-content" tabindex="-1">Mahnmale &amp; Gedenken</h1>
+        <p class="home-hero__lead">
+          Geschichte ehrlich zu erzählen bedeutet auch, an schmerzhafte Kapitel von Versklavung, Kolonialismus und rassistischer
+          Ausgrenzung zu erinnern. Diese {n_memorials} Kapitel dokumentieren historisches Unrecht sachlich, würdevoll und
+          altersgerecht (<strong>FSK 0</strong>) – und würdigen den Mut jener Menschen, die Widerstand leisteten und Erinnerungsarbeit tragen.
+        </p>
+      </div>
+      <div class="dates-medallion dates-medallion--event" aria-label="Zeitspanne: 1482 bis heute">
+        1482<br>bis heute
+      </div>
+    </section>
+
+    <aside class="memorial-banner" aria-label="Hinweis zu FSK 0 und Erinnerungskultur">
+      <strong>Würdevoll &amp; FSK 0:</strong> Alle Texte und Porträts auf dieser Seite sind sachlich, respektvoll und ohne grafische Gewaltdarstellungen aufbereitet. Im Mittelpunkt stehen historische Fakten, Menschenrechte, Resilienz und lebendige Erinnerungskultur.
+    </aside>
+
+    <section class="filter-toolbar" aria-label="Gedenk-Kapitel durchsuchen und filtern">
+      <search>
+        <label for="search-input" class="visually-hidden">Gedenk-Kapitel, Jahr, Ort oder Thema suchen</label>
+        <div class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="search-input" placeholder="Nach Ort, Jahr oder Thema suchen (z. B. Gorée, Tulsa, Soweto, Apartheid) …">
+        </div>
+      </search>
+      <div class="filter-pills" role="group" aria-label="Nach Themenbereich filtern">
+{chr(10).join(pills_html)}
+      </div>
+    </section>
+
+    <p id="results-status" class="results-status" aria-live="polite">Alle {n_memorials} Kapitel zu Mahnmalen &amp; Gedenken im Überblick</p>
+
+    <div id="empty-state" class="empty-state" hidden>
+      <p>Kein Kapitel passt zur aktuellen Suche oder Filterauswahl.</p>
+      <button type="button" id="reset-filters-btn" class="btn">Filter zurücksetzen</button>
+    </div>
+
+    <section aria-labelledby="memorials-grid-heading">
+      <h2 id="memorials-grid-heading" class="visually-hidden">Alle {n_memorials} Kapitel zu Mahnmalen und Gedenken</h2>
+      <div class="events-grid" data-filter-grid data-item-plural="Gedenk-Kapitel" data-item-of="Gedenk-Kapiteln">
+{chr(10).join(cards)}
+      </div>
+    </section>
+
+{render_journey_strip("../", "memorials", n_people, n_events, n_memorials)}
+  </main>
+
+{footer}
+</body>
+</html>
+"""
+
+
+def render_memorial_detail_page(
+    m: dict,
+    prev_m: dict,
+    next_m: dict,
+    people_by_slug: dict,
+    n_people: int,
+    n_events: int,
+    n_memorials: int,
+) -> str:
+    esc = html.escape
+    pal = m["palette"]
+    body_style = (
+        f"--person-primary: {pal['primary']}; "
+        f"--person-secondary: {pal['secondary']}; "
+        f"--person-accent: {pal['accent']}; "
+        f"--person-ink: {pal['ink']};"
+    )
+
+    period_medallion_html = format_event_medallion(m["period"])
+    quote_html = render_quote_block(m["verified_quote"])
+    narrative_html = render_paragraphs(m["narrative"])
+    tl_html = render_timeline_items(m["timeline"], highlight_idx=min(2, len(m["timeline"]) - 1))
+    facts_html = "\n".join(f"              <li>{render_inline_html(f)}</li>" for f in m["key_facts"])
+    sources_html = render_sources_list(m["sources"])
+
+    m_gallery = m.get("gallery") or [
+        {"person_slug": ps, "caption": f"{people_by_slug[ps]['name']} ({people_by_slug[ps]['dates']}): {people_by_slug[ps]['subtitle']}"}
+        for ps in m["related_people"]
+    ]
+    slideshow_html = render_slideshow_html(
+        m_gallery, people_by_slug, "../../",
+        section_title="Bildergalerie: Menschen, Stimmen & Widerstand",
+        heading_id="sec-slideshow",
+    ) if m_gallery else ""
+
+    related_people_html = ""
+    if m["related_people"]:
+        p_cards = []
+        for ps in m["related_people"]:
+            person = people_by_slug[ps]
+            ppal = person["palette"]
+            p_style = (
+                f'--card-primary: {ppal["primary"]}; '
+                f'--card-accent: {ppal["accent"]}; '
+                f'--card-ink: {ppal["ink"]};'
+            )
+            p_cards.append(f"""          <li>
+            <a href="../../p/{esc(person['slug'])}/" class="mini-person-card" style="{p_style}">
+              <img src="../../assets/portraits/{esc(person['slug'])}.jpg" alt="Porträt von {esc(person['name'])}" width="56" height="76" decoding="async">
+              <span class="mini-person-card__text">
+                <span class="mini-person-card__name">{esc(person['name'])}</span>
+                <span class="mini-person-card__dates">{esc(format_card_dates(person['dates']))}</span>
+                <span class="mini-person-card__sub">{esc(person['subtitle'])}</span>
+              </span>
+            </a>
+          </li>""")
+        related_people_html = f"""
+      <section class="related-section" aria-labelledby="sec-related-people">
+        <h2 id="sec-related-people" class="poster-section-heading">Verknüpfte Persönlichkeiten</h2>
+        <ul class="related-people-grid" role="list">
+{chr(10).join(p_cards)}
+        </ul>
+      </section>"""
+
+    page_title = f"{m['title']} – Mahnmale & Gedenken – Black History Month"
+    meta_desc = f"{m['title']} ({m['period']}, {m['location']}): {m['summary']}"
+    og_img = (
+        f"{BASE_URL}/{people_by_slug[m['related_people'][0]]['portrait_rel']}"
+        if m["related_people"]
+        else None
+    )
+
+    head = render_head(
+        title=page_title,
+        description=meta_desc,
+        asset_prefix="../../",
+        canonical_url=m["url"],
+        og_type="article",
+        og_image=og_img,
+    )
+    header = render_header("../../", "memorials", n_people, n_events, narrow=True, show_detail_actions=True, memorials_count=n_memorials)
+    footer = render_footer("../../", n_people, n_events, narrow=True, memorials_count=n_memorials)
+
+    return f"""{head}
+<body class="poster-page" style="{body_style}">
+  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+{header}
+
+  <main id="event-content">
+    <article class="poster-sheet">
+      <header class="poster-header">
+        <div class="poster-header__main">
+          <p class="kicker">Mahnmale &amp; Gedenken · {esc(m['cat_label'])} · FSK 0</p>
+          <h1 id="main-content" tabindex="-1" class="poster-title poster-title--event">{esc(m['title'])}</h1>
+          <div class="meta-row">
+            <span class="meta-chip">{esc(m['location'])}</span>
+            <span class="meta-chip">{esc(m['cat_label'])}</span>
+          </div>
+        </div>
+        <div class="dates-medallion dates-medallion--event" aria-label="Zeitraum: {esc(m['period'])}">
+          {period_medallion_html}
+        </div>
+      </header>
+
+{slideshow_html}
+
+      <section class="poster-stage poster-stage--event" aria-label="Zusammenfassung, Zitat, Schlüsselfakten und Erinnerungskultur">
+        <div class="poster-left poster-left--stacked">
+          <section class="story-panel story-panel--primary" aria-labelledby="sec-zusammenfassung">
+            <h2 id="sec-zusammenfassung" class="story-badge">Historischer Überblick</h2>
+            <p>{render_inline_html(m['summary'])}</p>
+          </section>
+{quote_html}
+          <section class="story-panel story-panel--primary" aria-labelledby="sec-wirkung">
+            <h2 id="sec-wirkung" class="story-badge">Erinnerung &amp; Bedeutung bis heute</h2>
+            <p>{render_inline_html(m['impact'])}</p>
+          </section>
+        </div>
+
+        <div class="story-stack">
+          <section class="story-panel story-panel--secondary" aria-labelledby="sec-fakten">
+            <h2 id="sec-fakten" class="story-badge">Zentrale Fakten</h2>
+            <ul class="facts-list">
+{facts_html}
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="deep-section" aria-labelledby="sec-geschichte">
+        <h2 id="sec-geschichte" class="poster-section-heading">Hintergrund &amp; Aufarbeitung</h2>
+        <div class="deep-prose">
+{narrative_html}
+        </div>
+      </section>
+
+      <section class="deep-section" aria-labelledby="sec-zeitstrahl">
+        <h2 id="sec-zeitstrahl" class="poster-section-heading">Zeitstrahl</h2>
+        <ol class="timeline" role="list">
+{tl_html}
+        </ol>
+      </section>
+
+      <section class="reflection-box" aria-labelledby="sec-reflexion">
+        <h2 id="sec-reflexion">Denkanstoß für heute</h2>
+        <p>{render_inline_html(m['reflection'])}</p>
+      </section>
+{related_people_html}
+
+      <section class="sources-section" aria-labelledby="sec-quellen">
+        <h2 id="sec-quellen" class="poster-section-heading">Quellen &amp; weiterführende Links</h2>
+        <ul class="sources-list">
+{sources_html}
+        </ul>
+      </section>
+
+      <nav class="detail-nav" aria-label="Zwischen Gedenk-Kapiteln wechseln">
+        <a href="../{esc(prev_m['slug'])}/">
+          <span class="detail-nav__label">← Vorheriges Kapitel</span>
+          <span class="detail-nav__name">{esc(prev_m['title'])}</span>
+        </a>
+        <a href="../" class="detail-nav__center">Alle {n_memorials} Gedenk-Kapitel</a>
+        <a href="../{esc(next_m['slug'])}/" class="detail-nav__next">
+          <span class="detail-nav__label">Nächstes Kapitel →</span>
+          <span class="detail-nav__name">{esc(next_m['title'])}</span>
         </a>
       </nav>
     </article>
@@ -2023,6 +2540,22 @@ def render_privacy_page(n_people: int, n_events: int, sri: dict[str, str]) -> st
         <p class="privacy-log-box__stats">Lokales Browser-Protokoll wird geladen …</p>
       </div>
       <p>
+        <strong>CYBORG Fotoschutz &amp; Vollbild-Zoom:</strong> Alle historischen Porträts auf dieser Website sind
+        im Browser durch den CYBORG-Mediaschutz abgesichert (Deaktivierung von Rechtsklick/Drag-and-Drop, Druck-Schutz,
+        Vollbild-Ansicht über geschütztes Canvas mit dezentem Wasserzeichen sowie automatisches Ausblenden bei
+        bekannten Screenshot-Tastenkürzeln oder Fokusverlust). <em>Offener technischer Hinweis:</em> Kein Webbrowser
+        kann Betriebssystem-Screenshots oder externe Kameras vollständig blockieren – der Schutz greift so weit, wie
+        moderne Webstandards es zulassen.
+      </p>
+      <p>
+        <strong>Maskottchen „Marcel“ &amp; Spiegelwelt:</strong> Unser animierter Hirsch-Begleiter Marcel merkt sich
+        rein lokal in deinem Browser (<code>bhm_marcel_brain</code> im <code>localStorage</code>), welche Themen dich
+        besonders interessieren und – nur wenn du es freiwillig angibst – deinen Vornamen. Es werden keine weiteren
+        persönlichen Daten abgefragt und nichts an Server übertragen. Alle spielerischen Effekte in der
+        <strong>Spiegelwelt</strong> verändern nur kurzfristig deine eigene Ansicht und sind nach einem Klick auf
+        „Alles normal“ oder einem Neuladen sofort wieder verschwunden.
+      </p>
+      <p>
         Die <strong>Quiz-App</strong> (<code>quiz/</code>) merkt sich in deinem Browser nur deine persönlichen
         Rekorde (XP und Anzahl richtiger Antworten je Modus), die IDs bereits gespielter Fragen für den
         Zufallsgenerator (damit jede Runde möglichst neue Fragen bringt) sowie, ob die Soundeffekte an- oder
@@ -2066,13 +2599,14 @@ def render_privacy_page(n_people: int, n_events: int, sri: dict[str, str]) -> st
 # ---------------------------------------------------------------------------
 # 6. Feature A: Zeitreise – Gesamt-Zeitstrahl mit Epoche×Ort-Filter (entdecken/index.html)
 # ---------------------------------------------------------------------------
-def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
+def render_explore_page(people: list, events: list, memorials: list, sri: dict[str, str]) -> str:
     esc = html.escape
     n_people = len(people)
     n_events = len(events)
-    n_total = n_people + n_events
+    n_memorials = len(memorials)
+    n_total = n_people + n_events + n_memorials
 
-    # Alle 76 Stationen chronologisch nach sort_year vereinen
+    # Alle Stationen chronologisch nach sort_year vereinen
     combined = []
     for p in people:
         combined.append({
@@ -2114,7 +2648,27 @@ def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
             ]),
         })
 
-    combined.sort(key=lambda s: (s["sort_year"], 0 if s["type"] == "event" else 1, s["title"].lower()))
+    for m in memorials:
+        combined.append({
+            "type": "memorial",
+            "sort_year": m["sort_year"],
+            "year_display": str(m["sort_year"]),
+            "title": m["title"],
+            "meta": f"{m['period']} · {m['location']}",
+            "desc": m["summary"],
+            "href": f"../gedenken/{m['slug']}/",
+            "regions": m["regions"],
+            "epoch": m["epoch"],
+            "palette": m["palette"],
+            "portrait_slug": None,
+            "search": " ".join([
+                m["title"], m["period"], m["location"], m["cat_label"], m["summary"],
+                " ".join(REGION_BY_ID[rid]["label"] for rid in m["regions"]),
+                "Gedenken Mahnmal",
+            ]),
+        })
+
+    combined.sort(key=lambda s: (s["sort_year"], 0 if s["type"] == "event" else (1 if s["type"] == "memorial" else 2), s["title"].lower()))
 
     station_items = []
     for st in combined:
@@ -2130,15 +2684,24 @@ def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
             for rid in st["regions"]
         )
         is_event = st["type"] == "event"
-        card_cls = "explore-station__card explore-station__card--event" if is_event else "explore-station__card"
+        is_memorial = st["type"] == "memorial"
+        card_cls = (
+            "explore-station__card explore-station__card--event"
+            if (is_event or is_memorial)
+            else "explore-station__card"
+        )
         type_badge = (
             '<span class="station-type-badge station-type-badge--event">Moment</span>'
             if is_event
-            else '<span class="station-type-badge station-type-badge--person">Persönlichkeit</span>'
+            else (
+                '<span class="station-type-badge station-type-badge--event">Gedenken</span>'
+                if is_memorial
+                else '<span class="station-type-badge station-type-badge--person">Persönlichkeit</span>'
+            )
         )
         thumb_html = (
             f'\n              <img class="explore-station__thumb" src="../assets/portraits/{esc(st["portrait_slug"])}.jpg" alt="Porträt von {esc(st["title"])}" width="56" height="76" loading="lazy" decoding="async">'
-            if not is_event and st["portrait_slug"]
+            if st["type"] == "person" and st["portrait_slug"]
             else ""
         )
         station_items.append(f"""        <li class="explore-station" data-station data-type="{st['type']}" data-epoch="{esc(st['epoch'])}" data-regions="{esc(regions_attr)}" data-search="{esc(st['search'])}">
@@ -2159,8 +2722,8 @@ def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
         </li>""")
 
     head = render_head(
-        title="Zeitreise (76 Stationen) – Black History Month",
-        description="Chronologischer Gesamt-Zeitstrahl von 1235 bis heute: alle 56 Persönlichkeiten und 20 historischen Momente nach Epoche, Ort, Typ und Stichwort entdecken – plus interaktive 3D-Relief-Weltkarte.",
+        title=f"Zeitreise ({n_total} Stationen) – Black History Month",
+        description=f"Chronologischer Gesamt-Zeitstrahl von 1235 bis heute: alle {n_people} Persönlichkeiten, {n_events} historischen Momente und {n_memorials} Gedenk-Kapitel nach Epoche, Ort, Typ und Stichwort entdecken.",
         asset_prefix="../",
         canonical_url=f"{BASE_URL}/entdecken/",
         og_type="website",
@@ -2236,6 +2799,7 @@ def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
             <option value="alle">Typ: Alle ({n_total})</option>
             <option value="person">Persönlichkeiten ({n_people})</option>
             <option value="event">Momente ({n_events})</option>
+            <option value="memorial">Gedenken ({n_memorials})</option>
           </select>
         </div>
       </div>
@@ -2245,7 +2809,7 @@ def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
           <label for="explore-search" class="visually-hidden">Station, Name, Ort, Erfindung oder Thema suchen</label>
           <div class="search-box">
             <span aria-hidden="true">⌕</span>
-            <input type="search" id="explore-search" placeholder="76 Stationen suchen (z. B. Wien, GPS, 1963) …">
+            <input type="search" id="explore-search" placeholder="{n_total} Stationen suchen (z. B. Wien, GPS, 1963, Tulsa) …">
           </div>
         </search>
         <button type="button" id="explore-search-close" class="map3d-search-panel__close" aria-label="Suche schließen">✕</button>
@@ -2256,7 +2820,7 @@ def render_explore_page(people: list, events: list, sri: dict[str, str]) -> str:
     <section aria-labelledby="combined-timeline-heading">
       <h2 id="combined-timeline-heading" class="poster-section-heading">Gesamt-Zeitstrahl · 1235 bis heute ({n_total} Stationen)</h2>
 
-      <p id="explore-status" class="results-status" aria-live="polite">Alle {n_total} Stationen ({n_people} Persönlichkeiten &amp; {n_events} Momente) im Überblick</p>
+      <p id="explore-status" class="results-status" aria-live="polite">Alle {n_total} Stationen ({n_people} Persönlichkeiten · {n_events} Momente · {n_memorials} Gedenken) im Überblick</p>
 
       <div id="explore-empty" class="empty-state" hidden>
         <p>Keine Station entspricht deiner aktuellen Kombination aus Epoche, Ort, Typ und Suche.</p>
@@ -2533,11 +3097,12 @@ def render_worldmap3d_relief_svgs() -> str:
         </svg>"""
 
 
-def render_worldmap3d_page(people: list, events: list, sri: dict[str, str]) -> str:
+def render_worldmap3d_page(people: list, events: list, memorials: list, sri: dict[str, str]) -> str:
     esc = html.escape
     n_people = len(people)
     n_events = len(events)
-    n_total = n_people + n_events
+    n_memorials = len(memorials)
+    n_total = n_people + n_events + n_memorials
     epoch_label_map = dict(EPOCHS)
 
     pin_nodes = []
@@ -2620,10 +3185,49 @@ def render_worldmap3d_page(people: list, events: list, sri: dict[str, str]) -> s
           </button>"""
         )
 
+    # 3. Alle 30 Mahnmale & Gedenk-Kapitel als würdevolle 3D-Marker
+    for m in memorials:
+        slug = m["slug"]
+        x, y = m["coords"]
+        pal = m["palette"]
+        region_labels = "|".join(REGION_BY_ID[rid]["short"] for rid in m["regions"])
+        regions_csv = ",".join(m["regions"])
+        ep_label = epoch_label_map.get(m["epoch"], "")
+        search_blob = " ".join([
+            m["title"], m["period"], m["location"], m["cat_label"], m["summary"],
+            " ".join(REGION_BY_ID[rid]["label"] for rid in m["regions"]),
+            ep_label, "Gedenken Mahnmal",
+        ])
+        short_title = m["title"].split(":")[0].split("–")[0].strip()
+        if len(short_title) > 22:
+            short_title = short_title[:21].rstrip() + "…"
+
+        pin_nodes.append(
+            f"""          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:{x};--py:{y};--pin-primary:{pal['primary']};--pin-accent:{pal['accent']};"
+            data-id="m-{esc(slug)}" data-type="memorial" data-x="{x}" data-y="{y}"
+            data-title="{esc(m['title'])}" data-short-title="{esc(short_title)}"
+            data-dates="{esc(m['period'])}" data-location="{esc(m['location'])}"
+            data-desc="{esc(m['summary'])}" data-href="../gedenken/{esc(slug)}/"
+            data-portrait=""
+            data-primary="{esc(pal['primary'])}" data-accent="{esc(pal['accent'])}"
+            data-epoch="{esc(m['epoch'])}" data-epoch-label="{esc(ep_label)}"
+            data-regions="{esc(regions_csv)}" data-region-labels="{esc(region_labels)}"
+            data-search="{esc(search_blob)}"
+            aria-label="Mahnmale &amp; Gedenken: {esc(m['title'])} ({esc(m['period'])}) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">{esc(str(m['sort_year']))}</span>
+            </span>
+            <span class="map3d-pin__label">{esc(short_title)}</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>"""
+        )
+
     relief_svgs = render_worldmap3d_relief_svgs()
     head = render_head(
-        title="Interaktive 3D-Relief-Weltkarte (76 Stationen) – Black History Month",
-        description="Spielerische interaktive 3D-Relief-Weltkarte mit allen 56 Persönlichkeiten (Fotos & Namen) und 20 historischen Momenten: gemeinsam nach Epoche & Ort filtern, anklicken, heranzoomen und einhändig bedienen.",
+        title=f"Interaktive 3D-Relief-Weltkarte ({n_total} Stationen) – Black History Month",
+        description=f"Spielerische interaktive 3D-Relief-Weltkarte mit allen {n_people} Persönlichkeiten, {n_events} historischen Momenten und {n_memorials} Gedenk-Kapiteln: gemeinsam nach Epoche & Ort filtern, anklicken und heranzoomen.",
         asset_prefix="../",
         canonical_url=f"{BASE_URL}/weltkarte/",
         og_type="website",
@@ -2647,7 +3251,7 @@ def render_worldmap3d_page(people: list, events: list, sri: dict[str, str]) -> s
       <div class="map3d-hud">
         <div class="map3d-hud__pill" aria-live="polite">
           <span id="map3d-hud-count" class="map3d-hud__count">{n_total} / {n_total} Stationen</span>
-          <span id="map3d-hud-sub" class="map3d-hud__sub">{n_people} Personen · {n_events} Momente</span>
+          <span id="map3d-hud-sub" class="map3d-hud__sub">{n_people} Personen · {n_events} Momente · {n_memorials} Gedenken</span>
         </div>
         <div class="map3d-hud__right">
           <button type="button" id="map3d-back-btn" class="map3d-chip-btn" hidden>↺ Zurück rauszoomen</button>
@@ -2658,7 +3262,7 @@ def render_worldmap3d_page(people: list, events: list, sri: dict[str, str]) -> s
       <div id="map3d-world" class="map3d-world">
         <div class="map3d-plinth" aria-hidden="true"></div>
 {relief_svgs}
-        <div class="map3d-pins" role="group" aria-label="Alle 76 Persönlichkeiten und historischen Momente auf der 3D-Weltkarte">
+        <div class="map3d-pins" role="group" aria-label="Alle {n_total} Stationen auf der 3D-Weltkarte">
 {chr(10).join(pin_nodes)}
         </div>
       </div>
@@ -2666,7 +3270,7 @@ def render_worldmap3d_page(people: list, events: list, sri: dict[str, str]) -> s
       <!-- Hinweis bei 0 Treffern -->
       <div id="map3d-empty-toast" class="map3d-empty-toast" hidden role="status">
         <p>Keine Station passt zu dieser Kombination aus Epoche, Ort und Suche.</p>
-        <button type="button" id="map3d-empty-reset" class="btn btn--primary">Alle 76 wieder zeigen</button>
+        <button type="button" id="map3d-empty-reset" class="btn btn--primary">Alle {n_total} wieder zeigen</button>
       </div>
 
       <!-- Rechte Daumen-Steuerung (Zoom, 3D-Neigung, Zufalls-Sprung) -->
@@ -3191,7 +3795,7 @@ def write_integrity_manifest() -> Path:
         if ".git" in html_path.parts:
             continue
         targets.append(html_path)
-    for folder_name in ("assets", "qr"):
+    for folder_name in ("assets", "qr", "data"):
         folder = REPO_DIR / folder_name
         if folder.exists():
             for p in folder.rglob("*"):
@@ -3219,12 +3823,14 @@ def write_integrity_manifest() -> Path:
 # Build + Automatischer Integritäts- & Link-Checker
 # ---------------------------------------------------------------------------
 def build_site():
-    people, people_by_slug, events, events_by_slug = load_all_data()
+    people, people_by_slug, events, events_by_slug, memorials, memorials_by_slug = load_all_data()
     n_people = len(people)
     n_events = len(events)
+    n_memorials = len(memorials)
 
     assert n_people == 56, f"Erwartet 56 Persönlichkeiten, erhalten {n_people}"
-    assert n_events == 20, f"Erwartet 20 Ereignisse, erhalten {n_events}"
+    assert n_events == 50, f"Erwartet 50 Ereignisse, erhalten {n_events}"
+    assert n_memorials == 30, f"Erwartet 30 Gedenk-Kapitel, erhalten {n_memorials}"
 
     # Dynamische SHA-384-SRI-Hashes für alle finalen CSS/JS-Dateien berechnen
     write_tour_data_js(people_by_slug, events_by_slug)
@@ -3267,18 +3873,35 @@ def build_site():
             encoding="utf-8",
         )
 
+    # 3b. Mahnmale & Gedenken (gedenken/index.html + 30 Detailseiten, FSK 0)
+    memorials_dir = REPO_DIR / "gedenken"
+    memorials_dir.mkdir(parents=True, exist_ok=True)
+    (memorials_dir / "index.html").write_text(
+        render_memorials_index_page(memorials, people_by_slug, n_people, n_events),
+        encoding="utf-8",
+    )
+    for idx, m in enumerate(memorials):
+        prev_m = memorials[(idx - 1) % n_memorials]
+        next_m = memorials[(idx + 1) % n_memorials]
+        m_dir = memorials_dir / m["slug"]
+        m_dir.mkdir(parents=True, exist_ok=True)
+        (m_dir / "index.html").write_text(
+            render_memorial_detail_page(m, prev_m, next_m, people_by_slug, n_people, n_events, n_memorials),
+            encoding="utf-8",
+        )
+
     # 4. Feature A: Interaktive Weltkarte & Gesamt-Zeitstrahl (entdecken/index.html)
     explore_dir = REPO_DIR / "entdecken"
     explore_dir.mkdir(parents=True, exist_ok=True)
     (explore_dir / "index.html").write_text(
-        render_explore_page(people, events, sri), encoding="utf-8"
+        render_explore_page(people, events, memorials, sri), encoding="utf-8"
     )
 
     # 4b. Feature C: Interaktive 3D-Relief-Weltkarte (weltkarte/index.html)
     world3d_dir = REPO_DIR / "weltkarte"
     world3d_dir.mkdir(parents=True, exist_ok=True)
     (world3d_dir / "index.html").write_text(
-        render_worldmap3d_page(people, events, sri), encoding="utf-8"
+        render_worldmap3d_page(people, events, memorials, sri), encoding="utf-8"
     )
 
     # 5. Feature B: Kuratierte Themen-Touren & Quiz (touren/index.html)
@@ -3325,6 +3948,7 @@ def build_site():
             "tours_url": f"{BASE_URL}/touren/",
             "quiz_url": f"{BASE_URL}/quiz/",
             "events_url": f"{BASE_URL}/ereignisse/",
+            "gedenken_url": f"{BASE_URL}/gedenken/",
             "privacy_url": f"{BASE_URL}/datenschutz/",
         },
         "security": {
@@ -3337,7 +3961,8 @@ def build_site():
             "poster_people": sum(1 for p in people if p["is_poster"]),
             "web_only_people": sum(1 for p in people if not p["is_poster"]),
             "events": n_events,
-            "combined_stations": n_people + n_events,
+            "memorials": n_memorials,
+            "combined_stations": n_people + n_events + n_memorials,
             "tours": len(TOURS),
         },
         "regions": [
@@ -3388,13 +4013,14 @@ def build_site():
 
     print(
         f"BUILT: index.html + {n_people} person pages + ereignisse/index.html + "
-        f"{n_events} event pages + entdecken/index.html + weltkarte/index.html + touren/index.html + {len(TOURS)} interactive tours + quiz/index.html + "
+        f"{n_events} event pages + gedenken/index.html + {n_memorials} memorial pages + "
+        f"entdecken/index.html + weltkarte/index.html + touren/index.html + {len(TOURS)} interactive tours + quiz/index.html + "
         f"datenschutz/index.html + manifest.json + {integrity_path.relative_to(REPO_DIR)}"
     )
-    verify_site(people, events, sri)
+    verify_site(people, events, memorials, sri)
 
 
-def verify_site(people: list, events: list, sri: dict[str, str]):
+def verify_site(people: list, events: list, memorials: list, sri: dict[str, str]):
     """Prüft alle generierten HTML-Dateien auf Links, Assets, verbotene Inhalte, Heading-Hierarchie, Audio-Scripts, Touren & CYBORG-Sicherheitsinvarianten."""
     interactive_pages = {
         "entdecken/index.html",
@@ -3410,6 +4036,7 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
     html_files = [
         REPO_DIR / "index.html",
         REPO_DIR / "ereignisse" / "index.html",
+        REPO_DIR / "gedenken" / "index.html",
         REPO_DIR / "entdecken" / "index.html",
         REPO_DIR / "weltkarte" / "index.html",
         REPO_DIR / "touren" / "index.html",
@@ -3420,6 +4047,8 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
         html_files.append(REPO_DIR / "p" / p["slug"] / "index.html")
     for ev in events:
         html_files.append(REPO_DIR / "ereignisse" / ev["slug"] / "index.html")
+    for m in memorials:
+        html_files.append(REPO_DIR / "gedenken" / m["slug"] / "index.html")
     for t in TOURS:
         html_files.append(REPO_DIR / "touren" / t["id"] / "index.html")
 
@@ -3542,7 +4171,7 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
         actual_hash = hashlib.sha256((REPO_DIR / rel_path).read_bytes()).hexdigest()
         if actual_hash != expected_hash:
             security_issues.append((rel_path, "integrity manifest hash mismatch"))
-    for required in ("assets/interactive.js", "assets/worldmap3d.js", "entdecken/index.html", "weltkarte/index.html", "touren/index.html", "assets/quizapp.js", "quiz/index.html", "assets/tour-data.js", "assets/tourapp.js", *[f"touren/{t['id']}/index.html" for t in TOURS]):
+    for required in ("assets/interactive.js", "assets/worldmap3d.js", "assets/cyborg-media.js", "assets/marcel.js", "entdecken/index.html", "weltkarte/index.html", "gedenken/index.html", "touren/index.html", "assets/quizapp.js", "quiz/index.html", "assets/tour-data.js", "assets/tourapp.js", *[f"touren/{t['id']}/index.html" for t in TOURS]):
         if required not in manifest_paths:
             security_issues.append((required, "missing from integrity manifest"))
 

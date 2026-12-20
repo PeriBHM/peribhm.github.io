@@ -17,9 +17,11 @@
   <meta property="og:description" content="Rosa Parks: Mutter der modernen Bürgerrechtsbewegung. Porträt, vertiefte Biografie, Zeitstrahl, Fakten und geprüfte Quellen zum Black History Month.">
   <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/p/rosa-parks/">
   <meta property="og:image" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/rosa-parks.jpg">
-  <link rel="stylesheet" href="../../assets/style.css" integrity="sha384-+jA+KP5p4PPRASXsS1mjLs+zjokxDvlumrO/aEfTMoUMDlEy3kBzk2m21n8CJZLr" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../assets/style.css" integrity="sha384-39xrr/9dn3q1TodWZPFf9kXS/aycJG1dtgx0h9p1fF+T6lJ4jZsDY1q4CIH/sUss" crossorigin="anonymous">
   <script src="../../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../../datenschutz/"></script>
   <script defer src="../../assets/app.js" integrity="sha384-Z0OeE2fngbSx/hX6vdTkVQ5gdwyEUfHvORCDc8TWe0nH2pULrHDWtGsuxut5op8z" crossorigin="anonymous"></script>
+  <script defer src="../../assets/cyborg-media.js" integrity="sha384-KU6TXXS0mPQRbZG+oonMhE2iH6AyDp6X9zzyJx1V2SBeunmByrH5Mv7HfMxFuz4v" crossorigin="anonymous"></script>
+  <script defer src="../../assets/marcel.js" integrity="sha384-eAT3dR/VAZ5131S34tIhLzpZJsEwZMXOe0NHUG06eE3zbtj43OzDXd6k1l5rpGZS" crossorigin="anonymous"></script>
 </head>
 <body class="poster-page" style="--person-primary: #8F2D36; --person-secondary: #1F4A5C; --person-accent: #E5A93B; --person-ink: #1C2440;">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -32,7 +34,8 @@
       </a>
       <nav class="site-nav" aria-label="Hauptnavigation">
         <a href="../../" class="site-nav__link" aria-current="page">Persönlichkeiten <span class="site-nav__count">56</span></a>
-        <a href="../../ereignisse/" class="site-nav__link">Momente <span class="site-nav__count">20</span></a>
+        <a href="../../ereignisse/" class="site-nav__link">Momente <span class="site-nav__count">50</span></a>
+        <a href="../../gedenken/" class="site-nav__link site-nav__link--memorial">Gedenken <span class="site-nav__count">30</span></a>
         <a href="../../entdecken/" class="site-nav__link">Zeitreise</a>
         <a href="../../weltkarte/" class="site-nav__link site-nav__link--3d">3D-Weltkarte</a>
         <a href="../../touren/" class="site-nav__link">Touren</a>
@@ -92,8 +95,9 @@
 
       <section class="poster-stage" aria-label="Porträt, Zitat und Kurzüberblick">
         <div class="poster-left">
-          <figure class="person-portrait">
+          <figure class="person-portrait portrait-frame">
             <img src="../../assets/portraits/rosa-parks.jpg" alt="Porträt von Rosa Parks" width="454" height="701" fetchpriority="high" decoding="async">
+            <button type="button" class="portrait-zoom-btn" data-cyborg-zoom aria-label="Porträt von Rosa Parks im Vollbild öffnen und zoomen">🔍 Vollbild</button>
           </figure>
           <figure class="quote-figure">
             <blockquote cite="https://www.womenshistory.org/stories/biographies/rosa-parks">
@@ -189,6 +193,18 @@
             </a>
           </li>
           <li>
+            <a href="../../ereignisse/tuskegee-airmen-und-double-v/" class="related-event-chip">
+              <span class="related-event-chip__period">1941–1948</span>
+              <span class="related-event-chip__title">Tuskegee Airmen, „Double V“-Kampagne &amp; Ende der Militärsegregation</span>
+            </a>
+          </li>
+          <li>
+            <a href="../../ereignisse/brown-v-board-of-education/" class="related-event-chip">
+              <span class="related-event-chip__period">17. Mai 1954</span>
+              <span class="related-event-chip__title">Brown v. Board of Education – Ende der Schulsegregation per Verfassungsurteil</span>
+            </a>
+          </li>
+          <li>
             <a href="../../ereignisse/montgomery-bus-boycott/" class="related-event-chip">
               <span class="related-event-chip__period">1955–1956</span>
               <span class="related-event-chip__title">Der Montgomery Bus Boycott</span>
@@ -201,6 +217,12 @@
             </a>
           </li>
           <li>
+            <a href="../../ereignisse/bristol-bus-boycott-1963/" class="related-event-chip">
+              <span class="related-event-chip__period">April–August 1963</span>
+              <span class="related-event-chip__title">Der Bristol Bus Boycott &amp; das Ende der „Colour Bar“</span>
+            </a>
+          </li>
+          <li>
             <a href="../../ereignisse/march-on-washington/" class="related-event-chip">
               <span class="related-event-chip__period">1963</span>
               <span class="related-event-chip__title">March on Washington for Jobs and Freedom</span>
@@ -210,6 +232,24 @@
             <a href="../../ereignisse/civil-rights-und-voting-rights-act/" class="related-event-chip">
               <span class="related-event-chip__period">1964–1965</span>
               <span class="related-event-chip__title">Civil Rights Act (1964) &amp; Voting Rights Act (1965)</span>
+            </a>
+          </li>
+          <li>
+            <a href="../../ereignisse/selma-nach-montgomery-maersche/" class="related-event-chip">
+              <span class="related-event-chip__period">März 1965</span>
+              <span class="related-event-chip__title">Die Wahlrechtsmärsche von Selma nach Montgomery</span>
+            </a>
+          </li>
+          <li>
+            <a href="../../ereignisse/loving-v-virginia-1967/" class="related-event-chip">
+              <span class="related-event-chip__period">12. Juni 1967</span>
+              <span class="related-event-chip__title">Loving v. Virginia &amp; das Recht auf freie Partnerwahl</span>
+            </a>
+          </li>
+          <li>
+            <a href="../../ereignisse/eroeffnung-nmaahc-smithsonian-2016/" class="related-event-chip">
+              <span class="related-event-chip__period">24. September 2016</span>
+              <span class="related-event-chip__title">Eröffnung des National Museum of African American History and Culture</span>
             </a>
           </li>
         </ul>
@@ -337,7 +377,8 @@
       <span class="site-footer__brand">★ BLACK HISTORY MONTH · DIGITALE AUSSTELLUNG ★</span>
       <span class="site-footer__links">
         <a href="../../">Persönlichkeiten (56)</a>
-        <a href="../../ereignisse/">Momente (20)</a>
+        <a href="../../ereignisse/">Momente (50)</a>
+        <a href="../../gedenken/">Gedenken (30)</a>
         <a href="../../entdecken/">Zeitreise</a>
         <a href="../../weltkarte/">3D-Weltkarte</a>
         <a href="../../touren/">Touren</a>

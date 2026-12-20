@@ -98,7 +98,7 @@
       const qType = params.get("typ");
       const qEpoch = params.get("epoche");
       if (qRegion && Object.hasOwn(REGION_META, qRegion)) activeRegion = qRegion;
-      if (qType && ["alle", "person", "event"].includes(qType)) activeType = qType;
+      if (qType && ["alle", "person", "event", "memorial"].includes(qType)) activeType = qType;
       if (qEpoch && ["alle", "13-18", "19", "1900-1969", "ab-1970"].includes(qEpoch)) {
         activeEpoch = qEpoch;
       }
@@ -158,6 +158,7 @@
       let visibleTotal = 0;
       let visiblePeople = 0;
       let visibleEvents = 0;
+      let visibleMemorials = 0;
       const liveRegionCounts = {};
       Object.keys(REGION_META).forEach((rid) => {
         if (rid !== "alle") liveRegionCounts[rid] = 0;
@@ -188,6 +189,7 @@
         if (show) {
           visibleTotal++;
           if (type === "person") visiblePeople++;
+          else if (type === "memorial") visibleMemorials++;
           else if (type === "event") visibleEvents++;
         }
       }
@@ -208,18 +210,19 @@
 
       const personWord = visiblePeople === 1 ? "Persönlichkeit" : "Persönlichkeiten";
       const eventWord = visibleEvents === 1 ? "Moment" : "Momente";
+      const memSuffix = visibleMemorials > 0 ? ` · ${visibleMemorials} Gedenk-Kapitel` : "";
       const regionInfo = REGION_META[activeRegion] || REGION_META.alle;
       const epochLabel = EPOCH_LABELS[activeEpoch] || activeEpoch;
 
       if (statusEl) {
         if (visibleTotal === stations.length) {
-          statusEl.textContent = `Alle ${stations.length} Stationen (${visiblePeople} ${personWord} & ${visibleEvents} ${eventWord}) im Überblick`;
+          statusEl.textContent = `Alle ${stations.length} Stationen (${visiblePeople} ${personWord}, ${visibleEvents} ${eventWord}${memSuffix}) im Überblick`;
         } else {
           const combo = [];
           if (activeRegion !== "alle") combo.push(regionInfo.label);
           if (activeEpoch !== "alle") combo.push(epochLabel);
           const suffix = combo.length ? ` · ${combo.join(" × ")}` : "";
-          statusEl.textContent = `${visibleTotal} von ${stations.length} Stationen${suffix} (${visiblePeople} ${personWord} & ${visibleEvents} ${eventWord})`;
+          statusEl.textContent = `${visibleTotal} von ${stations.length} Stationen${suffix} (${visiblePeople} ${personWord}, ${visibleEvents} ${eventWord}${memSuffix})`;
         }
       }
 

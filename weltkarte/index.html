@@ -5,22 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
-  <title>Interaktive 3D-Relief-Weltkarte (76 Stationen) – Black History Month</title>
-  <meta name="description" content="Spielerische interaktive 3D-Relief-Weltkarte mit allen 56 Persönlichkeiten (Fotos &amp; Namen) und 20 historischen Momenten: gemeinsam nach Epoche &amp; Ort filtern, anklicken, heranzoomen und einhändig bedienen.">
+  <title>Interaktive 3D-Relief-Weltkarte (136 Stationen) – Black History Month</title>
+  <meta name="description" content="Spielerische interaktive 3D-Relief-Weltkarte mit allen 56 Persönlichkeiten, 50 historischen Momenten und 30 Gedenk-Kapiteln: gemeinsam nach Epoche &amp; Ort filtern, anklicken und heranzoomen.">
   <meta name="theme-color" content="#FDF7E7">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="canonical" href="https://tobiasjana11-bot.github.io/bhm-ausstellung/weltkarte/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_AT">
   <meta property="og:site_name" content="Black History Month – Digitale Ausstellung">
-  <meta property="og:title" content="Interaktive 3D-Relief-Weltkarte (76 Stationen) – Black History Month">
-  <meta property="og:description" content="Spielerische interaktive 3D-Relief-Weltkarte mit allen 56 Persönlichkeiten (Fotos &amp; Namen) und 20 historischen Momenten: gemeinsam nach Epoche &amp; Ort filtern, anklicken, heranzoomen und einhändig bedienen.">
+  <meta property="og:title" content="Interaktive 3D-Relief-Weltkarte (136 Stationen) – Black History Month">
+  <meta property="og:description" content="Spielerische interaktive 3D-Relief-Weltkarte mit allen 56 Persönlichkeiten, 50 historischen Momenten und 30 Gedenk-Kapiteln: gemeinsam nach Epoche &amp; Ort filtern, anklicken und heranzoomen.">
   <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/weltkarte/">
   <meta property="og:image" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/rosa-parks.jpg">
-  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-+jA+KP5p4PPRASXsS1mjLs+zjokxDvlumrO/aEfTMoUMDlEy3kBzk2m21n8CJZLr" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-39xrr/9dn3q1TodWZPFf9kXS/aycJG1dtgx0h9p1fF+T6lJ4jZsDY1q4CIH/sUss" crossorigin="anonymous">
   <script src="../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../datenschutz/"></script>
   <script defer src="../assets/app.js" integrity="sha384-Z0OeE2fngbSx/hX6vdTkVQ5gdwyEUfHvORCDc8TWe0nH2pULrHDWtGsuxut5op8z" crossorigin="anonymous"></script>
-  <script defer src="../assets/worldmap3d.js" integrity="sha384-UcP6CfOIsjVzE3fM5OWmoIDmWcb2lk6cwzgwIKxAroCZHtYX822tLORB+dgucN4J" crossorigin="anonymous"></script>
+  <script defer src="../assets/cyborg-media.js" integrity="sha384-KU6TXXS0mPQRbZG+oonMhE2iH6AyDp6X9zzyJx1V2SBeunmByrH5Mv7HfMxFuz4v" crossorigin="anonymous"></script>
+  <script defer src="../assets/marcel.js" integrity="sha384-eAT3dR/VAZ5131S34tIhLzpZJsEwZMXOe0NHUG06eE3zbtj43OzDXd6k1l5rpGZS" crossorigin="anonymous"></script>
+  <script defer src="../assets/worldmap3d.js" integrity="sha384-dqvB7rRZNbGuxr6qYKHoazXmJK34yegoydOfeDsJlEa9Viyfz/Atv78noXQM0iHp" crossorigin="anonymous"></script>
 </head>
 <body class="worldmap3d-page">
   <a href="#main-content" class="skip-link">Zur interaktiven 3D-Weltkarte springen</a>
@@ -33,7 +35,8 @@
       </a>
       <nav class="site-nav" aria-label="Hauptnavigation">
         <a href="../" class="site-nav__link">Persönlichkeiten <span class="site-nav__count">56</span></a>
-        <a href="../ereignisse/" class="site-nav__link">Momente <span class="site-nav__count">20</span></a>
+        <a href="../ereignisse/" class="site-nav__link">Momente <span class="site-nav__count">50</span></a>
+        <a href="../gedenken/" class="site-nav__link site-nav__link--memorial">Gedenken <span class="site-nav__count">30</span></a>
         <a href="../entdecken/" class="site-nav__link">Zeitreise</a>
         <a href="../weltkarte/" class="site-nav__link site-nav__link--3d" aria-current="page">3D-Weltkarte</a>
         <a href="../touren/" class="site-nav__link">Touren</a>
@@ -44,14 +47,14 @@
   </header>
 
   <main id="main-content" class="map3d-main" tabindex="-1">
-    <h1 class="visually-hidden">Interaktive 3D-Relief-Weltkarte – 56 Persönlichkeiten und 20 historische Momente</h1>
+    <h1 class="visually-hidden">Interaktive 3D-Relief-Weltkarte – 56 Persönlichkeiten und 50 historische Momente</h1>
 
     <section id="map3d-stage" class="map3d-stage" aria-label="Interaktive 3D-Relief-Weltkarte">
       <!-- Minimalistisches Top-HUD -->
       <div class="map3d-hud">
         <div class="map3d-hud__pill" aria-live="polite">
-          <span id="map3d-hud-count" class="map3d-hud__count">76 / 76 Stationen</span>
-          <span id="map3d-hud-sub" class="map3d-hud__sub">56 Personen · 20 Momente</span>
+          <span id="map3d-hud-count" class="map3d-hud__count">136 / 136 Stationen</span>
+          <span id="map3d-hud-sub" class="map3d-hud__sub">56 Personen · 50 Momente · 30 Gedenken</span>
         </div>
         <div class="map3d-hud__right">
           <button type="button" id="map3d-back-btn" class="map3d-chip-btn" hidden>↺ Zurück rauszoomen</button>
@@ -223,7 +226,7 @@
             <text x="794" y="534">OST- &amp; SÜDAFRIKA</text>
           </g>
         </svg>
-        <div class="map3d-pins" role="group" aria-label="Alle 76 Persönlichkeiten und historischen Momente auf der 3D-Weltkarte">
+        <div class="map3d-pins" role="group" aria-label="Alle 136 Stationen auf der 3D-Weltkarte">
           <button type="button" class="map3d-pin map3d-pin--person" aria-pressed="false"
             style="--px:282;--py:346;--pin-primary:#8F2D36;--pin-accent:#E5A93B;"
             data-id="p-rosa-parks" data-type="person" data-x="282" data-y="346"
@@ -1308,6 +1311,82 @@
             <span class="map3d-pin__dot" aria-hidden="true"></span>
           </button>
           <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:812;--py:536;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="e-great-zimbabwe-steinmetropole" data-type="event" data-x="812" data-y="536"
+            data-title="Steinmetropole Great Zimbabwe" data-short-title="Steinmetropole Great…"
+            data-dates="11.–15. Jahrhundert" data-location="Südliches Afrika (Hochland nahe Masvingo, heutiges Simbabwe)"
+            data-desc="Zwischen dem 11. und 15. Jahrhundert errichteten Vorfahren der Shona mit Great Zimbabwe die größte vorkoloniale Steinmetropole südlich der Sahara. Die kunstvoll ohne Mörtel gefügten Granitmauern bezeugen herausragende Ingenieurskunst, Stadtplanung und weitreichende Handelsnetze bis zum Indischen Ozean." data-href="../ereignisse/great-zimbabwe-steinmetropole/"
+            data-portrait=""
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="ost-suedafrika" data-region-labels="Ost- &amp; Südafrika"
+            data-search="Steinmetropole Great Zimbabwe 11.–15. Jahrhundert Südliches Afrika (Hochland nahe Masvingo, heutiges Simbabwe) Kultur, Wissen &amp; Identität Zwischen dem 11. und 15. Jahrhundert errichteten Vorfahren der Shona mit Great Zimbabwe die größte vorkoloniale Steinmetropole südlich der Sahara. Die kunstvoll ohne Mörtel gefügten Granitmauern bezeugen herausragende Ingenieurskunst, Stadtplanung und weitreichende Handelsnetze bis zum Indischen Ozean. Ost- &amp; Südafrika 13.–18. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Steinmetropole Great Zimbabwe (11.–15. Jahrhundert) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1300</span>
+            </span>
+            <span class="map3d-pin__label">Steinmetropole Great…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:852;--py:488;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="e-swahili-kuestenstaedte-kilwa" data-type="event" data-x="852" data-y="488"
+            data-title="Swahili-Küstenmetropolen &amp; Kilwa Kisiwani" data-short-title="Swahili-Küstenmetropo…"
+            data-dates="12.–16. Jahrhundert" data-location="Ostafrikanische Küste am Indischen Ozean (u. a. Kilwa Kisiwani &amp; Mombasa, heutiges Tansania &amp; Kenia)"
+            data-desc="Entlang der ostafrikanischen Küste blühten zwischen dem 12. und 16. Jahrhundert weltläufige Swahili-Hafenstädte wie Kilwa Kisiwani, Mombasa, Lamu und Sansibar. Mit mehrstöckiger Korallenstein-Architektur, eigener Münzprägung und Hochseeschifffahrt verbanden sie Afrika mit Arabien, Indien und China." data-href="../ereignisse/swahili-kuestenstaedte-kilwa/"
+            data-portrait=""
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="ost-suedafrika" data-region-labels="Ost- &amp; Südafrika"
+            data-search="Swahili-Küstenmetropolen &amp; Kilwa Kisiwani 12.–16. Jahrhundert Ostafrikanische Küste am Indischen Ozean (u. a. Kilwa Kisiwani &amp; Mombasa, heutiges Tansania &amp; Kenia) Kultur, Wissen &amp; Identität Entlang der ostafrikanischen Küste blühten zwischen dem 12. und 16. Jahrhundert weltläufige Swahili-Hafenstädte wie Kilwa Kisiwani, Mombasa, Lamu und Sansibar. Mit mehrstöckiger Korallenstein-Architektur, eigener Münzprägung und Hochseeschifffahrt verbanden sie Afrika mit Arabien, Indien und China. Ost- &amp; Südafrika 13.–18. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Swahili-Küstenmetropolen &amp; Kilwa Kisiwani (12.–16. Jahrhundert) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1331</span>
+            </span>
+            <span class="map3d-pin__label">Swahili-Küstenmetropo…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:684;--py:438;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="e-koenigreich-benin-und-bronzekunst" data-type="event" data-x="684" data-y="438"
+            data-title="Königreich Benin: Stadtplanung &amp; Bronzekunst" data-short-title="Königreich Benin"
+            data-dates="13.–19. Jahrhundert" data-location="Benin City (Edo-Königreich, heutiges Süd-Nigeria)"
+            data-desc="Das Edo-Königreich Benin im heutigen Nigeria (nicht zu verwechseln mit der modernen Republik Benin) schuf ab dem Mittelalter eine der fortschrittlichsten Metropolen Westafrikas. Berühmt wurde es durch sein riesiges Erdwallsystem, geplante Alleen mit Straßenbeleuchtung und meisterhafte Gusskunstwerke aus Messing und Bronze." data-href="../ereignisse/koenigreich-benin-und-bronzekunst/"
+            data-portrait=""
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="west-zentralafrika" data-region-labels="West- &amp; Zentralafrika"
+            data-search="Königreich Benin: Stadtplanung &amp; Bronzekunst 13.–19. Jahrhundert Benin City (Edo-Königreich, heutiges Süd-Nigeria) Kultur, Wissen &amp; Identität Das Edo-Königreich Benin im heutigen Nigeria (nicht zu verwechseln mit der modernen Republik Benin) schuf ab dem Mittelalter eine der fortschrittlichsten Metropolen Westafrikas. Berühmt wurde es durch sein riesiges Erdwallsystem, geplante Alleen mit Straßenbeleuchtung und meisterhafte Gusskunstwerke aus Messing und Bronze. West- &amp; Zentralafrika 13.–18. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Königreich Benin: Stadtplanung &amp; Bronzekunst (13.–19. Jahrhundert) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1440</span>
+            </span>
+            <span class="map3d-pin__label">Königreich Benin</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:508;--py:492;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
+            data-id="e-quilombo-dos-palmares" data-type="event" data-x="508" data-y="492"
+            data-title="Quilombo dos Palmares – Freie Gemeinschaft in Brasilien" data-short-title="Quilombo dos Palmares"
+            data-dates="ca. 1605–1694" data-location="Serra da Barriga (heutiger Bundesstaat Alagoas, Nordost-Brasilien)"
+            data-desc="Über fast ein ganzes Jahrhundert behauptete sich im gebirgigen Hinterland Nordost-Brasiliens der Quilombo dos Palmares als selbstverwaltete Republik geflohener Menschen. Bis zu 20.000 Bewohner:innen schufen dort eine freie Gesellschaft, die heute als zentrales Symbol des afrobrasilianischen Freiheitswillens gefeiert wird." data-href="../ereignisse/quilombo-dos-palmares/"
+            data-portrait=""
+            data-primary="#8F2D36" data-accent="#E6B83C"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="karibik" data-region-labels="Karibik"
+            data-search="Quilombo dos Palmares – Freie Gemeinschaft in Brasilien ca. 1605–1694 Serra da Barriga (heutiger Bundesstaat Alagoas, Nordost-Brasilien) Widerstand &amp; Befreiung Über fast ein ganzes Jahrhundert behauptete sich im gebirgigen Hinterland Nordost-Brasiliens der Quilombo dos Palmares als selbstverwaltete Republik geflohener Menschen. Bis zu 20.000 Bewohner:innen schufen dort eine freie Gesellschaft, die heute als zentrales Symbol des afrobrasilianischen Freiheitswillens gefeiert wird. Karibik 13.–18. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Quilombo dos Palmares – Freie Gemeinschaft in Brasilien (ca. 1605–1694) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1605</span>
+            </span>
+            <span class="map3d-pin__label">Quilombo dos Palmares</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
             style="--px:346;--py:366;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
             data-id="e-widerstand-der-maroons" data-type="event" data-x="346" data-y="366"
             data-title="Widerstand der Maroons in Jamaika &amp; der Karibik" data-short-title="Widerstand der Maroon…"
@@ -1346,6 +1425,25 @@
             <span class="map3d-pin__dot" aria-hidden="true"></span>
           </button>
           <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:616;--py:428;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
+            data-id="e-sierra-leone-freetown-gruendung" data-type="event" data-x="616" data-y="428"
+            data-title="Gründung von Freetown &amp; Bildungszentrum Sierra Leone" data-short-title="Gründung von Freetown…"
+            data-dates="1787–1808" data-location="Freetown (Halbinsel Sierra Leone, Westafrika)"
+            data-desc="Nach einer ersten Siedlung 1787 gründeten im März 1792 fast 1.200 freie Schwarze Loyalist:innen aus Nova Scotia unter Mitwirkung von Thomas Peters die Stadt Freetown in Sierra Leone. Aus dem Zusammenschluss mehrerer Diaspora-Gruppen erwuchs dort mit dem Fourah Bay College (1827) ein bedeutendes Bildungszentrum Westafrikas." data-href="../ereignisse/sierra-leone-freetown-gruendung/"
+            data-portrait=""
+            data-primary="#8F2D36" data-accent="#E6B83C"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="west-zentralafrika,nordamerika" data-region-labels="West- &amp; Zentralafrika|Nordamerika"
+            data-search="Gründung von Freetown &amp; Bildungszentrum Sierra Leone 1787–1808 Freetown (Halbinsel Sierra Leone, Westafrika) Widerstand &amp; Befreiung Nach einer ersten Siedlung 1787 gründeten im März 1792 fast 1.200 freie Schwarze Loyalist:innen aus Nova Scotia unter Mitwirkung von Thomas Peters die Stadt Freetown in Sierra Leone. Aus dem Zusammenschluss mehrerer Diaspora-Gruppen erwuchs dort mit dem Fourah Bay College (1827) ein bedeutendes Bildungszentrum Westafrikas. West- &amp; Zentralafrika Nordamerika 13.–18. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Gründung von Freetown &amp; Bildungszentrum Sierra Leone (1787–1808) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1792</span>
+            </span>
+            <span class="map3d-pin__label">Gründung von Freetown…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
             style="--px:306;--py:246;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
             data-id="e-underground-railroad" data-type="event" data-x="306" data-y="246"
             data-title="Die Underground Railroad" data-short-title="Die Underground Railr…"
@@ -1361,6 +1459,82 @@
               <span class="map3d-pin__year">1800</span>
             </span>
             <span class="map3d-pin__label">Die Underground Railr…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:384;--py:218;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="e-freedom-s-journal-erste-schwarze-zeitung" data-type="event" data-x="384" data-y="218"
+            data-title="Freedom’s Journal – Erste Schwarze Zeitung der USA" data-short-title="Freedom’s Journal"
+            data-dates="1827" data-location="New York City, USA"
+            data-desc="Am 16. März 1827 gaben John B. Russwurm und Samuel Eli Cornish in New York City die erste Ausgabe von „Freedom’s Journal“ heraus – der ersten von Afroamerikaner:innen gegründeten und geleiteten Zeitung der USA. Mit dem berühmten Leitmotiv „Wir möchten unsere eigene Sache selbst vertreten“ begründeten sie die Tradition der Schwarzen Presse." data-href="../ereignisse/freedom-s-journal-erste-schwarze-zeitung/"
+            data-portrait=""
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Freedom’s Journal – Erste Schwarze Zeitung der USA 1827 New York City, USA Kultur, Wissen &amp; Identität Am 16. März 1827 gaben John B. Russwurm und Samuel Eli Cornish in New York City die erste Ausgabe von „Freedom’s Journal“ heraus – der ersten von Afroamerikaner:innen gegründeten und geleiteten Zeitung der USA. Mit dem berühmten Leitmotiv „Wir möchten unsere eigene Sache selbst vertreten“ begründeten sie die Tradition der Schwarzen Presse. Nordamerika 19. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Freedom’s Journal – Erste Schwarze Zeitung der USA (1827) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1827</span>
+            </span>
+            <span class="map3d-pin__label">Freedom’s Journal</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:366;--py:392;--pin-primary:#1E466E;--pin-accent:#E5B742;"
+            data-id="e-britische-sklaverei-abschaffung-1833" data-type="event" data-x="366" data-y="392"
+            data-title="Karibischer Widerstand &amp; Britischer Slavery Abolition Act" data-short-title="Karibischer Widerstan…"
+            data-dates="1831–1838" data-location="Karibik (u. a. Jamaika, Barbados, Antigua) &amp; London, Vereinigtes Königreich"
+            data-desc="Der britische „Slavery Abolition Act“ von 1833 (wirksam ab 1834 bzw. vollständig 1838) beendete die gesetzliche Sklaverei für über 800.000 Menschen im Britischen Empire. Entscheidend erzwungen wurde dieser Wandel durch große Streiks und Freiheitsbewegungen in der Karibik sowie durch Schwarze Abolitionist:innen wie Mary Prince und Ottobah Cugoano." data-href="../ereignisse/britische-sklaverei-abschaffung-1833/"
+            data-portrait=""
+            data-primary="#1E466E" data-accent="#E5B742"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="karibik,europa-uk" data-region-labels="Karibik|UK &amp; Westeuropa"
+            data-search="Karibischer Widerstand &amp; Britischer Slavery Abolition Act 1831–1838 Karibik (u. a. Jamaika, Barbados, Antigua) &amp; London, Vereinigtes Königreich Bürgerrechte &amp; Gesetzgebung Der britische „Slavery Abolition Act“ von 1833 (wirksam ab 1834 bzw. vollständig 1838) beendete die gesetzliche Sklaverei für über 800.000 Menschen im Britischen Empire. Entscheidend erzwungen wurde dieser Wandel durch große Streiks und Freiheitsbewegungen in der Karibik sowie durch Schwarze Abolitionist:innen wie Mary Prince und Ottobah Cugoano. Karibik Großbritannien &amp; Westeuropa 19. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Karibischer Widerstand &amp; Britischer Slavery Abolition Act (1831–1838) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1833</span>
+            </span>
+            <span class="map3d-pin__label">Karibischer Widerstan…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:352;--py:252;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="e-gruendung-hbcu-universitaeten" data-type="event" data-x="352" data-y="252"
+            data-title="Aufbau der HBCUs – Historisch Schwarze Hochschulen" data-short-title="Aufbau der HBCUs"
+            data-dates="ab 1837 / 1867" data-location="Vereinigte Staaten (u. a. Pennsylvania, Ohio, Nashville, Washington, D.C., Atlanta &amp; Tuskegee)"
+            data-desc="Ab 1837 im Norden der USA und verstärkt ab 1865 im gesamten Süden entstanden über hundert „Historically Black Colleges and Universities“ (HBCUs). In einer Zeit rassistischer Ausgrenzung öffneten Hochschulen wie Cheyney, Fisk, Howard, Spelman und Tuskegee tausenden Schwarzen Studierenden den Zugang zu Wissenschaft, Kunst und Bürgerrechtsarbeit." data-href="../ereignisse/gruendung-hbcu-universitaeten/"
+            data-portrait=""
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Aufbau der HBCUs – Historisch Schwarze Hochschulen ab 1837 / 1867 Vereinigte Staaten (u. a. Pennsylvania, Ohio, Nashville, Washington, D.C., Atlanta &amp; Tuskegee) Kultur, Wissen &amp; Identität Ab 1837 im Norden der USA und verstärkt ab 1865 im gesamten Süden entstanden über hundert „Historically Black Colleges and Universities“ (HBCUs). In einer Zeit rassistischer Ausgrenzung öffneten Hochschulen wie Cheyney, Fisk, Howard, Spelman und Tuskegee tausenden Schwarzen Studierenden den Zugang zu Wissenschaft, Kunst und Bürgerrechtsarbeit. Nordamerika 19. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Aufbau der HBCUs – Historisch Schwarze Hochschulen (ab 1837 / 1867) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1837</span>
+            </span>
+            <span class="map3d-pin__label">Aufbau der HBCUs</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:394;--py:206;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
+            data-id="e-amstad-rechtsstreit-freiheit" data-type="event" data-x="394" data-y="206"
+            data-title="Selbstbefreiung auf der „La Amistad“ &amp; Sieg vor dem Supreme Court" data-short-title="Selbstbefreiung auf d…"
+            data-dates="1839–1841" data-location="Atlantik, Kuba, Connecticut &amp; Washington, D.C. (Rückkehr nach Sierra Leone)"
+            data-desc="Im Juli 1839 befreiten sich 53 rechtswidrig aus Westafrika verschleppte Mende unter Führung von Sengbe Pieh (Joseph Cinqué) auf dem Schoner „La Amistad“. Nach fast zweijährigem Rechtsstreit bestätigte der Oberste Gerichtshof der USA im März 1841 ihr Grundrecht auf Freiheit und ermöglichte ihre Heimkehr nach Sierra Leone." data-href="../ereignisse/amstad-rechtsstreit-freiheit/"
+            data-portrait=""
+            data-primary="#8F2D36" data-accent="#E6B83C"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika,west-zentralafrika" data-region-labels="Nordamerika|West- &amp; Zentralafrika"
+            data-search="Selbstbefreiung auf der „La Amistad“ &amp; Sieg vor dem Supreme Court 1839–1841 Atlantik, Kuba, Connecticut &amp; Washington, D.C. (Rückkehr nach Sierra Leone) Widerstand &amp; Befreiung Im Juli 1839 befreiten sich 53 rechtswidrig aus Westafrika verschleppte Mende unter Führung von Sengbe Pieh (Joseph Cinqué) auf dem Schoner „La Amistad“. Nach fast zweijährigem Rechtsstreit bestätigte der Oberste Gerichtshof der USA im März 1841 ihr Grundrecht auf Freiheit und ermöglichte ihre Heimkehr nach Sierra Leone. Nordamerika West- &amp; Zentralafrika 19. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Selbstbefreiung auf der „La Amistad“ &amp; Sieg vor dem Supreme Court (1839–1841) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1839</span>
+            </span>
+            <span class="map3d-pin__label">Selbstbefreiung auf d…</span>
             <span class="map3d-pin__stem" aria-hidden="true"></span>
             <span class="map3d-pin__dot" aria-hidden="true"></span>
           </button>
@@ -1399,6 +1573,44 @@
               <span class="map3d-pin__year">1865</span>
             </span>
             <span class="map3d-pin__label">Reconstruction &amp; Schw…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:836;--py:412;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
+            data-id="e-schlacht-von-adwa-1896" data-type="event" data-x="836" data-y="412"
+            data-title="Adwa 1896 – Äthiopiens Verteidigung seiner Unabhängigkeit" data-short-title="Adwa 1896"
+            data-dates="1. März 1896" data-location="Adwa (Region Tigray, Nordäthiopien)"
+            data-desc="Am 1. März 1896 verteidigte Äthiopien unter Kaiser Menelik II. und Kaiserin Taytu Betul bei Adwa erfolgreich seine staatliche Souveränität gegen eine italienische Kolonialarmee. Mitten auf dem Höhepunkt der europäischen Aufteilung Afrikas wurde Adwa weltweit zum leuchtenden Symbol antikolonialer Selbstbestimmung." data-href="../ereignisse/schlacht-von-adwa-1896/"
+            data-portrait=""
+            data-primary="#8F2D36" data-accent="#E6B83C"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="ost-suedafrika" data-region-labels="Ost- &amp; Südafrika"
+            data-search="Adwa 1896 – Äthiopiens Verteidigung seiner Unabhängigkeit 1. März 1896 Adwa (Region Tigray, Nordäthiopien) Widerstand &amp; Befreiung Am 1. März 1896 verteidigte Äthiopien unter Kaiser Menelik II. und Kaiserin Taytu Betul bei Adwa erfolgreich seine staatliche Souveränität gegen eine italienische Kolonialarmee. Mitten auf dem Höhepunkt der europäischen Aufteilung Afrikas wurde Adwa weltweit zum leuchtenden Symbol antikolonialer Selbstbestimmung. Ost- &amp; Südafrika 19. Jh. Ereignis Moment"
+            aria-label="Historischer Moment: Adwa 1896 – Äthiopiens Verteidigung seiner Unabhängigkeit (1. März 1896) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1896</span>
+            </span>
+            <span class="map3d-pin__label">Adwa 1896</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:642;--py:192;--pin-primary:#1E563B;--pin-accent:#E8AE33;"
+            data-id="e-erster-panafrikanischer-kongress-1900" data-type="event" data-x="642" data-y="192"
+            data-title="Erste Panafrikanische Konferenz 1900 &amp; Kongressbewegung" data-short-title="Erste Panafrikanische…"
+            data-dates="1900 / 1919–1945" data-location="London (1900), Paris (1919) &amp; Manchester (1945), Vereinigtes Königreich / Frankreich"
+            data-desc="Vom 23. bis 25. Juli 1900 kamen in London auf Initiative des aus Trinidad stammenden Juristen Henry Sylvester Williams erstmals Delegierte aus Afrika, der Karibik, Nordamerika und Europa zur Ersten Panafrikanischen Konferenz zusammen. Daraus wuchs bis zum Kongress von Manchester 1945 die globale Bewegung für Dekolonisierung und gleiche Menschenrechte." data-href="../ereignisse/erster-panafrikanischer-kongress-1900/"
+            data-portrait=""
+            data-primary="#1E563B" data-accent="#E8AE33"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="europa-uk,karibik,west-zentralafrika" data-region-labels="UK &amp; Westeuropa|Karibik|West- &amp; Zentralafrika"
+            data-search="Erste Panafrikanische Konferenz 1900 &amp; Kongressbewegung 1900 / 1919–1945 London (1900), Paris (1919) &amp; Manchester (1945), Vereinigtes Königreich / Frankreich Globale Solidarität &amp; Dekolonisierung Vom 23. bis 25. Juli 1900 kamen in London auf Initiative des aus Trinidad stammenden Juristen Henry Sylvester Williams erstmals Delegierte aus Afrika, der Karibik, Nordamerika und Europa zur Ersten Panafrikanischen Konferenz zusammen. Daraus wuchs bis zum Kongress von Manchester 1945 die globale Bewegung für Dekolonisierung und gleiche Menschenrechte. Großbritannien &amp; Westeuropa Karibik West- &amp; Zentralafrika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Erste Panafrikanische Konferenz 1900 &amp; Kongressbewegung (1900 / 1919–1945) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1900</span>
+            </span>
+            <span class="map3d-pin__label">Erste Panafrikanische…</span>
             <span class="map3d-pin__stem" aria-hidden="true"></span>
             <span class="map3d-pin__dot" aria-hidden="true"></span>
           </button>
@@ -1460,6 +1672,63 @@
             <span class="map3d-pin__dot" aria-hidden="true"></span>
           </button>
           <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:664;--py:218;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="e-negritude-bewegung-paris" data-type="event" data-x="664" data-y="218"
+            data-title="Négritude-Bewegung in Paris – Poesie, Philosophie &amp; Dekolonisierung" data-short-title="Négritude-Bewegung in…"
+            data-dates="1930er–1940er Jahre" data-location="Paris &amp; Clamart, Frankreich (vernetzt mit Martinique, Französisch-Guayana &amp; Senegal)"
+            data-desc="Im Paris der 1930er Jahre begründeten Schwarze Intellektuelle und Studierende aus der Karibik und Westafrika – vorbereitet durch die Schwestern Paulette und Jane Nardal und geprägt von Aimé und Suzanne Césaire, Léopold Sédar Senghor und Léon-Gontran Damas – die literarisch-philosophische Bewegung der Négritude." data-href="../ereignisse/negritude-bewegung-paris/"
+            data-portrait=""
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="europa-uk,karibik,west-zentralafrika" data-region-labels="UK &amp; Westeuropa|Karibik|West- &amp; Zentralafrika"
+            data-search="Négritude-Bewegung in Paris – Poesie, Philosophie &amp; Dekolonisierung 1930er–1940er Jahre Paris &amp; Clamart, Frankreich (vernetzt mit Martinique, Französisch-Guayana &amp; Senegal) Kultur, Wissen &amp; Identität Im Paris der 1930er Jahre begründeten Schwarze Intellektuelle und Studierende aus der Karibik und Westafrika – vorbereitet durch die Schwestern Paulette und Jane Nardal und geprägt von Aimé und Suzanne Césaire, Léopold Sédar Senghor und Léon-Gontran Damas – die literarisch-philosophische Bewegung der Négritude. Großbritannien &amp; Westeuropa Karibik West- &amp; Zentralafrika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Négritude-Bewegung in Paris – Poesie, Philosophie &amp; Dekolonisierung (1930er–1940er Jahre) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1935</span>
+            </span>
+            <span class="map3d-pin__label">Négritude-Bewegung in…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:732;--py:186;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
+            data-id="e-jesse-owens-olympia-1936" data-type="event" data-x="732" data-y="186"
+            data-title="Jesse Owens bei Olympia 1936 in Berlin" data-short-title="Jesse Owens bei Olymp…"
+            data-dates="August 1936" data-location="Olympiastadion Berlin, Deutsches Reich (und Rückkehr in die USA)"
+            data-desc="Bei den Olympischen Sommerspielen im August 1936 in Berlin gewann der afroamerikanische Leichtathlet Jesse Owens vier Goldmedaillen vor den Augen der NS-Führung. Gemeinsam mit seiner öffentlichen Freundschaft zum deutschen Weitspringer Luz Long widerlegte sein Erfolg eindrucksvoll die nationalsozialistische Rassenideologie." data-href="../ereignisse/jesse-owens-olympia-1936/"
+            data-portrait=""
+            data-primary="#8F2D36" data-accent="#E6B83C"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="dach,nordamerika" data-region-labels="Österreich &amp; DACH|Nordamerika"
+            data-search="Jesse Owens bei Olympia 1936 in Berlin August 1936 Olympiastadion Berlin, Deutsches Reich (und Rückkehr in die USA) Widerstand &amp; Befreiung Bei den Olympischen Sommerspielen im August 1936 in Berlin gewann der afroamerikanische Leichtathlet Jesse Owens vier Goldmedaillen vor den Augen der NS-Führung. Gemeinsam mit seiner öffentlichen Freundschaft zum deutschen Weitspringer Luz Long widerlegte sein Erfolg eindrucksvoll die nationalsozialistische Rassenideologie. Österreich &amp; Deutschland (DACH) Nordamerika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Jesse Owens bei Olympia 1936 in Berlin (August 1936) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1936</span>
+            </span>
+            <span class="map3d-pin__label">Jesse Owens bei Olymp…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:286;--py:338;--pin-primary:#1E466E;--pin-accent:#E5B742;"
+            data-id="e-tuskegee-airmen-und-double-v" data-type="event" data-x="286" data-y="338"
+            data-title="Tuskegee Airmen, „Double V“-Kampagne &amp; Ende der Militärsegregation" data-short-title="Tuskegee Airmen, „Dou…"
+            data-dates="1941–1948" data-location="Tuskegee (Alabama), Europa / Nordafrika &amp; Washington, D.C."
+            data-desc="Ab 1941 widerlegten die am Tuskegee Institute ausgebildeten Schwarzen Militärpilot:innen und Techniker:innen rassistische Vorurteile in den US-Streitkräften. Gemeinsam mit der landesweiten „Double V“-Kampagne gegen Faschismus im Ausland und Rassentrennung im Inland bereiteten sie der Aufhebung der Segregation im US-Militär 1948 den Weg." data-href="../ereignisse/tuskegee-airmen-und-double-v/"
+            data-portrait=""
+            data-primary="#1E466E" data-accent="#E5B742"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika,europa-uk" data-region-labels="Nordamerika|UK &amp; Westeuropa"
+            data-search="Tuskegee Airmen, „Double V“-Kampagne &amp; Ende der Militärsegregation 1941–1948 Tuskegee (Alabama), Europa / Nordafrika &amp; Washington, D.C. Bürgerrechte &amp; Gesetzgebung Ab 1941 widerlegten die am Tuskegee Institute ausgebildeten Schwarzen Militärpilot:innen und Techniker:innen rassistische Vorurteile in den US-Streitkräften. Gemeinsam mit der landesweiten „Double V“-Kampagne gegen Faschismus im Ausland und Rassentrennung im Inland bereiteten sie der Aufhebung der Segregation im US-Militär 1948 den Weg. Nordamerika Großbritannien &amp; Westeuropa 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Tuskegee Airmen, „Double V“-Kampagne &amp; Ende der Militärsegregation (1941–1948) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1941</span>
+            </span>
+            <span class="map3d-pin__label">Tuskegee Airmen, „Dou…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
             style="--px:634;--py:182;--pin-primary:#1E563B;--pin-accent:#E8AE33;"
             data-id="e-windrush-generation" data-type="event" data-x="634" data-y="182"
             data-title="Die Windrush-Generation &amp; Schwarzes Großbritannien" data-short-title="Die Windrush-Generati…"
@@ -1475,6 +1744,25 @@
               <span class="map3d-pin__year">1948</span>
             </span>
             <span class="map3d-pin__label">Die Windrush-Generati…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:246;--py:262;--pin-primary:#1E466E;--pin-accent:#E5B742;"
+            data-id="e-brown-v-board-of-education" data-type="event" data-x="246" data-y="262"
+            data-title="Brown v. Board of Education – Ende der Schulsegregation per Verfassungsurteil" data-short-title="Brown v. Board of Edu…"
+            data-dates="17. Mai 1954" data-location="Topeka (Kansas), Farmville (Virginia), Clarendon County (South Carolina), Delaware &amp; Washington, D.C."
+            data-desc="Am 17. Mai 1954 erklärte der Oberste Gerichtshof der USA im einstimmigen Urteil „Brown v. Board of Education“ die staatliche Rassentrennung an öffentlichen Schulen für verfassungswidrig. Erstritten von mutigen Schüler:innen, Familien und dem NAACP-Rechtsteam um Thurgood Marshall und Constance Baker Motley, stürzte das Urteil die Doktrin „getrennt, aber gleich“." data-href="../ereignisse/brown-v-board-of-education/"
+            data-portrait=""
+            data-primary="#1E466E" data-accent="#E5B742"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Brown v. Board of Education – Ende der Schulsegregation per Verfassungsurteil 17. Mai 1954 Topeka (Kansas), Farmville (Virginia), Clarendon County (South Carolina), Delaware &amp; Washington, D.C. Bürgerrechte &amp; Gesetzgebung Am 17. Mai 1954 erklärte der Oberste Gerichtshof der USA im einstimmigen Urteil „Brown v. Board of Education“ die staatliche Rassentrennung an öffentlichen Schulen für verfassungswidrig. Erstritten von mutigen Schüler:innen, Familien und dem NAACP-Rechtsteam um Thurgood Marshall und Constance Baker Motley, stürzte das Urteil die Doktrin „getrennt, aber gleich“. Nordamerika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Brown v. Board of Education – Ende der Schulsegregation per Verfassungsurteil (17. Mai 1954) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1954</span>
+            </span>
+            <span class="map3d-pin__label">Brown v. Board of Edu…</span>
             <span class="map3d-pin__stem" aria-hidden="true"></span>
             <span class="map3d-pin__dot" aria-hidden="true"></span>
           </button>
@@ -1517,6 +1805,44 @@
             <span class="map3d-pin__dot" aria-hidden="true"></span>
           </button>
           <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:658;--py:444;--pin-primary:#1E563B;--pin-accent:#E8AE33;"
+            data-id="e-unabhaengigkeit-ghanas-1957" data-type="event" data-x="658" data-y="444"
+            data-title="Unabhängigkeit Ghanas &amp; Aufbruch Subsahara-Afrikas" data-short-title="Unabhängigkeit Ghanas…"
+            data-dates="6. März 1957" data-location="Accra, Ghana (Westafrika)"
+            data-desc="Am 6. März 1957 erlangte die bisherige britische Kolonie Goldküste unter Premierminister Kwame Nkrumah als Ghana die staatliche Unabhängigkeit – als erste Kolonie Subsahara-Afrikas. Mit der Wahl des historischen Namens Ghana und dem Schwarzen Stern auf der Nationalflagge wurde das junge Land zum leuchtenden Vorbild für die Befreiung des gesamten Kontinents." data-href="../ereignisse/unabhaengigkeit-ghanas-1957/"
+            data-portrait=""
+            data-primary="#1E563B" data-accent="#E8AE33"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="west-zentralafrika" data-region-labels="West- &amp; Zentralafrika"
+            data-search="Unabhängigkeit Ghanas &amp; Aufbruch Subsahara-Afrikas 6. März 1957 Accra, Ghana (Westafrika) Globale Solidarität &amp; Dekolonisierung Am 6. März 1957 erlangte die bisherige britische Kolonie Goldküste unter Premierminister Kwame Nkrumah als Ghana die staatliche Unabhängigkeit – als erste Kolonie Subsahara-Afrikas. Mit der Wahl des historischen Namens Ghana und dem Schwarzen Stern auf der Nationalflagge wurde das junge Land zum leuchtenden Vorbild für die Befreiung des gesamten Kontinents. West- &amp; Zentralafrika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Unabhängigkeit Ghanas &amp; Aufbruch Subsahara-Afrikas (6. März 1957) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1957</span>
+            </span>
+            <span class="map3d-pin__label">Unabhängigkeit Ghanas…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:716;--py:434;--pin-primary:#1E563B;--pin-accent:#E8AE33;"
+            data-id="e-afrikanisches-jahr-1960" data-type="event" data-x="716" data-y="434"
+            data-title="Das „Afrikanische Jahr“ 1960 &amp; der Wandel der Vereinten Nationen" data-short-title="Das „Afrikanische Jah…"
+            data-dates="1960" data-location="West-, Zentral- und Ostafrika &amp; UNO New York"
+            data-desc="Im Jahr 1960 erkämpften 17 afrikanische Staaten innerhalb von nur zwölf Monaten ihre völkerrechtliche Unabhängigkeit von europäischer Kolonialherrschaft. Dieses „Afrikanische Jahr“ veränderte die Weltpolitik grundlegend und verschob die Mehrheitsverhältnisse in der Generalversammlung der Vereinten Nationen dauerhaft zugunsten des Globalen Südens." data-href="../ereignisse/afrikanisches-jahr-1960/"
+            data-portrait=""
+            data-primary="#1E563B" data-accent="#E8AE33"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="west-zentralafrika,ost-suedafrika" data-region-labels="West- &amp; Zentralafrika|Ost- &amp; Südafrika"
+            data-search="Das „Afrikanische Jahr“ 1960 &amp; der Wandel der Vereinten Nationen 1960 West-, Zentral- und Ostafrika &amp; UNO New York Globale Solidarität &amp; Dekolonisierung Im Jahr 1960 erkämpften 17 afrikanische Staaten innerhalb von nur zwölf Monaten ihre völkerrechtliche Unabhängigkeit von europäischer Kolonialherrschaft. Dieses „Afrikanische Jahr“ veränderte die Weltpolitik grundlegend und verschob die Mehrheitsverhältnisse in der Generalversammlung der Vereinten Nationen dauerhaft zugunsten des Globalen Südens. West- &amp; Zentralafrika Ost- &amp; Südafrika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Das „Afrikanische Jahr“ 1960 &amp; der Wandel der Vereinten Nationen (1960) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1960</span>
+            </span>
+            <span class="map3d-pin__label">Das „Afrikanische Jah…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
             style="--px:324;--py:314;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
             data-id="e-sit-ins-und-freedom-rides" data-type="event" data-x="324" data-y="314"
             data-title="Greensboro Sit-Ins &amp; Freedom Rides" data-short-title="Greensboro Sit-Ins &amp;…"
@@ -1532,6 +1858,25 @@
               <span class="map3d-pin__year">1960</span>
             </span>
             <span class="map3d-pin__label">Greensboro Sit-Ins &amp;…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:622;--py:188;--pin-primary:#1E466E;--pin-accent:#E5B742;"
+            data-id="e-bristol-bus-boycott-1963" data-type="event" data-x="622" data-y="188"
+            data-title="Der Bristol Bus Boycott &amp; das Ende der „Colour Bar“" data-short-title="Der Bristol Bus Boyco…"
+            data-dates="April–August 1963" data-location="Bristol, Vereinigtes Königreich"
+            data-desc="Von April bis August 1963 organisierten Schwarze Bürger:innen karibischer und britischer Herkunft in Bristol einen gewaltfreien Boykott gegen die städtische Busgesellschaft, die sich weigerte, Schwarze Fahrer:innen und Schaffner:innen einzustellen. Ihr Erfolg beendete diese rassistische Einstellungssperre und bereitete den Weg für die ersten Antidiskriminierungsgesetze Großbritanniens." data-href="../ereignisse/bristol-bus-boycott-1963/"
+            data-portrait=""
+            data-primary="#1E466E" data-accent="#E5B742"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="europa-uk,karibik" data-region-labels="UK &amp; Westeuropa|Karibik"
+            data-search="Der Bristol Bus Boycott &amp; das Ende der „Colour Bar“ April–August 1963 Bristol, Vereinigtes Königreich Bürgerrechte &amp; Gesetzgebung Von April bis August 1963 organisierten Schwarze Bürger:innen karibischer und britischer Herkunft in Bristol einen gewaltfreien Boykott gegen die städtische Busgesellschaft, die sich weigerte, Schwarze Fahrer:innen und Schaffner:innen einzustellen. Ihr Erfolg beendete diese rassistische Einstellungssperre und bereitete den Weg für die ersten Antidiskriminierungsgesetze Großbritanniens. Großbritannien &amp; Westeuropa Karibik 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Der Bristol Bus Boycott &amp; das Ende der „Colour Bar“ (April–August 1963) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1963</span>
+            </span>
+            <span class="map3d-pin__label">Der Bristol Bus Boyco…</span>
             <span class="map3d-pin__stem" aria-hidden="true"></span>
             <span class="map3d-pin__dot" aria-hidden="true"></span>
           </button>
@@ -1574,6 +1919,82 @@
             <span class="map3d-pin__dot" aria-hidden="true"></span>
           </button>
           <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:276;--py:354;--pin-primary:#1E466E;--pin-accent:#E5B742;"
+            data-id="e-selma-nach-montgomery-maersche" data-type="event" data-x="276" data-y="354"
+            data-title="Die Wahlrechtsmärsche von Selma nach Montgomery" data-short-title="Die Wahlrechtsmärsche…"
+            data-dates="März 1965" data-location="Selma bis Montgomery, Alabama (USA)"
+            data-desc="Im März 1965 zogen Bürgerrechtler:innen in drei historischen Märschen von Selma in die Hauptstadt Alabamas, Montgomery, um das verfassungsmäßige Wahlrecht für Schwarze US-Bürger:innen einzufordern. Ihr beharrlicher, gewaltfreier Mut führte im August 1965 unmittelbar zur Verabschiedung des historischen Voting Rights Act." data-href="../ereignisse/selma-nach-montgomery-maersche/"
+            data-portrait=""
+            data-primary="#1E466E" data-accent="#E5B742"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Die Wahlrechtsmärsche von Selma nach Montgomery März 1965 Selma bis Montgomery, Alabama (USA) Bürgerrechte &amp; Gesetzgebung Im März 1965 zogen Bürgerrechtler:innen in drei historischen Märschen von Selma in die Hauptstadt Alabamas, Montgomery, um das verfassungsmäßige Wahlrecht für Schwarze US-Bürger:innen einzufordern. Ihr beharrlicher, gewaltfreier Mut führte im August 1965 unmittelbar zur Verabschiedung des historischen Voting Rights Act. Nordamerika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Die Wahlrechtsmärsche von Selma nach Montgomery (März 1965) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1965</span>
+            </span>
+            <span class="map3d-pin__label">Die Wahlrechtsmärsche…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:638;--py:196;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="e-notting-hill-carnival-kulturbewegung" data-type="event" data-x="638" data-y="196"
+            data-title="Vom Caribbean Carnival zum Notting Hill Carnival in London" data-short-title="Vom Caribbean Carniva…"
+            data-dates="ab 1959 / 1966" data-location="London (St Pancras &amp; Notting Hill), Vereinigtes Königreich"
+            data-desc="Nach rassistischen Anfeindungen gegen karibische Einwohner:innen im Londoner Stadtteil Notting Hill rief die aus Trinidad stammende Journalistin Claudia Jones im Jänner 1959 einen freudvollen karibischen Hallen-Karneval ins Leben. Gemeinsam mit dem von Rhaune Laslett 1966 initiierten Nachbarschaftsfest erwuchs daraus der Notting Hill Carnival – Europas größtes Straßenfestival Schwarzer und karibischer Kultur." data-href="../ereignisse/notting-hill-carnival-kulturbewegung/"
+            data-portrait=""
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="europa-uk,karibik" data-region-labels="UK &amp; Westeuropa|Karibik"
+            data-search="Vom Caribbean Carnival zum Notting Hill Carnival in London ab 1959 / 1966 London (St Pancras &amp; Notting Hill), Vereinigtes Königreich Kultur, Wissen &amp; Identität Nach rassistischen Anfeindungen gegen karibische Einwohner:innen im Londoner Stadtteil Notting Hill rief die aus Trinidad stammende Journalistin Claudia Jones im Jänner 1959 einen freudvollen karibischen Hallen-Karneval ins Leben. Gemeinsam mit dem von Rhaune Laslett 1966 initiierten Nachbarschaftsfest erwuchs daraus der Notting Hill Carnival – Europas größtes Straßenfestival Schwarzer und karibischer Kultur. Großbritannien &amp; Westeuropa Karibik 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Vom Caribbean Carnival zum Notting Hill Carnival in London (ab 1959 / 1966) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1966</span>
+            </span>
+            <span class="map3d-pin__label">Vom Caribbean Carniva…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:344;--py:272;--pin-primary:#1E466E;--pin-accent:#E5B742;"
+            data-id="e-loving-v-virginia-1967" data-type="event" data-x="344" data-y="272"
+            data-title="Loving v. Virginia &amp; das Recht auf freie Partnerwahl" data-short-title="Loving v. Virginia &amp;…"
+            data-dates="12. Juni 1967" data-location="Virginia &amp; Washington, D.C. (USA)"
+            data-desc="Am 12. Juni 1967 erklärte der Oberste Gerichtshof der USA im einstimmigen Urteil „Loving v. Virginia“ sämtliche Bundesstaatsgesetze für verfassungswidrig, die Ehen zwischen Menschen unterschiedlicher Hautfarbe oder Herkunft verboten. Erstritten wurde dieses Grundrecht von Mildred Jeter Loving und Richard Loving, die einfach in ihrer Heimat Virginia als Familie zusammenleben wollten." data-href="../ereignisse/loving-v-virginia-1967/"
+            data-portrait=""
+            data-primary="#1E466E" data-accent="#E5B742"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Loving v. Virginia &amp; das Recht auf freie Partnerwahl 12. Juni 1967 Virginia &amp; Washington, D.C. (USA) Bürgerrechte &amp; Gesetzgebung Am 12. Juni 1967 erklärte der Oberste Gerichtshof der USA im einstimmigen Urteil „Loving v. Virginia“ sämtliche Bundesstaatsgesetze für verfassungswidrig, die Ehen zwischen Menschen unterschiedlicher Hautfarbe oder Herkunft verboten. Erstritten wurde dieses Grundrecht von Mildred Jeter Loving und Richard Loving, die einfach in ihrer Heimat Virginia als Familie zusammenleben wollten. Nordamerika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Loving v. Virginia &amp; das Recht auf freie Partnerwahl (12. Juni 1967) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1967</span>
+            </span>
+            <span class="map3d-pin__label">Loving v. Virginia &amp;…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:214;--py:376;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
+            data-id="e-black-power-salute-mexiko-1968" data-type="event" data-x="214" data-y="376"
+            data-title="Stiller Menschenrechtsprotest bei Olympia 1968 in Mexiko-Stadt" data-short-title="Stiller Menschenrecht…"
+            data-dates="16. Oktober 1968" data-location="Mexiko-Stadt, Mexiko"
+            data-desc="Bei der Siegerehrung über 200 Meter der Olympischen Sommerspiele am 16. Oktober 1968 in Mexiko-Stadt senkten die US-Sprinter Tommie Smith und John Carlos schweigend den Kopf und hoben je eine schwarz behandschuhte Faust für Menschenrechte und soziale Gerechtigkeit. Der australische Silbermedaillengewinner Peter Norman trug aus Solidarität denselben Menschenrechts-Anstecker." data-href="../ereignisse/black-power-salute-mexiko-1968/"
+            data-portrait=""
+            data-primary="#8F2D36" data-accent="#E6B83C"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Stiller Menschenrechtsprotest bei Olympia 1968 in Mexiko-Stadt 16. Oktober 1968 Mexiko-Stadt, Mexiko Widerstand &amp; Befreiung Bei der Siegerehrung über 200 Meter der Olympischen Sommerspiele am 16. Oktober 1968 in Mexiko-Stadt senkten die US-Sprinter Tommie Smith und John Carlos schweigend den Kopf und hoben je eine schwarz behandschuhte Faust für Menschenrechte und soziale Gerechtigkeit. Der australische Silbermedaillengewinner Peter Norman trug aus Solidarität denselben Menschenrechts-Anstecker. Nordamerika 1900–1969 Ereignis Moment"
+            aria-label="Historischer Moment: Stiller Menschenrechtsprotest bei Olympia 1968 in Mexiko-Stadt (16. Oktober 1968) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1968</span>
+            </span>
+            <span class="map3d-pin__label">Stiller Menschenrecht…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
             style="--px:386;--py:226;--pin-primary:#8F2D36;--pin-accent:#E6B83C;"
             data-id="e-stonewall-und-schwarze-queer-befreiung" data-type="event" data-x="386" data-y="226"
             data-title="Stonewall-Aufstand &amp; Schwarze Queer-Befreiung" data-short-title="Stonewall-Aufstand &amp;…"
@@ -1593,6 +2014,25 @@
             <span class="map3d-pin__dot" aria-hidden="true"></span>
           </button>
           <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:394;--py:202;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="e-entstehung-von-hip-hop-bronx" data-type="event" data-x="394" data-y="202"
+            data-title="Entstehung von Hip-Hop in der Bronx (1520 Sedgwick Avenue)" data-short-title="Entstehung von Hip-Ho…"
+            data-dates="ab 11. August 1973" data-location="Bronx, New York City (USA)"
+            data-desc="Am 11. August 1973 organisierten die Geschwister Cindy Campbell und Clive Campbell – bekannt als DJ Kool Herc – im Gemeinschaftsraum des Wohnhauses 1520 Sedgwick Avenue in der Bronx eine „Back to School Jam“. Aus der Verbindung karibischer Sound-System-Tradition, afroamerikanischer Funk- und Soulmusik sowie der Kreativität Jugendlicher erwuchs mit Hip-Hop eine der einflussreichsten Kulturbewegungen der Welt." data-href="../ereignisse/entstehung-von-hip-hop-bronx/"
+            data-portrait=""
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="ab-1970" data-epoch-label="ab 1970"
+            data-regions="nordamerika,karibik" data-region-labels="Nordamerika|Karibik"
+            data-search="Entstehung von Hip-Hop in der Bronx (1520 Sedgwick Avenue) ab 11. August 1973 Bronx, New York City (USA) Kultur, Wissen &amp; Identität Am 11. August 1973 organisierten die Geschwister Cindy Campbell und Clive Campbell – bekannt als DJ Kool Herc – im Gemeinschaftsraum des Wohnhauses 1520 Sedgwick Avenue in der Bronx eine „Back to School Jam“. Aus der Verbindung karibischer Sound-System-Tradition, afroamerikanischer Funk- und Soulmusik sowie der Kreativität Jugendlicher erwuchs mit Hip-Hop eine der einflussreichsten Kulturbewegungen der Welt. Nordamerika Karibik ab 1970 Ereignis Moment"
+            aria-label="Historischer Moment: Entstehung von Hip-Hop in der Bronx (1520 Sedgwick Avenue) (ab 11. August 1973) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1973</span>
+            </span>
+            <span class="map3d-pin__label">Entstehung von Hip-Ho…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
             style="--px:782;--py:574;--pin-primary:#1E563B;--pin-accent:#E8AE33;"
             data-id="e-soweto-aufstand" data-type="event" data-x="782" data-y="574"
             data-title="Der Soweto-Aufstand &amp; Anti-Apartheid-Widerstand" data-short-title="Der Soweto-Aufstand &amp;…"
@@ -1608,6 +2048,44 @@
               <span class="map3d-pin__year">1976</span>
             </span>
             <span class="map3d-pin__label">Der Soweto-Aufstand &amp;…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:676;--py:442;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="e-festac-77-lagos-kulturfestival" data-type="event" data-x="676" data-y="442"
+            data-title="FESTAC ’77 in Lagos – Weltfestival Schwarzer &amp; afrikanischer Kultur" data-short-title="FESTAC ’77 in Lagos"
+            data-dates="Jänner–Februar 1977" data-location="Lagos &amp; Kaduna, Nigeria"
+            data-desc="Vom 15. Jänner bis zum 12. Februar 1977 kamen in Lagos rund 16.000 Künstler:innen, Musiker:innen, Schriftsteller:innen und Wissenschaftler:innen aus 56 Ländern Afrikas und der weltweiten Diaspora zum „Second World Black and African Festival of Arts and Culture“ (FESTAC ’77) zusammen. Es war das bis dahin größte panafrikanische Kulturtreffen der Geschichte." data-href="../ereignisse/festac-77-lagos-kulturfestival/"
+            data-portrait=""
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="ab-1970" data-epoch-label="ab 1970"
+            data-regions="west-zentralafrika,karibik,nordamerika" data-region-labels="West- &amp; Zentralafrika|Karibik|Nordamerika"
+            data-search="FESTAC ’77 in Lagos – Weltfestival Schwarzer &amp; afrikanischer Kultur Jänner–Februar 1977 Lagos &amp; Kaduna, Nigeria Kultur, Wissen &amp; Identität Vom 15. Jänner bis zum 12. Februar 1977 kamen in Lagos rund 16.000 Künstler:innen, Musiker:innen, Schriftsteller:innen und Wissenschaftler:innen aus 56 Ländern Afrikas und der weltweiten Diaspora zum „Second World Black and African Festival of Arts and Culture“ (FESTAC ’77) zusammen. Es war das bis dahin größte panafrikanische Kulturtreffen der Geschichte. West- &amp; Zentralafrika Karibik Nordamerika ab 1970 Ereignis Moment"
+            aria-label="Historischer Moment: FESTAC ’77 in Lagos – Weltfestival Schwarzer &amp; afrikanischer Kultur (Jänner–Februar 1977) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1977</span>
+            </span>
+            <span class="map3d-pin__label">FESTAC ’77 in Lagos</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:834;--py:456;--pin-primary:#1E563B;--pin-accent:#E8AE33;"
+            data-id="e-green-belt-movement-kenia-1977" data-type="event" data-x="834" data-y="456"
+            data-title="Das Green Belt Movement in Kenia – Bäume für Umwelt &amp; Demokratie" data-short-title="Das Green Belt Moveme…"
+            data-dates="ab 5. Juni 1977" data-location="Nairobi &amp; ländliche Regionen Kenias (Ostafrika)"
+            data-desc="Am Weltumwelttag, dem 5. Juni 1977, gründete die Biologin und Professorin Wangari Maathai in Kenia das „Green Belt Movement“ (Grüngürtel-Bewegung). Gemeinsam pflanzten zehntausende Frauen über 50 Millionen Bäume und verbanden ökologischen Schutz mit Frauenrechten, wirtschaftlicher Selbstständigkeit und Demokratie – gewürdigt mit dem Friedensnobelpreis 2004." data-href="../ereignisse/green-belt-movement-kenia-1977/"
+            data-portrait=""
+            data-primary="#1E563B" data-accent="#E8AE33"
+            data-epoch="ab-1970" data-epoch-label="ab 1970"
+            data-regions="ost-suedafrika" data-region-labels="Ost- &amp; Südafrika"
+            data-search="Das Green Belt Movement in Kenia – Bäume für Umwelt &amp; Demokratie ab 5. Juni 1977 Nairobi &amp; ländliche Regionen Kenias (Ostafrika) Globale Solidarität &amp; Dekolonisierung Am Weltumwelttag, dem 5. Juni 1977, gründete die Biologin und Professorin Wangari Maathai in Kenia das „Green Belt Movement“ (Grüngürtel-Bewegung). Gemeinsam pflanzten zehntausende Frauen über 50 Millionen Bäume und verbanden ökologischen Schutz mit Frauenrechten, wirtschaftlicher Selbstständigkeit und Demokratie – gewürdigt mit dem Friedensnobelpreis 2004. Ost- &amp; Südafrika ab 1970 Ereignis Moment"
+            aria-label="Historischer Moment: Das Green Belt Movement in Kenia – Bäume für Umwelt &amp; Demokratie (ab 5. Juni 1977) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1977</span>
+            </span>
+            <span class="map3d-pin__label">Das Green Belt Moveme…</span>
             <span class="map3d-pin__stem" aria-hidden="true"></span>
             <span class="map3d-pin__dot" aria-hidden="true"></span>
           </button>
@@ -1650,6 +2128,44 @@
             <span class="map3d-pin__dot" aria-hidden="true"></span>
           </button>
           <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:752;--py:228;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="e-black-history-month-oesterreich-pamo" data-type="event" data-x="752" data-y="228"
+            data-title="Black History Month in Österreich – Aufbau durch PAMOJA &amp; Schwarze Selbstorganisation" data-short-title="Black History Month i…"
+            data-dates="seit 1997" data-location="Wien &amp; bundesweit in Österreich"
+            data-desc="Im Februar 1997 veranstaltete die Bewegung der jungen afrikanischen Diaspora in Österreich – PAMOJA (oft kurz PAMO genannt) – im Wiener Afro-Asiatischen Institut den ersten Black History Month Österreichs. Getragen von Initiativen wie der Schwarzen Frauen Community, blackaustria.info, fresh, Frischluft und IDB wuchs daraus eine bundesweite Bildungs-, Kultur- und Erinnerungsbewegung." data-href="../ereignisse/black-history-month-oesterreich-pamo/"
+            data-portrait=""
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="ab-1970" data-epoch-label="ab 1970"
+            data-regions="dach" data-region-labels="Österreich &amp; DACH"
+            data-search="Black History Month in Österreich – Aufbau durch PAMOJA &amp; Schwarze Selbstorganisation seit 1997 Wien &amp; bundesweit in Österreich Kultur, Wissen &amp; Identität Im Februar 1997 veranstaltete die Bewegung der jungen afrikanischen Diaspora in Österreich – PAMOJA (oft kurz PAMO genannt) – im Wiener Afro-Asiatischen Institut den ersten Black History Month Österreichs. Getragen von Initiativen wie der Schwarzen Frauen Community, blackaustria.info, fresh, Frischluft und IDB wuchs daraus eine bundesweite Bildungs-, Kultur- und Erinnerungsbewegung. Österreich &amp; Deutschland (DACH) ab 1970 Ereignis Moment"
+            aria-label="Historischer Moment: Black History Month in Österreich – Aufbau durch PAMOJA &amp; Schwarze Selbstorganisation (seit 1997) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1997</span>
+            </span>
+            <span class="map3d-pin__label">Black History Month i…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:274;--py:232;--pin-primary:#1E466E;--pin-accent:#E5B742;"
+            data-id="e-wahl-barack-obama-2008" data-type="event" data-x="274" data-y="232"
+            data-title="Wahl von Barack Obama zum ersten Schwarzen US-Präsidenten" data-short-title="Wahl von Barack Obama…"
+            data-dates="4. November 2008" data-location="Chicago, Illinois &amp; Washington, D.C. (USA)"
+            data-desc="Am 4. November 2008 wurde Barack Obama als erster Schwarzer Kandidat in der Geschichte der Vereinigten Staaten zum Präsidenten gewählt. Sein Wahlsieg krönte den generationenlangen Einsatz der Bürgerrechtsbewegung für gleiches Wahlrecht und ebnete den Weg für weitere historische Meilensteine wie die Wahl Kamala Harris’ zur ersten Schwarzen Vizepräsidentin im Jahr 2020." data-href="../ereignisse/wahl-barack-obama-2008/"
+            data-portrait=""
+            data-primary="#1E466E" data-accent="#E5B742"
+            data-epoch="ab-1970" data-epoch-label="ab 1970"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Wahl von Barack Obama zum ersten Schwarzen US-Präsidenten 4. November 2008 Chicago, Illinois &amp; Washington, D.C. (USA) Bürgerrechte &amp; Gesetzgebung Am 4. November 2008 wurde Barack Obama als erster Schwarzer Kandidat in der Geschichte der Vereinigten Staaten zum Präsidenten gewählt. Sein Wahlsieg krönte den generationenlangen Einsatz der Bürgerrechtsbewegung für gleiches Wahlrecht und ebnete den Weg für weitere historische Meilensteine wie die Wahl Kamala Harris’ zur ersten Schwarzen Vizepräsidentin im Jahr 2020. Nordamerika ab 1970 Ereignis Moment"
+            aria-label="Historischer Moment: Wahl von Barack Obama zum ersten Schwarzen US-Präsidenten (4. November 2008) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">2008</span>
+            </span>
+            <span class="map3d-pin__label">Wahl von Barack Obama…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
             style="--px:760;--py:214;--pin-primary:#1E563B;--pin-accent:#E8AE33;"
             data-id="e-black-lives-matter-und-schwarze-geschichte-dach" data-type="event" data-x="760" data-y="214"
             data-title="Black Lives Matter &amp; Schwarze Selbstorganisation im deutschsprachigen Raum" data-short-title="Black Lives Matter &amp;…"
@@ -1668,13 +2184,640 @@
             <span class="map3d-pin__stem" aria-hidden="true"></span>
             <span class="map3d-pin__dot" aria-hidden="true"></span>
           </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:704;--py:222;--pin-primary:#1E563B;--pin-accent:#E8AE33;"
+            data-id="e-un-dekade-menschen-afrikanischer-herkunft" data-type="event" data-x="704" data-y="222"
+            data-title="UN-Dekaden für Menschen afrikanischer Herkunft (2015–2024 &amp; 2025–2034)" data-short-title="UN-Dekaden für Mensch…"
+            data-dates="2015–2024 / ab 2025" data-location="Vereinte Nationen (Genf &amp; New York) &amp; weltweit"
+            data-desc="Unter dem Leitmotiv „Anerkennung, Gerechtigkeit und Entwicklung“ riefen die Vereinten Nationen für die Jahre 2015 bis 2024 erstmals die Internationale Dekade für Menschen afrikanischer Herkunft aus. Im Dezember 2024 beschloss die UN-Generalversammlung eine zweite UN-Dekade (2025–2034), um Antidiskriminierung, Teilhabe und historische Aufarbeitung weltweit verbindlicher umzusetzen." data-href="../ereignisse/un-dekade-menschen-afrikanischer-herkunft/"
+            data-portrait=""
+            data-primary="#1E563B" data-accent="#E8AE33"
+            data-epoch="ab-1970" data-epoch-label="ab 1970"
+            data-regions="dach,europa-uk,west-zentralafrika,nordamerika" data-region-labels="Österreich &amp; DACH|UK &amp; Westeuropa|West- &amp; Zentralafrika|Nordamerika"
+            data-search="UN-Dekaden für Menschen afrikanischer Herkunft (2015–2024 &amp; 2025–2034) 2015–2024 / ab 2025 Vereinte Nationen (Genf &amp; New York) &amp; weltweit Globale Solidarität &amp; Dekolonisierung Unter dem Leitmotiv „Anerkennung, Gerechtigkeit und Entwicklung“ riefen die Vereinten Nationen für die Jahre 2015 bis 2024 erstmals die Internationale Dekade für Menschen afrikanischer Herkunft aus. Im Dezember 2024 beschloss die UN-Generalversammlung eine zweite UN-Dekade (2025–2034), um Antidiskriminierung, Teilhabe und historische Aufarbeitung weltweit verbindlicher umzusetzen. Österreich &amp; Deutschland (DACH) Großbritannien &amp; Westeuropa West- &amp; Zentralafrika Nordamerika ab 1970 Ereignis Moment"
+            aria-label="Historischer Moment: UN-Dekaden für Menschen afrikanischer Herkunft (2015–2024 &amp; 2025–2034) (2015–2024 / ab 2025) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">2015</span>
+            </span>
+            <span class="map3d-pin__label">UN-Dekaden für Mensch…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:352;--py:264;--pin-primary:#5B2C6F;--pin-accent:#E8B23B;"
+            data-id="e-eroeffnung-nmaahc-smithsonian-2016" data-type="event" data-x="352" data-y="264"
+            data-title="Eröffnung des National Museum of African American History and Culture" data-short-title="Eröffnung des Nationa…"
+            data-dates="24. September 2016" data-location="National Mall, Washington, D.C. (USA)"
+            data-desc="Am 24. September 2016 eröffnete an der National Mall in Washington, D.C. das „National Museum of African American History and Culture“ (NMAAHC) der Smithsonian Institution. Nach über 100 Jahren zivilgesellschaftlichen Einsatzes erhielt die Geschichte, Wissenschaft, Kunst und Kultur Schwarzer Amerikaner:innen einen monumentalen Ort im Zentrum der Hauptstadt." data-href="../ereignisse/eroeffnung-nmaahc-smithsonian-2016/"
+            data-portrait=""
+            data-primary="#5B2C6F" data-accent="#E8B23B"
+            data-epoch="ab-1970" data-epoch-label="ab 1970"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Eröffnung des National Museum of African American History and Culture 24. September 2016 National Mall, Washington, D.C. (USA) Kultur, Wissen &amp; Identität Am 24. September 2016 eröffnete an der National Mall in Washington, D.C. das „National Museum of African American History and Culture“ (NMAAHC) der Smithsonian Institution. Nach über 100 Jahren zivilgesellschaftlichen Einsatzes erhielt die Geschichte, Wissenschaft, Kunst und Kultur Schwarzer Amerikaner:innen einen monumentalen Ort im Zentrum der Hauptstadt. Nordamerika ab 1970 Ereignis Moment"
+            aria-label="Historischer Moment: Eröffnung des National Museum of African American History and Culture (24. September 2016) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">2016</span>
+            </span>
+            <span class="map3d-pin__label">Eröffnung des Nationa…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event" aria-pressed="false"
+            style="--px:738;--py:206;--pin-primary:#1E563B;--pin-accent:#E8AE33;"
+            data-id="e-restitution-benin-bronzen-kulturgueter" data-type="event" data-x="738" data-y="206"
+            data-title="Restitution der Benin-Bronzen &amp; neue Provenienzforschung" data-short-title="Restitution der Benin…"
+            data-dates="ab 2021 / 2022" data-location="Benin City (Nigeria), Cotonou (Benin), Berlin, Wien &amp; London"
+            data-desc="Seit 2021 und 2022 vollziehen europäische und nordamerikanische Museen sowie Regierungen eine historische Wende im Umgang mit kolonial entwendeten Kulturschätzen Afrikas: Frankreich gab 26 Königsschätze von Abomey an die Republik Benin zurück, und Deutschland sowie US- und UK-Institutionen begannen mit der Eigentumsübertragung und Rückgabe hunderter Benin-Bronzen an Nigeria, begleitet von neuer Provenienzforschung in Deutschland und Österreich." data-href="../ereignisse/restitution-benin-bronzen-kulturgueter/"
+            data-portrait=""
+            data-primary="#1E563B" data-accent="#E8AE33"
+            data-epoch="ab-1970" data-epoch-label="ab 1970"
+            data-regions="west-zentralafrika,dach,europa-uk" data-region-labels="West- &amp; Zentralafrika|Österreich &amp; DACH|UK &amp; Westeuropa"
+            data-search="Restitution der Benin-Bronzen &amp; neue Provenienzforschung ab 2021 / 2022 Benin City (Nigeria), Cotonou (Benin), Berlin, Wien &amp; London Globale Solidarität &amp; Dekolonisierung Seit 2021 und 2022 vollziehen europäische und nordamerikanische Museen sowie Regierungen eine historische Wende im Umgang mit kolonial entwendeten Kulturschätzen Afrikas: Frankreich gab 26 Königsschätze von Abomey an die Republik Benin zurück, und Deutschland sowie US- und UK-Institutionen begannen mit der Eigentumsübertragung und Rückgabe hunderter Benin-Bronzen an Nigeria, begleitet von neuer Provenienzforschung in Deutschland und Österreich. West- &amp; Zentralafrika Österreich &amp; Deutschland (DACH) Großbritannien &amp; Westeuropa ab 1970 Ereignis Moment"
+            aria-label="Historischer Moment: Restitution der Benin-Bronzen &amp; neue Provenienzforschung (ab 2021 / 2022) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">2021</span>
+            </span>
+            <span class="map3d-pin__label">Restitution der Benin…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:594;--py:398;--pin-primary:#1F424A;--pin-accent:#E2B548;"
+            data-id="m-gedenkort-goree-und-elmina" data-type="memorial" data-x="594" data-y="398"
+            data-title="Gedenkorte Gorée, Elmina &amp; Cape Coast" data-short-title="Gedenkorte Gorée, Elm…"
+            data-dates="ab 1482 / 16.–19. Jh." data-location="Insel Gorée (Senegal) &amp; Küste Ghanas (Elmina, Cape Coast)"
+            data-desc="Entlang der westafrikanischen Atlantikküste errichteten europäische Mächte ab 1482 befestigte Handelsstützpunkte wie Elmina und Cape Coast im heutigen Ghana sowie auf der Insel Gorée vor Dakar im Senegal. Heute gehören diese Orte zum UNESCO-Weltkulturerbe und dienen als zentrale Mahnmale für Erinnerung, Bildungsarbeit und den Dialog zwischen Afrika und der Diaspora." data-href="../gedenken/gedenkort-goree-und-elmina/"
+            data-portrait=""
+            data-primary="#1F424A" data-accent="#E2B548"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="west-zentralafrika" data-region-labels="West- &amp; Zentralafrika"
+            data-search="Gedenkorte Gorée, Elmina &amp; Cape Coast ab 1482 / 16.–19. Jh. Insel Gorée (Senegal) &amp; Küste Ghanas (Elmina, Cape Coast) Erinnerung, Aufarbeitung &amp; Mahnmale Entlang der westafrikanischen Atlantikküste errichteten europäische Mächte ab 1482 befestigte Handelsstützpunkte wie Elmina und Cape Coast im heutigen Ghana sowie auf der Insel Gorée vor Dakar im Senegal. Heute gehören diese Orte zum UNESCO-Weltkulturerbe und dienen als zentrale Mahnmale für Erinnerung, Bildungsarbeit und den Dialog zwischen Afrika und der Diaspora. West- &amp; Zentralafrika 13.–18. Jh. Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Gedenkorte Gorée, Elmina &amp; Cape Coast (ab 1482 / 16.–19. Jh.) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1482</span>
+            </span>
+            <span class="map3d-pin__label">Gedenkorte Gorée, Elm…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:542;--py:396;--pin-primary:#3A204B;--pin-accent:#D4A43C;"
+            data-id="m-transatlantischer-versklavungshandel" data-type="memorial" data-x="542" data-y="396"
+            data-title="Der transatlantische Versklavungshandel" data-short-title="Der transatlantische…"
+            data-dates="16.–19. Jahrhundert" data-location="Atlantischer Raum (West- &amp; Zentralafrika, Karibik, Amerika &amp; Europa)"
+            data-desc="Über vier Jahrhunderte hinweg verschleppten europäische Handelsgesellschaften und Kolonialmächte mehr als 12,5 Millionen Afrikaner:innen über den Atlantik in die Zwangsarbeit auf Plantagen und in Bergwerken. Trotz radikaler Entrechtung bewahrten die Verschleppten und ihre Nachfahr:innen kulturelles Wissen, leisteten vielfältigen Widerstand und prägten Gesellschaften auf beiden Seiten des Ozeans." data-href="../gedenken/transatlantischer-versklavungshandel/"
+            data-portrait=""
+            data-primary="#3A204B" data-accent="#D4A43C"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="west-zentralafrika,karibik,nordamerika,europa-uk" data-region-labels="West- &amp; Zentralafrika|Karibik|Nordamerika|UK &amp; Westeuropa"
+            data-search="Der transatlantische Versklavungshandel 16.–19. Jahrhundert Atlantischer Raum (West- &amp; Zentralafrika, Karibik, Amerika &amp; Europa) Versklavung &amp; Entrechtung Über vier Jahrhunderte hinweg verschleppten europäische Handelsgesellschaften und Kolonialmächte mehr als 12,5 Millionen Afrikaner:innen über den Atlantik in die Zwangsarbeit auf Plantagen und in Bergwerken. Trotz radikaler Entrechtung bewahrten die Verschleppten und ihre Nachfahr:innen kulturelles Wissen, leisteten vielfältigen Widerstand und prägten Gesellschaften auf beiden Seiten des Ozeans. West- &amp; Zentralafrika Karibik Nordamerika Großbritannien &amp; Westeuropa 13.–18. Jh. Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Der transatlantische Versklavungshandel (16.–19. Jahrhundert) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1526</span>
+            </span>
+            <span class="map3d-pin__label">Der transatlantische…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:414;--py:382;--pin-primary:#3A204B;--pin-accent:#D4A43C;"
+            data-id="m-code-noir-kolonialgesetze-1685" data-type="memorial" data-x="414" data-y="382"
+            data-title="Der „Code Noir“ &amp; koloniale Entrechtungsgesetze" data-short-title="Der „Code Noir“ &amp; kol…"
+            data-dates="1685–1848" data-location="Französisches Kolonialreich in der Karibik &amp; Frankreich"
+            data-desc="Mit dem 1685 unter König Ludwig XIV. erlassenen „Code Noir“ verankerte Frankreich die Versklavung in seinen Kolonien erstmals in einem umfassenden Gesetzbuch, das Menschen zu beweglichem Eigentum erklärte. Überwunden wurde dieses Rechtssystem durch den Freiheitskampf in der Karibik sowie die Abschaffungsbeschlüsse von 1794 und 1848." data-href="../gedenken/code-noir-kolonialgesetze-1685/"
+            data-portrait=""
+            data-primary="#3A204B" data-accent="#D4A43C"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="karibik,europa-uk" data-region-labels="Karibik|UK &amp; Westeuropa"
+            data-search="Der „Code Noir“ &amp; koloniale Entrechtungsgesetze 1685–1848 Französisches Kolonialreich in der Karibik &amp; Frankreich Versklavung &amp; Entrechtung Mit dem 1685 unter König Ludwig XIV. erlassenen „Code Noir“ verankerte Frankreich die Versklavung in seinen Kolonien erstmals in einem umfassenden Gesetzbuch, das Menschen zu beweglichem Eigentum erklärte. Überwunden wurde dieses Rechtssystem durch den Freiheitskampf in der Karibik sowie die Abschaffungsbeschlüsse von 1794 und 1848. Karibik Großbritannien &amp; Westeuropa 13.–18. Jh. Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Der „Code Noir“ &amp; koloniale Entrechtungsgesetze (1685–1848) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1685</span>
+            </span>
+            <span class="map3d-pin__label">Der „Code Noir“ &amp; kol…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:618;--py:206;--pin-primary:#3A204B;--pin-accent:#D4A43C;"
+            data-id="m-zong-rechtsfall-1781" data-type="memorial" data-x="618" data-y="206"
+            data-title="Das Schiff „Zong“ &amp; der Londoner Prozess (1781–1783)" data-short-title="Das Schiff „Zong“ &amp; d…"
+            data-dates="1781–1783" data-location="Karibisches Meer (vor Jamaika) &amp; London (Großbritannien)"
+            data-desc="Im Spätherbst 1781 verursachte die Schiffsführung des britischen Versklavungsschiffes „Zong“ vor Jamaika absichtlich den Tod von über 130 verschleppten Afrikaner:innen, damit die Reederei eine Seeversicherungssumme für angeblich verlorene Fracht einfordern konnte. Als der ehemalige Versklavte Olaudah Equiano das Verbrechen 1783 in London öffentlich machte, wurde der Gerichtsfall zu einem Wendepunkt der britischen Abolitionsbewegung." data-href="../gedenken/zong-rechtsfall-1781/"
+            data-portrait=""
+            data-primary="#3A204B" data-accent="#D4A43C"
+            data-epoch="13-18" data-epoch-label="13.–18. Jh."
+            data-regions="europa-uk,karibik" data-region-labels="UK &amp; Westeuropa|Karibik"
+            data-search="Das Schiff „Zong“ &amp; der Londoner Prozess (1781–1783) 1781–1783 Karibisches Meer (vor Jamaika) &amp; London (Großbritannien) Versklavung &amp; Entrechtung Im Spätherbst 1781 verursachte die Schiffsführung des britischen Versklavungsschiffes „Zong“ vor Jamaika absichtlich den Tod von über 130 verschleppten Afrikaner:innen, damit die Reederei eine Seeversicherungssumme für angeblich verlorene Fracht einfordern konnte. Als der ehemalige Versklavte Olaudah Equiano das Verbrechen 1783 in London öffentlich machte, wurde der Gerichtsfall zu einem Wendepunkt der britischen Abolitionsbewegung. Großbritannien &amp; Westeuropa Karibik 13.–18. Jh. Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Das Schiff „Zong“ &amp; der Londoner Prozess (1781–1783) (1781–1783) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1781</span>
+            </span>
+            <span class="map3d-pin__label">Das Schiff „Zong“ &amp; d…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:396;--py:366;--pin-primary:#4A2530;--pin-accent:#D9A84E;"
+            data-id="m-haitis-unabhaengigkeitsschuld-1825" data-type="memorial" data-x="396" data-y="366"
+            data-title="Haitis erzwungene „Unabhängigkeitsschuld“ von 1825" data-short-title="Haitis erzwungene „Un…"
+            data-dates="1825–1947" data-location="Port-au-Prince (Haiti) &amp; Paris (Frankreich)"
+            data-desc="Einundzwanzig Jahre nachdem sich Haiti 1804 als erste unabhängige Schwarze Republik der Welt selbst befreit hatte, erzwang Frankreich im Jahr 1825 unter Androhung einer Militärblockade Zahlungen in Höhe von 150 Millionen Goldfrancs zur Entschädigung ehemaliger Plantagenbesitzer:innen. Diese sogenannte „doppelte Schuld“ aus Zahlungsforderungen und Bankkrediten belastete Haitis Wirtschaft, Schulen und Infrastruktur über mehr als ein Jahrhundert." data-href="../gedenken/haitis-unabhaengigkeitsschuld-1825/"
+            data-portrait=""
+            data-primary="#4A2530" data-accent="#D9A84E"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="karibik,europa-uk" data-region-labels="Karibik|UK &amp; Westeuropa"
+            data-search="Haitis erzwungene „Unabhängigkeitsschuld“ von 1825 1825–1947 Port-au-Prince (Haiti) &amp; Paris (Frankreich) Kolonialismus &amp; Ausbeutung Einundzwanzig Jahre nachdem sich Haiti 1804 als erste unabhängige Schwarze Republik der Welt selbst befreit hatte, erzwang Frankreich im Jahr 1825 unter Androhung einer Militärblockade Zahlungen in Höhe von 150 Millionen Goldfrancs zur Entschädigung ehemaliger Plantagenbesitzer:innen. Diese sogenannte „doppelte Schuld“ aus Zahlungsforderungen und Bankkrediten belastete Haitis Wirtschaft, Schulen und Infrastruktur über mehr als ein Jahrhundert. Karibik Großbritannien &amp; Westeuropa 19. Jh. Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Haitis erzwungene „Unabhängigkeitsschuld“ von 1825 (1825–1947) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1825</span>
+            </span>
+            <span class="map3d-pin__label">Haitis erzwungene „Un…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:316;--py:268;--pin-primary:#3A204B;--pin-accent:#D4A43C;"
+            data-id="m-fugitive-slave-act-und-dred-scott" data-type="memorial" data-x="316" data-y="268"
+            data-title="„Fugitive Slave Act“ (1850) &amp; Dred-Scott-Urteil (1857)" data-short-title="„Fugitive Slave Act“…"
+            data-dates="1850–1857" data-location="Vereinigte Staaten von Amerika &amp; Kanada"
+            data-desc="Mit dem Bundesgesetz „Fugitive Slave Act“ von 1850 und dem Urteil des Obersten Gerichtshofs im Fall „Dred Scott v. Sandford“ von 1857 verschärften die Vereinigten Staaten die Entrechtung Schwarzer Menschen im gesamten Staatsgebiet. Abolitionist:innen wie Harriet Tubman, Frederick Douglass und Sojourner Truth antworteten mit mutiger Fluchthilfe, juristischem Protest und dem Kampf für gleiche Verfassungsrechte." data-href="../gedenken/fugitive-slave-act-und-dred-scott/"
+            data-portrait=""
+            data-primary="#3A204B" data-accent="#D4A43C"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="„Fugitive Slave Act“ (1850) &amp; Dred-Scott-Urteil (1857) 1850–1857 Vereinigte Staaten von Amerika &amp; Kanada Versklavung &amp; Entrechtung Mit dem Bundesgesetz „Fugitive Slave Act“ von 1850 und dem Urteil des Obersten Gerichtshofs im Fall „Dred Scott v. Sandford“ von 1857 verschärften die Vereinigten Staaten die Entrechtung Schwarzer Menschen im gesamten Staatsgebiet. Abolitionist:innen wie Harriet Tubman, Frederick Douglass und Sojourner Truth antworteten mit mutiger Fluchthilfe, juristischem Protest und dem Kampf für gleiche Verfassungsrechte. Nordamerika 19. Jh. Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: „Fugitive Slave Act“ (1850) &amp; Dred-Scott-Urteil (1857) (1850–1857) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1850</span>
+            </span>
+            <span class="map3d-pin__label">„Fugitive Slave Act“…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:268;--py:364;--pin-primary:#1F424A;--pin-accent:#E2B548;"
+            data-id="m-africatown-und-schiff-clotilda" data-type="memorial" data-x="268" data-y="364"
+            data-title="Africatown &amp; das Schiff „Clotilda“: Vom Unrecht zur freien Gemeinde" data-short-title="Africatown &amp; das Schi…"
+            data-dates="1860 / Fund 2019" data-location="Westafrika (heutiges Benin) &amp; Africatown, Mobile, Alabama (USA)"
+            data-desc="Obwohl die Einfuhr versklavter Menschen in die USA seit 1808 verboten war, verschleppte das Schiff „Clotilda“ im Sommer 1860 illegal 110 Menschen aus Westafrika nach Alabama. Nach dem Ende der Sklaverei 1865 gründeten Überlebende wie Kossola (Cudjo Lewis) aus eigener Kraft die freie, selbstverwaltete Gemeinde Africatown, deren Geschichte 2019 durch den archäologischen Fund des Schiffswracks bestätigt wurde." data-href="../gedenken/africatown-und-schiff-clotilda/"
+            data-portrait=""
+            data-primary="#1F424A" data-accent="#E2B548"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika,west-zentralafrika" data-region-labels="Nordamerika|West- &amp; Zentralafrika"
+            data-search="Africatown &amp; das Schiff „Clotilda“: Vom Unrecht zur freien Gemeinde 1860 / Fund 2019 Westafrika (heutiges Benin) &amp; Africatown, Mobile, Alabama (USA) Erinnerung, Aufarbeitung &amp; Mahnmale Obwohl die Einfuhr versklavter Menschen in die USA seit 1808 verboten war, verschleppte das Schiff „Clotilda“ im Sommer 1860 illegal 110 Menschen aus Westafrika nach Alabama. Nach dem Ende der Sklaverei 1865 gründeten Überlebende wie Kossola (Cudjo Lewis) aus eigener Kraft die freie, selbstverwaltete Gemeinde Africatown, deren Geschichte 2019 durch den archäologischen Fund des Schiffswracks bestätigt wurde. Nordamerika West- &amp; Zentralafrika 19. Jh. Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Africatown &amp; das Schiff „Clotilda“: Vom Unrecht zur freien Gemeinde (1860 / Fund 2019) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1860</span>
+            </span>
+            <span class="map3d-pin__label">Africatown &amp; das Schi…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:298;--py:322;--pin-primary:#2C2E4F;--pin-accent:#E0B24C;"
+            data-id="m-ende-der-reconstruction-und-jim-crow" data-type="memorial" data-x="298" data-y="322"
+            data-title="Ende der Reconstruction &amp; das „Jim-Crow“-System" data-short-title="Ende der Reconstructi…"
+            data-dates="1877–1965" data-location="Südstaaten der Vereinigten Staaten von Amerika"
+            data-desc="Nach dem Rückzug des Bundesschutzes aus den US-Südstaaten im Jahr 1877 wurden die demokratischen Errungenschaften der „Reconstruction“-Zeit systematisch zurückgedrängt. Über fast neun Jahrzehnte hinweg schlossen Wahlsteuern, willkürliche Sprachtests und die sogenannten „Jim-Crow“-Gesetze Schwarze Bürger:innen von Wahlen, gleichwertiger Bildung und öffentlichen Einrichtungen aus." data-href="../gedenken/ende-der-reconstruction-und-jim-crow/"
+            data-portrait=""
+            data-primary="#2C2E4F" data-accent="#E0B24C"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Ende der Reconstruction &amp; das „Jim-Crow“-System 1877–1965 Südstaaten der Vereinigten Staaten von Amerika Rassistische Gewalt &amp; Ausschluss Nach dem Rückzug des Bundesschutzes aus den US-Südstaaten im Jahr 1877 wurden die demokratischen Errungenschaften der „Reconstruction“-Zeit systematisch zurückgedrängt. Über fast neun Jahrzehnte hinweg schlossen Wahlsteuern, willkürliche Sprachtests und die sogenannten „Jim-Crow“-Gesetze Schwarze Bürger:innen von Wahlen, gleichwertiger Bildung und öffentlichen Einrichtungen aus. Nordamerika 19. Jh. Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Ende der Reconstruction &amp; das „Jim-Crow“-System (1877–1965) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1877</span>
+            </span>
+            <span class="map3d-pin__label">Ende der Reconstructi…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:734;--py:182;--pin-primary:#4A2530;--pin-accent:#D9A84E;"
+            data-id="m-berliner-afrikakonferenz-1884" data-type="memorial" data-x="734" data-y="182"
+            data-title="Die Berliner Afrikakonferenz (1884–1885)" data-short-title="Die Berliner Afrikako…"
+            data-dates="1884–1885" data-location="Berlin (Deutsches Kaiserreich) &amp; afrikanischer Kontinent"
+            data-desc="Von November 1884 bis Februar 1885 verhandelten Gesandte von 13 europäischen Staaten – darunter das Deutsche Kaiserreich und Österreich-Ungarn – sowie der USA und des Osmanischen Reiches in Berlin über Handelszonen und Regeln für die koloniale Inbesitznahme Afrikas. Keine einzige afrikanische Regierung oder Delegation war zu den Beratungen eingeladen, die den kolonialen Wettlauf um den Kontinent beschleunigten." data-href="../gedenken/berliner-afrikakonferenz-1884/"
+            data-portrait=""
+            data-primary="#4A2530" data-accent="#D9A84E"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="dach,europa-uk,west-zentralafrika,ost-suedafrika" data-region-labels="Österreich &amp; DACH|UK &amp; Westeuropa|West- &amp; Zentralafrika|Ost- &amp; Südafrika"
+            data-search="Die Berliner Afrikakonferenz (1884–1885) 1884–1885 Berlin (Deutsches Kaiserreich) &amp; afrikanischer Kontinent Kolonialismus &amp; Ausbeutung Von November 1884 bis Februar 1885 verhandelten Gesandte von 13 europäischen Staaten – darunter das Deutsche Kaiserreich und Österreich-Ungarn – sowie der USA und des Osmanischen Reiches in Berlin über Handelszonen und Regeln für die koloniale Inbesitznahme Afrikas. Keine einzige afrikanische Regierung oder Delegation war zu den Beratungen eingeladen, die den kolonialen Wettlauf um den Kontinent beschleunigten. Österreich &amp; Deutschland (DACH) Großbritannien &amp; Westeuropa West- &amp; Zentralafrika Ost- &amp; Südafrika 19. Jh. Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Die Berliner Afrikakonferenz (1884–1885) (1884–1885) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1884</span>
+            </span>
+            <span class="map3d-pin__label">Die Berliner Afrikako…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:742;--py:454;--pin-primary:#4A2530;--pin-accent:#D9A84E;"
+            data-id="m-kongo-freistaat-kolonialausbeutung" data-type="memorial" data-x="742" data-y="454"
+            data-title="Zwangsarbeit im „Kongo-Freistaat“ &amp; erste Menschenrechtskampagne" data-short-title="Zwangsarbeit im „Kong…"
+            data-dates="1885–1908" data-location="Kongobecken (heutige Demokratische Republik Kongo) &amp; Belgien"
+            data-desc="Zwischen 1885 und 1908 beherrschte der belgische König Leopold II. das riesige Kongobecken als seinen persönlichen Kolonialbesitz unter dem irreführenden Namen „Kongo-Freistaat“. Während ein rücksichtsloses Zwangsarbeitssystem für Elfenbein und Wildkautschuk Millionen Kongoles:innen das Leben kostete, lösten Berichte mutiger Zeugen die erste große internationale Menschenrechtskampagne des 20. Jahrhunderts aus." data-href="../gedenken/kongo-freistaat-kolonialausbeutung/"
+            data-portrait=""
+            data-primary="#4A2530" data-accent="#D9A84E"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="west-zentralafrika,europa-uk" data-region-labels="West- &amp; Zentralafrika|UK &amp; Westeuropa"
+            data-search="Zwangsarbeit im „Kongo-Freistaat“ &amp; erste Menschenrechtskampagne 1885–1908 Kongobecken (heutige Demokratische Republik Kongo) &amp; Belgien Kolonialismus &amp; Ausbeutung Zwischen 1885 und 1908 beherrschte der belgische König Leopold II. das riesige Kongobecken als seinen persönlichen Kolonialbesitz unter dem irreführenden Namen „Kongo-Freistaat“. Während ein rücksichtsloses Zwangsarbeitssystem für Elfenbein und Wildkautschuk Millionen Kongoles:innen das Leben kostete, lösten Berichte mutiger Zeugen die erste große internationale Menschenrechtskampagne des 20. Jahrhunderts aus. West- &amp; Zentralafrika Großbritannien &amp; Westeuropa 19. Jh. Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Zwangsarbeit im „Kongo-Freistaat“ &amp; erste Menschenrechtskampagne (1885–1908) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1885</span>
+            </span>
+            <span class="map3d-pin__label">Zwangsarbeit im „Kong…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:758;--py:226;--pin-primary:#1F424A;--pin-accent:#E2B548;"
+            data-id="m-koloniale-voelkerschauen-und-entwuerdigung-wien" data-type="memorial" data-x="758" data-y="226"
+            data-title="Koloniale „Völkerschauen“ im Wiener Prater &amp; Entwürdigung Angelo Solimans" data-short-title="Koloniale „Völkerscha…"
+            data-dates="spätes 19.–frühes 20. Jh." data-location="Wien (Österreich) &amp; Städte im deutschsprachigen Raum (DACH)"
+            data-desc="Auch ohne eigene Überseekolonien war die Habsburgermonarchie tief in koloniale Denkmuster eingebunden – sichtbar bereits nach dem Tod des geachteten Wiener Gelehrten Angelo Soliman 1796 sowie ab den 1870er-Jahren in kommerziellen „Völkerschauen“ im Wiener Prater und in deutschen Städten. Heute arbeiten Museen, Universitäten und Erinnerungsinitiativen in Wien und im DACH-Raum diese Entwürdigungsgeschichte kritisch auf." data-href="../gedenken/koloniale-voelkerschauen-und-entwuerdigung-wien/"
+            data-portrait=""
+            data-primary="#1F424A" data-accent="#E2B548"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="dach" data-region-labels="Österreich &amp; DACH"
+            data-search="Koloniale „Völkerschauen“ im Wiener Prater &amp; Entwürdigung Angelo Solimans spätes 19.–frühes 20. Jh. Wien (Österreich) &amp; Städte im deutschsprachigen Raum (DACH) Erinnerung, Aufarbeitung &amp; Mahnmale Auch ohne eigene Überseekolonien war die Habsburgermonarchie tief in koloniale Denkmuster eingebunden – sichtbar bereits nach dem Tod des geachteten Wiener Gelehrten Angelo Soliman 1796 sowie ab den 1870er-Jahren in kommerziellen „Völkerschauen“ im Wiener Prater und in deutschen Städten. Heute arbeiten Museen, Universitäten und Erinnerungsinitiativen in Wien und im DACH-Raum diese Entwürdigungsgeschichte kritisch auf. Österreich &amp; Deutschland (DACH) 19. Jh. Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Koloniale „Völkerschauen“ im Wiener Prater &amp; Entwürdigung Angelo Solimans (spätes 19.–frühes 20. Jh.) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1896</span>
+            </span>
+            <span class="map3d-pin__label">Koloniale „Völkerscha…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:260;--py:358;--pin-primary:#2C2E4F;--pin-accent:#E0B24C;"
+            data-id="m-plessy-v-ferguson-1896" data-type="memorial" data-x="260" data-y="358"
+            data-title="„Plessy v. Ferguson“ &amp; der Zug-Protest von New Orleans (1896)" data-short-title="„Plessy v. Ferguson“…"
+            data-dates="18. Mai 1896" data-location="New Orleans (Louisiana) &amp; Washington, D.C. (USA)"
+            data-desc="Am 7. Juni 1892 nahm der Bürgerrechtler Homer Plessy in New Orleans bewusst in einem nur für weiße Fahrgäste reservierten Eisenbahnwaggon Platz, um ein rassistisches Trennungsgesetz gerichtlich zu Fall zu bringen. Doch am 18. Mai 1896 erklärte der Oberste Gerichtshof der USA im Urteil „Plessy v. Ferguson“ die Formel „getrennt, aber gleich“ für verfassungsgemäß – und legitimierte damit fast sechzig Jahre staatlicher Rassentrennung." data-href="../gedenken/plessy-v-ferguson-1896/"
+            data-portrait=""
+            data-primary="#2C2E4F" data-accent="#E0B24C"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="„Plessy v. Ferguson“ &amp; der Zug-Protest von New Orleans (1896) 18. Mai 1896 New Orleans (Louisiana) &amp; Washington, D.C. (USA) Rassistische Gewalt &amp; Ausschluss Am 7. Juni 1892 nahm der Bürgerrechtler Homer Plessy in New Orleans bewusst in einem nur für weiße Fahrgäste reservierten Eisenbahnwaggon Platz, um ein rassistisches Trennungsgesetz gerichtlich zu Fall zu bringen. Doch am 18. Mai 1896 erklärte der Oberste Gerichtshof der USA im Urteil „Plessy v. Ferguson“ die Formel „getrennt, aber gleich“ für verfassungsgemäß – und legitimierte damit fast sechzig Jahre staatlicher Rassentrennung. Nordamerika 19. Jh. Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: „Plessy v. Ferguson“ &amp; der Zug-Protest von New Orleans (1896) (18. Mai 1896) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1896</span>
+            </span>
+            <span class="map3d-pin__label">„Plessy v. Ferguson“…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:686;--py:434;--pin-primary:#4A2530;--pin-accent:#D9A84E;"
+            data-id="m-entwendung-der-benin-bronzen-1897" data-type="memorial" data-x="686" data-y="434"
+            data-title="Kolonialeroberung von Benin City &amp; Raub der Benin-Bronzen (1897)" data-short-title="Kolonialeroberung von…"
+            data-dates="Februar 1897" data-location="Königreich Benin (heutiges Nigeria), Großbritannien &amp; DACH-Museen"
+            data-desc="Im Februar 1897 eroberten und zerstörten britische Kolonialtruppen Benin City im heutigen Südnigeria, zwangen König (Oba) Ovonramwen Nogbaisi ins Exil und plünderten tausende kunstvolle Bronzereliefs, Gedenkköpfe und Elfenbeinschnitzereien aus dem Königspalast. Über Auktionen gelangten diese Meisterwerke in Museen in ganz Europa und Nordamerika – und stehen heute im Zentrum der weltweiten Rückgabe- und Aufarbeitungsdebatte." data-href="../gedenken/entwendung-der-benin-bronzen-1897/"
+            data-portrait=""
+            data-primary="#4A2530" data-accent="#D9A84E"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="west-zentralafrika,europa-uk,dach" data-region-labels="West- &amp; Zentralafrika|UK &amp; Westeuropa|Österreich &amp; DACH"
+            data-search="Kolonialeroberung von Benin City &amp; Raub der Benin-Bronzen (1897) Februar 1897 Königreich Benin (heutiges Nigeria), Großbritannien &amp; DACH-Museen Kolonialismus &amp; Ausbeutung Im Februar 1897 eroberten und zerstörten britische Kolonialtruppen Benin City im heutigen Südnigeria, zwangen König (Oba) Ovonramwen Nogbaisi ins Exil und plünderten tausende kunstvolle Bronzereliefs, Gedenkköpfe und Elfenbeinschnitzereien aus dem Königspalast. Über Auktionen gelangten diese Meisterwerke in Museen in ganz Europa und Nordamerika – und stehen heute im Zentrum der weltweiten Rückgabe- und Aufarbeitungsdebatte. West- &amp; Zentralafrika Großbritannien &amp; Westeuropa Österreich &amp; Deutschland (DACH) 19. Jh. Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Kolonialeroberung von Benin City &amp; Raub der Benin-Bronzen (1897) (Februar 1897) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1897</span>
+            </span>
+            <span class="map3d-pin__label">Kolonialeroberung von…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:358;--py:314;--pin-primary:#2C2E4F;--pin-accent:#E0B24C;"
+            data-id="m-wilmington-umsturz-1898" data-type="memorial" data-x="358" data-y="314"
+            data-title="Der Umsturz von Wilmington &amp; die Zeitung „Daily Record“ (1898)" data-short-title="Der Umsturz von Wilmi…"
+            data-dates="November 1898" data-location="Wilmington, North Carolina (USA)"
+            data-desc="Am 10. November 1898 stürzten bewaffnete weiße Milizen in der Hafenstadt Wilmington (North Carolina) die demokratisch gewählte, gemischte Stadtregierung und zerstörten das Druckhaus der Schwarzen Tageszeitung „Daily Record“ von Chefredakteur Alex Manly. Über ein Jahrhundert lang wurde dieser einzige gewaltsame Kommunalumsturz der US-Geschichte beschönigend dargestellt, bevor eine staatliche Kommission und ein Gedenkpark die historische Wahrheit wieder sichtbar machten." data-href="../gedenken/wilmington-umsturz-1898/"
+            data-portrait=""
+            data-primary="#2C2E4F" data-accent="#E0B24C"
+            data-epoch="19" data-epoch-label="19. Jh."
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Der Umsturz von Wilmington &amp; die Zeitung „Daily Record“ (1898) November 1898 Wilmington, North Carolina (USA) Rassistische Gewalt &amp; Ausschluss Am 10. November 1898 stürzten bewaffnete weiße Milizen in der Hafenstadt Wilmington (North Carolina) die demokratisch gewählte, gemischte Stadtregierung und zerstörten das Druckhaus der Schwarzen Tageszeitung „Daily Record“ von Chefredakteur Alex Manly. Über ein Jahrhundert lang wurde dieser einzige gewaltsame Kommunalumsturz der US-Geschichte beschönigend dargestellt, bevor eine staatliche Kommission und ein Gedenkpark die historische Wahrheit wieder sichtbar machten. Nordamerika 19. Jh. Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Der Umsturz von Wilmington &amp; die Zeitung „Daily Record“ (1898) (November 1898) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1898</span>
+            </span>
+            <span class="map3d-pin__label">Der Umsturz von Wilmi…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:746;--py:562;--pin-primary:#4A2530;--pin-accent:#D9A84E;"
+            data-id="m-voelkermord-herero-und-nama-1904" data-type="memorial" data-x="746" data-y="562"
+            data-title="Kolonialkrieg &amp; Völkermord an den Ovaherero und Nama (1904–1908)" data-short-title="Kolonialkrieg &amp; Völke…"
+            data-dates="1904–1908" data-location="Heutiges Namibia (damals „Deutsch-Südwestafrika“) &amp; DACH-Raum"
+            data-desc="Zwischen 1904 und 1908 schlugen Truppen des Deutschen Kaiserreichs im heutigen Namibia den Widerstand der Ovaherero und Nama gegen Landraub und Entrechtung mit einer Vernichtungsstrategie nieder, der zehntausende Männer, Frauen und Kinder zum Opfer fielen. Das Verbrechen gilt heute in der Geschichtswissenschaft als erster Völkermord des 20. Jahrhunderts und steht im Mittelpunkt des deutsch-namibischen Aufarbeitungsdialogs." data-href="../gedenken/voelkermord-herero-und-nama-1904/"
+            data-portrait=""
+            data-primary="#4A2530" data-accent="#D9A84E"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="ost-suedafrika,dach" data-region-labels="Ost- &amp; Südafrika|Österreich &amp; DACH"
+            data-search="Kolonialkrieg &amp; Völkermord an den Ovaherero und Nama (1904–1908) 1904–1908 Heutiges Namibia (damals „Deutsch-Südwestafrika“) &amp; DACH-Raum Kolonialismus &amp; Ausbeutung Zwischen 1904 und 1908 schlugen Truppen des Deutschen Kaiserreichs im heutigen Namibia den Widerstand der Ovaherero und Nama gegen Landraub und Entrechtung mit einer Vernichtungsstrategie nieder, der zehntausende Männer, Frauen und Kinder zum Opfer fielen. Das Verbrechen gilt heute in der Geschichtswissenschaft als erster Völkermord des 20. Jahrhunderts und steht im Mittelpunkt des deutsch-namibischen Aufarbeitungsdialogs. Ost- &amp; Südafrika Österreich &amp; Deutschland (DACH) 1900–1969 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Kolonialkrieg &amp; Völkermord an den Ovaherero und Nama (1904–1908) (1904–1908) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1904</span>
+            </span>
+            <span class="map3d-pin__label">Kolonialkrieg &amp; Völke…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:834;--py:496;--pin-primary:#4A2530;--pin-accent:#D9A84E;"
+            data-id="m-maji-maji-krieg-ostafrika-1905" data-type="memorial" data-x="834" data-y="496"
+            data-title="Der Maji-Maji-Widerstand in Ostafrika (1905–1907)" data-short-title="Der Maji-Maji-Widerst…"
+            data-dates="1905–1907" data-location="Südliches Tansania (damals „Deutsch-Ostafrika“) &amp; DACH-Raum"
+            data-desc="Von 1905 bis 1907 schlossen sich im Süden des heutigen Tansania über zwanzig verschiedene Bevölkerungsgruppen über Sprach- und Regionsgrenzen hinweg zusammen, um sich gegen Steuerdruck und erzwungenen Baumwollanbau unter deutscher Kolonialherrschaft zu wehren. Die Kolonialtruppen zerstörten systematisch Felder und Vorräte und lösten eine verheerende Hungersnot aus – heute bewahrt das Maji-Maji-Nationalmuseum in Songea das Gedenken an die Opfer und den Einheitsgedanken." data-href="../gedenken/maji-maji-krieg-ostafrika-1905/"
+            data-portrait=""
+            data-primary="#4A2530" data-accent="#D9A84E"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="ost-suedafrika,dach" data-region-labels="Ost- &amp; Südafrika|Österreich &amp; DACH"
+            data-search="Der Maji-Maji-Widerstand in Ostafrika (1905–1907) 1905–1907 Südliches Tansania (damals „Deutsch-Ostafrika“) &amp; DACH-Raum Kolonialismus &amp; Ausbeutung Von 1905 bis 1907 schlossen sich im Süden des heutigen Tansania über zwanzig verschiedene Bevölkerungsgruppen über Sprach- und Regionsgrenzen hinweg zusammen, um sich gegen Steuerdruck und erzwungenen Baumwollanbau unter deutscher Kolonialherrschaft zu wehren. Die Kolonialtruppen zerstörten systematisch Felder und Vorräte und lösten eine verheerende Hungersnot aus – heute bewahrt das Maji-Maji-Nationalmuseum in Songea das Gedenken an die Opfer und den Einheitsgedanken. Ost- &amp; Südafrika Österreich &amp; Deutschland (DACH) 1900–1969 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Der Maji-Maji-Widerstand in Ostafrika (1905–1907) (1905–1907) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1905</span>
+            </span>
+            <span class="map3d-pin__label">Der Maji-Maji-Widerst…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:272;--py:238;--pin-primary:#2C2E4F;--pin-accent:#E0B24C;"
+            data-id="m-red-summer-1919" data-type="memorial" data-x="272" data-y="238"
+            data-title="Der „Red Summer“ 1919 &amp; dokumentarischer Widerstand" data-short-title="Der „Red Summer“ 1919…"
+            data-dates="Sommer 1919" data-location="Über 25 Städte &amp; Gemeinden in den USA (u. a. Chicago, Washington, D.C., Elaine/Arkansas)"
+            data-desc="Nach dem Ende des Ersten Weltkriegs kam es im Sommer 1919 in mehr als 25 Städten und ländlichen Regionen der USA zu organisierten rassistischen Übergriffen auf Schwarze Gemeinden, Arbeiter:innen und heimkehrende Soldaten. Bürgerrechtsorganisationen wie die NAACP und Journalistinnen wie Ida B. Wells setzten der Gewalt mutige Dokumentation, Rechtshilfe und Aufklärung entgegen." data-href="../gedenken/red-summer-1919/"
+            data-portrait=""
+            data-primary="#2C2E4F" data-accent="#E0B24C"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Der „Red Summer“ 1919 &amp; dokumentarischer Widerstand Sommer 1919 Über 25 Städte &amp; Gemeinden in den USA (u. a. Chicago, Washington, D.C., Elaine/Arkansas) Rassistische Gewalt &amp; Ausschluss Nach dem Ende des Ersten Weltkriegs kam es im Sommer 1919 in mehr als 25 Städten und ländlichen Regionen der USA zu organisierten rassistischen Übergriffen auf Schwarze Gemeinden, Arbeiter:innen und heimkehrende Soldaten. Bürgerrechtsorganisationen wie die NAACP und Journalistinnen wie Ida B. Wells setzten der Gewalt mutige Dokumentation, Rechtshilfe und Aufklärung entgegen. Nordamerika 1900–1969 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Der „Red Summer“ 1919 &amp; dokumentarischer Widerstand (Sommer 1919) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1919</span>
+            </span>
+            <span class="map3d-pin__label">Der „Red Summer“ 1919…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:232;--py:294;--pin-primary:#2C2E4F;--pin-accent:#E0B24C;"
+            data-id="m-tulsa-greenwood-1921" data-type="memorial" data-x="232" data-y="294"
+            data-title="Zerstörung von Greenwood („Black Wall Street“) in Tulsa" data-short-title="Zerstörung von Greenw…"
+            data-dates="31. Mai–1. Juni 1921" data-location="Greenwood District, Tulsa, Oklahoma (USA)"
+            data-desc="Am 31. Mai und 1. Juni 1921 wurde das wohlhabende Schwarze Stadtviertel Greenwood in Tulsa – bekannt als „Black Wall Street“ – bei einem rassistischen Großangriff geplündert und niedergebrannt. Jahrzehntelang aus Schulbüchern verschwiegen, steht heute das Bildungszentrum „Greenwood Rising“ für Aufarbeitung, Erinnerung und die Würde der Überlebenden." data-href="../gedenken/tulsa-greenwood-1921/"
+            data-portrait=""
+            data-primary="#2C2E4F" data-accent="#E0B24C"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Zerstörung von Greenwood („Black Wall Street“) in Tulsa 31. Mai–1. Juni 1921 Greenwood District, Tulsa, Oklahoma (USA) Rassistische Gewalt &amp; Ausschluss Am 31. Mai und 1. Juni 1921 wurde das wohlhabende Schwarze Stadtviertel Greenwood in Tulsa – bekannt als „Black Wall Street“ – bei einem rassistischen Großangriff geplündert und niedergebrannt. Jahrzehntelang aus Schulbüchern verschwiegen, steht heute das Bildungszentrum „Greenwood Rising“ für Aufarbeitung, Erinnerung und die Würde der Überlebenden. Nordamerika 1900–1969 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Zerstörung von Greenwood („Black Wall Street“) in Tulsa (31. Mai–1. Juni 1921) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1921</span>
+            </span>
+            <span class="map3d-pin__label">Zerstörung von Greenw…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:312;--py:372;--pin-primary:#2C2E4F;--pin-accent:#E0B24C;"
+            data-id="m-rosewood-florida-1923" data-type="memorial" data-x="312" data-y="372"
+            data-title="Vertreibung von Rosewood (Florida) &amp; Entschädigungsgesetz 1994" data-short-title="Vertreibung von Rosew…"
+            data-dates="Jänner 1923" data-location="Rosewood, Levy County, Florida (USA)"
+            data-desc="Im Jänner 1923 wurde die eigenständige Schwarze Gemeinde Rosewood in Florida bei mehrtägigen rassistischen Angriffen vollständig zerstört und ihre Bevölkerung dauerhaft vertrieben. Einundsiebzig Jahre später verabschiedete Florida 1994 ein historisches Gesetz, das das Unrecht offiziell anerkannte, Überlebende entschädigte und Universitätsstipendien für Nachkommen stiftete." data-href="../gedenken/rosewood-florida-1923/"
+            data-portrait=""
+            data-primary="#2C2E4F" data-accent="#E0B24C"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Vertreibung von Rosewood (Florida) &amp; Entschädigungsgesetz 1994 Jänner 1923 Rosewood, Levy County, Florida (USA) Rassistische Gewalt &amp; Ausschluss Im Jänner 1923 wurde die eigenständige Schwarze Gemeinde Rosewood in Florida bei mehrtägigen rassistischen Angriffen vollständig zerstört und ihre Bevölkerung dauerhaft vertrieben. Einundsiebzig Jahre später verabschiedete Florida 1994 ein historisches Gesetz, das das Unrecht offiziell anerkannte, Überlebende entschädigte und Universitätsstipendien für Nachkommen stiftete. Nordamerika 1900–1969 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Vertreibung von Rosewood (Florida) &amp; Entschädigungsgesetz 1994 (Jänner 1923) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1923</span>
+            </span>
+            <span class="map3d-pin__label">Vertreibung von Rosew…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:292;--py:344;--pin-primary:#2C2E4F;--pin-accent:#E0B24C;"
+            data-id="m-tuskegee-medizin-unrecht-1932" data-type="memorial" data-x="292" data-y="344"
+            data-title="Die Tuskegee-Studie &amp; moderne Regeln der Medizinethik" data-short-title="Die Tuskegee-Studie &amp;…"
+            data-dates="1932–1972" data-location="Macon County (Tuskegee), Alabama (USA)"
+            data-desc="Vierzig Jahre lang führte der staatliche US-Gesundheitsdienst in Tuskegee (Alabama) eine unethische medizinische Studie an 600 Schwarzen Männern durch, ohne sie ehrlich aufzuklären oder mit wirksamen Medikamenten zu behandeln. Nach der Aufdeckung durch einen Whistleblower 1972 führte dieser Skandal weltweit zu strengen Schutzregeln für Patient:innen und 1997 zu einer offiziellen Entschuldigung." data-href="../gedenken/tuskegee-medizin-unrecht-1932/"
+            data-portrait=""
+            data-primary="#2C2E4F" data-accent="#E0B24C"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Die Tuskegee-Studie &amp; moderne Regeln der Medizinethik 1932–1972 Macon County (Tuskegee), Alabama (USA) Rassistische Gewalt &amp; Ausschluss Vierzig Jahre lang führte der staatliche US-Gesundheitsdienst in Tuskegee (Alabama) eine unethische medizinische Studie an 600 Schwarzen Männern durch, ohne sie ehrlich aufzuklären oder mit wirksamen Medikamenten zu behandeln. Nach der Aufdeckung durch einen Whistleblower 1972 führte dieser Skandal weltweit zu strengen Schutzregeln für Patient:innen und 1997 zu einer offiziellen Entschuldigung. Nordamerika 1900–1969 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Die Tuskegee-Studie &amp; moderne Regeln der Medizinethik (1932–1972) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1932</span>
+            </span>
+            <span class="map3d-pin__label">Die Tuskegee-Studie &amp;…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:714;--py:198;--pin-primary:#2C2E4F;--pin-accent:#E0B24C;"
+            data-id="m-verfolgung-schwarzer-menschen-ns-zeit" data-type="memorial" data-x="714" data-y="198"
+            data-title="Entrechtung &amp; Verfolgung Schwarzer Menschen in der NS-Zeit" data-short-title="Entrechtung &amp; Verfolg…"
+            data-dates="1933–1945" data-location="Deutschland &amp; Österreich (ab 1938), u. a. Hamburg, Berlin, Wien, Rheinland"
+            data-desc="Zwischen 1933 und 1945 wurden tausende Schwarze Kinder, Jugendliche und Erwachsene im nationalsozialistischen Deutschland und ab 1938 auch in Österreich systematisch entrechtet, von Bildung und Berufen ausgeschlossen, zu Zwangsmaßnahmen gezwungen und in Lager verschleppt. Nach Jahrzehnten fehlender Anerkennung bewahren heute Biografien, Ausstellungen und Stolpersteine ihre Lebensgeschichten." data-href="../gedenken/verfolgung-schwarzer-menschen-ns-zeit/"
+            data-portrait=""
+            data-primary="#2C2E4F" data-accent="#E0B24C"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="dach,europa-uk" data-region-labels="Österreich &amp; DACH|UK &amp; Westeuropa"
+            data-search="Entrechtung &amp; Verfolgung Schwarzer Menschen in der NS-Zeit 1933–1945 Deutschland &amp; Österreich (ab 1938), u. a. Hamburg, Berlin, Wien, Rheinland Rassistische Gewalt &amp; Ausschluss Zwischen 1933 und 1945 wurden tausende Schwarze Kinder, Jugendliche und Erwachsene im nationalsozialistischen Deutschland und ab 1938 auch in Österreich systematisch entrechtet, von Bildung und Berufen ausgeschlossen, zu Zwangsmaßnahmen gezwungen und in Lager verschleppt. Nach Jahrzehnten fehlender Anerkennung bewahren heute Biografien, Ausstellungen und Stolpersteine ihre Lebensgeschichten. Österreich &amp; Deutschland (DACH) Großbritannien &amp; Westeuropa 1900–1969 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Entrechtung &amp; Verfolgung Schwarzer Menschen in der NS-Zeit (1933–1945) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1933</span>
+            </span>
+            <span class="map3d-pin__label">Entrechtung &amp; Verfolg…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:284;--py:246;--pin-primary:#2C2E4F;--pin-accent:#E0B24C;"
+            data-id="m-redlining-wohnungsdiskriminierung-usa" data-type="memorial" data-x="284" data-y="246"
+            data-title="„Redlining“: Staatlich gestützte Wohnungsdiskriminierung" data-short-title="„Redlining“"
+            data-dates="1934–1968" data-location="Über 200 Großstädte in den USA (u. a. Chicago, Detroit, New York, Baltimore)"
+            data-desc="Ab 1934 stuften staatliche US-Wohnungsbehörden und Banken Stadtviertel mit Schwarzer Bevölkerung auf Farbkarten pauschal als „rot“ und damit kreditunwürdig ein. Dieses „Redlining“ verwehrte Millionen Schwarzen Familien über Jahrzehnte den Hauskauf und prägte städtische Ungleichheit, bis die Bürgerrechtsbewegung 1968 den „Fair Housing Act“ erkämpfte." data-href="../gedenken/redlining-wohnungsdiskriminierung-usa/"
+            data-portrait=""
+            data-primary="#2C2E4F" data-accent="#E0B24C"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="„Redlining“: Staatlich gestützte Wohnungsdiskriminierung 1934–1968 Über 200 Großstädte in den USA (u. a. Chicago, Detroit, New York, Baltimore) Rassistische Gewalt &amp; Ausschluss Ab 1934 stuften staatliche US-Wohnungsbehörden und Banken Stadtviertel mit Schwarzer Bevölkerung auf Farbkarten pauschal als „rot“ und damit kreditunwürdig ein. Dieses „Redlining“ verwehrte Millionen Schwarzen Familien über Jahrzehnte den Hauskauf und prägte städtische Ungleichheit, bis die Bürgerrechtsbewegung 1968 den „Fair Housing Act“ erkämpfte. Nordamerika 1900–1969 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: „Redlining“: Staatlich gestützte Wohnungsdiskriminierung (1934–1968) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1934</span>
+            </span>
+            <span class="map3d-pin__label">„Redlining“</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:772;--py:586;--pin-primary:#4A2530;--pin-accent:#D9A84E;"
+            data-id="m-apartheid-gesetze-und-zwangsumsiedlungen" data-type="memorial" data-x="772" data-y="586"
+            data-title="Apartheid-Gesetze &amp; Zwangsumsiedlungen (Sophiatown &amp; District Six)" data-short-title="Apartheid-Gesetze &amp; Z…"
+            data-dates="1948–1991" data-location="Südafrika (insbesondere Sophiatown/Johannesburg &amp; District Six/Kapstadt)"
+            data-desc="Ab 1948 verankerte die weiße Minderheitsregierung in Südafrika mit dem System der Apartheid eine strikte rassistische Entrechtung der Bevölkerungsmehrheit. Durch Passgesetze und den „Group Areas Act“ wurden über 3,5 Millionen Menschen zwangsweise aus lebendigen Vierteln wie Sophiatown und District Six vertrieben – woran heute das District Six Museum in Kapstadt erinnert." data-href="../gedenken/apartheid-gesetze-und-zwangsumsiedlungen/"
+            data-portrait=""
+            data-primary="#4A2530" data-accent="#D9A84E"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="ost-suedafrika" data-region-labels="Ost- &amp; Südafrika"
+            data-search="Apartheid-Gesetze &amp; Zwangsumsiedlungen (Sophiatown &amp; District Six) 1948–1991 Südafrika (insbesondere Sophiatown/Johannesburg &amp; District Six/Kapstadt) Kolonialismus &amp; Ausbeutung Ab 1948 verankerte die weiße Minderheitsregierung in Südafrika mit dem System der Apartheid eine strikte rassistische Entrechtung der Bevölkerungsmehrheit. Durch Passgesetze und den „Group Areas Act“ wurden über 3,5 Millionen Menschen zwangsweise aus lebendigen Vierteln wie Sophiatown und District Six vertrieben – woran heute das District Six Museum in Kapstadt erinnert. Ost- &amp; Südafrika 1900–1969 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Apartheid-Gesetze &amp; Zwangsumsiedlungen (Sophiatown &amp; District Six) (1948–1991) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1948</span>
+            </span>
+            <span class="map3d-pin__label">Apartheid-Gesetze &amp; Z…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:256;--py:332;--pin-primary:#1F424A;--pin-accent:#E2B548;"
+            data-id="m-emmett-till-und-aufbruch-buergerrechte-1955" data-type="memorial" data-x="256" data-y="332"
+            data-title="Emmett Till, Mamie Till-Mobleys Mut &amp; Aufbruch für Bürgerrechte" data-short-title="Emmett Till, Mamie Ti…"
+            data-dates="August–September 1955" data-location="Money / Sumner, Mississippi &amp; Chicago, Illinois (USA)"
+            data-desc="Im August 1955 wurde der 14-jährige Schüler Emmett Till aus Chicago während eines Ferienbesuchs bei Verwandten in Mississippi Opfer eines rassistischen Verbrechens. Der mutige Entschluss seiner Mutter Mamie Till-Mobley, das Unrecht nicht im Verborgenen zu lassen, rüttelte Millionen Menschen wach und gab der modernen US-Bürgerrechtsbewegung entscheidenden Antrieb." data-href="../gedenken/emmett-till-und-aufbruch-buergerrechte-1955/"
+            data-portrait=""
+            data-primary="#1F424A" data-accent="#E2B548"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Emmett Till, Mamie Till-Mobleys Mut &amp; Aufbruch für Bürgerrechte August–September 1955 Money / Sumner, Mississippi &amp; Chicago, Illinois (USA) Erinnerung, Aufarbeitung &amp; Mahnmale Im August 1955 wurde der 14-jährige Schüler Emmett Till aus Chicago während eines Ferienbesuchs bei Verwandten in Mississippi Opfer eines rassistischen Verbrechens. Der mutige Entschluss seiner Mutter Mamie Till-Mobley, das Unrecht nicht im Verborgenen zu lassen, rüttelte Millionen Menschen wach und gab der modernen US-Bürgerrechtsbewegung entscheidenden Antrieb. Nordamerika 1900–1969 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Emmett Till, Mamie Till-Mobleys Mut &amp; Aufbruch für Bürgerrechte (August–September 1955) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1955</span>
+            </span>
+            <span class="map3d-pin__label">Emmett Till, Mamie Ti…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:348;--py:252;--pin-primary:#2C2E4F;--pin-accent:#E0B24C;"
+            data-id="m-cointelpro-ueberwachung-buergerrechtsbewegung" data-type="memorial" data-x="348" data-y="252"
+            data-title="COINTELPRO: Geheime Überwachung der Bürgerrechtsbewegung" data-short-title="COINTELPRO"
+            data-dates="1956–1971" data-location="Vereinigte Staaten (Zentrale Washington, D.C. &amp; landesweite FBI-Büros)"
+            data-desc="Unter dem Geheimnamen „COINTELPRO“ überwachte und sabotierte die US-Bundespolizei FBI zwischen 1956 und 1971 ohne richterliche Kontrolle gewaltfreie Bürgerrechtler:innen wie Martin Luther King Jr. sowie Schwarze Selbsthilfe- und Kulturorganisationen. Eine Untersuchung des US-Senats („Church Committee“, 1975/76) deckte den Machtmissbrauch auf und schuf neue demokratische Kontrollrechte." data-href="../gedenken/cointelpro-ueberwachung-buergerrechtsbewegung/"
+            data-portrait=""
+            data-primary="#2C2E4F" data-accent="#E0B24C"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="COINTELPRO: Geheime Überwachung der Bürgerrechtsbewegung 1956–1971 Vereinigte Staaten (Zentrale Washington, D.C. &amp; landesweite FBI-Büros) Rassistische Gewalt &amp; Ausschluss Unter dem Geheimnamen „COINTELPRO“ überwachte und sabotierte die US-Bundespolizei FBI zwischen 1956 und 1971 ohne richterliche Kontrolle gewaltfreie Bürgerrechtler:innen wie Martin Luther King Jr. sowie Schwarze Selbsthilfe- und Kulturorganisationen. Eine Untersuchung des US-Senats („Church Committee“, 1975/76) deckte den Machtmissbrauch auf und schuf neue demokratische Kontrollrechte. Nordamerika 1900–1969 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: COINTELPRO: Geheime Überwachung der Bürgerrechtsbewegung (1956–1971) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1956</span>
+            </span>
+            <span class="map3d-pin__label">COINTELPRO</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:788;--py:566;--pin-primary:#1F424A;--pin-accent:#E2B548;"
+            data-id="m-sharpeville-1960-und-un-tag-gegen-rassismus" data-type="memorial" data-x="788" data-y="566"
+            data-title="Sharpeville 1960 &amp; der Internationale UN-Tag gegen Rassismus" data-short-title="Sharpeville 1960 &amp; de…"
+            data-dates="21. März 1960" data-location="Sharpeville (Vereeniging, südlich von Johannesburg), Südafrika"
+            data-desc="Am 21. März 1960 gingen im südafrikanischen Township Sharpeville tausende Menschen friedlich ohne ihre Zwangspässe zur Polizeistation, um gegen die Apartheid-Passgesetze zu demonstrieren. Der gewaltsame Polizeieinsatz gegen die unbewaffnete Menge erschütterte die Welt, führte 1966 zur Einführung des UN-Tags gegen Rassismus am 21. März und wurde 1996 zum Ort der neuen demokratischen Verfassung." data-href="../gedenken/sharpeville-1960-und-un-tag-gegen-rassismus/"
+            data-portrait=""
+            data-primary="#1F424A" data-accent="#E2B548"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="ost-suedafrika" data-region-labels="Ost- &amp; Südafrika"
+            data-search="Sharpeville 1960 &amp; der Internationale UN-Tag gegen Rassismus 21. März 1960 Sharpeville (Vereeniging, südlich von Johannesburg), Südafrika Erinnerung, Aufarbeitung &amp; Mahnmale Am 21. März 1960 gingen im südafrikanischen Township Sharpeville tausende Menschen friedlich ohne ihre Zwangspässe zur Polizeistation, um gegen die Apartheid-Passgesetze zu demonstrieren. Der gewaltsame Polizeieinsatz gegen die unbewaffnete Menge erschütterte die Welt, führte 1966 zur Einführung des UN-Tags gegen Rassismus am 21. März und wurde 1996 zum Ort der neuen demokratischen Verfassung. Ost- &amp; Südafrika 1900–1969 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Sharpeville 1960 &amp; der Internationale UN-Tag gegen Rassismus (21. März 1960) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1960</span>
+            </span>
+            <span class="map3d-pin__label">Sharpeville 1960 &amp; de…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:282;--py:336;--pin-primary:#1F424A;--pin-accent:#E2B548;"
+            data-id="m-birmingham-16th-street-baptist-church-1963" data-type="memorial" data-x="282" data-y="336"
+            data-title="Gedenken an die vier Mädchen von Birmingham (1963)" data-short-title="Gedenken an die vier…"
+            data-dates="15. September 1963" data-location="16th Street Baptist Church, Birmingham, Alabama (USA)"
+            data-desc="Am Sonntagmorgen des 15. September 1963 verübten rassistische Extremisten einen Anschlag auf die 16th Street Baptist Church in Birmingham (Alabama), ein zentrales Versammlungshaus der Bürgerrechtsbewegung. Vier Schülerinnen verloren dabei ihr Leben; das weltweite Mitgefühl und die Entschlossenheit der Gemeinde beschleunigten die Verabschiedung des „Civil Rights Act“ von 1964." data-href="../gedenken/birmingham-16th-street-baptist-church-1963/"
+            data-portrait=""
+            data-primary="#1F424A" data-accent="#E2B548"
+            data-epoch="1900-1969" data-epoch-label="1900–1969"
+            data-regions="nordamerika" data-region-labels="Nordamerika"
+            data-search="Gedenken an die vier Mädchen von Birmingham (1963) 15. September 1963 16th Street Baptist Church, Birmingham, Alabama (USA) Erinnerung, Aufarbeitung &amp; Mahnmale Am Sonntagmorgen des 15. September 1963 verübten rassistische Extremisten einen Anschlag auf die 16th Street Baptist Church in Birmingham (Alabama), ein zentrales Versammlungshaus der Bürgerrechtsbewegung. Vier Schülerinnen verloren dabei ihr Leben; das weltweite Mitgefühl und die Entschlossenheit der Gemeinde beschleunigten die Verabschiedung des „Civil Rights Act“ von 1964. Nordamerika 1900–1969 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Gedenken an die vier Mädchen von Birmingham (1963) (15. September 1963) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1963</span>
+            </span>
+            <span class="map3d-pin__label">Gedenken an die vier…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:718;--py:212;--pin-primary:#1F424A;--pin-accent:#E2B548;"
+            data-id="m-rassistische-anschlaege-und-gedenken-dach" data-type="memorial" data-x="718" data-y="212"
+            data-title="Gedenken an Opfer rassistischer Gewalt &amp; Initiativen im DACH-Raum" data-short-title="Gedenken an Opfer ras…"
+            data-dates="1990er–2020" data-location="Österreich &amp; Deutschland (u. a. Wien, Eberswalde, Dessau, Mölln, Solingen, Hanau)"
+            data-desc="In den 1990er-Jahren bis in die jüngere Gegenwart verloren in Deutschland und Österreich Menschen durch rassistische Übergriffe, Anschläge und unverhältnismäßige Behördengewalt ihr Leben – darunter Amadeu Antonio Kiowa, Marcus Omofuma, Alberto Adriano und die Opfer von Hanau. Aus Trauer und Zivilcourage entstanden bedeutende Mahnmale, Beratungsstellen und Bildungsstiftungen gegen Rassismus." data-href="../gedenken/rassistische-anschlaege-und-gedenken-dach/"
+            data-portrait=""
+            data-primary="#1F424A" data-accent="#E2B548"
+            data-epoch="ab-1970" data-epoch-label="ab 1970"
+            data-regions="dach" data-region-labels="Österreich &amp; DACH"
+            data-search="Gedenken an Opfer rassistischer Gewalt &amp; Initiativen im DACH-Raum 1990er–2020 Österreich &amp; Deutschland (u. a. Wien, Eberswalde, Dessau, Mölln, Solingen, Hanau) Erinnerung, Aufarbeitung &amp; Mahnmale In den 1990er-Jahren bis in die jüngere Gegenwart verloren in Deutschland und Österreich Menschen durch rassistische Übergriffe, Anschläge und unverhältnismäßige Behördengewalt ihr Leben – darunter Amadeu Antonio Kiowa, Marcus Omofuma, Alberto Adriano und die Opfer von Hanau. Aus Trauer und Zivilcourage entstanden bedeutende Mahnmale, Beratungsstellen und Bildungsstiftungen gegen Rassismus. Österreich &amp; Deutschland (DACH) ab 1970 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Gedenken an Opfer rassistischer Gewalt &amp; Initiativen im DACH-Raum (1990er–2020) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">1992</span>
+            </span>
+            <span class="map3d-pin__label">Gedenken an Opfer ras…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:388;--py:214;--pin-primary:#1F424A;--pin-accent:#E2B548;"
+            data-id="m-un-gedenktag-und-ark-of-return-mahnmal" data-type="memorial" data-x="388" data-y="214"
+            data-title="UN-Gedenktag (25. März), „The Ark of Return“ &amp; moderne Mahnmale" data-short-title="UN-Gedenktag (25. Mär…"
+            data-dates="seit 2007 / 2015" data-location="UN-Hauptquartier New York, Montgomery (Alabama) &amp; weltweite Gedenkorte"
+            data-desc="Seit 2007 begehen die Vereinten Nationen jedes Jahr am 25. März den Internationalen Gedenktag für die Opfer der Sklaverei und des transatlantischen Versklavungshandels. Mit dem weißen Marmormahnmal „The Ark of Return“ am UN-Sitz in New York (2015) und dem „National Memorial for Peace and Justice“ in Montgomery (2018) schuf das 21. Jahrhundert würdevolle Orte des Lernens, der Heilung und der Menschenrechte." data-href="../gedenken/un-gedenktag-und-ark-of-return-mahnmal/"
+            data-portrait=""
+            data-primary="#1F424A" data-accent="#E2B548"
+            data-epoch="ab-1970" data-epoch-label="ab 1970"
+            data-regions="nordamerika,europa-uk,west-zentralafrika,karibik" data-region-labels="Nordamerika|UK &amp; Westeuropa|West- &amp; Zentralafrika|Karibik"
+            data-search="UN-Gedenktag (25. März), „The Ark of Return“ &amp; moderne Mahnmale seit 2007 / 2015 UN-Hauptquartier New York, Montgomery (Alabama) &amp; weltweite Gedenkorte Erinnerung, Aufarbeitung &amp; Mahnmale Seit 2007 begehen die Vereinten Nationen jedes Jahr am 25. März den Internationalen Gedenktag für die Opfer der Sklaverei und des transatlantischen Versklavungshandels. Mit dem weißen Marmormahnmal „The Ark of Return“ am UN-Sitz in New York (2015) und dem „National Memorial for Peace and Justice“ in Montgomery (2018) schuf das 21. Jahrhundert würdevolle Orte des Lernens, der Heilung und der Menschenrechte. Nordamerika Großbritannien &amp; Westeuropa West- &amp; Zentralafrika Karibik ab 1970 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: UN-Gedenktag (25. März), „The Ark of Return“ &amp; moderne Mahnmale (seit 2007 / 2015) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">2015</span>
+            </span>
+            <span class="map3d-pin__label">UN-Gedenktag (25. Mär…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="map3d-pin map3d-pin--event map3d-pin--memorial" aria-pressed="false"
+            style="--px:636;--py:186;--pin-primary:#2C2E4F;--pin-accent:#E0B24C;"
+            data-id="m-windrush-skandal-grossbritannien-2018" data-type="memorial" data-x="636" data-y="186"
+            data-title="Der Windrush-Skandal in Großbritannien &amp; späte Aufarbeitung" data-short-title="Der Windrush-Skandal…"
+            data-dates="2010er / Aufdeckung 2018" data-location="Vereinigtes Königreich (u. a. London, Birmingham, Manchester) &amp; Karibik"
+            data-desc="Zwischen 1948 und 1971 kamen hunderttausende Menschen aus der Karibik als rechtmäßige Bürger:innen des Commonwealth nach Großbritannien, um das Land nach dem Krieg wiederaufzubauen. Ab 2012 stufte die sogenannte „Hostile-Environment“-Bürokratie tausende von ihnen fälschlich als „illegal“ ein, bis investigative Recherchen 2018 eine offizielle Regierungsentschuldigung erzwangen." data-href="../gedenken/windrush-skandal-grossbritannien-2018/"
+            data-portrait=""
+            data-primary="#2C2E4F" data-accent="#E0B24C"
+            data-epoch="ab-1970" data-epoch-label="ab 1970"
+            data-regions="europa-uk,karibik" data-region-labels="UK &amp; Westeuropa|Karibik"
+            data-search="Der Windrush-Skandal in Großbritannien &amp; späte Aufarbeitung 2010er / Aufdeckung 2018 Vereinigtes Königreich (u. a. London, Birmingham, Manchester) &amp; Karibik Rassistische Gewalt &amp; Ausschluss Zwischen 1948 und 1971 kamen hunderttausende Menschen aus der Karibik als rechtmäßige Bürger:innen des Commonwealth nach Großbritannien, um das Land nach dem Krieg wiederaufzubauen. Ab 2012 stufte die sogenannte „Hostile-Environment“-Bürokratie tausende von ihnen fälschlich als „illegal“ ein, bis investigative Recherchen 2018 eine offizielle Regierungsentschuldigung erzwangen. Großbritannien &amp; Westeuropa Karibik ab 1970 Gedenken Mahnmal"
+            aria-label="Mahnmale &amp; Gedenken: Der Windrush-Skandal in Großbritannien &amp; späte Aufarbeitung (2010er / Aufdeckung 2018) – heranzoomen">
+            <span class="map3d-pin__badge">
+              <span class="map3d-pin__year">2018</span>
+            </span>
+            <span class="map3d-pin__label">Der Windrush-Skandal…</span>
+            <span class="map3d-pin__stem" aria-hidden="true"></span>
+            <span class="map3d-pin__dot" aria-hidden="true"></span>
+          </button>
         </div>
       </div>
 
       <!-- Hinweis bei 0 Treffern -->
       <div id="map3d-empty-toast" class="map3d-empty-toast" hidden role="status">
         <p>Keine Station passt zu dieser Kombination aus Epoche, Ort und Suche.</p>
-        <button type="button" id="map3d-empty-reset" class="btn btn--primary">Alle 76 wieder zeigen</button>
+        <button type="button" id="map3d-empty-reset" class="btn btn--primary">Alle 136 wieder zeigen</button>
       </div>
 
       <!-- Rechte Daumen-Steuerung (Zoom, 3D-Neigung, Zufalls-Sprung) -->
