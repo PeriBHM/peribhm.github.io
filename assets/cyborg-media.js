@@ -8,7 +8,7 @@
    - Vollbild-Foto-Viewer (<dialog>) mit stufenlosem Zoom (100 % bis 400 %, Mausrad,
      Buttons, Doppeltipp & 2D-Drag-Panning) für alle Ausstellungsfotos
    - Barrierefreie Slideshows (Scroll-Snap + Vor/Zurück + Punkte + Vollbild-Zoom)
-   CSP-sicher, 0 Inline-Skripte, 0 eval(), 0 Drittanbieter.
+   CSP-sicher, 0 Inline-Skripte, kein dynamisches Code-Ausführen, 0 Drittanbieter.
 */
 (function initCyborgMediaAndViewer() {
   "use strict";

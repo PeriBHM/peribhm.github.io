@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T15:42:57Z",
+  "generated_at": "2026-12-20T15:44:49Z",
   "base_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung",
   "pages": {
     "explore_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/entdecken/",
@@ -22,8 +22,8 @@
       "quizapp": "sha384-uMOmXVxV/896alHZMLbDEdPqpNVRvZcRPYSrK+S2NsMtEllwDCvu4RON5EnTisEn",
       "tourdata": "sha384-oKUFIN1DedJyOJG0ogpqu3L2A5reketnZyK8MqBNp+zGpNdPBXrgTPy6lfuDvY/X",
       "tourapp": "sha384-O7q0Vba9lDt4SVHToB4ySjjsq02PcQipcMGF3u7JOBrfQhxS6eSacg9GKhBzWVWu",
-      "cyborg_media": "sha384-KU6TXXS0mPQRbZG+oonMhE2iH6AyDp6X9zzyJx1V2SBeunmByrH5Mv7HfMxFuz4v",
-      "marcel": "sha384-eAT3dR/VAZ5131S34tIhLzpZJsEwZMXOe0NHUG06eE3zbtj43OzDXd6k1l5rpGZS"
+      "cyborg_media": "sha384-nlAVXu/78XG7qjeLMecTm6lOuWk6WSsw56wqvEmUJlDCyj9sygYL/ZctLY49VvfS",
+      "marcel": "sha384-pvlW8/JS2VY0JtJ2iHwHgOsJhJFN0GYbFiovAPqRl5hYfEt1DIgrbS6CZDyKa8+n"
     }
   },
   "counts": {

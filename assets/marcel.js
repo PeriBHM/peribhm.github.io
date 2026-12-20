@@ -16,7 +16,7 @@
      Escape oder Neuladen (F5) setzt sofort ALLES auf den exakten Originalzustand zurück.
    - Alles streng FSK 0, herzlich, respektvoll (auf Mahnmale-/Gedenken-Seiten automatisch
      ruhig & würdevoll ohne Quatsch-Effekte!).
-   CSP-sicher, 0 Inline-Skripte, 0 eval(), 0 Drittanbieter.
+   CSP-sicher, 0 Inline-Skripte, kein dynamisches Code-Ausführen, 0 Drittanbieter.
 */
 (function initMarcelMascot() {
   "use strict";
