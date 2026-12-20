@@ -1244,7 +1244,6 @@ def render_header(
     actions_html = ""
     if show_detail_actions:
         actions_html = """      <div class="header-actions">
-        <button type="button" id="read-aloud-btn" class="btn btn--primary" aria-pressed="false">Vorlesen</button>
         <button type="button" id="share-btn" class="btn btn--ghost">Teilen</button>
       </div>"""
 
@@ -1304,7 +1303,7 @@ def render_journey_strip(
 ) -> str:
     people_href = root_prefix if root_prefix else "./"
     items = [
-        ("people", people_href, f"Persönlichkeiten ({people_count})", "Porträts, Biografien & 60-Sek.-Audio-Guides"),
+        ("people", people_href, f"Persönlichkeiten ({people_count})", "Porträts, Biografien, Zeitstrahlen & Quellen"),
         ("events", f"{root_prefix}ereignisse/", f"Momente ({events_count})", "Meilensteine von 1235 bis heute"),
         ("memorials", f"{root_prefix}gedenken/", f"Mahnmale & Gedenken ({memorials_count})", "Schwere Kapitel · würdevoll & FSK 0"),
         ("worldmap3d", f"{root_prefix}weltkarte/", "3D-Weltkarte", f"{people_count + events_count + memorials_count} Stationen interaktiv anfliegen"),
@@ -1674,34 +1673,6 @@ def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict
           {medallion_html}
         </div>
       </header>
-
-      <section class="audioguide-bar" aria-label="60-Sekunden-Audio-Guide">
-        <div class="audioguide-bar__top">
-          <div class="audioguide-bar__meta">
-            <span class="audioguide-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-              </svg>
-            </span>
-            <div>
-              <p class="audioguide-bar__label">Audio-Guide · ca. 60 Sek.</p>
-              <p id="audioguide-status" class="audioguide-status" aria-live="polite">Bereit zum Vorlesen.</p>
-            </div>
-          </div>
-          <div class="audioguide-bar__controls">
-            <button type="button" id="audioguide-play-btn" class="btn btn--primary audioguide-btn" aria-pressed="false">Hörtext abspielen</button>
-            <button type="button" id="audioguide-stop-btn" class="btn btn--ghost audioguide-btn" disabled>Stopp</button>
-          </div>
-        </div>
-        <details class="audioguide-transcript">
-          <summary>60-Sekunden-Hörtext mitlesen</summary>
-          <div id="audioguide-script" class="audioguide-transcript__body">
-            <p>{esc(p['audio_script'])}</p>
-          </div>
-        </details>
-      </section>
 
       <section class="poster-stage" aria-label="Porträt, Zitat und Kurzüberblick">
         <div class="poster-left">
@@ -3698,10 +3669,7 @@ def render_interactive_tour_page(
   <header class="ta-appbar">
     <a href="../" class="ta-appbar__back"><span aria-hidden="true">←</span> Alle Touren</a>
     <p class="ta-appbar__brand"><span class="brand-mark" aria-hidden="true"></span> <span id="ta-appbar-step">{esc(tour['num'])}</span></p>
-    <button type="button" id="ta-audio-btn" class="ta-appbar__audio" aria-pressed="false" aria-label="Aktuelle Station vorlesen">
-      <span class="ta-appbar__audio-icon" aria-hidden="true">🔊</span>
-      <span class="ta-appbar__audio-text">Vorlesen</span>
-    </button>
+    <span aria-hidden="true"></span>
   </header>
 
   <main id="ta-shell" class="ta-shell" data-tour-id="{esc(tour['id'])}">

@@ -71,7 +71,6 @@
   const tour = tourId ? allTours[tourId] : null;
   if (!tour || !Array.isArray(tour.stations) || !tour.stations.length) return;
 
-  const audioBtn = document.getElementById("ta-audio-btn");
   const stepLabel = document.getElementById("ta-appbar-step");
 
   const allProgress = loadProgress();
@@ -120,88 +119,7 @@
     }
   }
 
-  /* ---------- Vorlesen (Web Speech API, bevorzugt deutsche Frauenstimme) ---------- */
-  const hasSpeech = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance !== "undefined";
-  let isSpeaking = false;
   let activeIdx = 0;
-
-  function pickGermanFemaleVoice() {
-    if (!hasSpeech) return null;
-    const voices = window.speechSynthesis.getVoices() || [];
-    const de = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("de"));
-    if (!de.length) return null;
-    const femaleHints = ["anna", "petra", "katja", "hedda", "marlene", "vicki", "amala", "elke", "clara", "sabine", "google deutsch"];
-    for (const hint of femaleHints) {
-      const match = de.find((v) => (v.name || "").toLowerCase().includes(hint));
-      if (match) return match;
-    }
-    return de.find((v) => v.lang.toLowerCase() === "de-at") || de[0];
-  }
-
-  function syncAudioButtons() {
-    document.querySelectorAll(".ta-audio-trigger").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(isSpeaking));
-      const icon = btn.querySelector(".ta-appbar__audio-icon");
-      const txt = btn.querySelector(".ta-appbar__audio-text");
-      if (icon) icon.textContent = isSpeaking ? "⏹" : "🔊";
-      if (txt) txt.textContent = isSpeaking ? "Stopp" : "Vorlesen";
-    });
-  }
-
-  function stopSpeech() {
-    if (hasSpeech) {
-      try { window.speechSynthesis.cancel(); } catch { /* ignorieren */ }
-    }
-    isSpeaking = false;
-    syncAudioButtons();
-  }
-
-  function speakText(text) {
-    if (!hasSpeech || !text) return;
-    if (isSpeaking) {
-      stopSpeech();
-      return;
-    }
-    try {
-      window.speechSynthesis.cancel();
-      const utt = new window.SpeechSynthesisUtterance(text);
-      const voice = pickGermanFemaleVoice();
-      if (voice) {
-        utt.voice = voice;
-        utt.lang = voice.lang;
-      } else {
-        utt.lang = "de-AT";
-      }
-      utt.rate = 0.98;
-      utt.onend = () => { isSpeaking = false; syncAudioButtons(); };
-      utt.onerror = () => { isSpeaking = false; syncAudioButtons(); };
-      isSpeaking = true;
-      syncAudioButtons();
-      window.speechSynthesis.speak(utt);
-    } catch {
-      isSpeaking = false;
-      syncAudioButtons();
-    }
-  }
-
-  if (audioBtn) {
-    audioBtn.classList.add("ta-audio-trigger");
-    if (!hasSpeech) {
-      audioBtn.hidden = true;
-    } else {
-      syncAudioButtons();
-      audioBtn.addEventListener("click", () => {
-        const st = tour.stations[activeIdx];
-        if (popup.open && st) {
-          speakText(st.audioText || `${st.name}. ${st.story}`);
-        } else {
-          speakText(`${tour.num}: ${tour.title}. ${tour.description}`);
-        }
-      });
-    }
-  }
-
-  window.addEventListener("pagehide", stopSpeech);
 
   // Fallback für click-outside in Browsern ohne native closedBy-Unterstützung (Safari)
   if (!("closedBy" in window.HTMLDialogElement.prototype)) {
@@ -220,7 +138,6 @@
   }
 
   popup.addEventListener("close", () => {
-    stopSpeech();
     popup.returnValue = "";
   });
 
@@ -430,7 +347,6 @@
     activeIdx = idx;
     const st = tour.stations[idx];
     const check = preparedChecks[idx];
-    stopSpeech();
     markVisited(st.slug);
 
     const isStampedNow = tState.stamped.includes(st.slug);
@@ -443,23 +359,9 @@
     }, "✕");
     closeBtn.addEventListener("click", () => popup.close());
 
-    const popAudioBtn = hasSpeech
-      ? el("button", {
-          type: "button",
-          class: "ta-popup__audio ta-audio-trigger",
-          "aria-pressed": "false",
-          "aria-label": "Station vorlesen",
-        },
-          el("span", { class: "ta-appbar__audio-icon", "aria-hidden": "true" }, "🔊"),
-          el("span", { class: "ta-appbar__audio-text" }, "Vorlesen"))
-      : null;
-    if (popAudioBtn) {
-      popAudioBtn.addEventListener("click", () => speakText(st.audioText || `${st.name}. ${st.story}`));
-    }
-
     const topBar = el("div", { class: "ta-popup__bar" },
       el("span", { class: "ta-popup__step" }, `Station ${idx + 1}/${total} · ${st.yearLabel}`),
-      el("div", { class: "ta-popup__bar-actions" }, popAudioBtn, closeBtn));
+      el("div", { class: "ta-popup__bar-actions" }, closeBtn));
 
     // Foto + Kern-Infos (draufklickbar für mehr Infos!)
     const stampBadge = el("span", {
@@ -689,7 +591,6 @@
     }
     closeBtn.focus({ preventScroll: true });
     syncTimelineUI();
-    syncAudioButtons();
   }
 
   /* ---------- Tastatur ← / → im offenen Pop-up ---------- */
