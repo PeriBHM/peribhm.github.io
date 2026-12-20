@@ -7399,27 +7399,21 @@ html.marcel-mirror-mode .story-panel {
   .dates-medallion {
     width: auto;
     height: auto;
+    aspect-ratio: auto;
     min-height: 0;
-    border-radius: var(--radius-pill);
-    padding: 0.42rem 0.95rem;
+    border-radius: 16px;
+    padding: 0.45rem 0.95rem;
     display: inline-flex;
     flex-direction: row;
     align-items: center;
     gap: 0.45rem;
     font-size: 0.85rem;
-    line-height: 1.2;
+    line-height: 1.25;
   }
-  .home-hero__medallion br,
   .dates-medallion br {
-    display: none;
+    content: " ";
   }
   .home-hero__medallion span {
     display: inline;
-  }
-  .home-hero__medallion span::before {
-    content: " ";
-  }
-  .dates-medallion {
-    white-space: nowrap;
   }
 }
