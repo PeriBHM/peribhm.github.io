@@ -246,7 +246,6 @@
 
     const hero = el("section", { class: "tl-hero", "aria-labelledby": "tl-tour-title" },
       el("div", { class: "tl-hero__top" },
-        el("span", { class: "ta-kicker" }, `${tour.num} · Interaktiver Zeitstrahl ${tour.span ? `(${tour.span})` : ""}`),
         el("div", { class: "tl-hero__chips" }, visitedCounterEl, stampCounterEl)),
       el("h2", { id: "tl-tour-title", class: "tl-hero__title" }, tour.title),
       el("p", { class: "tl-hero__desc" }, tour.description),
@@ -327,7 +326,6 @@
         el("div", { class: "qa-ring__content", "aria-hidden": "true" },
           ringNumEl,
           el("span", null, "Stempel"))),
-      el("p", { class: "ta-kicker" }, `Tour-Pass · ${tour.badgeTitle}`),
       el("h2", { id: "tl-pass-title", class: "ta-summary__title" }, `Dein Fortschritt: ${tour.title}`),
       el("p", { class: "ta-summary__msg" },
         "Sammle Stempel über die Mini-Checks in den Pop-ups – oder springe direkt weiter zur nächsten Tour und in die Quiz-App."),

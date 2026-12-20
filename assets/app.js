@@ -4,10 +4,25 @@
 */
 
 document.addEventListener("DOMContentLoaded", () => {
+  initActiveNavCentering();
   initOverviewFilters();
   initShareButton();
   initPrintButton();
 });
+
+function initActiveNavCentering() {
+  const nav = document.querySelector(".site-nav");
+  const active = nav ? nav.querySelector('.site-nav__link[aria-current="page"]') : null;
+  if (!nav || !active) return;
+  if (nav.scrollWidth > nav.clientWidth + 4) {
+    try {
+      active.scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
+    } catch {
+      const targetLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+      nav.scrollLeft = Math.max(0, targetLeft);
+    }
+  }
+}
 
 function initPrintButton() {
   const btn = document.getElementById("print-btn");

@@ -2106,7 +2106,6 @@
       el("div", { class: "qa-start__logo", "aria-hidden": "true" },
         el("span", { class: "qa-start__logo-top" }, "BHM"),
         el("span", { class: "qa-start__logo-bottom" }, "Quiz")),
-      el("p", { class: "qa-kicker" }, `Black History Month · ${catalogSize}-Fragen-Katalog`),
       title,
       el("p", { class: "qa-start__lead" },
         `Jede Runde wird frisch aus ${catalogSize} Fragen zu allen Persönlichkeiten und historischen Momenten gewürfelt – mit Tipps, 2. Chance und Jokern.`),

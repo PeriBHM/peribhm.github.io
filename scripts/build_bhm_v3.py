@@ -55,7 +55,6 @@ def get_asset_sri() -> dict[str, str]:
         "tourdata": compute_sri_sha384(REPO_DIR / "assets" / "tour-data.js"),
         "tourapp": compute_sri_sha384(REPO_DIR / "assets" / "tourapp.js"),
         "cyborg_media": compute_sri_sha384(REPO_DIR / "assets" / "cyborg-media.js"),
-        "marcel": compute_sri_sha384(REPO_DIR / "assets" / "marcel.js"),
     }
 
 POSTERS_EXTRACTED_PATH = Path("/tmp/posters_extracted.json")
@@ -1210,8 +1209,7 @@ def render_head(
   <link rel="stylesheet" href="{asset_prefix}assets/style.css" integrity="{hashes['style']}" crossorigin="anonymous">
   <script src="{asset_prefix}assets/cyborg-guard.js" integrity="{hashes['guard']}" crossorigin="anonymous" data-privacy-href="{privacy_href}"{mode_attr}></script>
   <script defer src="{asset_prefix}assets/app.js" integrity="{hashes['app']}" crossorigin="anonymous"></script>
-  <script defer src="{asset_prefix}assets/cyborg-media.js" integrity="{hashes['cyborg_media']}" crossorigin="anonymous"></script>
-  <script defer src="{asset_prefix}assets/marcel.js" integrity="{hashes['marcel']}" crossorigin="anonymous"></script>{interactive_tag}{worldmap3d_tag}{quizapp_tag}{tourdata_tag}{tourapp_tag}
+  <script defer src="{asset_prefix}assets/cyborg-media.js" integrity="{hashes['cyborg_media']}" crossorigin="anonymous"></script>{interactive_tag}{worldmap3d_tag}{quizapp_tag}{tourdata_tag}{tourapp_tag}
 </head>"""
 
 
@@ -1525,7 +1523,6 @@ def render_index_page(people: list, events: list) -> str:
   <main class="main--wide">
     <section class="home-hero">
       <div class="home-hero__main">
-        <p class="kicker kicker--bengara">Black History Month · Digitale Ausstellung</p>
         <h1 id="main-content" tabindex="-1">Schwarze Geschichte, Persönlichkeiten &amp; Wendepunkte</h1>
         <p class="home-hero__lead">
           Der Black History Month macht weltweit die Geschichte, Errungenschaften und Perspektiven Schwarzer Menschen sichtbar –
@@ -1581,7 +1578,6 @@ def render_index_page(people: list, events: list) -> str:
     <section class="events-teaser" aria-labelledby="events-teaser-heading">
       <div class="events-teaser__head">
         <div>
-          <p class="kicker">Historischer Überblick · 1235 bis heute</p>
           <h2 id="events-teaser-heading">Historische Momente &amp; Ereignisse</h2>
         </div>
         <a href="ereignisse/" class="btn btn--primary">Alle {n_events} Ereignisse entdecken →</a>
@@ -1661,7 +1657,6 @@ def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict
     <article class="poster-sheet">
       <header class="poster-header">
         <div class="poster-header__main">
-          <p class="kicker">{esc(p['cat_label'])}</p>
           <h1 id="main-content" tabindex="-1" class="poster-title">{esc(p['name'])}</h1>
           <p class="person-subtitle">{esc(p['subtitle'])}</p>
           <div class="meta-row">
@@ -1843,7 +1838,6 @@ def render_events_index_page(events: list, people_by_slug: dict, n_people: int) 
   <main class="main--wide">
     <section class="home-hero">
       <div class="home-hero__main">
-        <p class="kicker kicker--bengara">Chronologische Übersicht · ca. 1235 bis heute</p>
         <h1 id="main-content" tabindex="-1">Historische Momente &amp; Ereignisse</h1>
         <p class="home-hero__lead">
           Schwarze Geschichte ist nicht nur die Geschichte herausragender Einzelpersonen, sondern vor allem die Geschichte
@@ -1999,7 +1993,6 @@ def render_event_detail_page(
     <article class="poster-sheet">
       <header class="poster-header">
         <div class="poster-header__main">
-          <p class="kicker">{esc(ev['cat_label'])}</p>
           <h1 id="main-content" tabindex="-1" class="poster-title poster-title--event">{esc(ev['title'])}</h1>
           <div class="meta-row">
             <span class="meta-chip">{esc(ev['location'])}</span>
@@ -2157,12 +2150,11 @@ def render_memorials_index_page(memorials: list, people_by_slug: dict, n_people:
   <main class="main--wide">
     <section class="home-hero">
       <div class="home-hero__main">
-        <p class="kicker">Erinnerungskultur · 1482 bis heute · FSK 0</p>
         <h1 id="main-content" tabindex="-1">Mahnmale &amp; Gedenken</h1>
         <p class="home-hero__lead">
           Geschichte ehrlich zu erzählen bedeutet auch, an schmerzhafte Kapitel von Versklavung, Kolonialismus und rassistischer
           Ausgrenzung zu erinnern. Diese {n_memorials} Kapitel dokumentieren historisches Unrecht sachlich, würdevoll und
-          altersgerecht (<strong>FSK 0</strong>) – und würdigen den Mut jener Menschen, die Widerstand leisteten und Erinnerungsarbeit tragen.
+          altersgerecht aufbereitet – und würdigen den Mut jener Menschen, die Widerstand leisteten und Erinnerungsarbeit tragen.
         </p>
       </div>
       <div class="dates-medallion dates-medallion--event" aria-label="Zeitspanne: 1482 bis heute">
@@ -2303,7 +2295,6 @@ def render_memorial_detail_page(
     <article class="poster-sheet">
       <header class="poster-header">
         <div class="poster-header__main">
-          <p class="kicker">Mahnmale &amp; Gedenken · {esc(m['cat_label'])} · FSK 0</p>
           <h1 id="main-content" tabindex="-1" class="poster-title poster-title--event">{esc(m['title'])}</h1>
           <div class="meta-row">
             <span class="meta-chip">{esc(m['location'])}</span>
@@ -2411,7 +2402,6 @@ def render_privacy_page(n_people: int, n_events: int, sri: dict[str, str]) -> st
 
   <main class="privacy-main">
     <header class="privacy-hero">
-      <p class="kicker">DSGVO &amp; DSG (Österreich) · CYBORG-Sicherheitsarchitektur</p>
       <h1 id="main-content" tabindex="-1">Datenschutz &amp; Sicherheit</h1>
       <p class="home-hero__lead">
         Diese digitale Ausstellung zum Black History Month folgt dem Grundsatz strikter Datensparsamkeit
@@ -2517,14 +2507,6 @@ def render_privacy_page(n_people: int, n_events: int, sri: dict[str, str]) -> st
         bekannten Screenshot-Tastenkürzeln oder Fokusverlust). <em>Offener technischer Hinweis:</em> Kein Webbrowser
         kann Betriebssystem-Screenshots oder externe Kameras vollständig blockieren – der Schutz greift so weit, wie
         moderne Webstandards es zulassen.
-      </p>
-      <p>
-        <strong>Maskottchen „Marcel“ &amp; Spiegelwelt:</strong> Unser animierter Hirsch-Begleiter Marcel merkt sich
-        rein lokal in deinem Browser (<code>bhm_marcel_brain</code> im <code>localStorage</code>), welche Themen dich
-        besonders interessieren und – nur wenn du es freiwillig angibst – deinen Vornamen. Es werden keine weiteren
-        persönlichen Daten abgefragt und nichts an Server übertragen. Alle spielerischen Effekte in der
-        <strong>Spiegelwelt</strong> verändern nur kurzfristig deine eigene Ansicht und sind nach einem Klick auf
-        „Alles normal“ oder einem Neuladen sofort wieder verschwunden.
       </p>
       <p>
         Die <strong>Quiz-App</strong> (<code>quiz/</code>) merkt sich in deinem Browser nur deine persönlichen
@@ -2713,7 +2695,6 @@ def render_explore_page(people: list, events: list, memorials: list, sri: dict[s
   <main class="main--wide">
     <section class="home-hero">
       <div class="home-hero__main">
-        <p class="kicker kicker--bengara">1235 bis heute</p>
         <h1 id="main-content" tabindex="-1">Zeitreise</h1>
         <p class="home-hero__lead">
           Schwarze Geschichte verbindet Kontinente und Jahrhunderte: Kombiniere <strong>Epoche &amp; Ort</strong>, um den
@@ -2729,7 +2710,6 @@ def render_explore_page(people: list, events: list, memorials: list, sri: dict[s
     <section class="worldmap-card worldmap-card--filter-only" aria-labelledby="map-heading">
       <div class="worldmap-card__head">
         <div>
-          <p class="kicker">Epoche × Ort</p>
           <h2 id="map-heading">Zeitstrahl filtern</h2>
         </div>
         <div class="worldmap-card__actions">
@@ -3426,7 +3406,6 @@ def render_tours_page(
   <main class="main--wide">
     <section class="home-hero">
       <div class="home-hero__main">
-        <p class="kicker kicker--bengara">Kuratierte Rundgänge</p>
         <h1 id="main-content" tabindex="-1">Themen-Touren</h1>
         <p class="home-hero__lead">
           Erkunde die Ausstellung auf {n_tours} kuratierten Themen-Routen – von Erfindungen in deinem Alltag über starke Frauen,
@@ -4139,7 +4118,7 @@ def verify_site(people: list, events: list, memorials: list, sri: dict[str, str]
         actual_hash = hashlib.sha256((REPO_DIR / rel_path).read_bytes()).hexdigest()
         if actual_hash != expected_hash:
             security_issues.append((rel_path, "integrity manifest hash mismatch"))
-    for required in ("assets/interactive.js", "assets/worldmap3d.js", "assets/cyborg-media.js", "assets/marcel.js", "entdecken/index.html", "weltkarte/index.html", "gedenken/index.html", "touren/index.html", "assets/quizapp.js", "quiz/index.html", "assets/tour-data.js", "assets/tourapp.js", *[f"touren/{t['id']}/index.html" for t in TOURS]):
+    for required in ("assets/interactive.js", "assets/worldmap3d.js", "assets/cyborg-media.js", "entdecken/index.html", "weltkarte/index.html", "gedenken/index.html", "touren/index.html", "assets/quizapp.js", "quiz/index.html", "assets/tour-data.js", "assets/tourapp.js", *[f"touren/{t['id']}/index.html" for t in TOURS]):
         if required not in manifest_paths:
             security_issues.append((required, "missing from integrity manifest"))
 

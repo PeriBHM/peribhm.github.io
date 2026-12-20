@@ -7380,3 +7380,46 @@ html.marcel-mirror-mode .story-panel {
   .marcel-avatar { inline-size: 62px; block-size: 62px; }
   .marcel-svg { inline-size: 52px; block-size: 56px; }
 }
+
+/* ============================================================================
+   MOBILE UX POLISH (Visitor-Audit: 3D-HUD lesbar, kompaktes Medaillon)
+   ============================================================================ */
+@media (max-width: 680px) {
+  .map3d-hud__pill {
+    max-width: calc(100vw - 1.5rem);
+  }
+  .map3d-hud__sub {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+  .home-hero__medallion,
+  .dates-medallion {
+    width: auto;
+    height: auto;
+    min-height: 0;
+    border-radius: var(--radius-pill);
+    padding: 0.42rem 0.95rem;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+  .home-hero__medallion br,
+  .dates-medallion br {
+    display: none;
+  }
+  .home-hero__medallion span {
+    display: inline;
+  }
+  .home-hero__medallion span::before {
+    content: " ";
+  }
+  .dates-medallion {
+    white-space: nowrap;
+  }
+}
