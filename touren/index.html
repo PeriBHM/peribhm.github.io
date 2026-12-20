@@ -16,9 +16,10 @@
   <meta property="og:title" content="Themen-Touren – Black History Month">
   <meta property="og:description" content="7 kuratierte Themen-Touren durch die digitale Black-History-Month-Ausstellung (Alltagserfindungen, Starke Frauen, Wien &amp; DACH, Globale Freiheit, Bürgerrechte USA, Musik &amp; Literatur, Wissenschaft &amp; Medizin) – plus direkter Einstieg in die Quiz-App.">
   <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/touren/">
-  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-18bX6n3MV2F9yrkVQJy3KgZ9Q5UDqz4RPb9ewBrjdTfqFFfah+RNuidtZyH3hrh2" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-XwdBP90aMUKO5XqcaXsZzwepAPcLnelgu9x+kzMfVG0Rfd9uHT/L5xdXcss/95jS" crossorigin="anonymous">
   <script src="../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../datenschutz/"></script>
   <script defer src="../assets/app.js" integrity="sha384-Z0OeE2fngbSx/hX6vdTkVQ5gdwyEUfHvORCDc8TWe0nH2pULrHDWtGsuxut5op8z" crossorigin="anonymous"></script>
+  <script defer src="../assets/tourapp.js" integrity="sha384-DU0JNjG8djxN41Asdlxh3+OG+S6S2VGniCSpLPL/JgRCTVdUOxFAU/K6h6WlFPF0" crossorigin="anonymous"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -79,7 +80,11 @@
             <h3>Erfindungen in deinem Alltag</h3>
             <p class="tour-card__desc">Von GPS, Videokonferenzen und Smartphone-Mikrofonen über die Ampel und Spielkonsole bis zu Kühl-Lkw, Glühlampe und Personal Computer: Diese 8 Stationen zeigen, wie Schwarze Erfinder:innen unsere tägliche Technik geprägt haben.</p>
           </div>
-          <span class="tour-card__count">8 Stationen</span>
+          <div class="tour-card__aside">
+            <span class="tour-card__count">8 Stationen</span>
+            <span class="tour-card__progress" data-tour-progress="tour-alltagserfindungen" data-tour-total="8" hidden></span>
+            <a href="tour-alltagserfindungen/" class="btn btn--primary tour-card__start" aria-label="Tour 1 interaktiv starten: Erfindungen in deinem Alltag">▶ Interaktive Tour starten →</a>
+          </div>
         </header>
         <div class="tour-card__body">
           <ul class="tour-stations-grid" role="list">
@@ -173,7 +178,11 @@
             <h3>Starke Frauen des Widerstands &amp; der Wissenschaft</h3>
             <p class="tour-card__desc">Aktivistinnen, Befreiungsstrateginnen, Wissenschaftlerinnen, Journalistinnen und Dichterinnen aus fünf Jahrhunderten: Zehn außergewöhnliche Perspektiven auf Mut, Selbstbestimmung und Wissen.</p>
           </div>
-          <span class="tour-card__count">10 Stationen</span>
+          <div class="tour-card__aside">
+            <span class="tour-card__count">10 Stationen</span>
+            <span class="tour-card__progress" data-tour-progress="tour-starke-frauen" data-tour-total="10" hidden></span>
+            <a href="tour-starke-frauen/" class="btn btn--primary tour-card__start" aria-label="Tour 2 interaktiv starten: Starke Frauen des Widerstands &amp; der Wissenschaft">▶ Interaktive Tour starten →</a>
+          </div>
         </header>
         <div class="tour-card__body">
           <ul class="tour-stations-grid" role="list">
@@ -287,7 +296,11 @@
             <h3>Schwarze Geschichte in Wien, Österreich &amp; Deutschland</h3>
             <p class="tour-card__desc">Von Angelo Soliman im Wien des 18. Jahrhunderts und Anton Wilhelm Amo in Halle über Dr. Percy Lavon Julians Promotion an der Universität Wien bis zu May Ayim, Fasia Jansen und der modernen Schwarzen Selbstorganisation im DACH-Raum.</p>
           </div>
-          <span class="tour-card__count">7 Stationen</span>
+          <div class="tour-card__aside">
+            <span class="tour-card__count">7 Stationen</span>
+            <span class="tour-card__progress" data-tour-progress="tour-dach-geschichte" data-tour-total="7" hidden></span>
+            <a href="tour-dach-geschichte/" class="btn btn--primary tour-card__start" aria-label="Tour 3 interaktiv starten: Schwarze Geschichte in Wien, Österreich &amp; Deutschland">▶ Interaktive Tour starten →</a>
+          </div>
         </header>
         <div class="tour-card__body">
           <ul class="tour-stations-grid" role="list">
@@ -371,7 +384,11 @@
             <h3>Globale Freiheit, Wissen &amp; Dekolonisierung</h3>
             <p class="tour-card__desc">Eine transatlantische Reise durch afrikanische Wissensmetropolen, karibische Befreiungskämpfe und den globalen Widerstand gegen Kolonialismus und Apartheid – vom Mali-Reich (1235) bis zum Ende der Apartheid (1994).</p>
           </div>
-          <span class="tour-card__count">11 Stationen</span>
+          <div class="tour-card__aside">
+            <span class="tour-card__count">11 Stationen</span>
+            <span class="tour-card__progress" data-tour-progress="tour-globale-freiheit" data-tour-total="11" hidden></span>
+            <a href="tour-globale-freiheit/" class="btn btn--primary tour-card__start" aria-label="Tour 4 interaktiv starten: Globale Freiheit, Wissen &amp; Dekolonisierung">▶ Interaktive Tour starten →</a>
+          </div>
         </header>
         <div class="tour-card__body">
           <ul class="tour-stations-grid" role="list">
@@ -495,7 +512,11 @@
             <h3>Der lange Weg zur Gleichberechtigung in den USA</h3>
             <p class="tour-card__desc">Von der Underground Railroad über den 381 Tage langen Busboykott von Montgomery bis zum Marsch auf Washington mit rund 250.000 Menschen: Diese Route zeigt, wie Mut, kluge Organisation und entschlossener Protest den Civil Rights Act (1964) und den Voting Rights Act (1965) erkämpften – und wie Shirley Chisholm 1968 als erste Schwarze Frau ins US-Repräsentantenhaus gewählt wurde.</p>
           </div>
-          <span class="tour-card__count">13 Stationen</span>
+          <div class="tour-card__aside">
+            <span class="tour-card__count">13 Stationen</span>
+            <span class="tour-card__progress" data-tour-progress="tour-weg-zur-gleichberechtigung" data-tour-total="13" hidden></span>
+            <a href="tour-weg-zur-gleichberechtigung/" class="btn btn--primary tour-card__start" aria-label="Tour 5 interaktiv starten: Der lange Weg zur Gleichberechtigung in den USA">▶ Interaktive Tour starten →</a>
+          </div>
         </header>
         <div class="tour-card__body">
           <ul class="tour-stations-grid" role="list">
@@ -639,7 +660,11 @@
             <h3>Stimmen, Klänge &amp; Worte: Musik und Literatur</h3>
             <p class="tour-card__desc">Von der Harlem Renaissance über Sister Rosetta Tharpes frühen Rock ’n’ Roll bis zu Nina Simones Protestsongs, Miriam Makebas Stimme gegen die Apartheid und Toni Morrisons Literaturnobelpreis (1993): Hier wird Kunst zur Kraft für Würde und Freiheit.</p>
           </div>
-          <span class="tour-card__count">7 Stationen</span>
+          <div class="tour-card__aside">
+            <span class="tour-card__count">7 Stationen</span>
+            <span class="tour-card__progress" data-tour-progress="tour-stimmen-klaenge-worte" data-tour-total="7" hidden></span>
+            <a href="tour-stimmen-klaenge-worte/" class="btn btn--primary tour-card__start" aria-label="Tour 6 interaktiv starten: Stimmen, Klänge &amp; Worte: Musik und Literatur">▶ Interaktive Tour starten →</a>
+          </div>
         </header>
         <div class="tour-card__body">
           <ul class="tour-stations-grid" role="list">
@@ -723,7 +748,11 @@
             <h3>Forschen, heilen, erfinden – bis ins All</h3>
             <p class="tour-card__desc">Von Mary Seacoles Krankenpflege im Krimkrieg über Alice Balls Lepra-Therapie, Charles R. Drews Blutbanken und Patricia Baths Laser-Behandlung des Grauen Stars bis zu Mae Jemisons Flug ins All (1992): Stationen über Forschung, Medizin und Erfindungen, die Leben verbessern.</p>
           </div>
-          <span class="tour-card__count">9 Stationen</span>
+          <div class="tour-card__aside">
+            <span class="tour-card__count">9 Stationen</span>
+            <span class="tour-card__progress" data-tour-progress="tour-forschen-heilen-erfinden" data-tour-total="9" hidden></span>
+            <a href="tour-forschen-heilen-erfinden/" class="btn btn--primary tour-card__start" aria-label="Tour 7 interaktiv starten: Forschen, heilen, erfinden – bis ins All">▶ Interaktive Tour starten →</a>
+          </div>
         </header>
         <div class="tour-card__body">
           <ul class="tour-stations-grid" role="list">

@@ -52,6 +52,8 @@ def get_asset_sri() -> dict[str, str]:
         "interactive": compute_sri_sha384(REPO_DIR / "assets" / "interactive.js"),
         "worldmap3d": compute_sri_sha384(REPO_DIR / "assets" / "worldmap3d.js"),
         "quizapp": compute_sri_sha384(REPO_DIR / "assets" / "quizapp.js"),
+        "tourdata": compute_sri_sha384(REPO_DIR / "assets" / "tour-data.js"),
+        "tourapp": compute_sri_sha384(REPO_DIR / "assets" / "tourapp.js"),
     }
 
 POSTERS_EXTRACTED_PATH = Path("/tmp/posters_extracted.json")
@@ -1044,6 +1046,8 @@ def render_head(
     include_interactive: bool = False,
     include_worldmap3d: bool = False,
     include_quizapp: bool = False,
+    include_tourdata: bool = False,
+    include_tourapp: bool = False,
 ) -> str:
     esc = html.escape
     hashes = sri if sri is not None else get_asset_sri()
@@ -1065,6 +1069,16 @@ def render_head(
     quizapp_tag = (
         f'\n  <script defer src="{asset_prefix}assets/quizapp.js" integrity="{hashes["quizapp"]}" crossorigin="anonymous"></script>'
         if include_quizapp
+        else ""
+    )
+    tourdata_tag = (
+        f'\n  <script defer src="{asset_prefix}assets/tour-data.js" integrity="{hashes["tourdata"]}" crossorigin="anonymous"></script>'
+        if include_tourdata
+        else ""
+    )
+    tourapp_tag = (
+        f'\n  <script defer src="{asset_prefix}assets/tourapp.js" integrity="{hashes["tourapp"]}" crossorigin="anonymous"></script>'
+        if include_tourapp
         else ""
     )
     privacy_href = f"{asset_prefix}datenschutz/"
@@ -1089,7 +1103,7 @@ def render_head(
   <meta property="og:url" content="{esc(canonical_url)}">{og_image_tag}
   <link rel="stylesheet" href="{asset_prefix}assets/style.css" integrity="{hashes['style']}" crossorigin="anonymous">
   <script src="{asset_prefix}assets/cyborg-guard.js" integrity="{hashes['guard']}" crossorigin="anonymous" data-privacy-href="{privacy_href}"{mode_attr}></script>
-  <script defer src="{asset_prefix}assets/app.js" integrity="{hashes['app']}" crossorigin="anonymous"></script>{interactive_tag}{worldmap3d_tag}{quizapp_tag}
+  <script defer src="{asset_prefix}assets/app.js" integrity="{hashes['app']}" crossorigin="anonymous"></script>{interactive_tag}{worldmap3d_tag}{quizapp_tag}{tourdata_tag}{tourapp_tag}
 </head>"""
 
 
@@ -2012,9 +2026,11 @@ def render_privacy_page(n_people: int, n_events: int, sri: dict[str, str]) -> st
         Die <strong>Quiz-App</strong> (<code>quiz/</code>) merkt sich in deinem Browser nur deine persönlichen
         Rekorde (XP und Anzahl richtiger Antworten je Modus), die IDs bereits gespielter Fragen für den
         Zufallsgenerator (damit jede Runde möglichst neue Fragen bringt) sowie, ob die Soundeffekte an- oder
-        ausgeschaltet sind (<code>bhm_quiz_app</code> im <code>localStorage</code>). Es gibt dabei kein Konto, keine Namen und keine
-        Übertragung an Server – die Daten bleiben ausschließlich auf deinem Gerät. Du kannst sie jederzeit über
-        die Browser-Einstellungen („Websitedaten löschen“) entfernen.
+        ausgeschaltet sind (<code>bhm_quiz_app</code> im <code>localStorage</code>). Ebenso merken sich die
+        <strong>interaktiven Touren</strong> (<code>touren/</code>) lokal deine besuchten Stationen, aufgedeckten
+        Aha-Fakten und gesammelten Stempel (<code>bhm_tour_progress</code> im <code>localStorage</code>). Es gibt
+        dabei kein Konto, keine Namen und keine Übertragung an Server – die Daten bleiben ausschließlich auf
+        deinem Gerät. Du kannst sie jederzeit über die Browser-Einstellungen („Websitedaten löschen“) entfernen.
       </p>
     </section>
 
@@ -2801,7 +2817,11 @@ def render_tours_page(
             <h3>{esc(tour['title'])}</h3>
             <p class="tour-card__desc">{esc(tour['description'])}</p>
           </div>
-          <span class="tour-card__count">{len(tour['stations'])} Stationen</span>
+          <div class="tour-card__aside">
+            <span class="tour-card__count">{len(tour['stations'])} Stationen</span>
+            <span class="tour-card__progress" data-tour-progress="{esc(tour['id'])}" data-tour-total="{len(tour['stations'])}" hidden></span>
+            <a href="{esc(tour['id'])}/" class="btn btn--primary tour-card__start" aria-label="{esc(tour['num'])} interaktiv starten: {esc(tour['title'])}">▶ Interaktive Tour starten →</a>
+          </div>
         </header>
         <div class="tour-card__body">
           <ul class="tour-stations-grid" role="list">
@@ -2817,6 +2837,7 @@ def render_tours_page(
         canonical_url=f"{BASE_URL}/touren/",
         og_type="website",
         sri=sri,
+        include_tourapp=True,
     )
     header = render_header("../", "tours", n_people, n_events, narrow=False, show_detail_actions=False)
     footer = render_footer("../", n_people, n_events, narrow=False)
@@ -2871,6 +2892,167 @@ def render_tours_page(
 </html>
 """
 
+
+
+TOUR_BADGE_TITLES = {
+    "tour-alltagserfindungen": "Alltags-Erfinder:innen-Profi",
+    "tour-starke-frauen": "Starke-Stimmen-Entdecker:in",
+    "tour-dach-geschichte": "Wien-&-DACH-Spürnase",
+    "tour-globale-freiheit": "Weltgeschichts-Scout",
+    "tour-weg-zur-gleichberechtigung": "Bürgerrechts-Kenner:in",
+    "tour-stimmen-klaenge-worte": "Kultur-&-Sound-Profi",
+    "tour-forschen-heilen-erfinden": "Forschungs-Pionier:in",
+}
+
+
+def write_tour_data_js(people_by_slug: dict, events_by_slug: dict) -> Path:
+    """Generiert assets/tour-data.js für alle 7 interaktiven Erlebnis-Touren (CSP-sicher, inkl. Mini-Checks)."""
+    catalog_path = REPO_DIR / "data" / "quiz-katalog-100.json"
+    quiz_by_slug: dict[str, dict] = {}
+    if catalog_path.exists():
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        # Bevorzuge leichte Fragen für teen-freundliche Erfolgserlebnisse
+        for q in sorted(catalog, key=lambda item: 0 if item.get("difficulty") == "leicht" else 1):
+            slug = q.get("slug")
+            if slug and slug not in quiz_by_slug:
+                quiz_by_slug[slug] = {
+                    "question": q["question"],
+                    "hint": q.get("hint", ""),
+                    "options": q["options"],
+                    "correctIndex": q["correctIndex"],
+                    "explanation": q["explanation"],
+                }
+
+    tours_payload = {}
+    for idx, tour in enumerate(TOURS):
+        next_tour = TOURS[(idx + 1) % len(TOURS)]
+        stations_out = []
+        for st_type, slug in tour["stations"]:
+            mc = quiz_by_slug.get(slug)
+            if st_type == "person":
+                p = people_by_slug[slug]
+                vq = p.get("verified_quote") or {}
+                stations_out.append({
+                    "type": "person",
+                    "slug": slug,
+                    "name": p["name"],
+                    "dates": format_card_dates(p["dates"]),
+                    "subtitle": p["subtitle"],
+                    "location": p.get("zeitraum", ""),
+                    "story": _strip_md_and_normalize_spoken(p.get("leistung") or p.get("leben") or ""),
+                    "wowFact": _strip_md_and_normalize_spoken(p.get("wusstest") or ""),
+                    "quote": _strip_md_and_normalize_spoken(vq.get("text") or ""),
+                    "quoteAttr": _strip_md_and_normalize_spoken(vq.get("attribution") or ""),
+                    "reflection": _strip_md_and_normalize_spoken(p.get("reflection") or ""),
+                    "audioText": p.get("audio_script") or "",
+                    "detailHref": f"../../p/{slug}/",
+                    "portraitSrc": f"../../assets/portraits/{slug}.jpg",
+                    "miniCheck": mc,
+                })
+            else:
+                ev = events_by_slug[slug]
+                vq = ev.get("verified_quote") or {}
+                kf = ev.get("key_facts") or []
+                wow = kf[0] if kf else (ev.get("impact") or "")
+                stations_out.append({
+                    "type": "event",
+                    "slug": slug,
+                    "name": ev["title"],
+                    "dates": ev["period"],
+                    "subtitle": ev["cat_label"],
+                    "location": ev.get("location", ""),
+                    "story": _strip_md_and_normalize_spoken(ev.get("summary") or ""),
+                    "wowFact": _strip_md_and_normalize_spoken(wow),
+                    "quote": _strip_md_and_normalize_spoken(vq.get("text") or ""),
+                    "quoteAttr": _strip_md_and_normalize_spoken(vq.get("attribution") or ""),
+                    "reflection": _strip_md_and_normalize_spoken(ev.get("reflection") or ""),
+                    "audioText": _strip_md_and_normalize_spoken(f"{ev['title']}. {ev.get('summary', '')} {ev.get('impact', '')}"),
+                    "detailHref": f"../../ereignisse/{slug}/",
+                    "portraitSrc": "",
+                    "miniCheck": mc,
+                })
+
+        tours_payload[tour["id"]] = {
+            "id": tour["id"],
+            "num": tour["num"],
+            "title": tour["title"],
+            "badgeTitle": TOUR_BADGE_TITLES.get(tour["id"], "Entdecker:in"),
+            "description": tour["description"],
+            "primary": tour["primary"],
+            "accent": tour["accent"],
+            "nextId": next_tour["id"],
+            "nextTitle": f"{next_tour['num']}: {next_tour['title']}",
+            "stations": stations_out,
+        }
+
+    out_path = REPO_DIR / "assets" / "tour-data.js"
+    js_body = (
+        "/* Automatisch generierte Daten für die 7 interaktiven Erlebnis-Touren (build_bhm_v3.py). */\n"
+        "window.BHM_TOURS_DATA = "
+        + json.dumps(tours_payload, ensure_ascii=False, separators=(",", ":"))
+        + ";\n"
+    )
+    out_path.write_text(js_body, encoding="utf-8")
+    return out_path
+
+
+def render_interactive_tour_page(
+    tour: dict,
+    people_by_slug: dict,
+    events_by_slug: dict,
+    sri: dict[str, str],
+) -> str:
+    esc = html.escape
+    head = render_head(
+        title=f"{tour['num']}: {tour['title']} (Interaktive Tour) – Black History Month",
+        description=f"Interaktive Erlebnis-Tour „{tour['title']}“ ({len(tour['stations'])} Stationen) mit Aha-Fakten zum Aufdecken, Mini-Checks, Stempeln, Vorlesen und Merkliste.",
+        asset_prefix="../../",
+        canonical_url=f"{BASE_URL}/touren/{tour['id']}/",
+        og_type="website",
+        og_image=f"{BASE_URL}/assets/portraits/rosa-parks.jpg",
+        sri=sri,
+        include_tourdata=True,
+        include_tourapp=True,
+    )
+
+    fallback_items = []
+    for st_type, slug in tour["stations"]:
+        if st_type == "person":
+            p = people_by_slug[slug]
+            fallback_items.append(f'          <li><a href="../../p/{esc(slug)}/">{esc(p["name"])}</a></li>')
+        else:
+            ev = events_by_slug[slug]
+            fallback_items.append(f'          <li><a href="../../ereignisse/{esc(slug)}/">{esc(ev["title"])}</a></li>')
+
+    return f"""{head}
+<body class="tourapp-page" style="--tour-primary: {esc(tour['primary'])}; --tour-accent: {esc(tour['accent'])};">
+  <a href="#ta-screen" class="skip-link">Direkt zur interaktiven Tour springen</a>
+
+  <header class="ta-appbar">
+    <a href="../" class="ta-appbar__back"><span aria-hidden="true">←</span> Alle Touren</a>
+    <p class="ta-appbar__brand"><span class="brand-mark" aria-hidden="true"></span> <span id="ta-appbar-step">{esc(tour['num'])}</span></p>
+    <button type="button" id="ta-audio-btn" class="ta-appbar__audio" aria-pressed="false" aria-label="Aktuelle Station vorlesen">
+      <span class="ta-appbar__audio-icon" aria-hidden="true">🔊</span>
+      <span class="ta-appbar__audio-text">Vorlesen</span>
+    </button>
+  </header>
+
+  <main id="ta-shell" class="ta-shell" data-tour-id="{esc(tour['id'])}">
+    <h1 class="visually-hidden">{esc(tour['num'])}: {esc(tour['title'])} – Interaktive Tour</h1>
+    <div id="ta-screen" class="ta-screen" tabindex="-1">
+      <section class="ta-card">
+        <h2>{esc(tour['num'])}: {esc(tour['title'])}</h2>
+        <p>{esc(tour['description'])}</p>
+        <p>Die interaktive Tour benötigt JavaScript. Du kannst alle Stationen auch direkt öffnen:</p>
+        <ul>
+{chr(10).join(fallback_items)}
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+"""
 
 # ---------------------------------------------------------------------------
 # 7b. Feature D: Eigenständige Quiz-App (quiz/index.html)
@@ -2978,6 +3160,7 @@ def build_site():
     assert n_events == 20, f"Erwartet 20 Ereignisse, erhalten {n_events}"
 
     # Dynamische SHA-384-SRI-Hashes für alle finalen CSS/JS-Dateien berechnen
+    write_tour_data_js(people_by_slug, events_by_slug)
     sri = get_asset_sri()
 
     # .nojekyll sicherstellen
@@ -3038,6 +3221,13 @@ def build_site():
         render_tours_page(people_by_slug, events_by_slug, n_people, n_events, sri),
         encoding="utf-8",
     )
+    for tour in TOURS:
+        t_dir = tours_dir / tour["id"]
+        t_dir.mkdir(parents=True, exist_ok=True)
+        (t_dir / "index.html").write_text(
+            render_interactive_tour_page(tour, people_by_slug, events_by_slug, sri),
+            encoding="utf-8",
+        )
 
     # 5b. Feature D: Eigenständige Quiz-App (quiz/index.html)
     quiz_dir = REPO_DIR / "quiz"
@@ -3131,7 +3321,7 @@ def build_site():
 
     print(
         f"BUILT: index.html + {n_people} person pages + ereignisse/index.html + "
-        f"{n_events} event pages + entdecken/index.html + weltkarte/index.html + touren/index.html + quiz/index.html + "
+        f"{n_events} event pages + entdecken/index.html + weltkarte/index.html + touren/index.html + {len(TOURS)} interactive tours + quiz/index.html + "
         f"datenschutz/index.html + manifest.json + {integrity_path.relative_to(REPO_DIR)}"
     )
     verify_site(people, events, sri)
@@ -3148,6 +3338,8 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
     quizapp_pages = {
         "quiz/index.html",
     }
+    tourdata_pages = {f"touren/{t['id']}/index.html" for t in TOURS}
+    tourapp_pages = {"touren/index.html"} | tourdata_pages
     html_files = [
         REPO_DIR / "index.html",
         REPO_DIR / "ereignisse" / "index.html",
@@ -3161,6 +3353,8 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
         html_files.append(REPO_DIR / "p" / p["slug"] / "index.html")
     for ev in events:
         html_files.append(REPO_DIR / "ereignisse" / ev["slug"] / "index.html")
+    for t in TOURS:
+        html_files.append(REPO_DIR / "touren" / t["id"] / "index.html")
 
     broken_links = []
     missing_assets = []
@@ -3216,6 +3410,10 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
             if key == "worldmap3d" and rel not in worldmap3d_pages:
                 continue
             if key == "quizapp" and rel not in quizapp_pages:
+                continue
+            if key == "tourdata" and rel not in tourdata_pages:
+                continue
+            if key == "tourapp" and rel not in tourapp_pages:
                 continue
             if f'integrity="{digest}"' not in content:
                 security_issues.append((rel, f"missing SRI for {key}"))
@@ -3277,7 +3475,7 @@ def verify_site(people: list, events: list, sri: dict[str, str]):
         actual_hash = hashlib.sha256((REPO_DIR / rel_path).read_bytes()).hexdigest()
         if actual_hash != expected_hash:
             security_issues.append((rel_path, "integrity manifest hash mismatch"))
-    for required in ("assets/interactive.js", "assets/worldmap3d.js", "entdecken/index.html", "weltkarte/index.html", "touren/index.html", "assets/quizapp.js", "quiz/index.html"):
+    for required in ("assets/interactive.js", "assets/worldmap3d.js", "entdecken/index.html", "weltkarte/index.html", "touren/index.html", "assets/quizapp.js", "quiz/index.html", "assets/tour-data.js", "assets/tourapp.js", *[f"touren/{t['id']}/index.html" for t in TOURS]):
         if required not in manifest_paths:
             security_issues.append((required, "missing from integrity manifest"))
 
