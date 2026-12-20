@@ -71,6 +71,9 @@
   const tour = tourId ? allTours[tourId] : null;
   if (!tour || !Array.isArray(tour.stations) || !tour.stations.length) return;
 
+  const tourAudioMap = window.BHM_TOUR_AUDIO_DATA || {};
+  const tourAudio = tourId ? tourAudioMap[tourId] : null;
+
   const stepLabel = document.getElementById("ta-appbar-step");
 
   const allProgress = loadProgress();
@@ -183,6 +186,449 @@
   let ringNumEl = null;
   const nodeEls = [];
   const pillEls = [];
+  const stationIdxBySlug = new Map();
+  tour.stations.forEach((st, i) => stationIdxBySlug.set(st.slug, i));
+
+  /* ---------- Audio-Tour + Marcel-Zeitstrahl-Begleiter (0 Videos, nur Tonspur + animiertes WebP) ---------- */
+  const MARCEL_ACTIONS = {
+    skifahren: { de: "🎿 Marcel fährt Ski", en: "🎿 Marcel is skiing" },
+    sitzen: { de: "🪑 Marcel schaut zu", en: "🪑 Marcel watches" },
+    haengen: { de: "🤸 Marcel hängt am Zeitstrahl", en: "🤸 Marcel hangs on" },
+    essen: { de: "🥨 Marcel macht Snack-Pause", en: "🥨 Marcel grabs a snack" },
+    schlafen: { de: "😴 Marcel entspannt kurz", en: "😴 Marcel takes a breather" },
+  };
+
+  function marcelImgSrc(action) {
+    const safe = Object.prototype.hasOwnProperty.call(MARCEL_ACTIONS, action) ? action : "skifahren";
+    const suffix = prefersReducedMotion.matches ? "_static" : "";
+    return `../../assets/marcel/marcel_${safe}${suffix}.webp`;
+  }
+
+  function formatTime(secs) {
+    const s = Math.max(0, Math.floor(Number.isFinite(secs) ? secs : 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${r < 10 ? "0" : ""}${r}`;
+  }
+
+  let audioLang = "de";
+  let audioEl = null;
+  let autoFollow = true;
+  let showCaptions = true;
+  let currentSegKey = "";
+  let currentNarratedIdx = -1;
+  let marcelBeaconEl = null;
+  let marcelBeaconImgEl = null;
+  let marcelBeaconActionEl = null;
+  let marcelBeaconTitleEl = null;
+  let audioDockRefs = null;
+  const audioStopChipEls = [];
+
+  function getActiveTrack() {
+    if (!tourAudio) return null;
+    return tourAudio[audioLang] || tourAudio.de || null;
+  }
+
+  function findSegmentAt(track, t) {
+    if (!track || !Array.isArray(track.segments) || !track.segments.length) return null;
+    for (let i = 0; i < track.segments.length; i++) {
+      const seg = track.segments[i];
+      if (t >= seg.start && t < seg.end) return { seg, index: i };
+    }
+    const lastIdx = track.segments.length - 1;
+    return { seg: track.segments[lastIdx], index: lastIdx };
+  }
+
+  function findCueAt(track, t) {
+    if (!track || !Array.isArray(track.cues)) return "";
+    for (let i = 0; i < track.cues.length; i++) {
+      const c = track.cues[i];
+      if (t >= c[0] && t <= c[1]) return c[2];
+    }
+    return "";
+  }
+
+  function scrollNodeIntoView(idx) {
+    const node = nodeEls[idx];
+    if (!node) return;
+    node.scrollIntoView({
+      behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+      block: "center",
+    });
+  }
+
+  function syncAudioUI(forceScroll = false) {
+    const track = getActiveTrack();
+    if (!track || !audioEl || !audioDockRefs) return;
+
+    const dur = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : (track.duration || 60);
+    const cur = Math.min(dur, Math.max(0, audioEl.currentTime || 0));
+    const isPlaying = !audioEl.paused && !audioEl.ended;
+
+    audioDockRefs.dock.classList.toggle("is-playing", isPlaying);
+    audioDockRefs.playBtn.setAttribute("aria-pressed", String(isPlaying));
+    audioDockRefs.playBtn.textContent = isPlaying
+      ? (audioLang === "de" ? "⏸ Pause" : "⏸ Pause")
+      : (audioLang === "de" ? "▶ Tour anhören" : "▶ Play audio tour");
+
+    if (audioDockRefs.heroAudioBtn) {
+      audioDockRefs.heroAudioBtn.textContent = isPlaying
+        ? (audioLang === "de" ? "⏸ Audio-Tour pausieren" : "⏸ Pause audio tour")
+        : (audioLang === "de" ? "🎧 Audio-Tour mit Marcel starten" : "🎧 Start audio tour with Marcel");
+    }
+
+    audioDockRefs.scrub.max = String(Math.round(dur * 10) / 10);
+    audioDockRefs.scrub.value = String(Math.round(cur * 10) / 10);
+    audioDockRefs.timeEl.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+
+    // Live-Untertitel aus WebVTT-Cues
+    const cueText = findCueAt(track, cur);
+    if (audioDockRefs.captionEl) {
+      audioDockRefs.captionEl.hidden = !showCaptions;
+      if (cueText) {
+        audioDockRefs.captionTextEl.textContent = cueText;
+      } else if (!isPlaying && cur < 0.2) {
+        audioDockRefs.captionTextEl.textContent = audioLang === "de"
+          ? "Drücke auf „Tour anhören“ – Marcel begleitet dich live über den Zeitstrahl und zeigt dir, bei wem der Erzähler gerade ist!"
+          : "Press “Play audio tour” – Marcel guides you live along the timeline so you always see who the narrator is talking about!";
+      }
+    }
+
+    // Aktives Segment + Marcel-Position auf dem Zeitstrahl
+    const found = findSegmentAt(track, cur);
+    if (!found) return;
+    const { seg, index } = found;
+    const segKey = `${audioLang}:${index}:${seg.stationSlug || "overview"}`;
+    const segChanged = segKey !== currentSegKey;
+
+    if (segChanged) {
+      currentSegKey = segKey;
+      const action = seg.marcel || "skifahren";
+      const src = marcelImgSrc(action);
+      const actionMeta = MARCEL_ACTIONS[action] || MARCEL_ACTIONS.skifahren;
+      const actionTxt = audioLang === "de" ? actionMeta.de : actionMeta.en;
+
+      if (audioDockRefs.marcelImg.getAttribute("src") !== src) {
+        audioDockRefs.marcelImg.setAttribute("src", src);
+      }
+      audioDockRefs.marcelImg.setAttribute("alt", `Marcel der Hirsch – ${actionTxt}`);
+      audioDockRefs.marcelTag.textContent = actionTxt;
+
+      const targetIdx = seg.stationSlug && stationIdxBySlug.has(seg.stationSlug)
+        ? stationIdxBySlug.get(seg.stationSlug)
+        : -1;
+      currentNarratedIdx = targetIdx;
+
+      audioDockRefs.focusYear.textContent = seg.year;
+      audioDockRefs.focusLabel.textContent = seg.label;
+      audioDockRefs.focusBtn.disabled = targetIdx < 0;
+
+      // Highlight auf Zeitstrahl-Knoten & Jahres-Pills aktualisieren
+      nodeEls.forEach((node, i) => {
+        if (!node) return;
+        node.classList.toggle("is-narrating", i === targetIdx);
+        const listenBtn = node.querySelector(".tl-node__listen");
+        if (listenBtn) {
+          listenBtn.classList.toggle("is-playing-here", i === targetIdx && isPlaying);
+          listenBtn.textContent = i === targetIdx && isPlaying
+            ? (audioLang === "de" ? "🔊 Läuft gerade" : "🔊 Playing now")
+            : (audioLang === "de" ? "🔊 Ab hier hören" : "🔊 Listen here");
+        }
+      });
+      pillEls.forEach((pill, i) => {
+        if (pill) pill.classList.toggle("is-narrating", i === targetIdx);
+      });
+      audioStopChipEls.forEach((chip) => {
+        const chipIdx = Number(chip.getAttribute("data-seg-idx"));
+        chip.classList.toggle("is-active", chipIdx === index);
+      });
+
+      // Marcel-Beacon direkt an die aktuell erzählte Zeitstrahl-Station hängen!
+      if (marcelBeaconEl) {
+        if (targetIdx >= 0 && nodeEls[targetIdx]) {
+          if (marcelBeaconImgEl.getAttribute("src") !== src) {
+            marcelBeaconImgEl.setAttribute("src", src);
+          }
+          marcelBeaconImgEl.setAttribute("alt", `Marcel der Hirsch bei ${seg.label}`);
+          marcelBeaconActionEl.textContent = actionTxt;
+          marcelBeaconTitleEl.textContent = audioLang === "de"
+            ? `Erzähler ist hier · ${seg.year} · ${seg.label}`
+            : `Narrator is here · ${seg.year} · ${seg.label}`;
+          marcelBeaconEl.hidden = false;
+          if (marcelBeaconEl.parentElement !== nodeEls[targetIdx]) {
+            nodeEls[targetIdx].prepend(marcelBeaconEl);
+          }
+          if ((isPlaying && autoFollow && !popup.open) || forceScroll) {
+            scrollNodeIntoView(targetIdx);
+          }
+        } else {
+          marcelBeaconEl.hidden = true;
+        }
+      }
+    } else if (currentNarratedIdx >= 0 && nodeEls[currentNarratedIdx]) {
+      const listenBtn = nodeEls[currentNarratedIdx].querySelector(".tl-node__listen");
+      if (listenBtn) {
+        listenBtn.classList.toggle("is-playing-here", isPlaying);
+        listenBtn.textContent = isPlaying
+          ? (audioLang === "de" ? "🔊 Läuft gerade" : "🔊 Playing now")
+          : (audioLang === "de" ? "🔊 Ab hier hören" : "🔊 Listen here");
+      }
+    }
+  }
+
+  function jumpAudioTo(timeSec, autoPlay = true) {
+    const track = getActiveTrack();
+    if (!track || !audioEl) return;
+    const seekAndPlay = () => {
+      try { audioEl.currentTime = Math.max(0, timeSec); } catch { /* ignorieren */ }
+      currentSegKey = "";
+      if (autoPlay) {
+        audioEl.play().catch(() => { /* Autoplay blockiert */ });
+      }
+      syncAudioUI(true);
+    };
+    if (audioEl.readyState >= 1) {
+      seekAndPlay();
+    } else {
+      audioEl.addEventListener("loadedmetadata", seekAndPlay, { once: true });
+      audioEl.load();
+    }
+  }
+
+  function switchAudioLang(newLang) {
+    if (!tourAudio || !tourAudio[newLang] || newLang === audioLang) return;
+    const prevTrack = getActiveTrack();
+    const wasPlaying = audioEl && !audioEl.paused && !audioEl.ended;
+    const ratio = prevTrack && audioEl && (audioEl.duration || prevTrack.duration)
+      ? (audioEl.currentTime / (audioEl.duration || prevTrack.duration))
+      : 0;
+
+    audioLang = newLang;
+    const nextTrack = getActiveTrack();
+    currentSegKey = "";
+    audioEl.src = nextTrack.src;
+    audioEl.load();
+
+    if (audioDockRefs) {
+      audioDockRefs.langBtns.forEach((b) => {
+        const active = b.getAttribute("data-audio-lang") === audioLang;
+        b.setAttribute("aria-pressed", String(active));
+        b.classList.toggle("is-active", active);
+      });
+      rebuildStopChips();
+    }
+
+    const targetTime = ratio > 0.01 ? ratio * (nextTrack.duration || 50) : 0;
+    if (targetTime > 0 || wasPlaying) {
+      jumpAudioTo(targetTime, wasPlaying);
+    } else {
+      syncAudioUI(false);
+    }
+  }
+
+  function rebuildStopChips() {
+    if (!audioDockRefs || !audioDockRefs.stopsWrap) return;
+    const track = getActiveTrack();
+    audioStopChipEls.length = 0;
+    audioDockRefs.stopsWrap.replaceChildren();
+    if (!track) return;
+
+    track.segments.forEach((seg, segIdx) => {
+      if (!seg.stationSlug) return;
+      const chip = el("button", {
+        type: "button",
+        class: "tl-audio__stop-chip",
+        "data-seg-idx": String(segIdx),
+        "aria-label": `${seg.year}: ${seg.label} ab ${formatTime(seg.start)} anhören`,
+      },
+        el("span", { class: "tl-audio__stop-year" }, seg.year),
+        el("span", { class: "tl-audio__stop-name" }, seg.label));
+      chip.addEventListener("click", () => jumpAudioTo(seg.start, true));
+      audioStopChipEls.push(chip);
+      audioDockRefs.stopsWrap.append(chip);
+    });
+  }
+
+  function createAudioDock(heroAudioBtn) {
+    if (!tourAudio) return null;
+    const initTrack = getActiveTrack();
+    audioEl = new Audio(initTrack.src);
+    audioEl.preload = "metadata";
+
+    const marcelImg = el("img", {
+      class: "tl-audio__marcel-img",
+      src: marcelImgSrc("skifahren"),
+      alt: "Marcel der Hirsch begleitet die Audio-Tour",
+      width: "84",
+      height: "84",
+      decoding: "async",
+    });
+    const marcelTag = el("span", { class: "tl-audio__marcel-tag" }, MARCEL_ACTIONS.skifahren.de);
+    const marcelStage = el("div", { class: "tl-audio__marcel" }, marcelImg, marcelTag);
+
+    const playBtn = el("button", {
+      type: "button",
+      class: "qa-btn qa-btn--go tl-audio__play",
+      "aria-pressed": "false",
+    }, "▶ Tour anhören");
+    playBtn.addEventListener("click", () => {
+      if (audioEl.paused || audioEl.ended) {
+        if (audioEl.ended) audioEl.currentTime = 0;
+        audioEl.play().catch(() => { /* ignorieren */ });
+      } else {
+        audioEl.pause();
+      }
+      syncAudioUI(false);
+    });
+
+    const langDeBtn = el("button", {
+      type: "button",
+      class: "tl-audio__pill is-active",
+      "data-audio-lang": "de",
+      "aria-pressed": "true",
+    }, "DE · Helmut");
+    const langEnBtn = el("button", {
+      type: "button",
+      class: "tl-audio__pill",
+      "data-audio-lang": "en",
+      "aria-pressed": "false",
+    }, "EN · Alex");
+    langDeBtn.addEventListener("click", () => switchAudioLang("de"));
+    langEnBtn.addEventListener("click", () => switchAudioLang("en"));
+
+    const followBtn = el("button", {
+      type: "button",
+      class: "tl-audio__pill is-active",
+      "aria-pressed": "true",
+      title: "Zeitstrahl automatisch zum Erzähler mitscrollen",
+    }, "🧭 Auto-Folgen");
+    followBtn.addEventListener("click", () => {
+      autoFollow = !autoFollow;
+      followBtn.setAttribute("aria-pressed", String(autoFollow));
+      followBtn.classList.toggle("is-active", autoFollow);
+    });
+
+    const ccBtn = el("button", {
+      type: "button",
+      class: "tl-audio__pill is-active",
+      "aria-pressed": "true",
+      title: "Untertitel ein-/ausblenden",
+    }, "CC Untertitel");
+    ccBtn.addEventListener("click", () => {
+      showCaptions = !showCaptions;
+      ccBtn.setAttribute("aria-pressed", String(showCaptions));
+      ccBtn.classList.toggle("is-active", showCaptions);
+      if (audioDockRefs?.captionEl) audioDockRefs.captionEl.hidden = !showCaptions;
+    });
+
+    const focusYear = el("span", { class: "tl-audio__focus-year" }, initTrack.segments[0]?.year || tour.span || "");
+    const focusLabel = el("span", { class: "tl-audio__focus-label" }, initTrack.segments[0]?.label || tour.title);
+    const focusBtn = el("button", {
+      type: "button",
+      class: "tl-audio__focus",
+      disabled: true,
+      title: "Direkt zur aktuellen Station am Zeitstrahl springen",
+    },
+      el("span", { class: "tl-audio__eq", "aria-hidden": "true" }, el("i"), el("i"), el("i")),
+      focusYear,
+      focusLabel);
+    focusBtn.addEventListener("click", () => {
+      if (currentNarratedIdx >= 0) scrollNodeIntoView(currentNarratedIdx);
+    });
+
+    const scrub = el("input", {
+      type: "range",
+      class: "tl-audio__scrub",
+      min: "0",
+      max: String(initTrack.duration || 60),
+      step: "0.1",
+      value: "0",
+      "aria-label": "Position in der Tour-Tonspur",
+    });
+    scrub.addEventListener("input", () => {
+      const t = parseFloat(scrub.value);
+      if (Number.isFinite(t)) {
+        audioEl.currentTime = t;
+        syncAudioUI(false);
+      }
+    });
+
+    const timeEl = el("span", { class: "tl-audio__time" }, `0:00 / ${formatTime(initTrack.duration || 60)}`);
+    const stopsWrap = el("div", { class: "tl-audio__stops", role: "group", "aria-label": "Direkt zu einer Person in der Tonspur springen" });
+
+    const captionTextEl = el("span", { class: "tl-audio__caption-text" },
+      "Drücke auf „Tour anhören“ – Marcel begleitet dich live über den Zeitstrahl und zeigt dir, bei wem der Erzähler gerade ist!");
+    const captionEl = el("p", { class: "tl-audio__caption", "aria-live": "polite" }, captionTextEl);
+
+    const dock = el("section", {
+      id: "tl-audio-dock",
+      class: "tl-audio-dock",
+      "aria-label": "Audio-Tour mit Marcel am Zeitstrahl",
+    },
+      el("div", { class: "tl-audio__top" },
+        marcelStage,
+        el("div", { class: "tl-audio__main" },
+          el("div", { class: "tl-audio__head" },
+            el("span", { class: "tl-audio__badge" }, "🎧 Audio-Tour · Nur Tonspur + Marcel"),
+            focusBtn),
+          el("div", { class: "tl-audio__controls" },
+            playBtn,
+            el("div", { class: "tl-audio__pills", role: "group", "aria-label": "Audio-Optionen" },
+              langDeBtn, langEnBtn, followBtn, ccBtn)),
+          el("div", { class: "tl-audio__progress-row" }, scrub, timeEl))),
+      captionEl,
+      stopsWrap);
+
+    // Wiederverwendbarer Marcel-Beacon direkt am aktiven Zeitstrahl-Knoten
+    marcelBeaconImgEl = el("img", {
+      class: "tl-marcel-beacon__img",
+      src: marcelImgSrc("skifahren"),
+      alt: "Marcel der Hirsch am Zeitstrahl",
+      width: "76",
+      height: "76",
+      decoding: "async",
+    });
+    marcelBeaconActionEl = el("span", { class: "tl-marcel-beacon__action" }, MARCEL_ACTIONS.skifahren.de);
+    marcelBeaconTitleEl = el("strong", { class: "tl-marcel-beacon__title" }, "Erzähler ist hier");
+    marcelBeaconEl = el("div", {
+      class: "tl-marcel-beacon",
+      hidden: true,
+      "aria-live": "polite",
+    },
+      marcelBeaconImgEl,
+      el("div", { class: "tl-marcel-beacon__bubble" },
+        el("span", { class: "tl-marcel-beacon__live" }, "🔊 LIVE AM ZEITSTRAHL"),
+        marcelBeaconTitleEl,
+        marcelBeaconActionEl));
+
+    audioDockRefs = {
+      dock,
+      playBtn,
+      heroAudioBtn,
+      langBtns: [langDeBtn, langEnBtn],
+      marcelImg,
+      marcelTag,
+      focusBtn,
+      focusYear,
+      focusLabel,
+      scrub,
+      timeEl,
+      stopsWrap,
+      captionEl,
+      captionTextEl,
+    };
+
+    rebuildStopChips();
+
+    audioEl.addEventListener("timeupdate", () => syncAudioUI(false));
+    audioEl.addEventListener("loadedmetadata", () => syncAudioUI(false));
+    audioEl.addEventListener("play", () => syncAudioUI(false));
+    audioEl.addEventListener("pause", () => syncAudioUI(false));
+    audioEl.addEventListener("ended", () => syncAudioUI(false));
+    audioEl.addEventListener("seeked", () => syncAudioUI(false));
+
+    return dock;
+  }
 
   function syncTimelineUI() {
     if (stepLabel) stepLabel.textContent = tour.span ? `${tour.num} · ${tour.span}` : tour.num;
@@ -229,6 +675,28 @@
       `▶ Zeitreise starten (ab ${tour.stations[0].yearLabel})`);
     startBtn.addEventListener("click", () => openStationPopup(0));
 
+    let heroAudioBtn = null;
+    if (tourAudio) {
+      heroAudioBtn = el("button", { type: "button", class: "qa-btn qa-btn--ghost tl-hero__audio-btn" },
+        "🎧 Audio-Tour mit Marcel starten");
+      heroAudioBtn.addEventListener("click", () => {
+        if (!audioEl) return;
+        if (audioEl.paused || audioEl.ended) {
+          if (audioEl.ended) audioEl.currentTime = 0;
+          audioEl.play().catch(() => { /* ignorieren */ });
+          document.getElementById("tl-audio-dock")?.scrollIntoView({
+            behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+            block: "nearest",
+          });
+        } else {
+          audioEl.pause();
+        }
+        syncAudioUI(false);
+      });
+    }
+
+    const audioDock = createAudioDock(heroAudioBtn);
+
     // Kompakte Jahres-Sprungleiste oben
     const yearBar = el("nav", { class: "tl-years", "aria-label": "Direkt zu einem Jahr springen" });
     tour.stations.forEach((st, i) => {
@@ -250,8 +718,10 @@
       el("h2", { id: "tl-tour-title", class: "tl-hero__title" }, tour.title),
       el("p", { class: "tl-hero__desc" }, tour.description),
       el("p", { class: "tl-hero__hint" },
-        "Tippe auf eine Station am Zeitstrahl: Es öffnet sich ein Pop-up mit Foto & Infos. Mit einem Klick im Pop-up klappst du die ganze Geschichte, Fakten, Lebens-Zeitstrahl & den Mini-Check auf."),
-      el("div", { class: "tl-hero__actions" }, startBtn),
+        tourAudio
+          ? "Starte die Audio-Tour mit Marcel direkt am Zeitstrahl (ohne Video, nur Tonspur) oder tippe auf eine Station für das Foto-Pop-up mit Biografie, Fakten & Mini-Check."
+          : "Tippe auf eine Station am Zeitstrahl: Es öffnet sich ein Pop-up mit Foto & Infos. Mit einem Klick im Pop-up klappst du die ganze Geschichte, Fakten, Lebens-Zeitstrahl & den Mini-Check auf."),
+      el("div", { class: "tl-hero__actions" }, startBtn, heroAudioBtn),
       yearBar);
 
     // Visueller chronologischer Zeitstrahl (klickbare Foto-Knoten)
@@ -270,6 +740,34 @@
         : el("span", { class: "tl-node__emblem", "aria-hidden": "true" }, "★");
 
       const teaser = st.story.length > 135 ? `${st.story.slice(0, 132).trim()} …` : st.story;
+      const trackForBtns = getActiveTrack();
+      const firstSeg = trackForBtns
+        ? trackForBtns.segments.find((s) => s.stationSlug === st.slug)
+        : null;
+      const listenChip = firstSeg
+        ? el("span", {
+            class: "tl-node__listen",
+            role: "button",
+            tabindex: "0",
+            "data-station-slug": st.slug,
+            "aria-label": `Audio-Tour ab ${st.name} abspielen`,
+          }, "🔊 Ab hier hören")
+        : null;
+
+      if (listenChip) {
+        const triggerListen = (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          const activeTr = getActiveTrack();
+          const segMatch = activeTr?.segments.find((s) => s.stationSlug === st.slug);
+          if (segMatch) jumpAudioTo(segMatch.start, true);
+        };
+        listenChip.addEventListener("click", triggerListen);
+        listenChip.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") triggerListen(ev);
+        });
+      }
+
       const btn = el("button", {
         type: "button",
         class: "tl-node__card",
@@ -282,6 +780,7 @@
           el("div", { class: "tl-node__meta" },
             el("span", { class: "tl-node__year" }, st.yearLabel),
             el("span", { class: "tl-node__type" }, st.type === "event" ? "Historischer Moment" : "Persönlichkeit"),
+            listenChip,
             el("span", { class: "tl-node__status" }, "Antippen →")),
           el("h3", { class: "tl-node__title" }, st.name),
           st.subtitle ? el("p", { class: "tl-node__sub" }, st.subtitle) : null,
@@ -336,8 +835,9 @@
         el("a", { class: "qa-btn qa-btn--ghost", href: "../../quiz/" }, "Wissen in der Quiz-App testen →"),
         el("a", { class: "qa-btn qa-btn--ghost", href: "../" }, "Alle 7 Touren")));
 
-    screen.replaceChildren(hero, track, summaryCard);
+    screen.replaceChildren(hero, audioDock, track, summaryCard);
     syncTimelineUI();
+    syncAudioUI(false);
   }
 
   /* ======================= 2. FOTO- & INFO-POP-UP (<dialog>) ======================= */

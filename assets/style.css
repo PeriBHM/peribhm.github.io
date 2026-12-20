@@ -7697,3 +7697,372 @@ html.marcel-mirror-mode .story-panel {
 .cyborg-lb__source-link:hover {
   color: #FFFFFF;
 }
+
+/* =========================================================================
+   AUDIO-TOUR + MARCEL AM ZEITSTRAHL (0 Videos · Nur Tonspur + animiertes WebP)
+   ========================================================================= */
+.tl-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+.tl-hero__audio-btn {
+  min-inline-size: min(100%, 280px);
+}
+
+.tl-audio-dock {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 30;
+  margin-bottom: 1.85rem;
+  padding: clamp(0.85rem, 2.2vw, 1.25rem);
+  background: var(--washi-bright);
+  border: 3px solid var(--kachi);
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 var(--tour-accent, var(--karashi)), 0 14px 32px rgba(20, 27, 45, 0.24);
+  color: var(--kachi);
+}
+.tl-audio-dock.is-playing {
+  border-color: var(--tour-primary, var(--tokiwa));
+}
+
+.tl-audio__top {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+.tl-audio__marcel {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  inline-size: 92px;
+}
+.tl-audio__marcel-img {
+  display: block;
+  inline-size: 84px;
+  block-size: 84px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 3px solid var(--kachi);
+  background: var(--washi);
+}
+.tl-audio__marcel-tag {
+  display: inline-block;
+  padding: 0.14rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: var(--kachi);
+  color: var(--karashi);
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tl-audio__main {
+  flex: 1;
+  min-inline-size: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.tl-audio__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.tl-audio__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--tour-primary, var(--tokiwa));
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+.tl-audio__focus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 32px;
+  padding: 0.18rem 0.65rem;
+  border: 2px solid var(--kachi);
+  border-radius: var(--radius-pill);
+  background: #FFF3D6;
+  color: var(--kachi);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tl-audio__focus:disabled {
+  cursor: default;
+  opacity: 0.85;
+  background: var(--torinoko);
+}
+.tl-audio__focus-year {
+  padding: 0.08rem 0.42rem;
+  border-radius: var(--radius-pill);
+  background: var(--kachi);
+  color: var(--karashi);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+.tl-audio__eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  block-size: 12px;
+}
+.tl-audio__eq i {
+  display: block;
+  inline-size: 3px;
+  block-size: 4px;
+  border-radius: 2px;
+  background: var(--bengara);
+}
+.tl-audio-dock.is-playing .tl-audio__eq i {
+  animation: tlEqPulse 0.8s ease-in-out infinite alternate;
+}
+.tl-audio-dock.is-playing .tl-audio__eq i:nth-child(2) { animation-delay: 0.2s; }
+.tl-audio-dock.is-playing .tl-audio__eq i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes tlEqPulse {
+  from { block-size: 4px; }
+  to { block-size: 12px; }
+}
+
+.tl-audio__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.tl-audio__play {
+  min-block-size: 44px;
+  padding: 0.45rem 1.05rem;
+  font-size: 0.92rem;
+}
+.tl-audio__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.tl-audio__pill {
+  min-block-size: 38px;
+  padding: 0.25rem 0.65rem;
+  border: 2px solid var(--kachi);
+  border-radius: var(--radius-pill);
+  background: var(--washi);
+  color: var(--kachi);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tl-audio__pill.is-active {
+  background: var(--kachi);
+  color: var(--washi);
+}
+
+.tl-audio__progress-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.tl-audio__scrub {
+  flex: 1;
+  min-inline-size: 0;
+  accent-color: var(--tour-primary, var(--tokiwa));
+  block-size: 24px;
+  cursor: pointer;
+}
+.tl-audio__time {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--kachi);
+}
+
+.tl-audio__caption {
+  margin: 0.65rem 0 0;
+  padding: 0.5rem 0.8rem;
+  border-radius: 12px;
+  background: var(--kachi);
+  color: var(--washi);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+.tl-audio__stops {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  margin-top: 0.6rem;
+  padding-bottom: 0.2rem;
+  scrollbar-width: thin;
+}
+.tl-audio__stop-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 36px;
+  padding: 0.22rem 0.65rem;
+  border: 2px solid var(--kachi);
+  border-radius: var(--radius-pill);
+  background: var(--torinoko);
+  color: var(--kachi);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tl-audio__stop-chip.is-active {
+  background: var(--tour-accent, var(--karashi));
+  border-color: var(--kachi);
+}
+.tl-audio__stop-year {
+  padding: 0.08rem 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--kachi);
+  color: var(--karashi);
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+/* Marcel direkt auf dem Zeitstrahl-Knoten (zeigt live, wo der Erzähler ist!) */
+.tl-marcel-beacon {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border: 3px solid var(--kachi);
+  border-radius: 18px;
+  background: var(--tour-accent, var(--karashi));
+  color: var(--kachi);
+  box-shadow: 4px 4px 0 var(--kachi);
+  animation: tlBeaconPop 0.35s ease-out;
+}
+@keyframes tlBeaconPop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.tl-marcel-beacon__img {
+  flex-shrink: 0;
+  display: block;
+  inline-size: 68px;
+  block-size: 68px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 2.5px solid var(--kachi);
+  background: var(--washi);
+}
+.tl-marcel-beacon__bubble {
+  display: grid;
+  gap: 0.14rem;
+  min-inline-size: 0;
+}
+.tl-marcel-beacon__live {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--bengara);
+}
+.tl-marcel-beacon__title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  line-height: 1.25;
+  color: var(--kachi);
+}
+.tl-marcel-beacon__action {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--kachi-soft);
+}
+
+/* Aktive Erzähler-Hervorhebung direkt auf der Zeitstrahl-Station & Jahres-Pill */
+.tl-node.is-narrating .tl-node__dot {
+  background: var(--bengara);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 6px var(--tour-accent, var(--karashi));
+}
+.tl-node.is-narrating .tl-node__card {
+  border-color: var(--bengara);
+  background: #FFFDF4;
+  box-shadow: 8px 8px 0 var(--bengara), 0 18px 38px rgba(20, 27, 45, 0.35);
+}
+.tl-year-pill.is-narrating {
+  background: var(--bengara);
+  color: #FFFFFF;
+  border-color: var(--kachi);
+}
+.tl-year-pill.is-narrating .tl-year-pill__y {
+  background: var(--karashi);
+  color: var(--kachi);
+}
+
+.tl-node__listen {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border: 2px solid var(--kachi);
+  border-radius: var(--radius-pill);
+  background: #FFF3D6;
+  color: var(--kachi);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+.tl-node__listen.is-playing-here {
+  background: var(--bengara);
+  color: #FFFFFF;
+  border-color: var(--kachi);
+}
+
+@media (max-width: 640px) {
+  .tl-audio-dock {
+    position: static;
+  }
+  .tl-audio__top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tl-audio__marcel {
+    flex-direction: row;
+    inline-size: auto;
+    gap: 0.65rem;
+  }
+  .tl-audio__marcel-img {
+    inline-size: 64px;
+    block-size: 64px;
+  }
+  .tl-marcel-beacon__img {
+    inline-size: 56px;
+    block-size: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-audio-dock.is-playing .tl-audio__eq i,
+  .tl-marcel-beacon {
+    animation: none;
+  }
+}
