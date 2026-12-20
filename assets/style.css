@@ -4673,8 +4673,8 @@ body.quizapp-page :focus-visible {
 
 .qa-modes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.65rem;
   margin: 0 0 1rem;
   padding: 0;
   border: 0;
@@ -4743,7 +4743,7 @@ body.quizapp-page :focus-visible {
 .qa-top { margin-bottom: 0.9rem; }
 .qa-segments {
   display: flex;
-  gap: 5px;
+  gap: 3px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -4988,6 +4988,19 @@ body.quizapp-page :focus-visible {
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.15);
 }
+.qa-sheet__emblem {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  inline-size: 60px;
+  block-size: 60px;
+  border: 3px solid #FFFFFF;
+  border-radius: 16px;
+  background: rgba(28, 36, 64, 0.35);
+  color: var(--karashi);
+  font-size: 1.75rem;
+  line-height: 1;
+}
 .qa-sheet__text p { margin: 0 0 0.4rem; }
 .qa-sheet__who {
   font-family: var(--font-display);
@@ -5207,6 +5220,7 @@ progress.qa-ring::slider-fill { display: none; background: none; }
   .qa-sheet__xp { font-size: 0.85rem; padding: 0.15rem 0.6rem; }
   .qa-sheet__answer { font-size: 0.95rem; }
   .qa-sheet__portrait { inline-size: 48px; block-size: 64px; }
+  .qa-sheet__emblem { inline-size: 48px; block-size: 48px; font-size: 1.45rem; }
   .qa-sheet__expl { font-size: 0.95rem; }
   .qa-btn--next { min-block-size: 50px; }
   .qa-card { border-width: 3px; box-shadow: 5px 5px 0 var(--karashi), 0 18px 40px rgba(0, 0, 0, 0.3); }

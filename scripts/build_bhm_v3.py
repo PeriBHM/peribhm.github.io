@@ -2009,9 +2009,10 @@ def render_privacy_page(n_people: int, n_events: int, sri: dict[str, str]) -> st
         <p class="privacy-log-box__stats">Lokales Browser-Protokoll wird geladen …</p>
       </div>
       <p>
-        Die <strong>Quiz-App</strong> (<code>quiz/</code>) merkt sich in deinem Browser nur deinen persönlichen
-        Rekord (XP und Anzahl richtiger Antworten) sowie, ob die Soundeffekte an- oder ausgeschaltet sind
-        (<code>bhm_quiz_app</code> im <code>localStorage</code>). Es gibt dabei kein Konto, keine Namen und keine
+        Die <strong>Quiz-App</strong> (<code>quiz/</code>) merkt sich in deinem Browser nur deine persönlichen
+        Rekorde (XP und Anzahl richtiger Antworten je Modus), die IDs bereits gespielter Fragen für den
+        Zufallsgenerator (damit jede Runde möglichst neue Fragen bringt) sowie, ob die Soundeffekte an- oder
+        ausgeschaltet sind (<code>bhm_quiz_app</code> im <code>localStorage</code>). Es gibt dabei kein Konto, keine Namen und keine
         Übertragung an Server – die Daten bleiben ausschließlich auf deinem Gerät. Du kannst sie jederzeit über
         die Browser-Einstellungen („Websitedaten löschen“) entfernen.
       </p>
@@ -2859,7 +2860,7 @@ def render_tours_page(
       <div class="quiz-cta__logo" aria-hidden="true"><span>BHM</span><span>Quiz</span></div>
       <div class="quiz-cta__body">
         <h2 id="quiz-heading" class="quiz-cta__title">Bereit für die Quiz-App?</h2>
-        <p class="quiz-cta__lead">Zwölf Fragen zu Gaming, Musik, Weltraum, Mut und Wien. Du sammelst XP, holst dir Abzeichen und hast Tipps, eine 2. Chance und drei Joker.</p>
+        <p class="quiz-cta__lead">100 Fragen zu Gaming, Musik, Weltraum, Mut, Afrika und Wien – jede Runde wird frisch zufällig für dich gemischt. Mit XP, Abzeichen, Tipps, 2. Chance und drei Jokern.</p>
         <a href="../quiz/" class="btn btn--primary quiz-cta__btn">Quiz-App starten →</a>
       </div>
     </section>
@@ -2877,7 +2878,7 @@ def render_tours_page(
 def render_quiz_page(n_people: int, n_events: int, sri: dict[str, str]) -> str:
     head = render_head(
         title="Quiz-App – Black History Month",
-        description="Die Quiz-App zur digitalen Black-History-Month-Ausstellung: 12 Fragen zu Gaming, Musik, Weltraum, Mut und Wien – mit XP, Serien, Abzeichen, Tipps, 2. Chance und 50:50-Joker.",
+        description="Die Quiz-App zur digitalen Black-History-Month-Ausstellung: 100-Fragen-Katalog mit Zufallsgenerator (Schnellrunde, Klassik oder Marathon) – mit XP, Serien, Abzeichen, Tipps, 2. Chance und 50:50-Joker.",
         asset_prefix="../",
         canonical_url=f"{BASE_URL}/quiz/",
         og_type="website",
