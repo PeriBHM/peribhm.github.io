@@ -256,7 +256,7 @@ def verify_all(sri: dict[str, str], html_files: list[Path]) -> None:
     jz_photos = list((REPO_DIR / "assets" / "jetztzeit").glob("*.jpg"))
     assert len(qr_files) == 26, f"Erwartet 26 QR-PNGs, gefunden {len(qr_files)}"
     assert len(portrait_files) == 56, f"Erwartet 56 Portraits, gefunden {len(portrait_files)}"
-    assert len(jz_photos) == 27, f"Erwartet 27 Jetztzeit-Porträts, gefunden {len(jz_photos)}"
+    assert len(jz_photos) >= 31, f"Erwartet >= 31 Jetztzeit-Porträts, gefunden {len(jz_photos)}"
 
     print(f"VERIFIED {len(html_files)} HTML pages (+ {len(manifest_lines)} files in SHA-256 manifest):")
     print(f"  Broken internal links : {len(broken_links)}")

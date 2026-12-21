@@ -1227,16 +1227,16 @@ def render_head(
 esc = html.escape
 
 SECTION_ICONS = {
-    "people": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',
-    "events": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>',
-    "memorials": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.5 3.2 4 5.6 4 8a4 4 0 1 1-8 0c0-2.4 1.5-4.8 4-8Z"/><path d="M7 21h10"/><path d="M12 15v6"/></svg>',
-    "jetztzeit": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.9 4.9l2.8 2.8"/><path d="M16.3 16.3l2.8 2.8"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="3.5"/></svg>',
-    "podcasts": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M8.5 21h7"/></svg>',
-    "explore": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>',
-    "worldmap3d": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg>',
-    "tours": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>',
-    "quiz": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/></svg>',
-    "privacy": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3Z"/><path d="M9.5 12l1.8 1.8 3.5-3.8"/></svg>',
+    "people": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="9.5" r="2.8"/><path d="M7.2 18.2a5.2 5.2 0 0 1 9.6 0"/><circle cx="12" cy="5.2" r="0.6" fill="currentColor" stroke="none"/></svg>',
+    "events": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 14.6 9.4 21.2 12 14.6 14.6 12 21.2 9.4 14.6 2.8 12 9.4 9.4Z"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>',
+    "memorials": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5c1.9 2.3 3 4.1 3 5.8a3 3 0 1 1-6 0c0-1.7 1.1-3.5 3-5.8Z"/><path d="M8.5 17.5h7"/></svg>',
+    "jetztzeit": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.3M12 18.2v2.3M3.5 12h2.3M18.2 12h2.3"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>',
+    "podcasts": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9.2" y="4" width="5.6" height="9.2" rx="2.8"/><path d="M6.2 11.4a5.8 5.8 0 0 0 11.6 0"/><path d="M12 17.2V20M9 20h6"/><path d="M3.5 9.5v3M20.5 9.5v3"/></svg>',
+    "explore": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/><polygon points="15.8 8.2 13.6 13.6 8.2 15.8 10.4 10.4 15.8 8.2"/></svg>',
+    "worldmap3d": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3.4 9.2h17.2M3.4 14.8h17.2"/></svg>',
+    "tours": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.2-5.4-6.2-10.4a6.2 6.2 0 1 1 12.4 0C18.2 15.6 12 21 12 21Z"/><polygon points="12 7.8 14.5 10.6 12 13.4 9.5 10.6 12 7.8"/></svg>',
+    "quiz": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5h9v4.8a4.5 4.5 0 0 1-9 0V4.5Z"/><path d="M7.5 6.2H4.5v1.6a2.6 2.6 0 0 0 3 2.5M16.5 6.2h3v1.6a2.6 2.6 0 0 1-3 2.5"/><path d="M12 13.8v4.7M8.5 19.5h7"/></svg>',
+    "privacy": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 19 6v5.8c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-2.8Z"/><path d="m9.2 12.2 2 2 3.8-4"/></svg>',
 }
 
 SECTION_LABELS = {
@@ -4031,22 +4031,33 @@ def render_jetztzeit_page(
         asset_prefix="../",
     )
 
+    jz_palettes = [
+        ("#0F5C5C", "#D97724"),
+        ("#1D3564", "#D99B26"),
+        ("#1E5650", "#E5A93B"),
+        ("#6B2D38", "#D99B26"),
+    ]
+
     cards_html = []
-    for p in all_profiles:
+    for idx, p in enumerate(all_profiles):
         slug = p["slug"]
         name = p["name"]
         country = p.get("country", "")
         is_dach = p in dach
         cat_key = country.lower() if (is_dach and country in {"AT", "DE", "CH"}) else "international"
         region_cls = "jz-card__region" if is_dach else "jz-card__region jz-card__region--intl"
+        c_primary, c_accent = jz_palettes[idx % len(jz_palettes)]
 
         photo = p.get("photo", {})
         img_file = REPO_DIR / "assets" / "jetztzeit" / f"{slug}.jpg"
         if photo.get("status") == "VERIFIED_WIKIMEDIA_DOWNLOADED" and img_file.exists():
             media_html = (
+                f'<div class="jz-card__stage">'
                 f'<img src="../assets/jetztzeit/{esc(slug)}.jpg" '
-                f'alt="Porträt von {esc(name)}" class="jz-card__avatar" '
-                f'loading="lazy" decoding="async" width="78" height="94">'
+                f'alt="Porträt von {esc(name)}" class="jz-card__portrait" '
+                f'loading="lazy" decoding="async" width="420" height="460">'
+                f'<span class="{region_cls}">{esc(p.get("region", ""))}</span>'
+                f'</div>'
             )
             desc_url = photo.get("description_url", "")
             credit = photo.get("credit", "Wikimedia Commons")
@@ -4062,9 +4073,14 @@ def render_jetztzeit_page(
             initials = _profile_initials(name)
             sub_code = country if country else "INTL"
             media_html = (
-                f'<div class="jz-monogram" aria-hidden="true">'
-                f'<span>{esc(initials)}</span>'
-                f'<span class="jz-monogram__sub">{esc(sub_code)}</span>'
+                f'<div class="jz-card__stage jz-card__stage--monogram">'
+                f'<div class="jz-monogram-seal" aria-hidden="true">'
+                f'<span class="jz-monogram-seal__ring">'
+                f'<span class="jz-monogram-seal__letters">{esc(initials)}</span>'
+                f'<span class="jz-monogram-seal__code">{esc(sub_code)}</span>'
+                f'</span>'
+                f'</div>'
+                f'<span class="{region_cls}">{esc(p.get("region", ""))}</span>'
                 f'</div>'
             )
             ref_url = photo.get("reference_url", "")
@@ -4075,7 +4091,7 @@ def render_jetztzeit_page(
                     f'<a href="{esc(ref_url)}" target="_blank" rel="noopener noreferrer">{esc(ref_src)} ↗</a></p>'
                 )
             else:
-                credit_html = '<p class="jz-credit">Monogramm · Offizielle Profilquellen unten</p>'
+                credit_html = '<p class="jz-credit">KAZUO-Siegel · Offizielle Profilquellen unten</p>'
 
         works = p.get("key_works", [])[:3]
         works_html = ""
@@ -4103,22 +4119,19 @@ def render_jetztzeit_page(
             " ".join(p.get("key_works", [])),
         ])
 
-        cards_html.append(f"""        <article class="jz-card" data-filter-item data-category="{esc(cat_key)}" data-search="{esc(search_blob)}">
-          <div class="jz-card__top">
-            {media_html}
-            <div class="jz-card__meta">
-              <span class="{region_cls}">{esc(p.get("region", ""))}</span>
-              <h3 class="jz-card__name">{esc(name)}</h3>
-              <p class="jz-card__role">{esc(p.get("role", ""))}</p>
-              <p class="jz-card__born">{esc(p.get("born", ""))}</p>
-            </div>
-          </div>
-          <p class="jz-card__summary">{esc(p.get("summary", ""))}</p>
+        cards_html.append(f"""        <article class="jz-card" data-filter-item data-category="{esc(cat_key)}" data-search="{esc(search_blob)}" style="--card-primary: {c_primary}; --card-accent: {c_accent};">
+          {media_html}
+          <div class="jz-card__body">
+            <p class="jz-card__born">✶ {esc(p.get("born", ""))}</p>
+            <h3 class="jz-card__name">{esc(name)}</h3>
+            <p class="jz-card__role">{esc(p.get("role", ""))}</p>
+            <p class="jz-card__summary">{esc(p.get("summary", ""))}</p>
 {works_html}
-          <div class="jz-tags">{tags_html}</div>
-          <div class="jz-card__foot">
-            <div class="jz-sources">{sources_html}</div>
-            {credit_html}
+            <div class="jz-tags">{tags_html}</div>
+            <div class="jz-card__foot">
+              <div class="jz-sources">{sources_html}</div>
+              {credit_html}
+            </div>
           </div>
         </article>""")
 

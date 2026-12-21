@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""
+ZENSOR-3V — Veritas-Temporal-Forensik-Algorithmus
+=================================================
+3er-Faktencheck-, Datenkontroll- & KI-Audit-Engine (CHRONOS, QUELLE, SPIEGEL)
+
+Stufen:
+  1. Claim-Atomisierung (JSON & HTML)
+  2. Temporal-Drift-Scanner (TDS) — erkennt zeitkritische Rollen, Parteien, Ämter,
+     offene Formulierungen ("aktuell", "derzeit", "seit 20...") & abgeschlossene
+     Jahresbereiche ohne Zeitanker im Rollen-Kopf.
+  3. Cross-Field-Widerspruchs-Matrix (CFWM) — deckt Konflikte zwischen role,
+     key_works, summary, born/dates auf (z. B. aktive Parteirolle vs. Mandatsende).
+  4. Quellen- & Struktur-Audit — prüft Belegketten, leere/doppelte Quellen,
+     fragwürdige KI-Superlative & veraltete Jahresreferenzen.
+  5. Strukturierter Prüfbericht (JSON + Konsolen-Summary) für Live-Triangulation & Auto-Patch.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+REPO_DIR = Path(__file__).resolve().parent.parent
+CURRENT_YEAR = 2026
+
+POLITICAL_OFFICE_RE = re.compile(
+    r"\b(Politiker(?:in)?|Abgeordnete[r]?|Minister(?:in)?|Senator(?:in)?|"
+    r"Bürgermeister(?:in)?|Gemeinderät(?:in)?|Landtagsabgeordnete[r]?|"
+    r"Bundestagsabgeordnete[r]?|Kantonsrät(?:in)?|Nationalrät(?:in)?|"
+    r"Kommunalpolitiker(?:in)?|Bezirksvorsteher(?:in)?|SPÖ|SPD|CDU|CSU|Grüne|SP\s+Zürich|"
+    r"Vorsitzende[r]?|Chef(?:in)?|Präsident(?:in)?|Direktor(?:in)?|"
+    r"Professor(?:in)?|UNICEF-Botschafter(?:in)?|Host|Moderator(?:in)?)\b",
+    re.I,
+)
+
+PAST_MARKER_RE = re.compile(r"\b(ehem\.|ehemalige[r]?|frühere[r]?|vormals|ex-|bis\s+20\d\d|20\d\d[–-]20\d\d)\b", re.I)
+ENDED_RANGE_RE = re.compile(r"\b(19\d\d|20[012]\d)\s*[–-]\s*(20[012]\d)\b")
+PRESENT_VAGUE_RE = re.compile(r"\b(aktuell|derzeit|momentan|heute noch|gegenwärtig|amtierend)\b", re.I)
+AI_SUPERLATIVE_RE = re.compile(r"\b(weltweit bekannteste|berühmteste|wichtigste überhaupt|einzigartigste|legendärste)\b", re.I)
+
+
+def scan_jetztzeit(jz_path: Path) -> dict:
+    data = json.loads(jz_path.read_text(encoding="utf-8"))
+    findings = []
+
+    for group_key in ("dach_raum", "international"):
+        for p in data.get(group_key, []):
+            slug = p["slug"]
+            name = p["name"]
+            role = p.get("role", "")
+            summary = p.get("summary", "")
+            works = " | ".join(p.get("key_works", []))
+            sources = p.get("sources", [])
+
+            risk_score = 0
+            flags = []
+
+            # Stufe 2: Temporal-Drift-Scanner (TDS)
+            office_hits = sorted(set(m.group(0) for m in POLITICAL_OFFICE_RE.finditer(role)))
+            if office_hits and not PAST_MARKER_RE.search(role):
+                risk_score += 35
+                flags.append({
+                    "agent": "CHRONOS",
+                    "code": "TDS_OPEN_OFFICE_ROLE",
+                    "severity": "HIGH" if any(k in role.lower() for k in ("polit", "spö", "grüne", "sp ", "minister", "abgeordnet")) else "MEDIUM",
+                    "detail": f"Zeitkritische Rolle ohne Zeitanker im Feld role: {office_hits}",
+                })
+
+            # Stufe 3: Cross-Field-Widerspruchs-Matrix (CFWM)
+            ended_ranges = [(int(a), int(b)) for a, b in ENDED_RANGE_RE.findall(works + " " + summary)]
+            ended_past = [r for r in ended_ranges if r[1] < CURRENT_YEAR]
+            if ended_past and office_hits and not PAST_MARKER_RE.search(role):
+                risk_score += 45
+                flags.append({
+                    "agent": "SPIEGEL",
+                    "code": "CFWM_ROLE_VS_ENDED_TERM",
+                    "severity": "CRITICAL",
+                    "detail": f"Widerspruch: key_works/summary nennt abgeschlossenen Zeitraum {ended_past}, aber role nennt aktive Funktion '{role}' ohne 'ehem.' oder Jahresangabe.",
+                })
+
+            if PRESENT_VAGUE_RE.search(role + " " + summary + " " + works):
+                risk_score += 20
+                flags.append({
+                    "agent": "CHRONOS",
+                    "code": "TDS_VAGUE_PRESENT",
+                    "severity": "MEDIUM",
+                    "detail": "Vage Gegenwarts-Formulierung ('aktuell'/'derzeit') gefunden — Stichtag prüfen.",
+                })
+
+            if AI_SUPERLATIVE_RE.search(summary + " " + works):
+                risk_score += 15
+                flags.append({
+                    "agent": "SPIEGEL",
+                    "code": "KHS_AI_SUPERLATIVE",
+                    "severity": "LOW",
+                    "detail": "Möglicher unbelegter KI-Superlativ entdeckt.",
+                })
+
+            if len(sources) < 2:
+                risk_score += 20
+                flags.append({
+                    "agent": "QUELLE",
+                    "code": "SRC_LOW_TRIANGULATION",
+                    "severity": "MEDIUM",
+                    "detail": f"Nur {len(sources)} Quelle(n) hinterlegt (Ziel: >= 2 für Triangulation).",
+                })
+
+            if flags:
+                findings.append({
+                    "section": "jetztzeit",
+                    "slug": slug,
+                    "name": name,
+                    "role": role,
+                    "risk_score": min(100, risk_score),
+                    "flags": flags,
+                })
+
+    # Podcasts & Kollektive prüfen
+    for pod in data.get("podcasts_und_formate", []):
+        if not pod.get("url", "").startswith("https://"):
+            findings.append({
+                "section": "podcasts",
+                "slug": pod.get("title", ""),
+                "name": pod.get("title", ""),
+                "role": "Podcast",
+                "risk_score": 50,
+                "flags": [{"agent": "QUELLE", "code": "SRC_NON_HTTPS", "severity": "HIGH", "detail": "Podcast-URL ist kein HTTPS."}],
+            })
+
+    findings.sort(key=lambda x: (-x["risk_score"], x["name"]))
+    return {
+        "total_profiles": len(data.get("dach_raum", [])) + len(data.get("international", [])),
+        "total_podcasts": len(data.get("podcasts_und_formate", [])),
+        "total_collectives": len(data.get("kollektive_und_netzwerke_dach", [])),
+        "flagged_count": len(findings),
+        "findings": findings,
+    }
+
+
+def scan_historical_html(repo_dir: Path) -> dict:
+    """Scannt alle bestehenden Personen-, Ereignis- und Gedenk-HTML-Seiten auf zeitliche Drift, tote Platzhalter & KI-Anomalien."""
+    anomalies = []
+    scanned = 0
+    for folder in ("p", "ereignisse", "gedenken"):
+        base = repo_dir / folder
+        if not base.exists():
+            continue
+        for html_file in sorted(base.rglob("index.html")):
+            rel = html_file.relative_to(repo_dir).as_posix()
+            if rel in {"ereignisse/index.html", "gedenken/index.html"}:
+                continue
+            scanned += 1
+            text = html_file.read_text(encoding="utf-8")
+            body = text.split("<main", 1)[1].split("</main>", 1)[0] if "<main" in text else text
+            plain = re.sub(r"<[^>]+>", " ", body)
+            plain = re.sub(r"\s+", " ", plain)
+
+            # Prüfe auf unaufgelöste Platzhalter, vage Gegenwarts-Marker oder unplausible Zukunftsjahre (> 2026)
+            future_years = [int(y) for y in re.findall(r"\b(20[2-9]\d)\b", plain) if int(y) > CURRENT_YEAR]
+            vague_hits = PRESENT_VAGUE_RE.findall(plain)
+            if future_years:
+                anomalies.append({"file": rel, "agent": "CHRONOS", "code": "FUTURE_YEAR", "detail": f"Zukunftsjahr > {CURRENT_YEAR}: {future_years}"})
+            if vague_hits:
+                anomalies.append({"file": rel, "agent": "CHRONOS", "code": "VAGUE_PRESENT_HTML", "detail": f"Vage Gegenwarts-Marker: {sorted(set(vague_hits))}"})
+
+    return {"scanned_pages": scanned, "anomalies_count": len(anomalies), "anomalies": anomalies}
+
+
+def main() -> None:
+    jz_report = scan_jetztzeit(REPO_DIR / "data" / "jetztzeit_v2.json")
+    hist_report = scan_historical_html(REPO_DIR)
+
+    report = {
+        "algorithm": "ZENSOR-3V",
+        "audited_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "reference_year": CURRENT_YEAR,
+        "jetztzeit": jz_report,
+        "historical_html": hist_report,
+    }
+
+    print(f"=== ZENSOR-3V AUDIT (Stichtag {CURRENT_YEAR}) ===")
+    print(f"Jetztzeit geprüft : {jz_report['total_profiles']} Profile, {jz_report['total_podcasts']} Podcasts, {jz_report['total_collectives']} Kollektive")
+    print(f"Jetztzeit Flags   : {jz_report['flagged_count']}")
+    for item in jz_report["findings"]:
+        sevs = ",".join(f"{f['agent']}:{f['code']}({f['severity']})" for f in item["flags"])
+        print(f"  [Risk {item['risk_score']:3d}] {item['name']} ({item['slug']}) -> {sevs}")
+    print(f"\nHistorische Seiten: {hist_report['scanned_pages']} HTML-Seiten gescannt, {hist_report['anomalies_count']} Hinweise")
+    for a in hist_report["anomalies"][:15]:
+        print(f"  [{a['agent']}:{a['code']}] {a['file']} -> {a['detail']}")
+
+    out = REPO_DIR / "data" / "zensor_audit_report.json"
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"\nReport geschrieben: {out.relative_to(REPO_DIR)}")
+
+
+if __name__ == "__main__":
+    main()

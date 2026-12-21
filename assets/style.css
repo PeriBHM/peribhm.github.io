@@ -9439,4 +9439,199 @@ body[data-section="podcasts"] .filter-bar {
   }
 }
 
+/* ==========================================================================
+   KAZUO v5.1 · REITERSTRICHE AN DEN RAND, SIEGEL-ICONS & GEGENWART-POSTERKARTEN
+   ========================================================================== */
+
+/* 1. 3-Streifen-Menü bündig an den Rand der Kopfleiste */
+body[data-section] .site-header__inner,
+body[data-section] .site-header__inner--narrow {
+  max-inline-size: 100%;
+  inline-size: 100%;
+  padding-inline: clamp(0.85rem, 2vw, 1.45rem);
+}
+
+.menu-trigger {
+  border-radius: 12px;
+  padding: 0.48rem 0.86rem;
+  box-shadow: inset 0 0 0 1px rgba(229, 169, 59, 0.35);
+}
+
+/* 2. KAZUO-Siegel-Stil (Hanko/Mon) für Bereichs-Icons im Drawer & Header */
+.nav-drawer__icon {
+  border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--item-color) 34%, transparent);
+  background: var(--washi);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--item-color) 10%, transparent);
+}
+
+.nav-drawer__link:hover .nav-drawer__icon,
+.nav-drawer__link[aria-current="page"] .nav-drawer__icon {
+  border-color: var(--item-color);
+  box-shadow: inset 0 0 0 2px rgba(253, 247, 231, 0.28);
+}
+
+.header-section-pill__icon {
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--section-primary) 12%, var(--washi));
+  border: 1px solid color-mix(in srgb, var(--section-primary) 28%, transparent);
+}
+
+/* 3. Gegenwart-Karten im gleichen vertikalen KAZUO-Posterkarten-Design wie / */
+.jz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.3rem;
+}
+
+.jz-card {
+  padding: 0;
+  gap: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--washi);
+  border: 2px solid color-mix(in srgb, var(--card-primary, #0F5C5C) 28%, rgba(28, 36, 64, 0.14));
+  border-top: 4px solid var(--card-primary, #0F5C5C);
+  box-shadow: 0 10px 26px rgba(28, 36, 64, 0.07);
+}
+
+.jz-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--card-primary, #0F5C5C);
+  box-shadow: 0 18px 36px rgba(28, 36, 64, 0.14);
+}
+
+.jz-card__stage {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3.85;
+  overflow: hidden;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--card-primary, #0F5C5C) 18%, var(--washi-soft)) 0%, var(--washi-soft) 100%);
+  border-bottom: 2px solid color-mix(in srgb, var(--card-accent, #D99B26) 55%, rgba(28, 36, 64, 0.12));
+}
+
+.jz-card__portrait {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jz-card:hover .jz-card__portrait {
+  transform: scale(1.03);
+}
+
+.jz-card__stage--monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--card-accent, #D99B26) 24%, transparent) 0%, transparent 52%),
+    linear-gradient(150deg, var(--card-primary, #0F5C5C) 0%, #1C2440 100%);
+}
+
+.jz-monogram-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 118px;
+  block-size: 118px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--card-accent, #E5A93B) 75%, transparent);
+  background: rgba(253, 247, 231, 0.06);
+  box-shadow: 0 12px 28px rgba(14, 20, 38, 0.28);
+}
+
+.jz-monogram-seal__ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 102px;
+  block-size: 102px;
+  border-radius: 50%;
+  border: 1px dashed rgba(253, 247, 231, 0.42);
+}
+
+.jz-monogram-seal__letters {
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-size: 2.05rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--karashi);
+  line-height: 1;
+}
+
+.jz-monogram-seal__code {
+  margin-block-start: 0.25rem;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(253, 247, 231, 0.82);
+}
+
+.jz-card__stage .jz-card__region {
+  position: absolute;
+  inset-block-end: 0.65rem;
+  inset-inline-start: 0.7rem;
+  background: rgba(253, 247, 231, 0.94);
+  color: var(--kachi);
+  border: 1.5px solid color-mix(in srgb, var(--card-primary, #0F5C5C) 42%, transparent);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 12px rgba(20, 26, 46, 0.16);
+}
+
+.jz-card__body {
+  padding: 1rem 1.1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+  background: linear-gradient(180deg, #FFFDF7 0%, var(--washi) 100%);
+}
+
+.jz-card__born {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--card-primary, #0F5C5C);
+}
+
+.jz-card__name {
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-size: 1.24rem;
+  font-weight: 900;
+  line-height: 1.18;
+  color: var(--kachi);
+}
+
+.jz-card__role {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: rgba(28, 36, 64, 0.78);
+}
+
+.jz-card__body .jz-source-link {
+  background: color-mix(in srgb, var(--card-primary, #0F5C5C) 9%, #FFFFFF);
+  color: var(--card-primary, #0F5C5C);
+  border-color: color-mix(in srgb, var(--card-primary, #0F5C5C) 28%, transparent);
+}
+
+.jz-card__body .jz-source-link:hover {
+  background: var(--card-primary, #0F5C5C);
+  color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jz-card__portrait {
+    transition: none;
+  }
+}
+
+
 
