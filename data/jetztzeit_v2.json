@@ -1,0 +1,1813 @@
+{
+  "schemaVersion": "2.0.0",
+  "databaseName": "BHM_Jetztzeit_Influencer_Podcasts_und_Aktivismus",
+  "parentDatabase": "Peri_Datenbank/BHM_Black_History_Month",
+  "createdAt": "2026-12-21T14:00:00+01:00",
+  "language": "de-AT",
+  "fsk": "FSK 0",
+  "sourceFilter": "Nur seriöse wissenschaftliche, institutionelle, qualitätsjournalistische sowie linke, feministische und antirassistische Quellen; keine rechten, rechtsextremen oder diskriminierenden Quellen.",
+  "counts": {
+    "totalProfiles": 44,
+    "dachTotal": 25,
+    "dachAustria": 5,
+    "dachGermany": 16,
+    "dachSwitzerland": 4,
+    "internationalTotal": 19,
+    "podcastsTotal": 17,
+    "dachCollectivesTotal": 7,
+    "verifiedWikimediaPhotos": 27
+  },
+  "dach_raum": [
+    {
+      "slug": "mireille-ngosso",
+      "name": "Dr. Mireille Ngosso",
+      "region": "DACH – Österreich (Wien)",
+      "country": "AT",
+      "born": "1980 (Kinshasa, DR Kongo; aufgewachsen in Österreich)",
+      "role": "Ärztin, Politikerin (SPÖ), Aktivistin & Co-Initiatorin Black Voices",
+      "categories": [
+        "Antirassismus",
+        "Politik & Gesellschaft",
+        "Feminismus & Gesundheit"
+      ],
+      "platforms": [
+        "Instagram",
+        "Öffentliche Debatte / Vorträge",
+        "Black Voices Austria"
+      ],
+      "key_works": [
+        "Mitorganisatorin der Black-Lives-Matter-Demo Wien (Juni 2020, ca. 50.000 Teilnehmende)",
+        "Mitbegründerin von Black Voices – Anti-Rassismus-Volksbegehren",
+        "Erste Politikerin afrikanischer Herkunft in einem gewählten Amt in Österreich (2018 Bezirksvorsteherin-Stv. 1. Bezirk; 2020–2025 Wiener Landtagsabgeordnete & Gemeinderätin)",
+        "Obama Foundation Leaders Europe (2023)"
+      ],
+      "summary": "Zentrale Stimme für Antirassismus, inklusive Gesundheitsversorgung (Gender- & Diversitätsmedizin) und politische Repräsentation Schwarzer Frauen in Österreich.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Mireille_Ngosso",
+        "https://www.obama.org/programs/leaders/europe/2023/mireille-ngosso/",
+        "https://www.vhs.at/de/b/2021/03/29/mireillengosso"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/mireille-ngosso.jpg",
+        "wikimedia_file": "File:Mireille-Ngosso-Buch-Wien-22-©-Nicola-Montfort.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Mireille-Ngosso-Buch-Wien-22-%C2%A9-Nicola-Montfort.jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Nicola Montfort",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "noomi-anyanwu",
+      "name": "Noomi Anyanwu",
+      "region": "DACH – Österreich (Wien)",
+      "country": "AT",
+      "born": "Österreich (Wien)",
+      "role": "Aktivistin, Online-Educator (@thisisnoomi), Antirassismus-Trainerin & Sprecherin Black Voices",
+      "categories": [
+        "Antirassismus",
+        "Feminismus",
+        "Social Media & Bildung"
+      ],
+      "platforms": [
+        "Instagram (@thisisnoomi)",
+        "Workshops & Vorträge",
+        "Black Voices Austria"
+      ],
+      "key_works": [
+        "Sprecherin & Mitinitiatorin des ersten österreichischen Anti-Rassismus-Volksbegehrens (Black Voices, 2020–2022)",
+        "Online-Aufklärung zu strukturellem Rassismus, Feminismus und Zivilcourage (@thisisnoomi)",
+        "Abschlussrednerin BHM Österreich Kick-Off & Publikationen u. a. im Schulheft / Marie-Jahoda-Otto-Bauer-Institut"
+      ],
+      "summary": "Eine der prägendsten jungen Schwarzen Aktivistinnen und Social-Media-Stimmen Österreichs für rassismuskritische Schulbildung, Feminismus und einen Nationalen Aktionsplan gegen Rassismus.",
+      "sources": [
+        "https://www.sosmitmensch.at/mehr-als-ein-hype",
+        "https://jbi.or.at/black-voices/",
+        "https://www.blackaustria.info/2023/02/05/black-history-month-2023-kick-off-ein-unvergesslicher-moment/"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://www.sosmitmensch.at/mehr-als-ein-hype",
+        "source": "SOS Mitmensch / Black Voices",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "beverly-mtui",
+      "name": "Beverly Mtui",
+      "region": "DACH – Österreich (Wien)",
+      "country": "AT",
+      "born": "Österreich (Wien)",
+      "role": "Journalistin, Radiomacherin, Podcasterin & Aktivistin",
+      "categories": [
+        "Podcast & Radio",
+        "Antirassismus",
+        "Diaspora & Kultur"
+      ],
+      "platforms": [
+        "Radio ORANGE 94.0 (freshVibes)",
+        "Podcast / CBA Media",
+        "fresh Magazin"
+      ],
+      "key_works": [
+        "Mitbegründerin & Chefredakteurin von freshVibes – der Radiosendung/Podcast der jungen Schwarzen Diaspora in Österreich auf Radio ORANGE 94.0",
+        "Mitorganisation der jährlichen Black History Month Kick-Off Events in Wien",
+        "Journalistische Beiträge u. a. für SOS Mitmensch / MO Magazin"
+      ],
+      "summary": "Prägt mit freshVibes auf Radio ORANGE 94.0 die wichtigsten unabhängigen Audio- und Podcast-Räume der jungen Schwarzen Diaspora in Wien und Österreich.",
+      "sources": [
+        "https://www.sosmitmensch.at/mehr-als-ein-hype",
+        "https://www.blackaustria.info/2023/02/05/black-history-month-2023-kick-off-ein-unvergesslicher-moment/"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://www.sosmitmensch.at/mehr-als-ein-hype",
+        "source": "SOS Mitmensch / freshVibes",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "beatrice-achaleke",
+      "name": "Béatrice Achaleke",
+      "region": "DACH – Österreich (Wien)",
+      "country": "AT",
+      "born": "Kamerun; lebt und wirkt in Wien / Europa",
+      "role": "Soziologin, Antirassismus-Pionierin, Gründerin AFRA & Diversity-Strategin",
+      "categories": [
+        "Schwarzer Feminismus",
+        "Antirassismus",
+        "BHM Österreich Pionierin"
+      ],
+      "platforms": [
+        "Keynotes & TV",
+        "AFRA",
+        "Black European Women's Council"
+      ],
+      "key_works": [
+        "Gründerin & Direktorin von AFRA – International Center for Black Women's Perspectives (Wien)",
+        "Initiatorin des 1. Black European Women's Congress (Wien 2007) & Black European Women's Council",
+        "2008 erste Schwarze Frau, die in Österreich bei einer Nationalratswahl kandidierte",
+        "Ausgezeichnet mit dem Ehrenzeichen der Republik Österreich (2008) & MIA Award (2008)"
+      ],
+      "summary": "Wegbereiterin der Schwarzen Frauenbewegung und des Black History Month in Österreich, die bis heute Schwarze Sichtbarkeit, Empowerment und Antirassismus in Politik und Institutionen verankert.",
+      "sources": [
+        "https://elevate.at/websites/2010/en/discourse-film/2010/guests/beatrice-achaleke/index.html",
+        "https://www.sozialmarie.org/en/projects/696",
+        "https://www.wef.org.in/beatrice-achaleke/"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://www.wef.org.in/wp-content/uploads/2018/06/Beatrice-Achaleke.jpg",
+        "source": "Women Economic Forum",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "mwita-mataro",
+      "name": "Mwita Mataro",
+      "region": "DACH – Österreich (Wien)",
+      "country": "AT",
+      "born": "1993 (Österreich)",
+      "role": "Musiker (At Pavillon / Solo), Filmemacher, Kulturaktivist",
+      "categories": [
+        "Kultur & Film",
+        "Antirassismus",
+        "Identität & Musik"
+      ],
+      "platforms": [
+        "Instagram",
+        "Film/Kino",
+        "Musik & Podcasts (Gast)"
+      ],
+      "key_works": [
+        "Co-Regisseur & Hauptprotagonist der Erfolgs-Dokumentation „Austroschwarz“ (2025, über 10.000 Kinobesucher:innen in Österreich)",
+        "Frontmann der Wiener Indie-Band At Pavillon & Solo-Debütalbum „Austrodrama“ (Herbst 2026)",
+        "Mitglied im Diversity-Beirat von Waves Vienna & Co-Initiator für Diversität auf österreichischen Bühnen"
+      ],
+      "summary": "Verbindet mit der gefeierten Doku „Austroschwarz“ (2025) und seiner Musik Schwarze österreichische Lebensrealitäten mit Popkultur und macht strukturellen Alltagsrassismus einem breiten Publikum zugänglich.",
+      "sources": [
+        "https://www.mqw.at/de/programm/winter-im-mq/mq-tunes/mwita-mataro-band/",
+        "https://www.redbull.com/at-de/theredbulletin/mwita-mataro-austrodrama-album-indie-rock-austropop",
+        "https://www.musicaustria.at/mwita-mataro-at-pavillon-im-mica-interview/"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://www.lasvegasrecords.at/fileadmin/_processed_/5/4/csm_Mwita_by_Gabriel_Hyden_2__small___c28a9e0e66.jpeg",
+        "source": "Las Vegas Records / Gabriel Hyden",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "tupoka-ogette",
+      "name": "Tupoka Ogette",
+      "region": "DACH – Deutschland (Berlin)",
+      "country": "DE",
+      "born": "1980 (Leipzig)",
+      "role": "Antirassismus-Trainerin, Bestsellerautorin, Podcasterin & Speakerin",
+      "categories": [
+        "Antirassismus",
+        "Podcast",
+        "Bildung & Empowerment"
+      ],
+      "platforms": [
+        "Instagram (@tupoka.o)",
+        "TUPODCAST – Gespräche unter Schwestern",
+        "Tupokademie / Website"
+      ],
+      "key_works": [
+        "exit RACISM: Rassismuskritisch denken lernen (Unrast Verlag, 2017; Spiegel-Bestseller 2020)",
+        "Und jetzt du. Rassismuskritisch leben (Penguin, 2022) & Ein rassismuskritisches Alphabet (2022)",
+        "Trotzdem zuhause: Memoir (Penguin, 2026)",
+        "Host von TUPODCAST – Gespräche unter Schwestern (seit 2019, Safer Space für Schwarze Frauen)",
+        "Goldener Blogger 2024 (Blogger*in des Jahres), Emilie-Jäger-Preis Bern (2023)"
+      ],
+      "summary": "Die bekannteste rassismuskritische Bildungsarbeiterin im deutschsprachigen Raum; prägte Begriffe wie „Happyland“ und schafft mit TUPODCAST einen zentralen Empowerment-Raum für Schwarze Frauen.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Tupoka_Ogette",
+        "https://www.tupoka.de/presse/",
+        "https://staatstheater-nuernberg.de/spielplan-23-24/live-tupodcast/08-11-2023/1930"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/tupoka-ogette.jpg",
+        "wikimedia_file": "File:Tupoka Ogette - Republica 2023 03.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Tupoka_Ogette_-_Republica_2023_03.jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Kritzolina",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "alice-hasters",
+      "name": "Alice Hasters",
+      "region": "DACH – Deutschland (Berlin)",
+      "country": "DE",
+      "born": "10.06.1989 (Köln)",
+      "role": "Journalistin, Bestsellerautorin & Podcasterin",
+      "categories": [
+        "Antirassismus",
+        "Feminismus",
+        "Podcast & Journalismus"
+      ],
+      "platforms": [
+        "Podcast Feuer & Brot (mit Maxi Häcke, seit 2016)",
+        "Instagram",
+        "Bücher & Essays"
+      ],
+      "key_works": [
+        "Was weiße Menschen nicht über Rassismus hören wollen, aber wissen sollten (Hanser, 2019; Bestseller 2020)",
+        "Identitätskrise (Hanser, 2023) & Anti Opfer. Warum wir Verletzlichkeit verachten (Ullstein, 2026)",
+        "Co-Host des einflussreichen feministischen & popkulturellen Podcasts Feuer & Brot",
+        "Kulturjournalistin des Jahres (2020), Bert-Donnepp-Preis (2023)"
+      ],
+      "summary": "Eine der einflussreichsten Schwarzen Publizistinnen und Podcasterinnen im DACH-Raum, die Alltagsrassismus, Feminismus, Identitätspolitik und Popkultur scharfsinnig und zugänglich verbindet.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Alice_Hasters",
+        "https://www.hanser-literaturverlage.de/personen/alice-hasters-p-1519",
+        "https://www.deutschlandfunk.de/alltaeglicher-rassismus-alice-hasters-sprache-praegt-100.html"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/alice-hasters.jpg",
+        "wikimedia_file": "File:Hart aber fair 2024-08-05-0440.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hart_aber_fair_2024-08-05-0440.jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Raimond Spekking",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "emilia-roig",
+      "name": "Dr. Emilia Roig",
+      "region": "DACH – Deutschland (Berlin)",
+      "country": "DE",
+      "born": "1983 (bei Paris; lebt seit 2005 in Berlin)",
+      "role": "Politikwissenschaftlerin, Bestsellerautorin, Aktivistin & Speakerin",
+      "categories": [
+        "Intersektionaler Feminismus",
+        "Antirassismus",
+        "Queer & Links"
+      ],
+      "platforms": [
+        "Instagram (@emiliaroig)",
+        "Keynotes",
+        "Center for Intersectional Justice (2017–2024)"
+      ],
+      "key_works": [
+        "Gründerin & langjährige Direktorin des Center for Intersectional Justice (CIJ, Berlin, 2017–2024)",
+        "Why We Matter. Das Ende der Unterdrückung (Aufbau, 2021; Bestseller)",
+        "Das Ende der Ehe. Für eine Revolution der Liebe (Ullstein, 2023)"
+      ],
+      "summary": "Zentrale Theoretikerin und Aktivistin für Intersektionalität in Europa; zeigt anhand von Machtstrukturen, wie Rassismus, Patriarchat, Klassismus und Queerfeindlichkeit ineinandergreifen.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Emilia_Roig",
+        "https://www.fes.de/asd/buch-essenz/emilia-roig-2021-why-we-matter-das-ende-der-unterdrueckung",
+        "https://www.deutschland.de/de/topic/leben/emilia-roig-feministische-queere-ikone"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/emilia-roig.jpg",
+        "wikimedia_file": "File:Emilia Roig at Republica 2024 02.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Emilia_Roig_at_Republica_2024_02.jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Kritzolina",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "natasha-a-kelly",
+      "name": "Prof. Dr. Natasha A. Kelly",
+      "region": "DACH – Deutschland (Berlin / Bayreuth)",
+      "country": "DE",
+      "born": "09.11.1973 (London)",
+      "role": "Professorin für Global African Arts, Kommunikationswissenschaftlerin, Autorin & Kuratorin",
+      "categories": [
+        "Schwarzer Feminismus",
+        "Wissenschaft & Dekolonialität",
+        "Kunst & Film"
+      ],
+      "platforms": [
+        "Universität Bayreuth / Iwalewahaus",
+        "Publikationen & Film",
+        "Instagram / Vorträge"
+      ],
+      "key_works": [
+        "Seit Okt. 2025 Inhaberin des Lehrstuhls für Global African Arts & Leiterin des Iwalewahauses (Uni Bayreuth)",
+        "Bücher: Afrokultur (2016), Sisters & Souls (2015), Schwarz. Deutsch. Weiblich. (Piper, 2023)",
+        "Dokumentarfilm Millis Erwachen (10. Berlin Biennale 2018) & Theaterreihe M(a)y Sisters",
+        "Gründungsmitglied des Black European Academic Network (BEAN)"
+      ],
+      "summary": "Schlüsselfigur des Schwarzen Feminismus und der dekolonialen Erinnerungskultur in Deutschland, die Wissenschaft, Kunst, Aktivismus und das Erbe von May Ayim und Audre Lorde in die Gegenwart trägt.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Natasha_A._Kelly",
+        "https://ubtaktuell.uni-bayreuth.de/prof-kelly",
+        "https://www.muenchner-kammerspiele.de/en/wir/3546-prof-dr-natasha-a-kelly"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/natasha-a-kelly.jpg",
+        "wikimedia_file": "File:Natasha A. Kelly at Republica 2024 01.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Natasha_A._Kelly_at_Republica_2024_01.jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Kritzolina",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "tarik-tesfu",
+      "name": "Tarik Tesfu",
+      "region": "DACH – Deutschland (Berlin; Studienzeit in Wien)",
+      "country": "DE",
+      "born": "1985 (Ruhrgebiet; eritreische Eltern)",
+      "role": "Moderator, Content Creator, YouTuber & queer-feministischer Aktivist",
+      "categories": [
+        "Queer-Feminismus",
+        "Antirassismus",
+        "YouTube & TV"
+      ],
+      "platforms": [
+        "YouTube (Tariks Genderkrise)",
+        "Instagram",
+        "ARD / funk (Jäger & Sammler, A Glamorous Takeover)"
+      ],
+      "key_works": [
+        "YouTube-Kanal Tariks Genderkrise (Satire & Aufklärung zu Rassismus, Feminismus, Queerfeindlichkeit)",
+        "Host bei Jäger & Sammler (funk) und deep und deutlich (NDR)",
+        "ARD-Dokuformat A Glamorous Takeover (seit 2022) über queere Subkulturen"
+      ],
+      "summary": "Sichtbare Schwarze queere Medienpersönlichkeit im deutschsprachigen Raum (studierte Publizistik & Gender Studies an der Uni Wien), die mit Humor und Haltung gegen Rassismus und Hass im Netz antritt.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Tarik_Tesfu"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/tarik-tesfu.jpg",
+        "wikimedia_file": "File:MJK 61032 Tarik Tesfu (Hessischer Film- und Kinopreis 2019).jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:MJK_61032_Tarik_Tesfu_(Hessischer_Film-_und_Kinopreis_2019).jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Martin Kraft",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "malcolm-ohanwe",
+      "name": "Malcolm Ohanwe",
+      "region": "DACH – Deutschland (München / Berlin)",
+      "country": "DE",
+      "born": "1993 (München; igbo-nigerianisch & deutsch-palästinensisch)",
+      "role": "Journalist, Podcaster & Kulturkritiker",
+      "categories": [
+        "Podcast",
+        "Antirassismus",
+        "Identität & Popkultur"
+      ],
+      "platforms": [
+        "Podcast Kanackische Welle (2018–2021, funk)",
+        "BR / Medien",
+        "Social Media"
+      ],
+      "key_works": [
+        "Co-Host des preisgekrönten Podcasts Kanackische Welle (mit Marcel Aburakia, 2018–2021, u. a. bei funk)",
+        "Journalistische Arbeiten zu Rassismus, Schwarzer Popkultur & Mehrfachidentitäten u. a. für BR Puls, ZEIT, ARD"
+      ],
+      "summary": "Mitbegründer eines der stilprägendsten deutschsprachigen Podcasts über Rassismus, Selbstbezeichnung und Mehrfachidentitäten im Einwanderungsland Deutschland.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Malcolm_Ohanwe",
+        "https://de.wikipedia.org/wiki/Kanackische_Welle",
+        "https://www.deutschlandfunk.de/die-kanackische-welle-perspektiven-besprechen-100.html"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/malcolm-ohanwe.jpg",
+        "wikimedia_file": "File:Malcolm Ohanwe Presseclub.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Malcolm_Ohanwe_Presseclub.jpg",
+        "license": "CC0",
+        "credit": "MalcolmOhanweOffiziell",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "aminata-toure",
+      "name": "Aminata Touré",
+      "region": "DACH – Deutschland (Schleswig-Holstein)",
+      "country": "DE",
+      "born": "15.11.1992 (Neumünster; malische Eltern)",
+      "role": "Politikerin (Bündnis 90/Die Grünen), Autorin & Antirassismus-Stimme",
+      "categories": [
+        "Politik & Repräsentation",
+        "Antirassismus",
+        "Feminismus"
+      ],
+      "platforms": [
+        "Instagram",
+        "Landespolitik & Medien",
+        "Bücher"
+      ],
+      "key_works": [
+        "Erste afrodeutsche Landtagsvizepräsidentin (2019) und erste Schwarze Ministerin in Deutschland (seit Juni 2022, Sozialministerin Schleswig-Holstein)",
+        "Schwerpunkte: Antirassismus, Gleichstellung, Jugend-, Migrations- und Queerpolitik"
+      ],
+      "summary": "Historische Wegbereiterin in der deutschen Politik und reichweitenstarke Stimme einer jungen, antirassistischen und feministischen Generation.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Aminata_Tour%C3%A9_(Politikerin,_1992)",
+        "https://en.wikipedia.org/wiki/Aminata_Tour%C3%A9_(German_politician)"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/aminata-toure.jpg",
+        "wikimedia_file": "File:Aminata Touré (Juli 2021, Kiel).jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Aminata_Tour%C3%A9_(Juli_2021,_Kiel).jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "MAGuenther",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "jasmina-kuhnke",
+      "name": "Jasmina Kuhnke",
+      "region": "DACH – Deutschland",
+      "country": "DE",
+      "born": "1982 (Hagen)",
+      "role": "Schriftstellerin, Aktivistin, Comedienne & Social-Media-Stimme (vormals Quattromilf)",
+      "categories": [
+        "Antirassismus",
+        "Links & Aktivismus",
+        "Literatur"
+      ],
+      "platforms": [
+        "Social Media",
+        "Literatur (Rowohlt)",
+        "Bühne & Film"
+      ],
+      "key_works": [
+        "Bestseller-Debütroman Schwarzes Herz (Rowohlt, 2021)",
+        "Roman White Lives Matter (2024)",
+        "Deutliche öffentliche Interventionen gegen rechte Verlage und Rassismus im Literaturbetrieb (u. a. Frankfurter Buchmesse 2021)"
+      ],
+      "summary": "Unüberhörbare linke und antirassistische Autorin und Aktivistin, die über Social Media und Literatur konsequent gegen Rechtsextremismus, Sexismus und Anti-Schwarzen Rassismus mobilisiert.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Jasmina_Kuhnke",
+        "https://www.rowohlt.de/buch/jasmina-kuhnke-schwarzes-herz-9783499006784",
+        "https://www.deutschlandfunkkultur.de/jasmina-kuhnke-schwarzes-herz-ein-buch-und-seine-fangemeinde-100.html"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://www.rowohlt.de/autor/jasmina-kuhnke-33674",
+        "source": "Rowohlt Verlag",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "hadija-haruna-oelker",
+      "name": "Hadija Haruna-Oelker",
+      "region": "DACH – Deutschland (Frankfurt am Main)",
+      "country": "DE",
+      "born": "1980 (Frankfurt am Main)",
+      "role": "Journalistin, Politikwissenschaftlerin, Moderatorin, Podcasterin & Autorin",
+      "categories": [
+        "Antirassismus",
+        "Intersektionalität",
+        "Journalismus & Podcast"
+      ],
+      "platforms": [
+        "hr-iNFO / Radio & Podcasts",
+        "re:publica & Vorträge",
+        "Bücher"
+      ],
+      "key_works": [
+        "Die Schönheit der Differenz. Miteinander anders denken (btb, 2022; nominiert für den Preis der Leipziger Buchmesse)",
+        "Langjährige Hörfunk-, Podcast- & Diskursmoderation zu Rassismus, Jugendkultur und Differenz"
+      ],
+      "summary": "Verbindet Politikwissenschaft, öffentlich-rechtlichen Journalismus und rassismuskritische Debattenkultur und plädiert für ein solidarisches Miteinander jenseits von Ausgrenzung.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Hadija_Haruna-Oelker",
+        "https://www.fischerverlage.de/autor/hadija-haruna-oelker-1022589",
+        "https://www.th-koeln.de/hochschule/die-schoenheit-der-differenz_104712.php"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/hadija-haruna-oelker.jpg",
+        "wikimedia_file": "File:Hadija Haruna-Oelker-1040310.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Hadija_Haruna-Oelker-1040310.jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Harald Krichel",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "sharon-dodua-otoo",
+      "name": "Sharon Dodua Otoo",
+      "region": "DACH – Deutschland (Berlin)",
+      "country": "DE",
+      "born": "1972 (London)",
+      "role": "Schriftstellerin, Publizistin & Aktivistin (u. a. ISD)",
+      "categories": [
+        "Schwarzer Feminismus",
+        "Literatur",
+        "Antirassismus & Dekolonialität"
+      ],
+      "platforms": [
+        "Literatur (S. Fischer)",
+        "Podcast-Gästin & Lesungen",
+        "ISD-Umfeld"
+      ],
+      "key_works": [
+        "Ingeborg-Bachmann-Preis 2016 (Klagenfurt, Österreich!) für Herr Gröttrup setzt sich hin",
+        "Debütroman Adas Raum (S. Fischer, 2021) – verwebt Schwarze weibliche Geschichte von Ghana im 15. Jh. bis ins Berlin des 21. Jh.",
+        "Herausgeberin der Buchreihe Witnessed (edition assemblage) für Schwarze Perspektiven"
+      ],
+      "summary": "Verknüpft in preisgekrönter Literatur und aktivistischer Arbeit Schwarze feministische Geschichte, Kolonialismuskritik und die Gegenwart im deutschsprachigen Raum.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Sharon_Dodua_Otoo",
+        "https://de.wikipedia.org/wiki/Adas_Raum",
+        "https://www.fischerverlage.de/buch/sharon-dodua-otoo-adas-raum-9783596299386"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/sharon-dodua-otoo.jpg",
+        "wikimedia_file": "File:Sharon Dodua Otoo - Bachmannpreisgewinnerin 2016.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Sharon_Dodua_Otoo_-_Bachmannpreisgewinnerin_2016.jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Amrei-Marie",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "aminata-belli",
+      "name": "Aminata Belli",
+      "region": "DACH – Deutschland (Hamburg / Berlin)",
+      "country": "DE",
+      "born": "1992 (Bad Oldesloe)",
+      "role": "Journalistin, TV-Moderatorin & Social-Media-Creator",
+      "categories": [
+        "Antirassismus",
+        "Jugend-Medien & Social Media",
+        "Feminismus"
+      ],
+      "platforms": [
+        "Instagram",
+        "funk (follow me.reports)",
+        "NDR (deep und deutlich)",
+        "ZDF Kontext"
+      ],
+      "key_works": [
+        "Reporterin bei follow me.reports (funk) zu Rassismus, mentaler Gesundheit und sozialen Fragen",
+        "Moderatorin von deep und deutlich (NDR) und ZDF Kontext",
+        "Förderpreis des Deutschen Fernsehpreises (2021) & Forbes 30 Under 30 DACH (2021)"
+      ],
+      "summary": "Erreicht über Social Media, funk und TV besonders junge Zielgruppen mit klaren antirassistischen und feministischen Haltungen.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Aminata_Belli",
+        "https://www.toleranzraeume.org/biografien/aminata-belli/",
+        "https://www.muenchner-kammerspiele.de/en/wir/48806-aminata-belli"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/aminata-belli.jpg",
+        "wikimedia_file": "File:2024-09-25-Aminata Belli-Deutscher Fernsehpreis 2024 -167A7594 (cropped).jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:2024-09-25-Aminata_Belli-Deutscher_Fernsehpreis_2024_-167A7594_(cropped).jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Superbass",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "mandy-abou-shoak",
+      "name": "Mandy Abou Shoak",
+      "region": "DACH – Schweiz (Zürich)",
+      "country": "CH",
+      "born": "1989 (Khartum, Sudan)",
+      "role": "Politikerin (SP Zürich), Sozialarbeiterin, Menschenrechtsaktivistin & Podcast-Moderatorin",
+      "categories": [
+        "Antirassismus",
+        "Links & Politik",
+        "Podcast & Frauenrechte"
+      ],
+      "platforms": [
+        "Podcast Reden wir! 20 Stimmen zu Rassismus (FRB Schweiz)",
+        "Kantonsrat Zürich (SP)",
+        "Workshops & Coaching"
+      ],
+      "key_works": [
+        "Seit 2023 SP-Kantonsrätin im Kanton Zürich mit Fokus auf Frauenrechte, Gleichstellung & strukturellen Rassismus",
+        "Co-Moderatorin des Podcasts Reden wir! 20 Stimmen zu Rassismus der Fachstelle für Rassismusbekämpfung (FRB)",
+        "Unabhängige Beraterin & Coachin gegen Anti-Schwarzen Rassismus und Gewalt"
+      ],
+      "summary": "Eine der profiliertesten linken Schwarzen Stimmen der Schweiz zwischen parlamentarischer Politik, Sozialer Arbeit, Antirassismus-Coaching und Podcast-Moderation.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Mandy_Abou_Shoak",
+        "https://www.frb.admin.ch/de/podcast",
+        "https://spzuerich.ch/person/mandy-abou-shoak/"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/mandy-abou-shoak.jpg",
+        "wikimedia_file": "File:211029184206 rhn4809 www.huenerfauth.ch.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:211029184206_rhn4809_www.huenerfauth.ch.jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Bannanis89",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "anja-nunyola-glover",
+      "name": "Anja Nunyola Glover",
+      "region": "DACH – Schweiz",
+      "country": "CH",
+      "born": "Schweiz",
+      "role": "Soziologin, Bestsellerautorin, Podcasterin & Antirassismus-Expertin",
+      "categories": [
+        "Podcast",
+        "Antirassismus",
+        "Feminismus & Kolonialismuskritik"
+      ],
+      "platforms": [
+        "Home Podcast (DE/FR/EN)",
+        "Missing Chapters Podcast (mit IZFG Uni Bern)",
+        "nunyola.ch"
+      ],
+      "key_works": [
+        "Host des Home Podcast über Machtverhältnisse, Rassismus, Feminismus, Kolonialismus und Zugehörigkeit (DE/FR/EN)",
+        "Co-Produzentin des Podcasts Missing Chapters (Rassismus & Wissensproduktion an Hochschulen, IZFG Uni Bern)",
+        "Buch „Was ich dir nicht sage“ (2024) über Rassismus in der Schweiz & regelmäßige SRF-Expertin"
+      ],
+      "summary": "Zentrale Schweizer Podcasterin und Soziologin, die dreisprachig (DE/FR/EN) gesellschaftliche Machtverhältnisse, Racial Profiling und Alltagsrassismus in der Schweiz analysiert.",
+      "sources": [
+        "https://nunyola.ch/antirassismus-1",
+        "https://podcasts.apple.com/ch/podcast/home-podcast/id1508026344",
+        "https://www.srf.ch/audio/news-plus-das-thema-des-tages-in-15-minuten/neue-antirassismus-strategie-was-tun-gegen-rassismus?id=AUDI20251208_NR_0071"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://images.squarespace-cdn.com/content/v1/63e2461e518c5875dab38a20/2604239a-649d-4fb3-b84b-41b35cf834f6/AnjaGlover_kluka_12.jpg",
+        "source": "nunyola.ch",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "jovita-dos-santos-pinto",
+      "name": "Jovita dos Santos Pinto",
+      "region": "DACH – Schweiz (Bern / Zürich)",
+      "country": "CH",
+      "born": "Schweiz",
+      "role": "Historikerin, Kulturwissenschaftlerin, Aktivistin & Plattformgründerin",
+      "categories": [
+        "Schwarzer Feminismus",
+        "Postkoloniale Geschichte",
+        "Wissenschaft & Archiv"
+      ],
+      "platforms": [
+        "histnoire.ch",
+        "IZFG Universität Bern",
+        "Bla*Sh Netzwerk",
+        "Missing Chapters Podcast (Gast)"
+      ],
+      "key_works": [
+        "Gründerin von histnoire.ch – digitale Dokumentationsplattform Schwarzer Frauen in der Schweizer Öffentlichkeit",
+        "Mitherausgeberin des Standardwerks Un/doing Race – Rassifizierung in der Schweiz (Seismo Verlag, 2022)",
+        "Forschung am IZFG der Universität Bern zu postkolonialen Öffentlichkeiten & Schwarzem Feminismus"
+      ],
+      "summary": "Schlüsselfigur der postkolonialen und schwarzfeministischen Wissensproduktion in der Schweiz; baut mit histnoire.ch ein nachhaltiges digitales Archiv Schwarzer Frauen auf.",
+      "sources": [
+        "https://www.landesmuseum.ch/de/veranstaltung/zuruckschauen-der-oppositionelle-blick-als-postkoloniale-methode-29271",
+        "https://www.hsozkult.de/publicationreview/id/reb-129132",
+        "https://www.gendercampus.ch/en/podcast/wissensproduktion-im-postkolonialen-moment-der-schweiz-eine-kritik-aus-schwarzfeministischer-perspektive-keynote-von-jovita-dos-santos-pinto-im-rahmen-der-konferenz-rassismus-und-hochschule"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://www.landesmuseum.ch/landesmuseum/ihr-besuch/schulen/2024/kolonial/15740/image-thumb__15740__format_16to9_container/jovita-dos-santos-pinto.55e30c8d.jpg",
+        "source": "Landesmuseum Zürich",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "brandy-butler",
+      "name": "Brandy Butler",
+      "region": "DACH – Schweiz (Zürich)",
+      "country": "CH",
+      "born": "Reading, Pennsylvania (USA); lebt und wirkt in Zürich",
+      "role": "Performancekünstlerin, Musikerin, Pädagogin & queer-feministische Aktivistin",
+      "categories": [
+        "Queer-Feminismus",
+        "Antirassismus",
+        "Kunst & Kultur"
+      ],
+      "platforms": [
+        "Bühne & Kultur (Schauspielhaus Zürich, Tanzhaus)",
+        "Black Performance Lab",
+        "Drag Story Time"
+      ],
+      "key_works": [
+        "Auszeichnung der Stadt Zürich für besondere kulturelle Verdienste (2023)",
+        "Organisatorin des Black Performance Lab (Space für queere PoC-Performer:innen) und der Schweizer Drag Story Time",
+        "Starke Stimme der Schweizer Black-Lives-Matter- und BIPOC-Kulturbewegung"
+      ],
+      "summary": "Eine der wichtigsten Kulturvermittlerinnen und queer-feministischen Aktivistinnen Zürichs, die Safer Spaces für Schwarze und queere Kunstschaffende in der Schweiz aufbaut.",
+      "sources": [
+        "https://www.musikzeitung.ch/news/2023/04/stadt-zuerich-zeichnet-brandy-butler-aus",
+        "https://histnoire.ch/material/brandy-butler/",
+        "https://www.schauspielhaus.ch/en/personen/488/brandy-butler"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://histnoire.ch/wp-content/uploads/2020/07/brandy-butler-histnoire-1024x861.jpg",
+        "source": "histnoire.ch",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "aurel-mertz",
+      "name": "Aurel Mertz",
+      "region": "DACH – Deutschland (Berlin / Stuttgart)",
+      "country": "DE",
+      "born": "1989 (Stuttgart)",
+      "role": "Podcaster, Satiriker, Moderator & Comedy-Creator",
+      "categories": [
+        "Podcast",
+        "Satire & Antirassismus",
+        "Junge Medien / Gen Z"
+      ],
+      "platforms": [
+        "Spotify Podcast (Das Aurel Update)",
+        "ZDFneo (Aurel Original, Neo Tropic Tonight)",
+        "NDR (deep und deutlich)",
+        "Instagram"
+      ],
+      "key_works": [
+        "Spotify-Original-Podcast Das Aurel Update & ZDFneo-Formate Aurel Original / Neo Tropic Tonight",
+        "Co-Moderator bei deep und deutlich (NDR, mit Aminata Belli) — sehr beliebt bei jungen Zuschauer:innen",
+        "Kleinkunstpreis Baden-Württemberg (2025)"
+      ],
+      "summary": "Einer der bekanntesten jungen Schwarzen Satiriker und Podcaster im DACH-Raum, der Alltagsrassismus, Gesellschaft und Popkultur klug, humorvoll und demokratisch beleuchtet.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Aurel_Mertz"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/aurel-mertz.jpg",
+        "wikimedia_file": "File:Aurel Mertz (2025).jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Aurel_Mertz_(2025).jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Mozamaniac",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "bruder-steve",
+      "name": "Bruder Stève",
+      "region": "DACH – Deutschland",
+      "country": "DE",
+      "born": "Deutschland (Gen Z / junge Generation)",
+      "role": "TikTok-Creator & Antirassismus-Educator",
+      "categories": [
+        "TikTok & Jugendbildung",
+        "Antirassismus",
+        "Kultur & Humor"
+      ],
+      "platforms": [
+        "TikTok (über 1,7 Mio. Follower)",
+        "Instagram"
+      ],
+      "key_works": [
+        "Reichweitenstarke Kurzvideos über afrikanische Kulturen, das Aufwachsen in der Provinz und Alltagsrassismus",
+        "Positiv porträtiert und empfohlen von der Amadeu Antonio Stiftung & Belltower.News als Best-Practice für Antirassismus auf TikTok"
+      ],
+      "summary": "Erreicht mit sympathischer, humorvoller Aufklärung ein Millionenpublikum auf TikTok und baut Vorurteile bei Jugendlichen niedrigschwellig ab — 100 % konstruktiv und FSK 0.",
+      "sources": [
+        "https://www.amadeu-antonio-stiftung.de/antirassismus-und-unterhaltung-auf-tiktok-82547/",
+        "https://www.belltower.news/interview-antirassismus-und-unterhaltung-auf-tiktok-129033/"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://www.belltower.news/interview-antirassismus-und-unterhaltung-auf-tiktok-129033/",
+        "source": "Belltower.News / Amadeu Antonio Stiftung",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "mo-asumang",
+      "name": "Mo Asumang",
+      "region": "DACH – Deutschland (Berlin)",
+      "country": "DE",
+      "born": "1963 (Kassel)",
+      "role": "Filmemacherin, Autorin, Moderatorin & Dialog-Pionierin",
+      "categories": [
+        "Demokratie & Dialog",
+        "Antirassismus",
+        "Film & Bildung"
+      ],
+      "platforms": [
+        "ZDF / ARTE / 3sat Dokumentationen",
+        "mo:dialog Workshops",
+        "Bücher"
+      ],
+      "key_works": [
+        "Preisgekrönte Dokumentarfilme Die Arier (2014), Roots Germania (2007) & 3sat-Reihe Mo Asumang und... (2022)",
+        "Spiegel-Bestseller Mo und die Arier (2016) — setzt auf mutigen, gewaltfreien Dialog gegen Hass",
+        "Ausgezeichnet mit dem Bundesverdienstkreuz am Bande (2019) & Verdienstorden des Landes Berlin (2016)"
+      ],
+      "summary": "Herausragendes demokratisches Vorbild gegen Rassismus und Rechtsextremismus; unterbricht mit Zivilcourage, Offenheit und Dialog den Kreislauf von Hass.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Mo_Asumang"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/mo-asumang.jpg",
+        "wikimedia_file": "File:MJK 36934 Mo Asumang (Berlinale 2019).jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:MJK_36934_Mo_Asumang_(Berlinale_2019).jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Martin Kraft",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "mirrianne-mahn",
+      "name": "Mirrianne Mahn",
+      "region": "DACH – Deutschland (Frankfurt am Main)",
+      "country": "DE",
+      "born": "08.06.1989 (Buea, Kamerun; aufgewachsen im Hunsrück)",
+      "role": "Autorin, Theatermacherin, Kommunalpolitikerin & Diversitäts-Referentin",
+      "categories": [
+        "Literatur & Kultur",
+        "Antirassismus & Feminismus",
+        "Kommunalpolitik"
+      ],
+      "platforms": [
+        "Literatur (Rowohlt)",
+        "Stadtpolitik Frankfurt",
+        "Podcast-Gästin (u. a. Live-TUPODCAST)"
+      ],
+      "key_works": [
+        "Vielgelobter Debütroman Issa (Rowohlt, 2024) über Generationen Schwarzer Frauen zwischen Kamerun und Deutschland",
+        "Engagierte Referentin für Diversitätsentwicklung, Theatermacherin & Frankfurter Stadtpolitikerin"
+      ],
+      "summary": "Junge, reflektierte Stimme zwischen Literatur, Theater und kommunaler Demokratie, die Schwarze weibliche Perspektiven einfühlsam und literarisch stark erzählt.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Mirrianne_Mahn",
+        "https://www.rowohlt.de/buch/mirrianne-mahn-issa-9783499013478"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://www.rowohlt.de/magazin/im-gespraech/mirrianne-mahn-ueber-ihren-debuetroman-issa",
+        "source": "Rowohlt Verlag",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "teddy-teclebrhan",
+      "name": "Tedros „Teddy“ Teclebrhan",
+      "region": "DACH – Deutschland (Stuttgart / Berlin)",
+      "country": "DE",
+      "born": "01.09.1983 (Asmara, Eritrea; aufgewachsen in Deutschland)",
+      "role": "Comedian, Schauspieler, Musiker & YouTube-Pionier",
+      "categories": [
+        "Popkultur & Jugend",
+        "Gesellschaftssatire",
+        "Film & YouTube"
+      ],
+      "platforms": [
+        "YouTube (TeddyComedy)",
+        "Bühne & TV (LOL, Wer stiehlt mir die Show)",
+        "Kino"
+      ],
+      "key_works": [
+        "Einer der bekanntesten und beliebtesten Schwarzen Entertainer bei Jugendlichen im gesamten DACH-Raum",
+        "Schauspielrolle als Erzieher Robert im preisgekrönten Kinofilm Systemsprenger (Silberner Bär Berlinale 2019)",
+        "Gesellschaftskritische Satire auf Alltagsrassismus, Vorurteile und Integrationsklischees"
+      ],
+      "summary": "Verbindet enorme Reichweite bei jungen Menschen mit warmherziger Comedy, Musik und scharfer, aber immer verbindender Gesellschaftssatire.",
+      "sources": [
+        "https://de.wikipedia.org/wiki/Tedros_Teclebrhan",
+        "https://en.wikipedia.org/wiki/Teddy_Teclebrhan"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/teddy-teclebrhan.jpg",
+        "wikimedia_file": "File:Teddy Teclebrhan 2012.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Teddy_Teclebrhan_2012.jpg",
+        "license": "CC BY 3.0",
+        "credit": "MESH Collective",
+        "fsk": "FSK 0"
+      }
+    }
+  ],
+  "international": [
+    {
+      "slug": "ibram-x-kendi",
+      "name": "Dr. Ibram X. Kendi",
+      "region": "International – USA",
+      "country": "US",
+      "born": "13.08.1982 (New York City)",
+      "role": "Historiker, Bestsellerautor, Antirassismus-Forscher & Podcaster",
+      "categories": [
+        "Antirassismus",
+        "Podcast",
+        "Wissenschaft & Politik"
+      ],
+      "platforms": [
+        "Podcast Be Antiracist with Ibram X. Kendi",
+        "Instagram / X",
+        "Bücher"
+      ],
+      "key_works": [
+        "How to Be an Antiracist (2019, dt. Wie man ein Antirassist wird) & Stamped from the Beginning (National Book Award)",
+        "Host des Podcasts Be Antiracist with Ibram X. Kendi (Pushkin Industries)",
+        "TIME 100 einflussreichste Persönlichkeiten (2020)"
+      ],
+      "summary": "Prägte weltweit das moderne Verständnis von aktivem Antirassismus als bewusste politische und strukturelle Haltung statt bloßem „Nicht-Rassistisch-Sein“.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ibram_X._Kendi",
+        "https://www.ibramxkendi.com/be-antiracist-podcast"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/ibram-x-kendi.jpg",
+        "wikimedia_file": "File:Ibram X. Kendi 2021 (cropped).jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Ibram_X._Kendi_2021_(cropped).jpg",
+        "license": "CC BY-SA 2.0",
+        "credit": "Oregon State University",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "blair-imani",
+      "name": "Blair Imani",
+      "region": "International – USA",
+      "country": "US",
+      "born": "31.10.1993 (USA)",
+      "role": "Content Creator, Historikerin, Autorin & intersektionale Educator",
+      "categories": [
+        "Social Media & Bildung",
+        "Queer-Feminismus",
+        "Antirassismus"
+      ],
+      "platforms": [
+        "Instagram (@blairimani)",
+        "TikTok",
+        "YouTube",
+        "Smarter in Seconds"
+      ],
+      "key_works": [
+        "Erfinderin der viralen Kurzvideo-Bildungsreihe Smarter in Seconds (Antirassismus, Privilegien, Queer-Geschichte)",
+        "TIME100 Creator (2026) & Ms. Foundation Mary C. Wilson Award (2026)",
+        "Bücher: Read This to Get Smarter, Making Our Way Home (2020), Modern HERstory (2018)"
+      ],
+      "summary": "Eine der reichweitenstärksten Schwarzen, queeren, muslimischen Online-Educators weltweit; vermittelt komplexe intersektionale Theorie in prägnanten Kurzvideos.",
+      "sources": [
+        "https://www.blairimani.com/about",
+        "https://www.youtube.com/c/blairimani/videos"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://cdn.prod.website-files.com/63f48c89e9207065fa65140c/6a90dfef5557cf76b9ab7fd5_blair%20portrait%20(1).png",
+        "source": "blairimani.com",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "rachel-cargle",
+      "name": "Rachel Elizabeth Cargle",
+      "region": "International – USA",
+      "country": "US",
+      "born": "1988 (Akron, Ohio)",
+      "role": "Aktivistin, Autorin, Bildungs-Unternehmerin & Stiftungsgründerin",
+      "categories": [
+        "Schwarzer Feminismus",
+        "Antirassismus",
+        "Mental Health & Bildung"
+      ],
+      "platforms": [
+        "Instagram (@rachel.cargle)",
+        "The Great Unlearn",
+        "The Loveland Foundation"
+      ],
+      "key_works": [
+        "Gründerin von The Loveland Foundation (2018) – finanziert kostenlose Psychotherapie für Schwarze Frauen und Mädchen",
+        "Gründerin von The Great Unlearn (Online-Lernplattform zu BIPOC-Wissen) & Elizabeth's Bookshop",
+        "Memoir A Renaissance of Our Own (2023)"
+      ],
+      "summary": "Verbindet reichweitenstarken Instagram-Aktivismus mit konkreter materieller Solidarität für die psychische Gesundheit Schwarzer Frauen und antirassistischer Erwachsenenbildung.",
+      "sources": [
+        "https://thelovelandfoundation.org/about/",
+        "https://kripalu.org/people/rachel-cargle",
+        "https://www.penguinrandomhouse.com/authors/2288945/rachel-e-cargle/"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://kripalu.org/sites/default/files/styles/headshot_medium/public/2020-03/Rachel-Cargle_2023.jpg",
+        "source": "Kripalu / Press",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "alicia-garza",
+      "name": "Alicia Garza",
+      "region": "International – USA",
+      "country": "US",
+      "born": "04.01.1981 (Oakland, Kalifornien)",
+      "role": "Mitbegründerin Black Lives Matter, Strategin, Autorin & Podcasterin",
+      "categories": [
+        "Links & Organizing",
+        "Antirassismus",
+        "Podcast"
+      ],
+      "platforms": [
+        "Podcast Lady Don't Take No (seit 2020)",
+        "Black Futures Lab",
+        "Instagram"
+      ],
+      "key_works": [
+        "Mitbegründerin der weltweiten Bewegung #BlackLivesMatter (2013)",
+        "Host des politischen Podcasts Lady Don't Take No (seit April 2020)",
+        "Gründerin des Black Futures Lab & Autorin von The Purpose of Power (2020)"
+      ],
+      "summary": "Verbindet linkes Basis-Organizing, wirtschaftliche Gerechtigkeit und feministische Perspektiven; ihr wöchentlicher Podcast analysiert US- und Weltpolitik aus Schwarzer linker Sicht.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Alicia_Garza",
+        "https://podcasts.apple.com/us/podcast/lady-dont-take-no/id1507469180",
+        "https://www.womenshistory.org/stories/biographies/alicia-garza"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/alicia-garza.jpg",
+        "wikimedia_file": "File:Alicia Garza.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Alicia_Garza.jpg",
+        "license": "CC BY 3.0",
+        "credit": "Citizen University",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "brittany-packnett-cunningham",
+      "name": "Brittany Packnett Cunningham",
+      "region": "International – USA",
+      "country": "US",
+      "born": "12.11.1984 (St. Louis, Missouri)",
+      "role": "Aktivistin, Strategin, Moderatorin & Podcasterin",
+      "categories": [
+        "Antirassismus",
+        "Podcast",
+        "Bürgerrechte & Feminismus"
+      ],
+      "platforms": [
+        "Podcast UNDISTRACTED",
+        "Instagram / X",
+        "TED / Medien"
+      ],
+      "key_works": [
+        "Host des wöchentlichen Nachrichten- & Kulturpodcasts UNDISTRACTED (The Meteor)",
+        "Mitbegründerin von Campaign Zero gegen Polizeigewalt (aus der Ferguson-Bewegung)",
+        "TED-Speakerin & politische Analystin für intersektionale Gerechtigkeit"
+      ],
+      "summary": "Schlüsselstimme der Post-Ferguson-Generation, die mit UNDISTRACTED tagesaktuelle Politik, Popkultur und soziale Bewegungen aus Schwarzer feministischer Perspektive einordnet.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Brittany_Packnett_Cunningham",
+        "https://wearethemeteor.com/work/undistracted/",
+        "https://brittanypacknett.com/"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/brittany-packnett-cunningham.jpg",
+        "wikimedia_file": "File:Brittany Packnett.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Brittany_Packnett.jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Deaconn2",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "kat-blaque",
+      "name": "Kat Blaque",
+      "region": "International – USA",
+      "country": "US",
+      "born": "1990/1992 (Lynwood, Kalifornien)",
+      "role": "YouTuberin, Illustratorin, Schwarze Trans-Feministin & Aktivistin",
+      "categories": [
+        "Queer- & Trans-Feminismus",
+        "Links / BreadTube",
+        "YouTube"
+      ],
+      "platforms": [
+        "YouTube (Kat Blaque – True Tea)",
+        "Instagram",
+        "Illustration"
+      ],
+      "key_works": [
+        "YouTube-Reihe True Tea (seit 2017) zu Rassismus, Transfeindlichkeit, Feminismus und Schwarzer Kultur",
+        "Pionierin unter den Schwarzen linken Video-Essayistinnen (BreadTube-Umfeld)",
+        "Kurzfilm-Animation Sometimes You're A Caterpillar (mit Franchesca Ramsey) über Privilegien"
+      ],
+      "summary": "Eine der langjährigsten Schwarzen Trans-Creatorinnen auf YouTube; ihre Bildungsvideos zu Intersektionalität werden international auch in Unterrichtskontexten eingesetzt.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kat_Blaque",
+        "https://www.advocate.com/advocate50/2017/5/01/blaque-out"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://en.wikipedia.org/wiki/Kat_Blaque",
+        "source": "YouTube / Press",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "fd-signifier",
+      "name": "F.D Signifier",
+      "region": "International – USA",
+      "country": "US",
+      "born": "USA (ehemaliger Soziologie-Doktorand & Pädagoge)",
+      "role": "Linker Video-Essayist, Kultursoziologe & YouTuber",
+      "categories": [
+        "Links / BreadTube",
+        "YouTube Video-Essays",
+        "Antirassismus & Männlichkeitskritik"
+      ],
+      "platforms": [
+        "YouTube (F.D Signifier & Signified B Sides)",
+        "Nebula"
+      ],
+      "key_works": [
+        "Tiefgehende linke Video-Essays zu Schwarzer Kultur, Film, Hip-Hop, Kapitalismus und toxischer Männlichkeit",
+        "Kritische Auseinandersetzung mit Weißsein in der Online-Linken („Break Bread“)"
+      ],
+      "summary": "Einer der einflussreichsten linken Schwarzen Video-Essayisten auf YouTube, der soziologische Theorie, Popkultur-Analyse und antikapitalistische Kritik allgemeinverständlich verbindet.",
+      "sources": [
+        "https://news.thepublishpress.com/p/a-convo-with-fd-signifier",
+        "https://conceptuallyspeaking.buzzsprout.com/1073776/episodes/11158110-f-d-signifier-talks-pop-culture-sociology-and-the-pedagogy-of-youtube"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://news.thepublishpress.com/p/a-convo-with-fd-signifier",
+        "source": "The Publish Press / YouTube",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "reni-eddo-lodge",
+      "name": "Reni Eddo-Lodge",
+      "region": "International – Großbritannien (London)",
+      "country": "UK",
+      "born": "25.09.1989 (London)",
+      "role": "Journalistin, Bestsellerautorin, Verlegerin & Podcasterin",
+      "categories": [
+        "Antirassismus",
+        "Feminismus",
+        "Podcast"
+      ],
+      "platforms": [
+        "Podcast About Race with Reni Eddo-Lodge",
+        "Monument Books (Imprint seit 2024)",
+        "Journalismus"
+      ],
+      "key_works": [
+        "Why I'm No Longer Talking to White People About Race (2017; über 1 Mio. verkaufte Exemplare; erste Schwarze britische Autorin auf Platz 1 der UK-Buchcharts)",
+        "Preisgekrönter Podcast About Race with Reni Eddo-Lodge (seit 2018)",
+        "Projekt City of Women London (2020/2022) & Gründung des Verlagsimprints Monument Books (2024)"
+      ],
+      "summary": "Meilenstein-Autorin und Podcasterin des modernen europäischen Antirassismus und Feminismus.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Reni_Eddo-Lodge",
+        "https://de.wikipedia.org/wiki/Reni_Eddo-Lodge"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/reni-eddo-lodge.jpg",
+        "wikimedia_file": "File:Reni Eddo-Lodge at the People's Parliament.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Reni_Eddo-Lodge_at_the_People%27s_Parliament.jpg",
+        "license": "CC BY 3.0",
+        "credit": "Occupy News Network",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "munroe-bergdorf",
+      "name": "Munroe Bergdorf",
+      "region": "International – Großbritannien (London)",
+      "country": "UK",
+      "born": "11.09.1987 (London)",
+      "role": "Aktivistin, Autorin, Model & Trans-Feministin",
+      "categories": [
+        "Trans-Feminismus",
+        "Antirassismus",
+        "Social Media"
+      ],
+      "platforms": [
+        "Instagram (@munroebergdorf)",
+        "Bücher & TV",
+        "UN Women UK"
+      ],
+      "key_works": [
+        "Öffentliche Debatte über strukturellen Rassismus (2017) & Engagement als erste Trans-Frau in großen UK-Kampagnen",
+        "Autorin von Transitional (2023) & UN Women UK Champion",
+        "Reichweitenstarke Aufklärung zu Rassismus, Transrechten und Intersektionalität"
+      ],
+      "summary": "Eine der sichtbarsten Schwarzen Trans-Aktivistinnen Europas, die Rassismus- und Geschlechterkritik in den Mainstream trägt.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Munroe_Bergdorf"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/munroe-bergdorf.jpg",
+        "wikimedia_file": "File:Munroe Bergdorf on Proud to be me panel.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Munroe_Bergdorf_on_Proud_to_be_me_panel.jpg",
+        "license": "CC BY-SA 3.0",
+        "credit": "Hearst",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "mikaela-loach",
+      "name": "Mikaela Loach",
+      "region": "International – Großbritannien (Edinburgh / Jamaika)",
+      "country": "UK",
+      "born": "1998 (Kingston, Jamaika; aufgewachsen in UK)",
+      "role": "Klimagerechtigkeits- & Antirassismus-Aktivistin, Autorin & Podcasterin",
+      "categories": [
+        "Klimagerechtigkeit",
+        "Antirassismus & Links",
+        "Podcast"
+      ],
+      "platforms": [
+        "Instagram (@mikaelaloach)",
+        "The YIKES Podcast (mit Jo Becker)",
+        "AWETHU School of Organising"
+      ],
+      "key_works": [
+        "Co-Host von The YIKES Podcast (Klimakrise, Rassismus, Menschenrechte)",
+        "Bestseller It's Not That Radical: Climate Action to Transform Our World (2023) & Climate Is Just The Start (2025, Jugendbuch)",
+        "Mitbegründerin der AWETHU School of Organising (2024) & Klägerin im „Paid To Pollute“-Klimaverfahren gegen die UK-Regierung"
+      ],
+      "summary": "Verbindet antikapitalistische Klimagerechtigkeit, Schwarze Befreiung und praktisches Organizing — besonders stark auf Instagram, im Podcast und in der Jugendbildung.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mikaela_Loach",
+        "https://www.mikaelaloach.com/",
+        "https://www.theguardian.com/environment/2023/apr/16/its-my-calling-mikaela-loach-climate-campaigner-its-not-that-radical"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://images.squarespace-cdn.com/content/v1/5de3d8be631c6c6acaf7aac8/dcb9b384-3928-48c0-9531-6f4579c02b34/HEADSHOT.jpg",
+        "source": "The Safina Center / mikaelaloach.com",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "akala",
+      "name": "Akala (Kingslee James McLean Daley)",
+      "region": "International – Großbritannien (London)",
+      "country": "UK",
+      "born": "01.12.1983 (London)",
+      "role": "Autor, Rapper, Historiker-Pädagoge & linker Gesellschaftskritiker",
+      "categories": [
+        "Links & Klassenkritik",
+        "Antirassismus",
+        "Hip-Hop & Bildung"
+      ],
+      "platforms": [
+        "YouTube (@akalamusic)",
+        "Bücher & Vorträge",
+        "Hip-Hop Shakespeare Company"
+      ],
+      "key_works": [
+        "Sunday-Times-Bestseller Natives: Race and Class in the Ruins of Empire (2018)",
+        "Mitbegründer der Hip-Hop Shakespeare Company (Jugendbildung)",
+        "Millionenfach geklickte Vorträge & Interviews zu Kolonialismus, Klasse und Rassismus"
+      ],
+      "summary": "Verbindet Hip-Hop, marxistische Klassenanalyse und postkoloniale Geschichtsaufklärung zu einer der klarsten linken Schwarzen Stimmen Großbritanniens.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Akala_(rapper)",
+        "https://www.youtube.com/c/akalamusic/about"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/akala.jpg",
+        "wikimedia_file": "File:Akala crop 2014.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Akala_crop_2014.jpg",
+        "license": "CC BY 2.0",
+        "credit": "Southbank Centre (https://www.flickr.com/photos/southbankcentre/)",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "vanessa-nakate",
+      "name": "Vanessa Nakate",
+      "region": "International – Uganda / Global",
+      "country": "UG",
+      "born": "15.11.1996 (Kampala, Uganda)",
+      "role": "Klimagerechtigkeits- & Antirassismus-Aktivistin, UNICEF-Botschafterin & Autorin",
+      "categories": [
+        "Klimagerechtigkeit",
+        "Antirassismus & Globale Gerechtigkeit",
+        "Social Media"
+      ],
+      "platforms": [
+        "Instagram / X (@vanessa_vash)",
+        "Rise Up Movement",
+        "UN / UNICEF"
+      ],
+      "key_works": [
+        "Gründerin von Rise Up Movement & Youth for Future Africa sowie des Vash Green Schools Project (Solaranlagen für Schulen in Uganda)",
+        "Weltweite Debatte über Rassismus in Medien nach dem Wegschneiden ihres Bildes in Davos 2020 („You didn't just erase a photo, you erased a continent“)",
+        "Buch A Bigger Picture (2021), TIME100 Next, UNICEF Goodwill Ambassador (seit 2022)"
+      ],
+      "summary": "Globale Leitfigur für Klimagerechtigkeit aus dem Globalen Süden, die zeigt, warum Klimakrise und Rassismus untrennbar zusammenhängen.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Vanessa_Nakate",
+        "https://www.unicef.org/goodwill-ambassadors/vanessa-nakate",
+        "https://www.bsg.ox.ac.uk/people/vanessa-nakate"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/vanessa-nakate.jpg",
+        "wikimedia_file": "File:Vanessa Nakate.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Vanessa_Nakate.jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Paul Wamala Ssegujja",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "layla-f-saad",
+      "name": "Layla F. Saad",
+      "region": "International – Britisch-Ostafrikanisch / Global",
+      "country": "GB/QA",
+      "born": "1982 (Cardiff, Wales; ostafrikanische & arabische Wurzeln)",
+      "role": "Autorin, Antirassismus-Educator & Podcasterin",
+      "categories": [
+        "Antirassismus",
+        "Podcast",
+        "Bildung & Reflexion"
+      ],
+      "platforms": [
+        "Good Ancestor Podcast",
+        "Instagram (@laylafsaad)",
+        "Bücher"
+      ],
+      "key_works": [
+        "Virale Instagram-Challenge & NYT-Bestseller Me and White Supremacy (2020)",
+        "Host des Good Ancestor Podcast (Gespräche mit Changemakern über Rassismus, Identität & gesellschaftlichen Wandel)"
+      ],
+      "summary": "Schuf mit #MeAndWhiteSupremacy eines der weltweit meistgenutzten Selbstreflexions- und Bildungsformate der digitalen Antirassismus-Bewegung.",
+      "sources": [
+        "https://www.migration-lab.net/en/media/good-ancestor-podcast-by-layla-f-saad/",
+        "https://bameednetwork.com/resources/audio/good-ancestor-podcast/"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://images.squarespace-cdn.com/content/v1/5b6493dab27e396274fd7a35/1596208945834-DM5KE9HN6IOMQTIF3H4O/Layla+Saad+Author+Photo.JPG",
+        "source": "Pande Lecture Management / Press",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "trevor-noah",
+      "name": "Trevor Noah",
+      "region": "International – Südafrika / USA",
+      "country": "ZA/US",
+      "born": "20.02.1984 (Johannesburg, Südafrika; aufgewachsen in Soweto)",
+      "role": "Top-Podcaster, Autor, Moderator & Comedian",
+      "categories": [
+        "Top-Podcast",
+        "Antirassismus & Gesellschaft",
+        "Bildung & Humor"
+      ],
+      "platforms": [
+        "Spotify Podcast What Now? with Trevor Noah",
+        "Netflix",
+        "Trevor Noah Foundation"
+      ],
+      "key_works": [
+        "Host des weltweiten Top-Podcasts What Now? with Trevor Noah (seit Nov. 2023)",
+        "Weltbestseller Born a Crime (2016) über das Aufwachsen in der Apartheid & Kinder-/Fabelbuch Into the Uncut Grass (2024)",
+        "6× Grammy-Host (2021–2026), 2× Primetime Emmy, Erasmus-Preis (2023) & eigene Bildungsstiftung für Jugendliche in Südafrika"
+      ],
+      "summary": "Einer der klügsten, warmherzigsten und weltweit bekanntesten Podcaster; erklärt Geschichte, Rassismus und Weltpolitik mit Empathie und brillantem Humor.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Trevor_Noah",
+        "https://www.trevornoah.com/about"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/trevor-noah.jpg",
+        "wikimedia_file": "File:Trevor Noah (53554114243) (portrait crop).jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Trevor_Noah_(53554114243)_(portrait_crop).jpg",
+        "license": "CC BY 2.0",
+        "credit": "Web Summit Qatar",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "khaby-lame",
+      "name": "Khaby Lame",
+      "region": "International – Senegal / Italien (Europa)",
+      "country": "SN/IT",
+      "born": "09.03.2000 (Dakar, Senegal; aufgewachsen in Chivasso, Italien)",
+      "role": "Weltweit größter TikTok-Creator & UNICEF-Botschafter",
+      "categories": [
+        "Gen Z & TikTok",
+        "Kinder- & Jugendrechte (UNICEF)",
+        "Positive Vorbilder"
+      ],
+      "platforms": [
+        "TikTok (über 170 Mio. Follower – Platz 1 weltweit)",
+        "Instagram",
+        "UNICEF"
+      ],
+      "key_works": [
+        "Meistgefolgter TikTok-Creator der Welt mit sprachübergreifender, absolut familienfreundlicher Comedy (FSK 0)",
+        "Seit Januar 2025 offizieller UNICEF Goodwill Ambassador für Kinder- und Jugendrechte in Afrika",
+        "Lovie Award Gewinner & Vorbild für junge Menschen weltweit"
+      ],
+      "summary": "Beweist, wie ein junger Schwarzer Creator aus der italienischen Arbeiterklasse ohne ein einziges böses Wort die ganze Welt zum Lachen bringt und seine Reichweite für UNICEF einsetzt.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Khaby_Lame",
+        "https://www.unicef.org/press-releases/unicef-names-khaby-lame-goodwill-ambassador"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/khaby-lame.jpg",
+        "wikimedia_file": "File:Khaby Lame, Nov 2025 (cropped1).jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Khaby_Lame,_Nov_2025_(cropped1).jpg",
+        "license": "CC BY 4.0",
+        "credit": "Web Summit",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "amanda-gorman",
+      "name": "Amanda Gorman",
+      "region": "International – USA",
+      "country": "US",
+      "born": "07.03.1998 (Los Angeles, Kalifornien)",
+      "role": "Lyrikerin, Autorin & Jugend-Aktivistin",
+      "categories": [
+        "Junge Vorbilder",
+        "Literatur & Poesie",
+        "Feminismus & Demokratie"
+      ],
+      "platforms": [
+        "Bücher & Poesie",
+        "Instagram",
+        "Internationale Bühnen"
+      ],
+      "key_works": [
+        "Erste National Youth Poet Laureate der USA & jüngste Inaugurations-Dichterin der US-Geschichte (The Hill We Climb, 2021)",
+        "Kinderbuch Change Sings: A Children's Anthem (weltweit in Schulen genutzt, FSK 0)",
+        "Harvard-Absolventin (cum laude) & TIME 100 Next"
+      ],
+      "summary": "Weltweites Vorbild einer jungen, hoffnungsvollen Generation, die mit Poesie für Demokratie, Gleichberechtigung und Zusammenhalt eintritt.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Amanda_Gorman",
+        "https://de.wikipedia.org/wiki/Amanda_Gorman",
+        "https://www.theamandagorman.com/"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/amanda-gorman.jpg",
+        "wikimedia_file": "File:Amanda Gorman 2021 (3x4 crop).jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Amanda_Gorman_2021_(3x4_crop).jpg",
+        "license": "CC BY 2.0",
+        "credit": "Chairman of the Joint Chiefs of Staff from Washington D.C, United States",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "marley-dias",
+      "name": "Marley Dias",
+      "region": "International – USA",
+      "country": "US",
+      "born": "04.01.2005 (Philadelphia / New Jersey, USA)",
+      "role": "Jugend-Aktivistin, Autorin, Netflix-Host & Bildungs-Pionierin",
+      "categories": [
+        "Gen Z & Jugendbildung",
+        "Repräsentation & Bücher",
+        "Positive Vorbilder"
+      ],
+      "platforms": [
+        "Netflix (Bookmarks: Celebrating Black Voices)",
+        "#1000BlackGirlBooks",
+        "Newsletter Third Space"
+      ],
+      "key_works": [
+        "Startete im Alter von 11 Jahren die weltweite Kampagne #1000BlackGirlBooks (über 11.000 gesammelte Kinder- & Jugendbücher)",
+        "Host & Executive Producer der Netflix-Serie Bookmarks: Celebrating Black Voices (NAACP Image Award Nominierung)",
+        "UN Young Activist Summit Youth Laureate (2024), Harvard-Studentin & neues Buch I Am The Dream Come True (2026)"
+      ],
+      "summary": "Inspirierendes Beispiel dafür, dass schon Kinder und Jugendliche mit einer konstruktiven Idee die Bildungs- und Bücherwelt nachhaltig verändern können.",
+      "sources": [
+        "https://www.marleydias.com/about/",
+        "https://www.cbcfinc.org/team/nrei-task-force/2024/marley-dias/",
+        "https://mcsilver.nyu.edu/bio/marley-dias/"
+      ],
+      "photo": {
+        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
+        "reference_url": "https://www.marleydias.com/about/",
+        "source": "marleydias.com",
+        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "yara-shahidi",
+      "name": "Yara Shahidi",
+      "region": "International – USA",
+      "country": "US",
+      "born": "10.02.2000 (Minneapolis, Minnesota)",
+      "role": "Schauspielerin, Produzentin & Jugend-Aktivistin",
+      "categories": [
+        "Gen Z & Popkultur",
+        "Demokratie & Jugendbildung",
+        "Feminismus"
+      ],
+      "platforms": [
+        "Film & TV (Black-ish, Grown-ish)",
+        "UN Youth Forum",
+        "Instagram"
+      ],
+      "key_works": [
+        "Hauptrollen in Black-ish & Grown-ish (NAACP Image Award) sowie Produzentin eigener Projekte (7th Sun Productions)",
+        "Harvard-Absolventin (Interdisciplinary Social Studies & African American Studies)",
+        "Keynote beim United Nations Youth Forum (2026) & TIME 30 Most Influential Teens"
+      ],
+      "summary": "Verbindet Schauspielerei, akademische Bildung und konstruktives Jugend-Engagement für Demokratie, Vielfalt und Selbstbewusstsein.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Yara_Shahidi",
+        "https://de.wikipedia.org/wiki/Yara_Shahidi"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/yara-shahidi.jpg",
+        "wikimedia_file": "File:Yara Shahidi in 2018.png",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Yara_Shahidi_in_2018.png",
+        "license": "CC BY 3.0",
+        "credit": "ColliderVideo",
+        "fsk": "FSK 0"
+      }
+    },
+    {
+      "slug": "keke-palmer",
+      "name": "Keke Palmer",
+      "region": "International – USA",
+      "country": "US",
+      "born": "26.08.1993 (Harvey, Illinois)",
+      "role": "Podcasterin, 2× Emmy-Gewinnerin, Schauspielerin & Moderatorin",
+      "categories": [
+        "Top-Podcast",
+        "Popkultur & Gen Z",
+        "Empowerment"
+      ],
+      "platforms": [
+        "Podcast Baby, This Is Keke Palmer",
+        "KeyTV Network",
+        "Film & TV"
+      ],
+      "key_works": [
+        "Host des erfolgreichen Podcasts Baby, This Is Keke Palmer (Gespräche über Kultur, Identität, Karriere & Mental Health)",
+        "Zweifache Primetime-Emmy-Gewinnerin & Gründerin des eigenen digitalen Creator-Netzwerks KeyTV",
+        "Bekannte, sympathische und authentische Stimme für junge Schwarze Kreative"
+      ],
+      "summary": "Eine der vielseitigsten und beliebtesten jungen Moderatorinnen und Podcasterinnen, die mit Energie, Humor und Klugheit Räume für die nächste Generation öffnet.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Keke_Palmer"
+      ],
+      "photo": {
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/keke-palmer.jpg",
+        "wikimedia_file": "File:Keke Palmer at SXSW 2026 07.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Keke_Palmer_at_SXSW_2026_07.jpg",
+        "license": "CC BY-SA 4.0",
+        "credit": "Sara Komatsu",
+        "fsk": "FSK 0"
+      }
+    }
+  ],
+  "podcasts_und_formate": [
+    {
+      "title": "TUPODCAST – Gespräche unter Schwestern",
+      "region": "DACH (DE)",
+      "hosts": "Tupoka Ogette (mit Stephen Lawson)",
+      "focus": "Safer Space & Gespräche mit Schwarzen Frauen in Deutschland über Leben, Rassismus & Empowerment",
+      "url": "https://www.tupoka.de/presse/"
+    },
+    {
+      "title": "Feuer & Brot",
+      "region": "DACH (DE)",
+      "hosts": "Alice Hasters & Maximiliane Häcke",
+      "focus": "Feminismus, Politik, Rassismus & Popkultur (seit 2016)",
+      "url": "https://de.wikipedia.org/wiki/Alice_Hasters"
+    },
+    {
+      "title": "freshVibes (Radio ORANGE 94.0)",
+      "region": "DACH (AT – Wien)",
+      "hosts": "Beverly Mtui u. a.",
+      "focus": "Radiosendung & Audioformat der jungen Schwarzen Diaspora in Österreich",
+      "url": "https://www.sosmitmensch.at/mehr-als-ein-hype"
+    },
+    {
+      "title": "Home Podcast",
+      "region": "DACH (CH)",
+      "hosts": "Anja Nunyola Glover",
+      "focus": "Machtverhältnisse, Rassismus, Feminismus, Kolonialismus & Zugehörigkeit (DE/FR/EN)",
+      "url": "https://podcasts.apple.com/ch/podcast/home-podcast/id1508026344"
+    },
+    {
+      "title": "Missing Chapters",
+      "region": "DACH (CH)",
+      "hosts": "Anja Nunyola Glover & IZFG Universität Bern (u. a. mit Jovita dos Santos Pinto)",
+      "focus": "Rassismus, Postkolonialität & Wissensproduktion an Hochschulen",
+      "url": "https://nunyola.ch/antirassismus-1"
+    },
+    {
+      "title": "Reden wir! 20 Stimmen zu Rassismus / Antirassismus: einfach komplex",
+      "region": "DACH (CH)",
+      "hosts": "u. a. Mandy Abou Shoak, Anja Glover (FRB Schweiz)",
+      "focus": "Struktureller Rassismus & Antirassismus in der Schweiz",
+      "url": "https://www.frb.admin.ch/de/podcast"
+    },
+    {
+      "title": "Kanackische Welle (Archiv 2018–2021)",
+      "region": "DACH (DE)",
+      "hosts": "Malcolm Ohanwe & Marcel Aburakia",
+      "focus": "Identität, Rassismus & Mehrfachzugehörigkeit im Einwanderungsland Deutschland",
+      "url": "https://de.wikipedia.org/wiki/Kanackische_Welle"
+    },
+    {
+      "title": "ManyPod (Rosa-Luxemburg-Stiftung)",
+      "region": "DACH (DE – Links)",
+      "hosts": "Rosa-Luxemburg-Stiftung (u. a. mit Schwarzen Aktivist:innen)",
+      "focus": "Linke Klassen- und Antirassismus-Analysen",
+      "url": "https://www.rosalux.de/manypod"
+    },
+    {
+      "title": "About Race with Reni Eddo-Lodge",
+      "region": "International (UK)",
+      "hosts": "Reni Eddo-Lodge",
+      "focus": "Struktureller Rassismus, Schwarze britische Geschichte & Aktivismus",
+      "url": "https://en.wikipedia.org/wiki/Reni_Eddo-Lodge"
+    },
+    {
+      "title": "The YIKES Podcast",
+      "region": "International (UK)",
+      "hosts": "Mikaela Loach & Jo Becker",
+      "focus": "Klimakrise, Rassismus, Menschenrechte & Aktivismus",
+      "url": "https://shows.acast.com/theyikespodcast"
+    },
+    {
+      "title": "Be Antiracist with Ibram X. Kendi",
+      "region": "International (USA)",
+      "hosts": "Dr. Ibram X. Kendi",
+      "focus": "Wie eine antirassistische Gesellschaft konkret aussehen kann",
+      "url": "https://www.ibramxkendi.com/be-antiracist-podcast"
+    },
+    {
+      "title": "Lady Don't Take No",
+      "region": "International (USA)",
+      "hosts": "Alicia Garza",
+      "focus": "Schwarzer linker Politik-Kommentar & Popkultur",
+      "url": "https://podcasts.apple.com/us/podcast/lady-dont-take-no/id1507469180"
+    },
+    {
+      "title": "UNDISTRACTED",
+      "region": "International (USA)",
+      "hosts": "Brittany Packnett Cunningham",
+      "focus": "Wöchentliche Nachrichten, Politik & Kultur aus intersektionaler Sicht",
+      "url": "https://wearethemeteor.com/work/undistracted/"
+    },
+    {
+      "title": "Good Ancestor Podcast",
+      "region": "International (Global)",
+      "hosts": "Layla F. Saad",
+      "focus": "Interviews mit Changemakern über Antirassismus, Identität & sozialen Wandel",
+      "url": "https://www.migration-lab.net/en/media/good-ancestor-podcast-by-layla-f-saad/"
+    },
+    {
+      "title": "Das Aurel Update",
+      "region": "DACH (DE)",
+      "hosts": "Aurel Mertz",
+      "focus": "Satire, Gesellschaft, Popkultur & Alltagsrassismus für junge Hörer:innen (Spotify Original)",
+      "url": "https://de.wikipedia.org/wiki/Aurel_Mertz"
+    },
+    {
+      "title": "What Now? with Trevor Noah",
+      "region": "International (ZA/US)",
+      "hosts": "Trevor Noah",
+      "focus": "Tiefgehende, humorvolle und respektvolle Gespräche über Weltpolitik, Kultur & Menschlichkeit",
+      "url": "https://www.trevornoah.com/about"
+    },
+    {
+      "title": "Baby, This Is Keke Palmer",
+      "region": "International (USA)",
+      "hosts": "Keke Palmer",
+      "focus": "Popkultur, Identität, Mental Health & Empowerment für Gen Z & Millennials",
+      "url": "https://en.wikipedia.org/wiki/Keke_Palmer"
+    }
+  ],
+  "kollektive_und_netzwerke_dach": [
+    {
+      "name": "Black Voices Austria",
+      "region": "AT (Wien)",
+      "focus": "Anti-Rassismus-Volksbegehren & Bewegung für strukturelle Reformen in Bildung, Arbeitsmarkt, Polizei & Gesundheit",
+      "url": "https://jbi.or.at/black-voices/"
+    },
+    {
+      "name": "PAMOJA – Bewegung der jungen afrikanischen Diaspora in Österreich",
+      "region": "AT (Wien)",
+      "focus": "Schwarze Selbstorganisation & Black History Month in Österreich",
+      "url": "https://bghra.org/pamoja-black-austrian-history/"
+    },
+    {
+      "name": "blackaustria.info & fresh Magazin",
+      "region": "AT (Wien)",
+      "focus": "Online-Plattform, News & BHM-Kick-Offs der Schwarzen Community in Österreich",
+      "url": "https://www.blackaustria.info/"
+    },
+    {
+      "name": "ISD – Initiative Schwarze Menschen in Deutschland e. V.",
+      "region": "DE",
+      "focus": "Älteste Schwarze Selbstorganisation Deutschlands (seit 1985), Vernetzung & politische Bildung",
+      "url": "https://isdonline.de/"
+    },
+    {
+      "name": "Each One Teach One (EOTO) e. V.",
+      "region": "DE (Berlin)",
+      "focus": "Community-basiertes Bildungs- und Empowerment-Projekt & größte Schwarze Bibliothek Europas",
+      "url": "https://www.eoto-archiv.de/"
+    },
+    {
+      "name": "Bla*Sh – Netzwerk Schwarzer Frauen Schweiz",
+      "region": "CH",
+      "focus": "Vernetzung, Empowerment & Sichtbarkeit Schwarzer Frauen in der Schweiz",
+      "url": "https://histnoire.ch/"
+    },
+    {
+      "name": "histnoire.ch",
+      "region": "CH",
+      "focus": "Digitales Archiv Schwarzer Frauen in der Schweizer Geschichte und Gegenwart (gegründet von Jovita dos Santos Pinto)",
+      "url": "https://histnoire.ch/"
+    }
+  ],
+  "updatedAt": "2026-12-21T14:48:00+01:00",
+  "vettingPolicy": {
+    "standard": "Strikte Qualitäts- & Sicherheitsprüfung (FSK 0, demokratisch, menschenrechtsbasiert, konstruktiv)",
+    "excluded": "Keine radikalen, extremistischen, gewaltverherrlichenden, antisemitischen, verschwörungsideologischen oder Fehlinformation verbreitenden Akteur:innen.",
+    "explicitlyFilteredOutExamples": [
+      "Steven Bartlett (ausgeschieden wegen BBC-Kritik an unkritischen Gesundheits-Fehlinformationen im Podcast)",
+      "Leeroy Matata (ausgeschieden wegen wiederholter Plattform-Kontroversen)",
+      "iShowSpeed (ausgeschieden – nicht bildungs-/FSK-0-geeignet)"
+    ]
+  }
+}
