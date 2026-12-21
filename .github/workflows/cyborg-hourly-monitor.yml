@@ -1,11 +1,6 @@
-name: CYBORG 24/7 Hourly Security Monitor
+name: CYBORG Security Monitor (Manual Only)
 
 on:
-  schedule:
-    - cron: "0 * * * *"
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
