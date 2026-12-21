@@ -1,14 +1,141 @@
 /* Interaktive Verbesserungen (Progressive Enhancement):
+   - 3-Streifen-Menü & animierter Navigation-Drawer (<dialog> + Swipe-to-Dismiss)
    - Live-Suche & Kategoriefilter auf Übersichtsseiten
    - Teilen-Button (Web Share API / Zwischenablage)
 */
 
 document.addEventListener("DOMContentLoaded", () => {
+  initNavDrawer();
   initActiveNavCentering();
   initOverviewFilters();
   initShareButton();
   initPrintButton();
 });
+
+function initNavDrawer() {
+  const drawer = document.getElementById("nav-drawer");
+  const openBtn = document.getElementById("nav-drawer-open");
+  const closeBtn = document.getElementById("nav-drawer-close");
+  if (!drawer || !openBtn) return;
+
+  const scroller = drawer.querySelector(".nav-drawer__scroller");
+  const sheet = drawer.querySelector(".nav-drawer__sheet");
+  if (!scroller || !sheet) return;
+
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const supportsScrollTimeline = CSS.supports("animation-timeline", "scroll()");
+
+  function setExpanded(expanded) {
+    openBtn.setAttribute("aria-expanded", String(expanded));
+    openBtn.classList.toggle("is-open", expanded);
+    drawer.classList.toggle("is-open", expanded);
+  }
+
+  function updateBackdropFallback() {
+    if (supportsScrollTimeline) return;
+    const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+    if (maxScroll <= 0) return;
+    const ratio = 1 - Math.min(1, Math.max(0, scroller.scrollLeft / maxScroll));
+    drawer.style.setProperty("--drawer-backdrop", ratio.toFixed(3));
+  }
+
+  function openDrawer() {
+    if (drawer.open) return;
+    drawer.showModal();
+    setExpanded(true);
+
+    // Fallback für Browser ohne CSS scroll-initial-target: sofort auf geschlossen starten, dann sanft hereingleiten
+    const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+    if (prefersReducedMotion()) {
+      scroller.scrollTo({ left: 0, behavior: "instant" });
+      updateBackdropFallback();
+      return;
+    }
+
+    scroller.scrollTo({ left: maxScroll, behavior: "instant" });
+    updateBackdropFallback();
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        scroller.scrollTo({ left: 0, behavior: "smooth" });
+      });
+    });
+  }
+
+  function closeDrawer() {
+    if (!drawer.open) return;
+    setExpanded(false);
+    if (prefersReducedMotion()) {
+      drawer.close();
+      return;
+    }
+    const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+    if (maxScroll <= 0) {
+      drawer.close();
+      return;
+    }
+    scroller.scrollTo({ left: maxScroll, behavior: "smooth" });
+    // Sicherheits-Fallback falls scrollend / IntersectionObserver verzögert feuert
+    window.setTimeout(() => {
+      if (drawer.open && !drawer.classList.contains("is-open")) {
+        drawer.close();
+      }
+    }, 420);
+  }
+
+  openBtn.addEventListener("click", () => {
+    if (drawer.open) {
+      closeDrawer();
+    } else {
+      openDrawer();
+    }
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", closeDrawer);
+  }
+
+  // Klick auf das abgedunkelte Backdrop außerhalb des Drawer-Sheets schließt den Drawer
+  drawer.addEventListener("click", (event) => {
+    if (!sheet.contains(event.target)) {
+      closeDrawer();
+    }
+  });
+
+  // Escape-Taste: sanft ausfahren lassen (außer bei prefers-reduced-motion)
+  drawer.addEventListener("cancel", (event) => {
+    if (prefersReducedMotion()) {
+      setExpanded(false);
+      return;
+    }
+    event.preventDefault();
+    closeDrawer();
+  });
+
+  drawer.addEventListener("close", () => {
+    setExpanded(false);
+    drawer.style.removeProperty("--drawer-backdrop");
+  });
+
+  // IntersectionObserver erkennt, wenn der Drawer per Swipe oder Close komplett aus dem Viewport ist
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (drawer.open && !entry.isIntersecting) {
+            drawer.close();
+          }
+        }
+      },
+      { root: scroller, threshold: 0.02 }
+    );
+    observer.observe(sheet);
+  }
+
+  if (!supportsScrollTimeline) {
+    scroller.addEventListener("scroll", updateBackdropFallback, { passive: true });
+  }
+}
 
 function initActiveNavCentering() {
   const nav = document.querySelector(".site-nav");
