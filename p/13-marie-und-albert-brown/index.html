@@ -17,12 +17,12 @@
   <meta property="og:description" content="Marie Van Brittan Brown &amp; Albert Brown: Erstes Video-Heimsicherheitssystem (Klingelkamera-Vorläufer). Porträt, vertiefte Biografie, Zeitstrahl, Fakten und geprüfte Quellen zum Black History Month.">
   <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/p/13-marie-und-albert-brown/">
   <meta property="og:image" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/13-marie-und-albert-brown.jpg">
-  <link rel="stylesheet" href="../../assets/style.css" integrity="sha384-JhG3/PrV6ATY7dModJEJin1hNdNVOlATqXsUuYlitxmtwKePZTgOFpNEdbPpkQjP" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../assets/style.css" integrity="sha384-zhf7aQBuOOqubzzR/5nVN2MJgLRsyfo9nFHywfLCBrGOFYkeHDSfSUYgOW46Xu2R" crossorigin="anonymous">
   <script src="../../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../../datenschutz/"></script>
-  <script defer src="../../assets/app.js" integrity="sha384-Ha5TgK9f0m2cbpsr1YoJgObX/h2PjmOb7wMRySNmyCKLIq+Q/V9/ro6B6BlVME/2" crossorigin="anonymous"></script>
+  <script defer src="../../assets/app.js" integrity="sha384-QnJzObuf28+3S9xT9UyQJWZ0VKAH/lfSKoTFL1yVcxNr/x6aR/ZKuut+N32IGWF/" crossorigin="anonymous"></script>
   <script defer src="../../assets/cyborg-media.js" integrity="sha384-dabed/m0E6C6qaWj5L5J2RCv2GYjO1xVDNLPGAyetyR8BAuBazknl7AL1m4I9sJ/" crossorigin="anonymous"></script>
 </head>
-<body class="poster-page" style="--person-primary: #1E3D59; --person-secondary: #2B5B50; --person-accent: #E2A742; --person-ink: #172330;">
+<body class="poster-page" style="--person-primary: #1E3D59; --person-secondary: #2B5B50; --person-accent: #E2A742; --person-ink: #172330;" data-section="people">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
   <header class="site-header">
@@ -31,21 +31,149 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <span>BLACK HISTORY MONTH</span>
       </a>
-      <nav class="site-nav" aria-label="Hauptnavigation">
-        <a href="../../" class="site-nav__link" aria-current="page">Persönlichkeiten <span class="site-nav__count">56</span></a>
-        <a href="../../ereignisse/" class="site-nav__link">Momente <span class="site-nav__count">50</span></a>
-        <a href="../../gedenken/" class="site-nav__link site-nav__link--memorial">Gedenken <span class="site-nav__count">30</span></a>
-        <a href="../../jetztzeit/" class="site-nav__link site-nav__link--now">Jetztzeit <span class="site-nav__count">44</span></a>
-        <a href="../../entdecken/" class="site-nav__link">Zeitreise</a>
-        <a href="../../weltkarte/" class="site-nav__link site-nav__link--3d">3D-Weltkarte</a>
-        <a href="../../touren/" class="site-nav__link">Touren</a>
-        <a href="../../quiz/" class="site-nav__link site-nav__link--quiz">Quiz</a>
-      </nav>
-      <div class="header-actions">
+      <div class="header-controls">
+        <span class="header-section-pill" aria-label="Aktueller Bereich: Persönlichkeiten">
+          <span class="header-section-pill__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+          <span>Persönlichkeiten</span>
+          <span class="header-section-pill__dot" aria-hidden="true"></span>
+        </span>
         <button type="button" id="share-btn" class="btn btn--ghost header-share-btn" aria-label="Diese Seite teilen">↗ Teilen</button>
+        <button type="button" id="nav-drawer-open" class="menu-trigger" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menü und Bereiche öffnen">
+          <span class="menu-trigger__bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="menu-trigger__label">Menü</span>
+        </button>
       </div>
     </div>
   </header>
+  <dialog class="nav-drawer" id="nav-drawer" aria-label="Bereiche der Ausstellung">
+    <div class="nav-drawer__scroller">
+      <nav class="nav-drawer__sheet" aria-label="Hauptnavigation">
+        <div class="nav-drawer__head">
+          <div class="nav-drawer__brand">
+            <span class="nav-drawer__eyebrow">Black History Month</span>
+            <span class="nav-drawer__title">Bereiche der Ausstellung</span>
+          </div>
+          <button type="button" id="nav-drawer-close" class="nav-drawer__close" aria-label="Menü schließen" autofocus>✕</button>
+        </div>
+        <div class="nav-drawer__body">
+          <div class="nav-drawer__group">
+            <p class="nav-drawer__group-title">Ausstellung &amp; Geschichte</p>
+            <ul class="nav-drawer__list">
+              <li>
+                <a href="../../" class="nav-drawer__link" aria-current="page" style="--item-color: #8F2D36; --item-i: 0;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Persönlichkeiten </span>
+                    <span class="nav-drawer__sub">Porträts, Biografien &amp; Zeitstrahlen</span>
+                  </span>
+                  <span class="nav-drawer__badge">56</span>
+                </a>
+              </li>
+              <li>
+                <a href="../../ereignisse/" class="nav-drawer__link" style="--item-color: #1D3564; --item-i: 1;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Momente </span>
+                    <span class="nav-drawer__sub">Meilensteine von 1235 bis heute</span>
+                  </span>
+                  <span class="nav-drawer__badge">50</span>
+                </a>
+              </li>
+              <li>
+                <a href="../../gedenken/" class="nav-drawer__link" style="--item-color: #2B3245; --item-i: 2;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.5 3.2 4 5.6 4 8a4 4 0 1 1-8 0c0-2.4 1.5-4.8 4-8Z"/><path d="M7 21h10"/><path d="M12 15v6"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Gedenken </span>
+                    <span class="nav-drawer__sub">Mahnmale · würdevoll &amp; FSK 0</span>
+                  </span>
+                  <span class="nav-drawer__badge">30</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="nav-drawer__group">
+            <p class="nav-drawer__group-title">Gegenwart &amp; Community</p>
+            <ul class="nav-drawer__list">
+              <li>
+                <a href="../../jetztzeit/" class="nav-drawer__link" style="--item-color: #0F5C5C; --item-i: 3;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.9 4.9l2.8 2.8"/><path d="M16.3 16.3l2.8 2.8"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="3.5"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Jetztzeit <span class="nav-drawer__new">NEU</span></span>
+                    <span class="nav-drawer__sub">44 Stimmen · DACH &amp; International</span>
+                  </span>
+                  <span class="nav-drawer__badge">44</span>
+                </a>
+              </li>
+              <li>
+                <a href="../../podcasts/" class="nav-drawer__link" style="--item-color: #7A2444; --item-i: 4;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M8.5 21h7"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Podcasts &amp; Vereine <span class="nav-drawer__new">NEU</span></span>
+                    <span class="nav-drawer__sub">17 Podcasts &amp; 7 DACH-Kollektive</span>
+                  </span>
+                  <span class="nav-drawer__badge">24</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="nav-drawer__group">
+            <p class="nav-drawer__group-title">Interaktiv entdecken</p>
+            <ul class="nav-drawer__list">
+              <li>
+                <a href="../../entdecken/" class="nav-drawer__link" style="--item-color: #1E5650; --item-i: 5;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Zeitreise </span>
+                    <span class="nav-drawer__sub">Gesamt-Zeitstrahl &amp; Regionen</span>
+                  </span>
+                  <span class="nav-drawer__badge" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="../../weltkarte/" class="nav-drawer__link" style="--item-color: #134E5E; --item-i: 6;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">3D-Weltkarte </span>
+                    <span class="nav-drawer__sub">Stationen weltweit anfliegen</span>
+                  </span>
+                  <span class="nav-drawer__badge" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="../../touren/" class="nav-drawer__link" style="--item-color: #9C4221; --item-i: 7;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Touren </span>
+                    <span class="nav-drawer__sub">7 kuratierte Entdeckungsreisen</span>
+                  </span>
+                  <span class="nav-drawer__badge">7</span>
+                </a>
+              </li>
+              <li>
+                <a href="../../quiz/" class="nav-drawer__link" style="--item-color: #4A2C6B; --item-i: 8;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Quiz </span>
+                    <span class="nav-drawer__sub">100 Fragen · Zufallsmodus</span>
+                  </span>
+                  <span class="nav-drawer__badge">100</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="nav-drawer__foot">
+          <a href="../../datenschutz/">Datenschutz &amp; Sicherheit</a>
+          <span class="nav-drawer__fsk">FSK 0</span>
+        </div>
+      </nav>
+      <div class="nav-drawer__spacer" aria-hidden="true"></div>
+    </div>
+  </dialog>
 
   <main id="person-content">
     <article class="poster-sheet">
@@ -296,6 +424,8 @@
         <a href="../../">Persönlichkeiten (56)</a>
         <a href="../../ereignisse/">Momente (50)</a>
         <a href="../../gedenken/">Gedenken (30)</a>
+        <a href="../../jetztzeit/">Jetztzeit (44)</a>
+        <a href="../../podcasts/">Podcasts &amp; Vereine (24)</a>
         <a href="../../entdecken/">Zeitreise</a>
         <a href="../../weltkarte/">3D-Weltkarte</a>
         <a href="../../touren/">Touren</a>

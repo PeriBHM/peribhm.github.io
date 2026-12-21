@@ -1224,6 +1224,35 @@ def render_head(
 </head>"""
 
 
+esc = html.escape
+
+SECTION_ICONS = {
+    "people": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',
+    "events": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>',
+    "memorials": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.5 3.2 4 5.6 4 8a4 4 0 1 1-8 0c0-2.4 1.5-4.8 4-8Z"/><path d="M7 21h10"/><path d="M12 15v6"/></svg>',
+    "jetztzeit": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.9 4.9l2.8 2.8"/><path d="M16.3 16.3l2.8 2.8"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="3.5"/></svg>',
+    "podcasts": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M8.5 21h7"/></svg>',
+    "explore": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>',
+    "worldmap3d": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg>',
+    "tours": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>',
+    "quiz": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/></svg>',
+    "privacy": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3Z"/><path d="M9.5 12l1.8 1.8 3.5-3.8"/></svg>',
+}
+
+SECTION_LABELS = {
+    "people": "Persönlichkeiten",
+    "events": "Momente",
+    "memorials": "Gedenken",
+    "jetztzeit": "Jetztzeit",
+    "podcasts": "Podcasts & Vereine",
+    "explore": "Zeitreise",
+    "worldmap3d": "3D-Weltkarte",
+    "tours": "Touren",
+    "quiz": "Quiz",
+    "privacy": "Datenschutz",
+}
+
+
 def render_header(
     root_prefix: str,
     active_section: str,
@@ -1232,29 +1261,77 @@ def render_header(
     narrow: bool = False,
     show_detail_actions: bool = False,
     memorials_count: int = 30,
+    jetztzeit_count: int = 44,
+    podcasts_total_count: int = 24,
 ) -> str:
     inner_cls = "site-header__inner site-header__inner--narrow" if narrow else "site-header__inner"
     people_href = root_prefix if root_prefix else "./"
-    events_href = f"{root_prefix}ereignisse/"
-    memorials_href = f"{root_prefix}gedenken/"
-    explore_href = f"{root_prefix}entdecken/"
-    world3d_href = f"{root_prefix}weltkarte/"
-    tours_href = f"{root_prefix}touren/"
+    privacy_href = f"{root_prefix}datenschutz/"
 
-    people_current = ' aria-current="page"' if active_section == "people" else ""
-    events_current = ' aria-current="page"' if active_section == "events" else ""
-    memorials_current = ' aria-current="page"' if active_section == "memorials" else ""
-    explore_current = ' aria-current="page"' if active_section == "explore" else ""
-    world3d_current = ' aria-current="page"' if active_section == "worldmap3d" else ""
-    tours_current = ' aria-current="page"' if active_section == "tours" else ""
-    quiz_href = f"{root_prefix}quiz/"
-    quiz_current = ' aria-current="page"' if active_section == "quiz" else ""
+    active_label = SECTION_LABELS.get(active_section, "Ausstellung")
+    active_icon = SECTION_ICONS.get(active_section, SECTION_ICONS["people"])
 
-    actions_html = ""
+    groups = [
+        (
+            "Ausstellung & Geschichte",
+            [
+                ("people", people_href, "Persönlichkeiten", "Porträts, Biografien & Zeitstrahlen", str(people_count), "#8F2D36", False),
+                ("events", f"{root_prefix}ereignisse/", "Momente", "Meilensteine von 1235 bis heute", str(events_count), "#1D3564", False),
+                ("memorials", f"{root_prefix}gedenken/", "Gedenken", "Mahnmale · würdevoll & FSK 0", str(memorials_count), "#2B3245", False),
+            ],
+        ),
+        (
+            "Gegenwart & Community",
+            [
+                ("jetztzeit", f"{root_prefix}jetztzeit/", "Jetztzeit", "44 Stimmen · DACH & International", str(jetztzeit_count), "#0F5C5C", True),
+                ("podcasts", f"{root_prefix}podcasts/", "Podcasts & Vereine", "17 Podcasts & 7 DACH-Kollektive", str(podcasts_total_count), "#7A2444", True),
+            ],
+        ),
+        (
+            "Interaktiv entdecken",
+            [
+                ("explore", f"{root_prefix}entdecken/", "Zeitreise", "Gesamt-Zeitstrahl & Regionen", "", "#1E5650", False),
+                ("worldmap3d", f"{root_prefix}weltkarte/", "3D-Weltkarte", "Stationen weltweit anfliegen", "", "#134E5E", False),
+                ("tours", f"{root_prefix}touren/", "Touren", "7 kuratierte Entdeckungsreisen", "7", "#9C4221", False),
+                ("quiz", f"{root_prefix}quiz/", "Quiz", "100 Fragen · Zufallsmodus", "100", "#4A2C6B", False),
+            ],
+        ),
+    ]
+
+    item_idx = 0
+    groups_html = []
+    for group_title, entries in groups:
+        links_html = []
+        for sec_id, href, label, sub, count_str, color_hex, is_new in entries:
+            cur = ' aria-current="page"' if sec_id == active_section else ""
+            icon_svg = SECTION_ICONS[sec_id]
+            new_badge = '<span class="nav-drawer__new">NEU</span>' if is_new else ""
+            count_badge = f'<span class="nav-drawer__badge">{esc(count_str)}</span>' if count_str else '<span class="nav-drawer__badge" aria-hidden="true">→</span>'
+            links_html.append(
+                f'''              <li>
+                <a href="{href}" class="nav-drawer__link"{cur} style="--item-color: {color_hex}; --item-i: {item_idx};">
+                  <span class="nav-drawer__icon">{icon_svg}</span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">{esc(label)} {new_badge}</span>
+                    <span class="nav-drawer__sub">{esc(sub)}</span>
+                  </span>
+                  {count_badge}
+                </a>
+              </li>'''
+            )
+            item_idx += 1
+        groups_html.append(
+            f'''          <div class="nav-drawer__group">
+            <p class="nav-drawer__group-title">{esc(group_title)}</p>
+            <ul class="nav-drawer__list">
+{chr(10).join(links_html)}
+            </ul>
+          </div>'''
+        )
+
+    share_html = ""
     if show_detail_actions:
-        actions_html = """      <div class="header-actions">
-        <button type="button" id="share-btn" class="btn btn--ghost header-share-btn" aria-label="Diese Seite teilen">↗ Teilen</button>
-      </div>"""
+        share_html = '        <button type="button" id="share-btn" class="btn btn--ghost header-share-btn" aria-label="Diese Seite teilen">↗ Teilen</button>\n'
 
     return f"""  <header class="site-header">
     <div class="{inner_cls}">
@@ -1262,25 +1339,61 @@ def render_header(
         <span class="brand-mark" aria-hidden="true"></span>
         <span>BLACK HISTORY MONTH</span>
       </a>
-      <nav class="site-nav" aria-label="Hauptnavigation">
-        <a href="{people_href}" class="site-nav__link"{people_current}>Persönlichkeiten <span class="site-nav__count">{people_count}</span></a>
-        <a href="{events_href}" class="site-nav__link"{events_current}>Momente <span class="site-nav__count">{events_count}</span></a>
-        <a href="{memorials_href}" class="site-nav__link site-nav__link--memorial"{memorials_current}>Gedenken <span class="site-nav__count">{memorials_count}</span></a>
-        <a href="{explore_href}" class="site-nav__link"{explore_current}>Zeitreise</a>
-        <a href="{world3d_href}" class="site-nav__link site-nav__link--3d"{world3d_current}>3D-Weltkarte</a>
-        <a href="{tours_href}" class="site-nav__link"{tours_current}>Touren</a>
-        <a href="{quiz_href}" class="site-nav__link site-nav__link--quiz"{quiz_current}>Quiz</a>
-      </nav>
-{actions_html}
+      <div class="header-controls">
+        <span class="header-section-pill" aria-label="Aktueller Bereich: {esc(active_label)}">
+          <span class="header-section-pill__icon">{active_icon}</span>
+          <span>{esc(active_label)}</span>
+          <span class="header-section-pill__dot" aria-hidden="true"></span>
+        </span>
+{share_html}        <button type="button" id="nav-drawer-open" class="menu-trigger" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menü und Bereiche öffnen">
+          <span class="menu-trigger__bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="menu-trigger__label">Menü</span>
+        </button>
+      </div>
     </div>
-  </header>"""
+  </header>
+  <dialog class="nav-drawer" id="nav-drawer" aria-label="Bereiche der Ausstellung">
+    <div class="nav-drawer__scroller">
+      <nav class="nav-drawer__sheet" aria-label="Hauptnavigation">
+        <div class="nav-drawer__head">
+          <div class="nav-drawer__brand">
+            <span class="nav-drawer__eyebrow">Black History Month</span>
+            <span class="nav-drawer__title">Bereiche der Ausstellung</span>
+          </div>
+          <button type="button" id="nav-drawer-close" class="nav-drawer__close" aria-label="Menü schließen" autofocus>✕</button>
+        </div>
+        <div class="nav-drawer__body">
+{chr(10).join(groups_html)}
+        </div>
+        <div class="nav-drawer__foot">
+          <a href="{privacy_href}">Datenschutz &amp; Sicherheit</a>
+          <span class="nav-drawer__fsk">FSK 0</span>
+        </div>
+      </nav>
+      <div class="nav-drawer__spacer" aria-hidden="true"></div>
+    </div>
+  </dialog>"""
 
 
-def render_footer(root_prefix: str, people_count: int, events_count: int, narrow: bool = False, memorials_count: int = 30) -> str:
+def render_footer(
+    root_prefix: str,
+    people_count: int,
+    events_count: int,
+    narrow: bool = False,
+    memorials_count: int = 30,
+    jetztzeit_count: int = 44,
+    podcasts_total_count: int = 24,
+) -> str:
     inner_cls = "site-footer__inner site-footer__inner--narrow" if narrow else "site-footer__inner"
     people_href = root_prefix if root_prefix else "./"
     events_href = f"{root_prefix}ereignisse/"
     memorials_href = f"{root_prefix}gedenken/"
+    jetztzeit_href = f"{root_prefix}jetztzeit/"
+    podcasts_href = f"{root_prefix}podcasts/"
     explore_href = f"{root_prefix}entdecken/"
     world3d_href = f"{root_prefix}weltkarte/"
     tours_href = f"{root_prefix}touren/"
@@ -1293,6 +1406,8 @@ def render_footer(root_prefix: str, people_count: int, events_count: int, narrow
         <a href="{people_href}">Persönlichkeiten ({people_count})</a>
         <a href="{events_href}">Momente ({events_count})</a>
         <a href="{memorials_href}">Gedenken ({memorials_count})</a>
+        <a href="{jetztzeit_href}">Jetztzeit ({jetztzeit_count})</a>
+        <a href="{podcasts_href}">Podcasts &amp; Vereine ({podcasts_total_count})</a>
         <a href="{explore_href}">Zeitreise</a>
         <a href="{world3d_href}">3D-Weltkarte</a>
         <a href="{tours_href}">Touren</a>
@@ -1309,12 +1424,16 @@ def render_journey_strip(
     people_count: int,
     events_count: int,
     memorials_count: int = 30,
+    jetztzeit_count: int = 44,
+    podcasts_total_count: int = 24,
 ) -> str:
     people_href = root_prefix if root_prefix else "./"
     items = [
         ("people", people_href, f"Persönlichkeiten ({people_count})", "Porträts, Biografien, Zeitstrahlen & Quellen"),
         ("events", f"{root_prefix}ereignisse/", f"Momente ({events_count})", "Meilensteine von 1235 bis heute"),
         ("memorials", f"{root_prefix}gedenken/", f"Mahnmale & Gedenken ({memorials_count})", "Schwere Kapitel · würdevoll & FSK 0"),
+        ("jetztzeit", f"{root_prefix}jetztzeit/", f"Jetztzeit ({jetztzeit_count})", "44 Stimmen · DACH & International · 27 CC-Porträts"),
+        ("podcasts", f"{root_prefix}podcasts/", f"Podcasts & Vereine ({podcasts_total_count})", "17 Podcasts & 7 DACH-Kollektive zum Weiterhören"),
         ("worldmap3d", f"{root_prefix}weltkarte/", "3D-Weltkarte", f"{people_count + events_count + memorials_count} Stationen interaktiv anfliegen"),
         ("tours", f"{root_prefix}touren/", "7 Touren", "Klickbare Zeitstrahl-Entdeckungsreisen"),
         ("quiz", f"{root_prefix}quiz/", "Quiz-App", "100 Fragen · Zufallsmodus & Rekorde"),
@@ -1564,7 +1683,7 @@ def render_index_page(people: list, events: list) -> str:
     footer = render_footer("", n_people, n_events, narrow=False)
 
     return f"""{head}
-<body>
+<body data-section="people">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
 {header}
@@ -1697,7 +1816,7 @@ def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict
     footer = render_footer("../../", n_people, n_events, narrow=True)
 
     return f"""{head}
-<body class="poster-page" style="{body_style}">
+<body class="poster-page" data-section="people" style="{body_style}">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
 {header}
@@ -1894,7 +2013,7 @@ def render_events_index_page(events: list, people_by_slug: dict, n_people: int) 
     footer = render_footer("../", n_people, n_events, narrow=False)
 
     return f"""{head}
-<body>
+<body data-section="events">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
 {header}
@@ -2059,7 +2178,7 @@ def render_event_detail_page(
     footer = render_footer("../../", n_people, n_events, narrow=True)
 
     return f"""{head}
-<body class="poster-page" style="{body_style}">
+<body class="poster-page" data-section="events" style="{body_style}">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
 {header}
@@ -2231,7 +2350,7 @@ def render_memorials_index_page(memorials: list, people_by_slug: dict, n_people:
     footer = render_footer("../", n_people, n_events, narrow=False, memorials_count=n_memorials)
 
     return f"""{head}
-<body>
+<body data-section="memorials">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
 {header}
@@ -2386,7 +2505,7 @@ def render_memorial_detail_page(
     footer = render_footer("../../", n_people, n_events, narrow=True, memorials_count=n_memorials)
 
     return f"""{head}
-<body class="poster-page" style="{body_style}">
+<body class="poster-page" data-section="memorials" style="{body_style}">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
 {header}
@@ -2495,7 +2614,7 @@ def render_privacy_page(n_people: int, n_events: int, sri: dict[str, str]) -> st
     footer = render_footer("../", n_people, n_events, narrow=True)
 
     return f"""{head}
-<body>
+<body data-section="privacy">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
 {header}
@@ -2790,7 +2909,7 @@ def render_explore_page(people: list, events: list, memorials: list, sri: dict[s
     footer = render_footer("../", n_people, n_events, narrow=False)
 
     return f"""{head}
-<body>
+<body data-section="explore">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
 {header}
@@ -3297,7 +3416,7 @@ def render_worldmap3d_page(people: list, events: list, memorials: list, sri: dic
     header = render_header("../", "worldmap3d", n_people, n_events, narrow=False, show_detail_actions=False)
 
     return f"""{head}
-<body class="worldmap3d-page">
+<body class="worldmap3d-page" data-section="worldmap3d">
   <a href="#main-content" class="skip-link">Zur interaktiven 3D-Weltkarte springen</a>
 
 {header}
@@ -3509,7 +3628,7 @@ def render_tours_page(
     footer = render_footer("../", n_people, n_events, narrow=False)
 
     return f"""{head}
-<body>
+<body data-section="tours">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
 {header}
@@ -3750,7 +3869,7 @@ def render_interactive_tour_page(
     fallback_items = [row[2] for row in fallback_rows]
 
     return f"""{head}
-<body class="tourapp-page" style="--tour-primary: {esc(tour['primary'])}; --tour-accent: {esc(tour['accent'])};">
+<body class="tourapp-page" data-section="tours" style="--tour-primary: {esc(tour['primary'])}; --tour-accent: {esc(tour['accent'])};">
   <a href="#ta-screen" class="skip-link">Direkt zur interaktiven Tour springen</a>
 
   <header class="ta-appbar">
@@ -3795,7 +3914,7 @@ def render_quiz_page(n_people: int, n_events: int, sri: dict[str, str]) -> str:
         include_quizapp=True,
     )
     return f"""{head}
-<body class="quizapp-page">
+<body class="quizapp-page" data-section="quiz">
   <a href="#qa-screen" class="skip-link">Direkt zum Quiz springen</a>
 
   <header class="qa-appbar">
@@ -3841,6 +3960,345 @@ def harden_qr_overview(sri: dict[str, str]):
     updated, count = re.subn(r"<head>.*?</head>", new_head, content, count=1, flags=re.S)
     if count == 1:
         qr_page.write_text(updated, encoding="utf-8")
+
+
+def _domain_label(url: str) -> str:
+    """Erzeugt ein kurzes, lesbares Quellen-Label aus einer URL."""
+    clean = re.sub(r"^https?://(www\.)?", "", url).split("/", 1)[0].lower()
+    if "wikipedia.org" in clean:
+        return "Wikipedia"
+    if "instagram.com" in clean:
+        return "Instagram"
+    if "youtube.com" in clean or "youtu.be" in clean:
+        return "YouTube"
+    if "spotify.com" in clean:
+        return "Spotify"
+    if "podcasts.apple.com" in clean:
+        return "Apple Podcasts"
+    if "ardaudiothek.de" in clean:
+        return "ARD Audiothek"
+    if "deutschlandfunk" in clean:
+        return "Deutschlandfunk"
+    if "bpb.de" in clean:
+        return "bpb"
+    if "srf.ch" in clean:
+        return "SRF"
+    if "orf.at" in clean:
+        return "ORF"
+    return clean.split(".")[0].capitalize() if clean else "Quelle"
+
+
+def _profile_initials(name: str) -> str:
+    parts = [re.sub(r"[^A-Za-zÄÖÜäöüß]", "", tok) for tok in name.split()]
+    parts = [p for p in parts if p and p.lower() not in {"dr", "prof", "von", "de", "la", "und"}]
+    if not parts:
+        return "BH"
+    if len(parts) == 1:
+        return parts[0][:2].upper()
+    return (parts[0][0] + parts[-1][0]).upper()
+
+
+def load_jetztzeit_data() -> dict:
+    jz_path = REPO_DIR / "data" / "jetztzeit_v2.json"
+    return json.loads(jz_path.read_text(encoding="utf-8"))
+
+
+def render_jetztzeit_page(
+    jz_data: dict,
+    n_people: int,
+    n_events: int,
+    n_memorials: int = 30,
+) -> str:
+    dach = jz_data.get("dach_raum", [])
+    intl = jz_data.get("international", [])
+    all_profiles = dach + intl
+    n_total = len(all_profiles)
+    n_at = sum(1 for p in dach if p.get("country") == "AT")
+    n_de = sum(1 for p in dach if p.get("country") == "DE")
+    n_ch = sum(1 for p in dach if p.get("country") == "CH")
+    n_intl = len(intl)
+    n_podcasts_total = len(jz_data.get("podcasts_und_formate", [])) + len(jz_data.get("kollektive_und_netzwerke_dach", []))
+    n_photos = sum(
+        1 for p in all_profiles
+        if p.get("photo", {}).get("status") == "VERIFIED_WIKIMEDIA_DOWNLOADED"
+        and (REPO_DIR / "assets" / "jetztzeit" / f"{p['slug']}.jpg").exists()
+    )
+
+    head = render_head(
+        title="Jetztzeit – 44 Schwarze Stimmen heute · Black History Month",
+        description="44 redaktionell geprüfte Schwarze Stimmen der Gegenwart aus Österreich, Deutschland, der Schweiz und weltweit – Antirassismus, Feminismus, Kultur, Journalismus & Bildung (FSK 0).",
+        canonical_url=f"{BASE_URL}/jetztzeit/",
+        asset_prefix="../",
+    )
+
+    cards_html = []
+    for p in all_profiles:
+        slug = p["slug"]
+        name = p["name"]
+        country = p.get("country", "")
+        is_dach = p in dach
+        cat_key = country.lower() if (is_dach and country in {"AT", "DE", "CH"}) else "international"
+        region_cls = "jz-card__region" if is_dach else "jz-card__region jz-card__region--intl"
+
+        photo = p.get("photo", {})
+        img_file = REPO_DIR / "assets" / "jetztzeit" / f"{slug}.jpg"
+        if photo.get("status") == "VERIFIED_WIKIMEDIA_DOWNLOADED" and img_file.exists():
+            media_html = (
+                f'<img src="../assets/jetztzeit/{esc(slug)}.jpg" '
+                f'alt="Porträt von {esc(name)}" class="jz-card__avatar" '
+                f'loading="lazy" decoding="async" width="78" height="94">'
+            )
+            desc_url = photo.get("description_url", "")
+            credit = photo.get("credit", "Wikimedia Commons")
+            lic = photo.get("license", "CC")
+            if desc_url:
+                credit_html = (
+                    f'<p class="jz-credit">Foto: {esc(credit)} · '
+                    f'<a href="{esc(desc_url)}" target="_blank" rel="noopener noreferrer">{esc(lic)} (Wikimedia)</a></p>'
+                )
+            else:
+                credit_html = f'<p class="jz-credit">Foto: {esc(credit)} · {esc(lic)}</p>'
+        else:
+            initials = _profile_initials(name)
+            sub_code = country if country else "INTL"
+            media_html = (
+                f'<div class="jz-monogram" aria-hidden="true">'
+                f'<span>{esc(initials)}</span>'
+                f'<span class="jz-monogram__sub">{esc(sub_code)}</span>'
+                f'</div>'
+            )
+            ref_url = photo.get("reference_url", "")
+            ref_src = photo.get("source", "Offizielle Profilquelle")
+            if ref_url:
+                credit_html = (
+                    f'<p class="jz-credit">Bildreferenz: '
+                    f'<a href="{esc(ref_url)}" target="_blank" rel="noopener noreferrer">{esc(ref_src)} ↗</a></p>'
+                )
+            else:
+                credit_html = '<p class="jz-credit">Monogramm · Offizielle Profilquellen unten</p>'
+
+        works = p.get("key_works", [])[:3]
+        works_html = ""
+        if works:
+            items_li = "\n".join(f"            <li>{esc(w)}</li>" for w in works)
+            works_html = f'          <ul class="jz-card__works">\n{items_li}\n          </ul>'
+
+        tags = (p.get("categories", [])[:3] + p.get("platforms", [])[:2])
+        tags_html = "".join(f'<span class="jz-tag">{esc(t)}</span>' for t in tags)
+
+        sources = p.get("sources", [])[:3]
+        sources_html = "".join(
+            f'<a href="{esc(u)}" class="jz-source-link" target="_blank" rel="noopener noreferrer">{esc(_domain_label(u))} ↗</a>'
+            for u in sources
+        )
+
+        search_blob = " ".join([
+            name,
+            p.get("region", ""),
+            country,
+            p.get("role", ""),
+            p.get("summary", ""),
+            " ".join(p.get("categories", [])),
+            " ".join(p.get("platforms", [])),
+            " ".join(p.get("key_works", [])),
+        ])
+
+        cards_html.append(f"""        <article class="jz-card" data-filter-item data-category="{esc(cat_key)}" data-search="{esc(search_blob)}">
+          <div class="jz-card__top">
+            {media_html}
+            <div class="jz-card__meta">
+              <span class="{region_cls}">{esc(p.get("region", ""))}</span>
+              <h3 class="jz-card__name">{esc(name)}</h3>
+              <p class="jz-card__role">{esc(p.get("role", ""))}</p>
+              <p class="jz-card__born">{esc(p.get("born", ""))}</p>
+            </div>
+          </div>
+          <p class="jz-card__summary">{esc(p.get("summary", ""))}</p>
+{works_html}
+          <div class="jz-tags">{tags_html}</div>
+          <div class="jz-card__foot">
+            <div class="jz-sources">{sources_html}</div>
+            {credit_html}
+          </div>
+        </article>""")
+
+    return f"""{head}
+<body data-section="jetztzeit">
+  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+{render_header("../", "jetztzeit", n_people, n_events, narrow=False, memorials_count=n_memorials, jetztzeit_count=n_total, podcasts_total_count=n_podcasts_total)}
+
+  <main id="main-content" class="overview-main">
+    <section class="overview-hero">
+      <div class="overview-hero__eyebrow">Gegenwart · DACH &amp; International · FSK 0</div>
+      <h1 class="overview-hero__title">Stimmen der Jetztzeit</h1>
+      <p class="overview-hero__lead">
+        Der Black History Month endet nicht in den Geschichtsbüchern: Hier stellen wir <strong>{n_total} redaktionell geprüfte Schwarze Persönlichkeiten der Gegenwart</strong> vor – Journalist:innen, Autor:innen, Aktivist:innen, Podcaster:innen und Bildungsstimmen aus <strong>Österreich ({n_at}), Deutschland ({n_de}), der Schweiz ({n_ch})</strong> sowie <strong>weltweit ({n_intl})</strong>, ergänzt durch <strong>{n_photos} verifizierte Creative-Commons-Porträts</strong>.
+      </p>
+      <div class="overview-hero__stats">
+        <span class="hero-stat"><strong>{n_total}</strong> Profile</span>
+        <span class="hero-stat"><strong>{len(dach)}</strong> DACH-Raum</span>
+        <span class="hero-stat"><strong>{n_intl}</strong> International</span>
+        <span class="hero-stat"><strong>{n_photos}</strong> CC-Porträts</span>
+        <a href="../podcasts/" class="hero-stat hero-stat--link">Podcasts &amp; Vereine ({n_podcasts_total}) →</a>
+      </div>
+    </section>
+
+    <section class="filter-bar" aria-label="Suche und Regionsfilter">
+      <div class="filter-bar__search">
+        <label for="search-input" class="sr-only">Stimmen der Jetztzeit durchsuchen</label>
+        <input type="search" id="search-input" class="search-input" placeholder="Name, Thema, Land oder Plattform suchen…" autocomplete="off">
+      </div>
+      <div class="filter-pills" role="group" aria-label="Nach Region filtern">
+        <button type="button" class="filter-pill" data-filter="alle" aria-pressed="true">Alle ({n_total})</button>
+        <button type="button" class="filter-pill" data-filter="at" aria-pressed="false">Österreich ({n_at})</button>
+        <button type="button" class="filter-pill" data-filter="de" aria-pressed="false">Deutschland ({n_de})</button>
+        <button type="button" class="filter-pill" data-filter="ch" aria-pressed="false">Schweiz ({n_ch})</button>
+        <button type="button" class="filter-pill" data-filter="international" aria-pressed="false">International ({n_intl})</button>
+      </div>
+      <p id="results-status" class="results-status" aria-live="polite">Alle {n_total} Stimmen der Jetztzeit im Überblick</p>
+    </section>
+
+    <section aria-labelledby="jz-grid-heading">
+      <h2 id="jz-grid-heading" class="sr-only">Profile der Jetztzeit</h2>
+      <div class="jz-grid" data-filter-grid data-item-plural="Stimmen der Jetztzeit" data-item-of="Stimmen">
+{chr(10).join(cards_html)}
+      </div>
+      <div id="empty-state" class="empty-state" hidden>
+        <p>Keine Profile für diese Filterkombination gefunden.</p>
+        <button type="button" id="reset-filters-btn" class="btn btn--primary">Filter zurücksetzen</button>
+      </div>
+    </section>
+
+{render_journey_strip("../", "jetztzeit", n_people, n_events, n_memorials, n_total, n_podcasts_total)}
+  </main>
+
+{render_footer("../", n_people, n_events, narrow=False, memorials_count=n_memorials, jetztzeit_count=n_total, podcasts_total_count=n_podcasts_total)}
+</body>
+</html>"""
+
+
+def render_podcasts_page(
+    jz_data: dict,
+    n_people: int,
+    n_events: int,
+    n_memorials: int = 30,
+) -> str:
+    podcasts = jz_data.get("podcasts_und_formate", [])
+    collectives = jz_data.get("kollektive_und_netzwerke_dach", [])
+    n_jz = len(jz_data.get("dach_raum", [])) + len(jz_data.get("international", []))
+
+    n_pod_dach = sum(1 for p in podcasts if p.get("region", "").startswith("DACH"))
+    n_pod_intl = len(podcasts) - n_pod_dach
+    n_coll = len(collectives)
+    n_total = len(podcasts) + n_coll
+
+    head = render_head(
+        title="Podcasts, Kollektive & Vereine – Black History Month",
+        description="17 empfehlenswerte Podcasts (DACH & International) und 7 zentrale Schwarze Vereine, Initiativen und Kollektive im deutschsprachigen Raum.",
+        canonical_url=f"{BASE_URL}/podcasts/",
+        asset_prefix="../",
+    )
+
+    cards_html = []
+    for pod in podcasts:
+        reg = pod.get("region", "")
+        is_dach = reg.startswith("DACH")
+        cat_key = "podcast-dach" if is_dach else "podcast-intl"
+        type_label = "Podcast · DACH" if is_dach else "Podcast · International"
+        search_blob = " ".join([
+            pod.get("title", ""),
+            reg,
+            pod.get("hosts", ""),
+            pod.get("focus", ""),
+            "podcast audio hören",
+        ])
+        cards_html.append(f"""        <article class="pod-card" data-filter-item data-category="{cat_key}" data-search="{esc(search_blob)}">
+          <div class="pod-card__top">
+            <span class="pod-card__type">{esc(type_label)}</span>
+            <span class="pod-card__region">{esc(reg)}</span>
+          </div>
+          <h3 class="pod-card__title">{esc(pod.get("title", ""))}</h3>
+          <p class="pod-card__hosts">Hosts: {esc(pod.get("hosts", ""))}</p>
+          <p class="pod-card__focus">{esc(pod.get("focus", ""))}</p>
+          <div class="pod-card__foot">
+            <a href="{esc(pod.get("url", "#"))}" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast ({esc(_domain_label(pod.get("url", "")))}) ↗</a>
+          </div>
+        </article>""")
+
+    for col in collectives:
+        reg = col.get("region", "")
+        search_blob = " ".join([
+            col.get("name", ""),
+            reg,
+            col.get("focus", ""),
+            "verein kollektiv netzwerk organisation initiative dach",
+        ])
+        cards_html.append(f"""        <article class="pod-card pod-card--collective" data-filter-item data-category="vereine" data-search="{esc(search_blob)}">
+          <div class="pod-card__top">
+            <span class="pod-card__type">Verein &amp; Kollektiv</span>
+            <span class="pod-card__region">{esc(reg)}</span>
+          </div>
+          <h3 class="pod-card__title">{esc(col.get("name", ""))}</h3>
+          <p class="pod-card__focus">{esc(col.get("focus", ""))}</p>
+          <div class="pod-card__foot">
+            <a href="{esc(col.get("url", "#"))}" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zur Organisation ({esc(_domain_label(col.get("url", "")))}) ↗</a>
+          </div>
+        </article>""")
+
+    return f"""{head}
+<body data-section="podcasts">
+  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+{render_header("../", "podcasts", n_people, n_events, narrow=False, memorials_count=n_memorials, jetztzeit_count=n_jz, podcasts_total_count=n_total)}
+
+  <main id="main-content" class="overview-main">
+    <section class="overview-hero">
+      <div class="overview-hero__eyebrow">Audio, Community &amp; Engagement · FSK 0</div>
+      <h1 class="overview-hero__title">
+        Podcasts, Kollektive &amp; Vereine
+        <span class="pod-wave-decor" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+      </h1>
+      <p class="overview-hero__lead">
+        Zum Weiterhören, Vernetzen und Vertiefen: <strong>{len(podcasts)} geprüfte Podcasts</strong> aus dem DACH-Raum ({n_pod_dach}) und international ({n_pod_intl}) sowie <strong>{n_coll} zentrale Schwarze Vereine, Netzwerke und Initiativen</strong> in Österreich, Deutschland und der Schweiz.
+      </p>
+      <div class="overview-hero__stats">
+        <span class="hero-stat"><strong>{len(podcasts)}</strong> Podcasts</span>
+        <span class="hero-stat"><strong>{n_coll}</strong> Vereine &amp; Kollektive</span>
+        <span class="hero-stat"><strong>{n_total}</strong> Einträge</span>
+        <a href="../jetztzeit/" class="hero-stat hero-stat--link">44 Stimmen der Jetztzeit →</a>
+      </div>
+    </section>
+
+    <section class="filter-bar" aria-label="Suche und Kategoriefilter">
+      <div class="filter-bar__search">
+        <label for="search-input" class="sr-only">Podcasts und Vereine durchsuchen</label>
+        <input type="search" id="search-input" class="search-input" placeholder="Podcast, Verein, Host oder Thema suchen…" autocomplete="off">
+      </div>
+      <div class="filter-pills" role="group" aria-label="Nach Kategorie filtern">
+        <button type="button" class="filter-pill" data-filter="alle" aria-pressed="true">Alle ({n_total})</button>
+        <button type="button" class="filter-pill" data-filter="podcast-dach" aria-pressed="false">DACH-Podcasts ({n_pod_dach})</button>
+        <button type="button" class="filter-pill" data-filter="podcast-intl" aria-pressed="false">Internationale Podcasts ({n_pod_intl})</button>
+        <button type="button" class="filter-pill" data-filter="vereine" aria-pressed="false">Vereine &amp; Kollektive ({n_coll})</button>
+      </div>
+      <p id="results-status" class="results-status" aria-live="polite">Alle {n_total} Podcasts &amp; Vereine im Überblick</p>
+    </section>
+
+    <section aria-labelledby="pod-grid-heading">
+      <h2 id="pod-grid-heading" class="sr-only">Podcasts, Kollektive und Vereine</h2>
+      <div class="pod-grid" data-filter-grid data-item-plural="Podcasts &amp; Vereine" data-item-of="Einträgen">
+{chr(10).join(cards_html)}
+      </div>
+      <div id="empty-state" class="empty-state" hidden>
+        <p>Keine Podcasts oder Vereine für diese Filterkombination gefunden.</p>
+        <button type="button" id="reset-filters-btn" class="btn btn--primary">Filter zurücksetzen</button>
+      </div>
+    </section>
+
+{render_journey_strip("../", "podcasts", n_people, n_events, n_memorials, n_jz, n_total)}
+  </main>
+
+{render_footer("../", n_people, n_events, narrow=False, memorials_count=n_memorials, jetztzeit_count=n_jz, podcasts_total_count=n_total)}
+</body>
+</html>"""
 
 
 def write_integrity_manifest() -> Path:
@@ -3982,6 +4440,26 @@ def build_site():
         encoding="utf-8",
     )
 
+    # 5c. Feature E: Stimmen der Jetztzeit (jetztzeit/index.html) & Podcasts/Vereine (podcasts/index.html)
+    jz_data = load_jetztzeit_data()
+    n_jz_profiles = len(jz_data.get("dach_raum", [])) + len(jz_data.get("international", []))
+    n_jz_podcasts = len(jz_data.get("podcasts_und_formate", []))
+    n_jz_collectives = len(jz_data.get("kollektive_und_netzwerke_dach", []))
+
+    jetztzeit_dir = REPO_DIR / "jetztzeit"
+    jetztzeit_dir.mkdir(parents=True, exist_ok=True)
+    (jetztzeit_dir / "index.html").write_text(
+        render_jetztzeit_page(jz_data, n_people, n_events, n_memorials),
+        encoding="utf-8",
+    )
+
+    podcasts_dir = REPO_DIR / "podcasts"
+    podcasts_dir.mkdir(parents=True, exist_ok=True)
+    (podcasts_dir / "index.html").write_text(
+        render_podcasts_page(jz_data, n_people, n_events, n_memorials),
+        encoding="utf-8",
+    )
+
     # 6. DSGVO-konforme Datenschutz- & Sicherheitsseite schreiben
     privacy_dir = REPO_DIR / "datenschutz"
     privacy_dir.mkdir(parents=True, exist_ok=True)
@@ -3993,7 +4471,7 @@ def build_site():
     # 6b. Optionale Druckseite qr-uebersicht.html ebenfalls härten (ohne Verlinkung)
     harden_qr_overview(sri)
 
-    # 7. Aktualisiertes manifest.json schreiben (56 Persönlichkeiten + 20 Ereignisse + Touren/Weltkarte/3D-Weltkarte)
+    # 7. Aktualisiertes manifest.json schreiben
     manifest = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "base_url": BASE_URL,
@@ -4004,6 +4482,8 @@ def build_site():
             "quiz_url": f"{BASE_URL}/quiz/",
             "events_url": f"{BASE_URL}/ereignisse/",
             "gedenken_url": f"{BASE_URL}/gedenken/",
+            "jetztzeit_url": f"{BASE_URL}/jetztzeit/",
+            "podcasts_url": f"{BASE_URL}/podcasts/",
             "privacy_url": f"{BASE_URL}/datenschutz/",
         },
         "security": {
@@ -4017,6 +4497,9 @@ def build_site():
             "web_only_people": sum(1 for p in people if not p["is_poster"]),
             "events": n_events,
             "memorials": n_memorials,
+            "jetztzeit_profiles": n_jz_profiles,
+            "podcasts": n_jz_podcasts,
+            "dach_collectives": n_jz_collectives,
             "combined_stations": n_people + n_events + n_memorials,
             "tours": len(TOURS),
         },
@@ -4069,6 +4552,7 @@ def build_site():
     print(
         f"BUILT: index.html + {n_people} person pages + ereignisse/index.html + "
         f"{n_events} event pages + gedenken/index.html + {n_memorials} memorial pages + "
+        f"jetztzeit/index.html ({n_jz_profiles} profiles) + podcasts/index.html ({n_jz_podcasts} podcasts, {n_jz_collectives} collectives) + "
         f"entdecken/index.html + weltkarte/index.html + touren/index.html + {len(TOURS)} interactive tours + quiz/index.html + "
         f"datenschutz/index.html + manifest.json + {integrity_path.relative_to(REPO_DIR)}"
     )
@@ -4092,6 +4576,8 @@ def verify_site(people: list, events: list, memorials: list, sri: dict[str, str]
         REPO_DIR / "index.html",
         REPO_DIR / "ereignisse" / "index.html",
         REPO_DIR / "gedenken" / "index.html",
+        REPO_DIR / "jetztzeit" / "index.html",
+        REPO_DIR / "podcasts" / "index.html",
         REPO_DIR / "entdecken" / "index.html",
         REPO_DIR / "weltkarte" / "index.html",
         REPO_DIR / "touren" / "index.html",
