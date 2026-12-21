@@ -1,0 +1,328 @@
+{
+  "algorithm": "ZENSOR-3V",
+  "audited_at": "2026-12-21T21:26:16Z",
+  "reference_year": 2026,
+  "jetztzeit": {
+    "total_profiles": 44,
+    "total_podcasts": 17,
+    "total_collectives": 7,
+    "flagged_count": 15,
+    "findings": [
+      {
+        "section": "jetztzeit",
+        "slug": "aminata-belli",
+        "name": "Aminata Belli",
+        "role": "Journalistin, TV-Moderatorin & Social-Media-Creator",
+        "risk_score": 35,
+        "flags": [
+          {
+            "agent": "CHRONOS",
+            "code": "TDS_OPEN_OFFICE_ROLE",
+            "severity": "MEDIUM",
+            "detail": "Zeitkritische Rolle ohne Zeitanker im Feld role: ['Moderatorin']"
+          }
+        ]
+      },
+      {
+        "section": "jetztzeit",
+        "slug": "aminata-toure",
+        "name": "Aminata Touré",
+        "role": "Politikerin (Bündnis 90/Die Grünen), Autorin & Antirassismus-Stimme",
+        "risk_score": 35,
+        "flags": [
+          {
+            "agent": "CHRONOS",
+            "code": "TDS_OPEN_OFFICE_ROLE",
+            "severity": "HIGH",
+            "detail": "Zeitkritische Rolle ohne Zeitanker im Feld role: ['Politikerin']"
+          }
+        ]
+      },
+      {
+        "section": "jetztzeit",
+        "slug": "aurel-mertz",
+        "name": "Aurel Mertz",
+        "role": "Podcaster, Satiriker, Moderator & Comedy-Creator",
+        "risk_score": 35,
+        "flags": [
+          {
+            "agent": "CHRONOS",
+            "code": "TDS_OPEN_OFFICE_ROLE",
+            "severity": "MEDIUM",
+            "detail": "Zeitkritische Rolle ohne Zeitanker im Feld role: ['Moderator']"
+          }
+        ]
+      },
+      {
+        "section": "jetztzeit",
+        "slug": "brittany-packnett-cunningham",
+        "name": "Brittany Packnett Cunningham",
+        "role": "Aktivistin, Strategin, Moderatorin & Podcasterin",
+        "risk_score": 35,
+        "flags": [
+          {
+            "agent": "CHRONOS",
+            "code": "TDS_OPEN_OFFICE_ROLE",
+            "severity": "MEDIUM",
+            "detail": "Zeitkritische Rolle ohne Zeitanker im Feld role: ['Moderatorin']"
+          }
+        ]
+      },
+      {
+        "section": "jetztzeit",
+        "slug": "hadija-haruna-oelker",
+        "name": "Hadija Haruna-Oelker",
+        "role": "Journalistin, Politikwissenschaftlerin, Moderatorin, Podcasterin & Autorin",
+        "risk_score": 35,
+        "flags": [
+          {
+            "agent": "CHRONOS",
+            "code": "TDS_OPEN_OFFICE_ROLE",
+            "severity": "HIGH",
+            "detail": "Zeitkritische Rolle ohne Zeitanker im Feld role: ['Moderatorin']"
+          }
+        ]
+      },
+      {
+        "section": "jetztzeit",
+        "slug": "keke-palmer",
+        "name": "Keke Palmer",
+        "role": "Podcasterin, 2× Emmy-Gewinnerin, Schauspielerin & Moderatorin",
+        "risk_score": 35,
+        "flags": [
+          {
+            "agent": "CHRONOS",
+            "code": "TDS_OPEN_OFFICE_ROLE",
+            "severity": "MEDIUM",
+            "detail": "Zeitkritische Rolle ohne Zeitanker im Feld role: ['Moderatorin']"
+          }
+        ]
+      },
+      {
+        "section": "jetztzeit",
+        "slug": "khaby-lame",
+        "name": "Khaby Lame",
+        "role": "Weltweit größter TikTok-Creator & UNICEF-Botschafter",
+        "risk_score": 35,
+        "flags": [
+          {
+            "agent": "CHRONOS",
+            "code": "TDS_OPEN_OFFICE_ROLE",
+            "severity": "MEDIUM",
+            "detail": "Zeitkritische Rolle ohne Zeitanker im Feld role: ['UNICEF-Botschafter']"
+          }
+        ]
+      },
+      {
+        "section": "jetztzeit",
+        "slug": "mandy-abou-shoak",
+        "name": "Mandy Abou Shoak",
+        "role": "Politikerin (SP Zürich), Sozialarbeiterin, Menschenrechtsaktivistin & Podcast-Moderatorin",
+        "risk_score": 35,
+        "flags": [
+          {
+            "agent": "CHRONOS",
+            "code": "TDS_OPEN_OFFICE_ROLE",
+            "severity": "HIGH",
+            "detail": "Zeitkritische Rolle ohne Zeitanker im Feld role: ['Moderatorin', 'Politikerin', 'SP Zürich']"
+          }
+        ]
+      },
+      {
+        "section": "jetztzeit",
+        "slug": "marley-dias",
+        "name": "Marley Dias",
+        "role": "Jugend-Aktivistin, Autorin, Netflix-Host & Bildungs-Pionierin",
+        "risk_score": 35,
+        "flags": [
+          {
+            "agent": "CHRONOS",
+            "code": "TDS_OPEN_OFFICE_ROLE",
+            "severity": "MEDIUM",
+            "detail": "Zeitkritische Rolle ohne Zeitanker im Feld role: ['Host']"
+          }
+        ]
+      },
+      {
+        "section": "jetztzeit",
+        "slug": "mirrianne-mahn",
+        "name": "Mirrianne Mahn",
+        "role": "Autorin, Theatermacherin, Kommunalpolitikerin & Diversitäts-Referentin",
+        "risk_score": 35,
+        "flags": [
+          {
+            "agent": "CHRONOS",
+            "code": "TDS_OPEN_OFFICE_ROLE",
+            "severity": "HIGH",
+            "detail": "Zeitkritische Rolle ohne Zeitanker im Feld role: ['Kommunalpolitikerin']"
+          }
+        ]
+      },
+      {
+        "section": "jetztzeit",
+        "slug": "mo-asumang",
+        "name": "Mo Asumang",
+        "role": "Filmemacherin, Autorin, Moderatorin & Dialog-Pionierin",
+        "risk_score": 35,
+        "flags": [
+          {
+            "agent": "CHRONOS",
+            "code": "TDS_OPEN_OFFICE_ROLE",
+            "severity": "MEDIUM",
+            "detail": "Zeitkritische Rolle ohne Zeitanker im Feld role: ['Moderatorin']"
+          }
+        ]
+      },
+      {
+        "section": "jetztzeit",
+        "slug": "natasha-a-kelly",
+        "name": "Prof. Dr. Natasha A. Kelly",
+        "role": "Professorin für Global African Arts, Kommunikationswissenschaftlerin, Autorin & Kuratorin",
+        "risk_score": 35,
+        "flags": [
+          {
+            "agent": "CHRONOS",
+            "code": "TDS_OPEN_OFFICE_ROLE",
+            "severity": "MEDIUM",
+            "detail": "Zeitkritische Rolle ohne Zeitanker im Feld role: ['Professorin']"
+          }
+        ]
+      },
+      {
+        "section": "jetztzeit",
+        "slug": "tarik-tesfu",
+        "name": "Tarik Tesfu",
+        "role": "Moderator, Content Creator, YouTuber & queer-feministischer Aktivist",
+        "risk_score": 35,
+        "flags": [
+          {
+            "agent": "CHRONOS",
+            "code": "TDS_OPEN_OFFICE_ROLE",
+            "severity": "MEDIUM",
+            "detail": "Zeitkritische Rolle ohne Zeitanker im Feld role: ['Moderator']"
+          }
+        ]
+      },
+      {
+        "section": "jetztzeit",
+        "slug": "trevor-noah",
+        "name": "Trevor Noah",
+        "role": "Top-Podcaster, Autor, Moderator & Comedian",
+        "risk_score": 35,
+        "flags": [
+          {
+            "agent": "CHRONOS",
+            "code": "TDS_OPEN_OFFICE_ROLE",
+            "severity": "MEDIUM",
+            "detail": "Zeitkritische Rolle ohne Zeitanker im Feld role: ['Moderator']"
+          }
+        ]
+      },
+      {
+        "section": "jetztzeit",
+        "slug": "vanessa-nakate",
+        "name": "Vanessa Nakate",
+        "role": "Klimagerechtigkeits- & Antirassismus-Aktivistin, UNICEF-Botschafterin & Autorin",
+        "risk_score": 35,
+        "flags": [
+          {
+            "agent": "CHRONOS",
+            "code": "TDS_OPEN_OFFICE_ROLE",
+            "severity": "MEDIUM",
+            "detail": "Zeitkritische Rolle ohne Zeitanker im Feld role: ['UNICEF-Botschafterin']"
+          }
+        ]
+      }
+    ]
+  },
+  "historical_html": {
+    "scanned_pages": 136,
+    "anomalies_count": 14,
+    "anomalies": [
+      {
+        "file": "p/04-web-du-bois/index.html",
+        "agent": "CHRONOS",
+        "code": "FUTURE_YEAR",
+        "detail": "Zukunftsjahr > 2026: [2034]"
+      },
+      {
+        "file": "p/05-nelson-mandela/index.html",
+        "agent": "CHRONOS",
+        "code": "FUTURE_YEAR",
+        "detail": "Zukunftsjahr > 2026: [2034]"
+      },
+      {
+        "file": "p/06-nanny-of-the-maroons/index.html",
+        "agent": "CHRONOS",
+        "code": "VAGUE_PRESENT_HTML",
+        "detail": "Vage Gegenwarts-Marker: ['heute noch']"
+      },
+      {
+        "file": "p/10-angelo-soliman/index.html",
+        "agent": "CHRONOS",
+        "code": "FUTURE_YEAR",
+        "detail": "Zukunftsjahr > 2026: [2034]"
+      },
+      {
+        "file": "p/22-may-ayim/index.html",
+        "agent": "CHRONOS",
+        "code": "FUTURE_YEAR",
+        "detail": "Zukunftsjahr > 2026: [2034]"
+      },
+      {
+        "file": "p/carter-g-woodson/index.html",
+        "agent": "CHRONOS",
+        "code": "FUTURE_YEAR",
+        "detail": "Zukunftsjahr > 2026: [2027]"
+      },
+      {
+        "file": "p/malcolm-x/index.html",
+        "agent": "CHRONOS",
+        "code": "VAGUE_PRESENT_HTML",
+        "detail": "Vage Gegenwarts-Marker: ['aktuell']"
+      },
+      {
+        "file": "ereignisse/black-history-month-oesterreich-pamo/index.html",
+        "agent": "CHRONOS",
+        "code": "FUTURE_YEAR",
+        "detail": "Zukunftsjahr > 2026: [2027, 2027, 2027]"
+      },
+      {
+        "file": "ereignisse/black-lives-matter-und-schwarze-geschichte-dach/index.html",
+        "agent": "CHRONOS",
+        "code": "FUTURE_YEAR",
+        "detail": "Zukunftsjahr > 2026: [2034, 2027, 2027, 2034, 2027, 2034, 2027, 2034]"
+      },
+      {
+        "file": "ereignisse/entstehung-black-history-month/index.html",
+        "agent": "CHRONOS",
+        "code": "FUTURE_YEAR",
+        "detail": "Zukunftsjahr > 2026: [2027, 2027, 2027, 2027, 2027, 2027, 2027]"
+      },
+      {
+        "file": "ereignisse/eroeffnung-nmaahc-smithsonian-2016/index.html",
+        "agent": "CHRONOS",
+        "code": "FUTURE_YEAR",
+        "detail": "Zukunftsjahr > 2026: [2034]"
+      },
+      {
+        "file": "ereignisse/juneteenth-und-abschaffung-sklaverei/index.html",
+        "agent": "CHRONOS",
+        "code": "VAGUE_PRESENT_HTML",
+        "detail": "Vage Gegenwarts-Marker: ['heute noch']"
+      },
+      {
+        "file": "ereignisse/un-dekade-menschen-afrikanischer-herkunft/index.html",
+        "agent": "CHRONOS",
+        "code": "FUTURE_YEAR",
+        "detail": "Zukunftsjahr > 2026: [2034, 2034, 2034, 2034, 2034, 2034, 2034, 2034, 2034]"
+      },
+      {
+        "file": "gedenken/maji-maji-krieg-ostafrika-1905/index.html",
+        "agent": "CHRONOS",
+        "code": "VAGUE_PRESENT_HTML",
+        "detail": "Vage Gegenwarts-Marker: ['derzeit']"
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T21:03:25Z",
+  "generated_at": "2026-12-21T21:29:33Z",
   "base_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung",
   "pages": {
     "explore_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/entdecken/",
@@ -16,7 +16,7 @@
     "privacy_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/datenschutz/",
     "integrity_manifest": "security/integrity-manifest.sha256",
     "sri_sha384": {
-      "style": "sha384-zhf7aQBuOOqubzzR/5nVN2MJgLRsyfo9nFHywfLCBrGOFYkeHDSfSUYgOW46Xu2R",
+      "style": "sha384-1YQqN/2qpSnIu/+dwoZmbubNPM3YXb44K/yKvInKzQK36QCDrgF8LhXSNCGMqk3U",
       "guard": "sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2",
       "app": "sha384-QnJzObuf28+3S9xT9UyQJWZ0VKAH/lfSKoTFL1yVcxNr/x6aR/ZKuut+N32IGWF/",
       "interactive": "sha384-dCXiMPTTRm2hXG3FC2QwP4Nx+0Hv7Csw7bhXMar8gVz+rZ/ghhp2H2ZGmBoPUnBY",

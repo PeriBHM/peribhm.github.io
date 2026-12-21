@@ -15,7 +15,7 @@
     "internationalTotal": 19,
     "podcastsTotal": 17,
     "dachCollectivesTotal": 7,
-    "verifiedWikimediaPhotos": 27
+    "verifiedWikimediaPhotos": 31
   },
   "dach_raum": [
     {
@@ -24,7 +24,7 @@
       "region": "DACH – Österreich (Wien)",
       "country": "AT",
       "born": "1980 (Kinshasa, DR Kongo; aufgewachsen in Österreich)",
-      "role": "Ärztin, Politikerin (SPÖ), Aktivistin & Co-Initiatorin Black Voices",
+      "role": "Ärztin, ehem. Wiener Landtagsabgeordnete (2020–2025), Aktivistin & Co-Initiatorin Black Voices",
       "categories": [
         "Antirassismus",
         "Politik & Gesellschaft",
@@ -45,7 +45,8 @@
       "sources": [
         "https://de.wikipedia.org/wiki/Mireille_Ngosso",
         "https://www.obama.org/programs/leaders/europe/2023/mireille-ngosso/",
-        "https://www.vhs.at/de/b/2021/03/29/mireillengosso"
+        "https://www.vhs.at/de/b/2021/03/29/mireillengosso",
+        "https://www.meineabgeordneten.at/Abgeordnete/mireille.ngosso"
       ],
       "photo": {
         "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
@@ -158,10 +159,12 @@
         "https://www.wef.org.in/beatrice-achaleke/"
       ],
       "photo": {
-        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
-        "reference_url": "https://www.wef.org.in/wp-content/uploads/2018/06/Beatrice-Achaleke.jpg",
-        "source": "Women Economic Forum",
-        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "assets/jetztzeit/beatrice-achaleke.jpg",
+        "wikimedia_file": "File:Beatrice Achaleke, MiA-Awards 2009.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Beatrice_Achaleke,_MiA-Awards_2009.jpg",
+        "license": "CC BY-SA 3.0",
+        "credit": "Manfred Werner - Tsui",
         "fsk": "FSK 0"
       }
     },
@@ -381,7 +384,8 @@
       ],
       "summary": "Sichtbare Schwarze queere Medienpersönlichkeit im deutschsprachigen Raum (studierte Publizistik & Gender Studies an der Uni Wien), die mit Humor und Haltung gegen Rassismus und Hass im Netz antritt.",
       "sources": [
-        "https://de.wikipedia.org/wiki/Tarik_Tesfu"
+        "https://de.wikipedia.org/wiki/Tarik_Tesfu",
+        "https://www.ndr.de/fernsehen/sendungen/deep_und_deutlich/index.html"
       ],
       "photo": {
         "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
@@ -788,7 +792,8 @@
       ],
       "summary": "Einer der bekanntesten jungen Schwarzen Satiriker und Podcaster im DACH-Raum, der Alltagsrassismus, Gesellschaft und Popkultur klug, humorvoll und demokratisch beleuchtet.",
       "sources": [
-        "https://de.wikipedia.org/wiki/Aurel_Mertz"
+        "https://de.wikipedia.org/wiki/Aurel_Mertz",
+        "https://www.zdf.de/comedy/aurel-original"
       ],
       "photo": {
         "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
@@ -857,7 +862,8 @@
       ],
       "summary": "Herausragendes demokratisches Vorbild gegen Rassismus und Rechtsextremismus; unterbricht mit Zivilcourage, Offenheit und Dialog den Kreislauf von Hass.",
       "sources": [
-        "https://de.wikipedia.org/wiki/Mo_Asumang"
+        "https://de.wikipedia.org/wiki/Mo_Asumang",
+        "https://www.bpb.de/mediathek/video/203121/die-arier/"
       ],
       "photo": {
         "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
@@ -962,7 +968,8 @@
       "key_works": [
         "How to Be an Antiracist (2019, dt. Wie man ein Antirassist wird) & Stamped from the Beginning (National Book Award)",
         "Host des Podcasts Be Antiracist with Ibram X. Kendi (Pushkin Industries)",
-        "TIME 100 einflussreichste Persönlichkeiten (2020)"
+        "TIME 100 einflussreichste Persönlichkeiten (2020)",
+        "Wechselte 2025 an die Howard University (Institute for Advanced Study; 2026 Carter G. Woodson Endowed Chair in History)"
       ],
       "summary": "Prägte weltweit das moderne Verständnis von aktivem Antirassismus als bewusste politische und strukturelle Haltung statt bloßem „Nicht-Rassistisch-Sein“.",
       "sources": [
@@ -1008,10 +1015,12 @@
         "https://www.youtube.com/c/blairimani/videos"
       ],
       "photo": {
-        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
-        "reference_url": "https://cdn.prod.website-files.com/63f48c89e9207065fa65140c/6a90dfef5557cf76b9ab7fd5_blair%20portrait%20(1).png",
-        "source": "blairimani.com",
-        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "assets/jetztzeit/blair-imani.jpg",
+        "wikimedia_file": "File:Blair Imani at LoveLoud 2018 (42462971960).jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Blair_Imani_at_LoveLoud_2018_(42462971960).jpg",
+        "license": "CC BY-SA 2.0",
+        "credit": "Ben P L from Provo, USA",
         "fsk": "FSK 0"
       }
     },
@@ -1256,7 +1265,8 @@
       ],
       "summary": "Eine der sichtbarsten Schwarzen Trans-Aktivistinnen Europas, die Rassismus- und Geschlechterkritik in den Mainstream trägt.",
       "sources": [
-        "https://en.wikipedia.org/wiki/Munroe_Bergdorf"
+        "https://en.wikipedia.org/wiki/Munroe_Bergdorf",
+        "https://www.unwomenuk.org/"
       ],
       "photo": {
         "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
@@ -1406,10 +1416,12 @@
         "https://bameednetwork.com/resources/audio/good-ancestor-podcast/"
       ],
       "photo": {
-        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
-        "reference_url": "https://images.squarespace-cdn.com/content/v1/5b6493dab27e396274fd7a35/1596208945834-DM5KE9HN6IOMQTIF3H4O/Layla+Saad+Author+Photo.JPG",
-        "source": "Pande Lecture Management / Press",
-        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "assets/jetztzeit/layla-f-saad.jpg",
+        "wikimedia_file": "File:Layla Saad in 2020.jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Layla_Saad_in_2020.jpg",
+        "license": "CC BY 3.0",
+        "credit": "British Library",
         "fsk": "FSK 0"
       }
     },
@@ -1554,10 +1566,12 @@
         "https://mcsilver.nyu.edu/bio/marley-dias/"
       ],
       "photo": {
-        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
-        "reference_url": "https://www.marleydias.com/about/",
-        "source": "marleydias.com",
-        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "assets/jetztzeit/marley-dias.jpg",
+        "wikimedia_file": "File:Marley Dias.png",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Marley_Dias.png",
+        "license": "CC BY 3.0",
+        "credit": "WBLS 107.5 NYC",
         "fsk": "FSK 0"
       }
     },
@@ -1622,7 +1636,8 @@
       ],
       "summary": "Eine der vielseitigsten und beliebtesten jungen Moderatorinnen und Podcasterinnen, die mit Energie, Humor und Klugheit Räume für die nächste Generation öffnet.",
       "sources": [
-        "https://en.wikipedia.org/wiki/Keke_Palmer"
+        "https://en.wikipedia.org/wiki/Keke_Palmer",
+        "https://www.emmys.com/bios/keke-palmer"
       ],
       "photo": {
         "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
@@ -1808,6 +1823,17 @@
       "Steven Bartlett (ausgeschieden wegen BBC-Kritik an unkritischen Gesundheits-Fehlinformationen im Podcast)",
       "Leeroy Matata (ausgeschieden wegen wiederholter Plattform-Kontroversen)",
       "iShowSpeed (ausgeschieden – nicht bildungs-/FSK-0-geeignet)"
+    ]
+  },
+  "zensorLastAudit": {
+    "algorithm": "ZENSOR-3V",
+    "auditedAt": "2026-12-21T21:25:00Z",
+    "status": "VERIFIED_AND_PATCHED",
+    "patchesApplied": [
+      "mireille-ngosso: Rolle auf ehem. Wiener Landtagsabgeordnete (2020–2025) korrigiert (Mandat im März 2025 beendet)",
+      "ibram-x-kendi: Wechsel 2025/2026 an die Howard University (Carter G. Woodson Chair) ergänzt",
+      "natasha-a-kelly: Lehrstuhl Global African Arts (Uni Bayreuth) & Iwalewahaus (seit Okt. 2025) verifiziert & ergänzt",
+      "5 Profile (tarik-tesfu, aurel-mertz, mo-asumang, munroe-bergdorf, keke-palmer) auf >= 2 Primärquellen trianguliert"
     ]
   }
 }
