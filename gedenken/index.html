@@ -16,19 +16,20 @@
   <meta property="og:title" content="Mahnmale &amp; Gedenken (30) – Black History Month">
   <meta property="og:description" content="Würdevoller, FSK-0-geprüfter Überblick über 30 schmerzhafte historische Kapitel, Unrechtssysteme und Orte des Gedenkens von 1482 bis heute.">
   <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/gedenken/">
-  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-XdrnfEXfNwJh7hbEAWiIhKwDENUytzO3Uuz3MCRk3Syge70zhHUf2lMDeeDYtJxc" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-wKOgKMGrhG3Bj7jIvlE77asskK2fgrBPgTSW1rPgivh8HK416CfT9QUAb7ekEmlQ" crossorigin="anonymous">
   <script src="../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../datenschutz/"></script>
-  <script defer src="../assets/app.js" integrity="sha384-+naMDtABuwit0aZX105+NommdNf/FcanK3rdl3JL4iEYYgeIvvXGo0CSViwXP8aM" crossorigin="anonymous"></script>
+  <script defer src="../assets/app.js" integrity="sha384-AT/fpblTTO1GdfQxm1EpZ9w+LvZv5C0VHnWQMEP/c2a97feSvG4Ja/TOWDG3hdVO" crossorigin="anonymous"></script>
   <script defer src="../assets/cyborg-media.js" integrity="sha384-dabed/m0E6C6qaWj5L5J2RCv2GYjO1xVDNLPGAyetyR8BAuBazknl7AL1m4I9sJ/" crossorigin="anonymous"></script>
 </head>
 <body data-section="memorials">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="site-header__inner">
       <a href="../" class="brand-link">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>BLACK HISTORY MONTH</span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="4.5" stroke="#8E2B3A" fill="#D99B26" fill-opacity="0.22"/><path d="M14 2.5v3.5M14 22v3.5M2.5 14H6M22 14h3.5M5.87 5.87l2.47 2.47M19.66 19.66l2.47 2.47M22.13 5.87l-2.47 2.47M8.34 19.66l-2.47 2.47" stroke="#8E2B3A"/></svg></span>
+        <span class="brand-wordmark"><strong>PeriBHM</strong><small>BLACK HISTORY MONTH</small></span>
       </a>
       <div class="header-controls">
         <span class="header-section-pill" aria-label="Aktueller Bereich: Gedenken">
@@ -197,7 +198,7 @@
         <search class="filter-toolbar__search">
           <label for="search-input" class="visually-hidden">Gedenk-Kapitel, Jahr, Ort oder Thema suchen</label>
           <div class="search-box">
-            <span class="search-box__icon" aria-hidden="true">⌕</span>
+            <span class="search-box__icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></span>
             <input type="search" id="search-input" placeholder="Nach Ort, Jahr oder Thema suchen (z. B. Gorée, Tulsa, Soweto, Apartheid) …">
             <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Suchfeld leeren" hidden>✕</button>
           </div>

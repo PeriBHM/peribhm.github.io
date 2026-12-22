@@ -17,19 +17,20 @@
   <meta property="og:description" content="Informationen zum Black History Month, Porträts von 56 bedeutenden Schwarzen Persönlichkeiten sowie 50 zentrale historische Momente &amp; Ereignisse mit geprüften Quellen.">
   <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/">
   <meta property="og:image" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/rosa-parks.jpg">
-  <link rel="stylesheet" href="assets/style.css" integrity="sha384-XdrnfEXfNwJh7hbEAWiIhKwDENUytzO3Uuz3MCRk3Syge70zhHUf2lMDeeDYtJxc" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/style.css" integrity="sha384-wKOgKMGrhG3Bj7jIvlE77asskK2fgrBPgTSW1rPgivh8HK416CfT9QUAb7ekEmlQ" crossorigin="anonymous">
   <script src="assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="datenschutz/"></script>
-  <script defer src="assets/app.js" integrity="sha384-+naMDtABuwit0aZX105+NommdNf/FcanK3rdl3JL4iEYYgeIvvXGo0CSViwXP8aM" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js" integrity="sha384-AT/fpblTTO1GdfQxm1EpZ9w+LvZv5C0VHnWQMEP/c2a97feSvG4Ja/TOWDG3hdVO" crossorigin="anonymous"></script>
   <script defer src="assets/cyborg-media.js" integrity="sha384-dabed/m0E6C6qaWj5L5J2RCv2GYjO1xVDNLPGAyetyR8BAuBazknl7AL1m4I9sJ/" crossorigin="anonymous"></script>
 </head>
 <body data-section="people">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="site-header__inner">
       <a href="./" class="brand-link">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>BLACK HISTORY MONTH</span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="4.5" stroke="#8E2B3A" fill="#D99B26" fill-opacity="0.22"/><path d="M14 2.5v3.5M14 22v3.5M2.5 14H6M22 14h3.5M5.87 5.87l2.47 2.47M19.66 19.66l2.47 2.47M22.13 5.87l-2.47 2.47M8.34 19.66l-2.47 2.47" stroke="#8E2B3A"/></svg></span>
+        <span class="brand-wordmark"><strong>PeriBHM</strong><small>BLACK HISTORY MONTH</small></span>
       </a>
       <div class="header-controls">
         <span class="header-section-pill" aria-label="Aktueller Bereich: Persönlichkeiten">
@@ -184,26 +185,30 @@
           Entdecke Biografien, Zeitstrahlen, historische Fotos und geprüfte Quellen im Überblick oder interaktiv auf der 3D-Weltkarte.
         </p>
         <div class="home-hero__actions">
-          <a href="weltkarte/" class="btn btn--primary">3D-Weltkarte entdecken →</a>
-          <a href="jetztzeit/" class="btn btn--ghost">Jetztzeit (44) →</a>
-          <a href="touren/" class="btn btn--ghost">7 Themen-Touren →</a>
-          <a href="quiz/" class="btn btn--ghost">Quiz-App starten →</a>
+          <a href="weltkarte/" class="btn btn--primary"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/></svg><span>3D-Weltkarte entdecken</span></a>
+          <a href="jetztzeit/" class="btn btn--ghost"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span>Jetztzeit (44)</span></a>
+          <a href="touren/" class="btn btn--ghost"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/><circle cx="19" cy="16" r="2.2"/></svg><span>7 Themen-Touren</span></a>
+          <a href="quiz/" class="btn btn--tertiary"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m9 12 2 2 4-4"/></svg><span>Quiz-App starten</span></a>
         </div>
       </div>
       <nav class="home-hero__stats" aria-label="Ausstellungsbereiche im Überblick">
         <a href="#people-grid-heading" class="hero-stat hero-stat--people">
+          <span class="hero-stat__icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.2"/><path d="M6 19a6 6 0 0 1 12 0"/></svg></span>
           <strong class="hero-stat__num">56</strong>
           <span class="hero-stat__label">Persönlichkeiten</span>
         </a>
         <a href="ereignisse/" class="hero-stat hero-stat--events">
+          <span class="hero-stat__icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8"/><path d="M16 7h4v4"/></svg></span>
           <strong class="hero-stat__num">50</strong>
           <span class="hero-stat__label">Historische Momente</span>
         </a>
         <a href="gedenken/" class="hero-stat hero-stat--memorials">
+          <span class="hero-stat__icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20V10a6 6 0 0 1 12 0v10"/><path d="M12 11v5"/></svg></span>
           <strong class="hero-stat__num">30</strong>
           <span class="hero-stat__label">Mahnmale &amp; Gedenken</span>
         </a>
         <a href="quiz/" class="hero-stat hero-stat--quiz">
+          <span class="hero-stat__icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.1-2.4 3.5"/><circle cx="12" cy="17" r="0.7" fill="currentColor"/></svg></span>
           <strong class="hero-stat__num">100</strong>
           <span class="hero-stat__label">Quiz-Fragen</span>
         </a>
@@ -215,7 +220,7 @@
         <search class="filter-toolbar__search">
           <label for="search-input" class="visually-hidden">Persönlichkeit, Erfindung, Epoche oder Thema suchen</label>
           <div class="search-box">
-            <span class="search-box__icon" aria-hidden="true">⌕</span>
+            <span class="search-box__icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></span>
             <input type="search" id="search-input" placeholder="Nach Name, Erfindung, Epoche oder Stichwort suchen (z. B. GPS, Bürgerrechte, Musik, Wien) …">
             <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Suchfeld leeren" hidden>✕</button>
           </div>
@@ -246,7 +251,10 @@
             <span class="card__dates">✶ 1913 · † 2005</span>
             <span class="card__cat">Bürgerrechte &amp; Widerstand</span>
           </div>
-          <h3><a href="p/rosa-parks/" class="card-link">Rosa Parks</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/rosa-parks/" class="card-link">Rosa Parks</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg></span>
+          </div>
           <p class="card__sub">Mutter der modernen Bürgerrechtsbewegung</p>
         </div>
       </article>
@@ -257,7 +265,10 @@
             <span class="card__dates">✶ ~1280 · † ~1337</span>
             <span class="card__cat">Globale Geschichte</span>
           </div>
-          <h3><a href="p/01-mansa-musa/" class="card-link">Mansa Musa</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/01-mansa-musa/" class="card-link">Mansa Musa</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Herrscher des Malireiches &amp; Förderer von Timbuktu</p>
         </div>
       </article>
@@ -268,7 +279,10 @@
             <span class="card__dates">✶ ~1743 · † 1803</span>
             <span class="card__cat">Globale Geschichte</span>
           </div>
-          <h3><a href="p/02-toussaint-louverture/" class="card-link">Toussaint Louverture</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/02-toussaint-louverture/" class="card-link">Toussaint Louverture</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Anführer der Haitianischen Revolution</p>
         </div>
       </article>
@@ -279,7 +293,10 @@
             <span class="card__dates">✶ ~1822 · † 1913</span>
             <span class="card__cat">Bürgerrechte &amp; Widerstand</span>
           </div>
-          <h3><a href="p/03-harriet-tubman/" class="card-link">Harriet Tubman</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/03-harriet-tubman/" class="card-link">Harriet Tubman</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg></span>
+          </div>
           <p class="card__sub">Befreierin, Kundschafterin &amp; Aktivistin</p>
         </div>
       </article>
@@ -290,7 +307,10 @@
             <span class="card__dates">✶ 1868 · † 1963</span>
             <span class="card__cat">Bürgerrechte &amp; Widerstand</span>
           </div>
-          <h3><a href="p/04-web-du-bois/" class="card-link">W. E. B. Du Bois</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/04-web-du-bois/" class="card-link">W. E. B. Du Bois</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg></span>
+          </div>
           <p class="card__sub">Soziologe, Historiker &amp; Bürgerrechtsaktivist</p>
         </div>
       </article>
@@ -301,7 +321,10 @@
             <span class="card__dates">✶ 1918 · † 2013</span>
             <span class="card__cat">Globale Geschichte</span>
           </div>
-          <h3><a href="p/05-nelson-mandela/" class="card-link">Nelson Mandela</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/05-nelson-mandela/" class="card-link">Nelson Mandela</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Anti-Apartheid-Kämpfer &amp; erster Schwarzer Präsident</p>
         </div>
       </article>
@@ -312,7 +335,10 @@
             <span class="card__dates">✶ ~1686 · † ~1755</span>
             <span class="card__cat">Globale Geschichte</span>
           </div>
-          <h3><a href="p/06-nanny-of-the-maroons/" class="card-link">Nanny of the Maroons</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/06-nanny-of-the-maroons/" class="card-link">Nanny of the Maroons</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Freiheitskämpferin &amp; Strategin auf Jamaika</p>
         </div>
       </article>
@@ -323,7 +349,10 @@
             <span class="card__dates">✶ 1915 · † 1964</span>
             <span class="card__cat">Bürgerrechte &amp; Widerstand</span>
           </div>
-          <h3><a href="p/07-claudia-jones/" class="card-link">Claudia Jones</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/07-claudia-jones/" class="card-link">Claudia Jones</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg></span>
+          </div>
           <p class="card__sub">Kommunistin, Feministin &amp; Kulturaktivistin</p>
         </div>
       </article>
@@ -334,7 +363,10 @@
             <span class="card__dates">✶ 1892 · † 1916</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/08-alice-ball/" class="card-link">Alice Ball</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/08-alice-ball/" class="card-link">Alice Ball</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Chemikerin &amp; Pionierin der Lepra-Therapie</p>
         </div>
       </article>
@@ -345,7 +377,10 @@
             <span class="card__dates">✶ 1940 · † 2011</span>
             <span class="card__cat">Globale Geschichte</span>
           </div>
-          <h3><a href="p/09-wangari-maathai/" class="card-link">Wangari Maathai</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/09-wangari-maathai/" class="card-link">Wangari Maathai</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Biologin, Umweltaktivistin &amp; Friedensnobelpreisträgerin</p>
         </div>
       </article>
@@ -356,7 +391,10 @@
             <span class="card__dates">✶ ~1721 · † 1796</span>
             <span class="card__cat">Globale Geschichte</span>
           </div>
-          <h3><a href="p/10-angelo-soliman/" class="card-link">Angelo Soliman</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/10-angelo-soliman/" class="card-link">Angelo Soliman</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Gelehrter &amp; Symbolfigur Schwarzer Wiener Geschichte</p>
         </div>
       </article>
@@ -367,7 +405,10 @@
             <span class="card__dates">✶ 1949 USA</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/11-lonnie-johnson/" class="card-link">Lonnie Johnson</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/11-lonnie-johnson/" class="card-link">Lonnie Johnson</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Erfinder des „Super Soaker“ &amp; NASA-Ingenieur</p>
         </div>
       </article>
@@ -378,7 +419,10 @@
             <span class="card__dates">✶ 1940 · † 2011</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/12-jerry-lawson/" class="card-link">Jerry Lawson</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/12-jerry-lawson/" class="card-link">Jerry Lawson</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Pionier wechselbarer Videospiel-Module (Cartridges)</p>
         </div>
       </article>
@@ -389,7 +433,10 @@
             <span class="card__dates">Patent 1969</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/13-marie-und-albert-brown/" class="card-link">Marie Van Brittan Brown &amp; Albert Brown</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/13-marie-und-albert-brown/" class="card-link">Marie Van Brittan Brown &amp; Albert Brown</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Erstes Video-Heimsicherheitssystem (Klingelkamera-Vorläufer)</p>
         </div>
       </article>
@@ -400,7 +447,10 @@
             <span class="card__dates">✶ 1931 USA</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/14-james-e-west/" class="card-link">James E. West</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/14-james-e-west/" class="card-link">James E. West</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Mit-Erfinder des Folien-Elektret-Mikrofons</p>
         </div>
       </article>
@@ -411,7 +461,10 @@
             <span class="card__dates">✶ 1930 · † 2026</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/15-gladys-west/" class="card-link">Dr. Gladys West</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/15-gladys-west/" class="card-link">Dr. Gladys West</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Mathematische Erdmodelle als Grundlage für GPS</p>
         </div>
       </article>
@@ -422,7 +475,10 @@
             <span class="card__dates">✶ 1955 USA</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/16-marian-croak/" class="card-link">Dr. Marian Croak</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/16-marian-croak/" class="card-link">Dr. Marian Croak</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Schlüsselfunktionen für VoIP &amp; Spenden per SMS</p>
         </div>
       </article>
@@ -433,7 +489,10 @@
             <span class="card__dates">✶ 1893 · † 1961</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/17-frederick-mckinley-jones/" class="card-link">Frederick McKinley Jones</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/17-frederick-mckinley-jones/" class="card-link">Frederick McKinley Jones</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Mobile Kühlanlagen für Lkw (Basis der Kühlketten)</p>
         </div>
       </article>
@@ -444,7 +503,10 @@
             <span class="card__dates">✶ 1877 · † 1963</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/18-garrett-morgan/" class="card-link">Garrett Morgan</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/18-garrett-morgan/" class="card-link">Garrett Morgan</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Warn-Zustand bei Ampeln &amp; frühe Atemschutzhaube</p>
         </div>
       </article>
@@ -455,7 +517,10 @@
             <span class="card__dates">✶ 1942 · † 2019</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/19-patricia-bath/" class="card-link">Dr. Patricia Bath</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/19-patricia-bath/" class="card-link">Dr. Patricia Bath</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Laser-Behandlung des Grauen Stars (Laserphaco-Sonde)</p>
         </div>
       </article>
@@ -466,7 +531,10 @@
             <span class="card__dates">✶ 1915 · † 1973</span>
             <span class="card__cat">Literatur &amp; Kultur</span>
           </div>
-          <h3><a href="p/20-sister-rosetta-tharpe/" class="card-link">Sister Rosetta Tharpe</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/20-sister-rosetta-tharpe/" class="card-link">Sister Rosetta Tharpe</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Pionierin &amp; Wegbereiterin des Rock ’n’ Roll</p>
         </div>
       </article>
@@ -477,7 +545,10 @@
             <span class="card__dates">✶ 1912 · † 1987</span>
             <span class="card__cat">Bürgerrechte &amp; Widerstand</span>
           </div>
-          <h3><a href="p/21-bayard-rustin/" class="card-link">Bayard Rustin</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/21-bayard-rustin/" class="card-link">Bayard Rustin</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg></span>
+          </div>
           <p class="card__sub">Stratege der Bürgerrechtsbewegung &amp; Marsch-Organisator</p>
         </div>
       </article>
@@ -488,7 +559,10 @@
             <span class="card__dates">✶ 1960 · † 1996</span>
             <span class="card__cat">Literatur &amp; Kultur</span>
           </div>
-          <h3><a href="p/22-may-ayim/" class="card-link">May Ayim</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/22-may-ayim/" class="card-link">May Ayim</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Dichterin, Pädagogin &amp; Aktivistin der Schwarzen Bewegung</p>
         </div>
       </article>
@@ -499,7 +573,10 @@
             <span class="card__dates">✶ 1848 · † 1928</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/23-lewis-latimer/" class="card-link">Lewis Latimer</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/23-lewis-latimer/" class="card-link">Lewis Latimer</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Erfinder langlebiger Kohlefäden für Glühbirnen</p>
         </div>
       </article>
@@ -510,7 +587,10 @@
             <span class="card__dates">✶ 1912 · † 2006</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/24-mary-beatrice-davidson-kenner/" class="card-link">Mary Beatrice Davidson Kenner</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/24-mary-beatrice-davidson-kenner/" class="card-link">Mary Beatrice Davidson Kenner</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Erfinderin des modernen Periodengürtels &amp; vieler Alltagspatente</p>
         </div>
       </article>
@@ -521,7 +601,10 @@
             <span class="card__dates">✶ 1957 USA</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/25-mark-dean/" class="card-link">Mark Dean</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/25-mark-dean/" class="card-link">Mark Dean</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">IBM-Computerpionier, Farb-PC-Monitor &amp; 1-GHz-Prozessor</p>
         </div>
       </article>
@@ -532,7 +615,10 @@
             <span class="card__dates">✶ 1875 · † 1950</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/carter-g-woodson/" class="card-link">Carter G. Woodson</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/carter-g-woodson/" class="card-link">Carter G. Woodson</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Historiker &amp; Begründer des Black History Month</p>
         </div>
       </article>
@@ -543,7 +629,10 @@
             <span class="card__dates">✶ 1929 · † 1968</span>
             <span class="card__cat">Bürgerrechte &amp; Widerstand</span>
           </div>
-          <h3><a href="p/martin-luther-king-jr/" class="card-link">Dr. Martin Luther King Jr.</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/martin-luther-king-jr/" class="card-link">Dr. Martin Luther King Jr.</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg></span>
+          </div>
           <p class="card__sub">Bürgerrechtler, Friedensnobelpreisträger &amp; Sozialreformer</p>
         </div>
       </article>
@@ -554,7 +643,10 @@
             <span class="card__dates">✶ 1925 · † 1965</span>
             <span class="card__cat">Bürgerrechte &amp; Widerstand</span>
           </div>
-          <h3><a href="p/malcolm-x/" class="card-link">Malcolm X</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/malcolm-x/" class="card-link">Malcolm X</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg></span>
+          </div>
           <p class="card__sub">Menschenrechtsaktivist, Redner &amp; Vordenker von Black Power</p>
         </div>
       </article>
@@ -565,7 +657,10 @@
             <span class="card__dates">✶ 1944</span>
             <span class="card__cat">Bürgerrechte &amp; Widerstand</span>
           </div>
-          <h3><a href="p/angela-davis/" class="card-link">Angela Davis</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/angela-davis/" class="card-link">Angela Davis</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg></span>
+          </div>
           <p class="card__sub">Philosophin, Feministin &amp; Vordenkerin des Gefängnis-Abolitionismus</p>
         </div>
       </article>
@@ -576,7 +671,10 @@
             <span class="card__dates">✶ 1934 · † 1992</span>
             <span class="card__cat">Literatur &amp; Kultur</span>
           </div>
-          <h3><a href="p/audre-lorde/" class="card-link">Audre Lorde</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/audre-lorde/" class="card-link">Audre Lorde</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Dichterin, Theoretikerin &amp; Wegbereiterin afrodeutscher Bewegung</p>
         </div>
       </article>
@@ -587,7 +685,10 @@
             <span class="card__dates">✶ 1924 · † 1987</span>
             <span class="card__cat">Literatur &amp; Kultur</span>
           </div>
-          <h3><a href="p/james-baldwin/" class="card-link">James Baldwin</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/james-baldwin/" class="card-link">James Baldwin</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Schriftsteller, Essayist &amp; scharfsichtiger Chronist des Rassismus</p>
         </div>
       </article>
@@ -598,7 +699,10 @@
             <span class="card__dates">✶ 1931 · † 2019</span>
             <span class="card__cat">Literatur &amp; Kultur</span>
           </div>
-          <h3><a href="p/toni-morrison/" class="card-link">Toni Morrison</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/toni-morrison/" class="card-link">Toni Morrison</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Erste Schwarze Literaturnobelpreisträgerin &amp; Lektorin</p>
         </div>
       </article>
@@ -609,7 +713,10 @@
             <span class="card__dates">✶ 1928 · † 2014</span>
             <span class="card__cat">Literatur &amp; Kultur</span>
           </div>
-          <h3><a href="p/maya-angelou/" class="card-link">Maya Angelou</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/maya-angelou/" class="card-link">Maya Angelou</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Dichterin, Autobiografin &amp; internationale Bürgerrechtsaktivistin</p>
         </div>
       </article>
@@ -620,7 +727,10 @@
             <span class="card__dates">✶ ca. 1818 · † 1895</span>
             <span class="card__cat">Bürgerrechte &amp; Widerstand</span>
           </div>
-          <h3><a href="p/frederick-douglass/" class="card-link">Frederick Douglass</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/frederick-douglass/" class="card-link">Frederick Douglass</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg></span>
+          </div>
           <p class="card__sub">Abolitionist, Publizist &amp; Vorkämpfer für Freiheit und Frauenrechte</p>
         </div>
       </article>
@@ -631,7 +741,10 @@
             <span class="card__dates">✶ ca. 1797 · † 1883</span>
             <span class="card__cat">Bürgerrechte &amp; Widerstand</span>
           </div>
-          <h3><a href="p/sojourner-truth/" class="card-link">Sojourner Truth</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/sojourner-truth/" class="card-link">Sojourner Truth</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg></span>
+          </div>
           <p class="card__sub">Abolitionistin, Frauenrechtlerin &amp; Pionierin der Intersektionalität</p>
         </div>
       </article>
@@ -642,7 +755,10 @@
             <span class="card__dates">✶ 1862 · † 1931</span>
             <span class="card__cat">Bürgerrechte &amp; Widerstand</span>
           </div>
-          <h3><a href="p/ida-b-wells/" class="card-link">Ida B. Wells-Barnett</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/ida-b-wells/" class="card-link">Ida B. Wells-Barnett</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg></span>
+          </div>
           <p class="card__sub">Investigativjournalistin, Anti-Lynching-Pionierin &amp; Suffragette</p>
         </div>
       </article>
@@ -653,7 +769,10 @@
             <span class="card__dates">✶ 1917 · † 1977</span>
             <span class="card__cat">Bürgerrechte &amp; Widerstand</span>
           </div>
-          <h3><a href="p/fannie-lou-hamer/" class="card-link">Fannie Lou Hamer</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/fannie-lou-hamer/" class="card-link">Fannie Lou Hamer</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg></span>
+          </div>
           <p class="card__sub">Graswurzel-Organisatorin für Wahlrecht &amp; wirtschaftliche Befreiung</p>
         </div>
       </article>
@@ -664,7 +783,10 @@
             <span class="card__dates">✶ 1924 · † 2005</span>
             <span class="card__cat">Bürgerrechte &amp; Widerstand</span>
           </div>
-          <h3><a href="p/shirley-chisholm/" class="card-link">Shirley Chisholm</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/shirley-chisholm/" class="card-link">Shirley Chisholm</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg></span>
+          </div>
           <p class="card__sub">Erste Schwarze US-Kongressabgeordnete &amp; Präsidentschaftskandidatin</p>
         </div>
       </article>
@@ -675,7 +797,10 @@
             <span class="card__dates">✶ 1940 · † 2020</span>
             <span class="card__cat">Bürgerrechte &amp; Widerstand</span>
           </div>
-          <h3><a href="p/john-lewis/" class="card-link">John Lewis</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/john-lewis/" class="card-link">John Lewis</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg></span>
+          </div>
           <p class="card__sub">SNCC-Vorsitzender, Freedom Rider &amp; „Gewissen des US-Kongresses“</p>
         </div>
       </article>
@@ -686,7 +811,10 @@
             <span class="card__dates">✶ 1945 · † 1992</span>
             <span class="card__cat">Bürgerrechte &amp; Widerstand</span>
           </div>
-          <h3><a href="p/marsha-p-johnson/" class="card-link">Marsha P. Johnson</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/marsha-p-johnson/" class="card-link">Marsha P. Johnson</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg></span>
+          </div>
           <p class="card__sub">Schwarze trans Aktivistin, Stonewall-Ikone &amp; STAR-Mitgründerin</p>
         </div>
       </article>
@@ -697,7 +825,10 @@
             <span class="card__dates">✶ 1918 · † 2020</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/katherine-johnson/" class="card-link">Katherine Johnson</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/katherine-johnson/" class="card-link">Katherine Johnson</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">NASA-Mathematikerin für Orbitalbahnen &amp; Mondlandung</p>
         </div>
       </article>
@@ -708,7 +839,10 @@
             <span class="card__dates">✶ 1956</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/mae-jemison/" class="card-link">Dr. Mae Jemison</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/mae-jemison/" class="card-link">Dr. Mae Jemison</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Ärztin, Ingenieurin &amp; erste Schwarze Frau im Weltraum</p>
         </div>
       </article>
@@ -719,7 +853,10 @@
             <span class="card__dates">✶ ca. 1864 · † 1943</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/george-washington-carver/" class="card-link">George Washington Carver</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/george-washington-carver/" class="card-link">George Washington Carver</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Agrarwissenschaftler &amp; Pionier nachhaltiger Bodenökologie</p>
         </div>
       </article>
@@ -730,7 +867,10 @@
             <span class="card__dates">✶ 1904 · † 1950</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/charles-r-drew/" class="card-link">Dr. Charles R. Drew</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/charles-r-drew/" class="card-link">Dr. Charles R. Drew</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Chirurg &amp; Pionier moderner Blutbanken und Blutplasma-Lagerung</p>
         </div>
       </article>
@@ -741,7 +881,10 @@
             <span class="card__dates">✶ 1899 · † 1975</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/percy-lavon-julian/" class="card-link">Dr. Percy Lavon Julian</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/percy-lavon-julian/" class="card-link">Dr. Percy Lavon Julian</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Chemiker mit Promotion in Wien &amp; Pionier der Steroid-Synthese</p>
         </div>
       </article>
@@ -752,7 +895,10 @@
             <span class="card__dates">✶ 1925 · † 1961</span>
             <span class="card__cat">Globale Geschichte</span>
           </div>
-          <h3><a href="p/frantz-fanon/" class="card-link">Frantz Fanon</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/frantz-fanon/" class="card-link">Frantz Fanon</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Psychiater, Philosoph &amp; Theoretiker der Dekolonisierung</p>
         </div>
       </article>
@@ -763,7 +909,10 @@
             <span class="card__dates">✶ 1949 · † 1987</span>
             <span class="card__cat">Globale Geschichte</span>
           </div>
-          <h3><a href="p/thomas-sankara/" class="card-link">Thomas Sankara</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/thomas-sankara/" class="card-link">Thomas Sankara</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Revolutionärer Präsident von Burkina Faso &amp; Panafrikanist</p>
         </div>
       </article>
@@ -774,7 +923,10 @@
             <span class="card__dates">✶ 1925 · † 1961</span>
             <span class="card__cat">Globale Geschichte</span>
           </div>
-          <h3><a href="p/patrice-lumumba/" class="card-link">Patrice Lumumba</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/patrice-lumumba/" class="card-link">Patrice Lumumba</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Erster gewählter Premierminister des Kongo &amp; Antikolonialist</p>
         </div>
       </article>
@@ -785,7 +937,10 @@
             <span class="card__dates">✶ ca. 1583 · † 1663</span>
             <span class="card__cat">Globale Geschichte</span>
           </div>
-          <h3><a href="p/queen-nzinga/" class="card-link">Königin Nzinga von Ndongo und Matamba</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/queen-nzinga/" class="card-link">Königin Nzinga von Ndongo und Matamba</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Strategin, Diplomatin &amp; Herrscherin im Widerstand gegen Portugal</p>
         </div>
       </article>
@@ -796,7 +951,10 @@
             <span class="card__dates">✶ ca. 1840 · † 1921</span>
             <span class="card__cat">Globale Geschichte</span>
           </div>
-          <h3><a href="p/yaa-asantewaa/" class="card-link">Yaa Asantewaa</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/yaa-asantewaa/" class="card-link">Yaa Asantewaa</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Königinmutter von Ejisu &amp; Anführerin des Aschanti-Widerstands 1900</p>
         </div>
       </article>
@@ -807,7 +965,10 @@
             <span class="card__dates">✶ 1805 · † 1881</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/mary-seacole/" class="card-link">Mary Seacole</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/mary-seacole/" class="card-link">Mary Seacole</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Jamaikanische Heilkundige &amp; Pionierin der Krankenpflege</p>
         </div>
       </article>
@@ -818,7 +979,10 @@
             <span class="card__dates">✶ 1933 · † 2003</span>
             <span class="card__cat">Literatur &amp; Kultur</span>
           </div>
-          <h3><a href="p/nina-simone/" class="card-link">Nina Simone</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/nina-simone/" class="card-link">Nina Simone</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Pianistin, Sängerin &amp; kompromisslose Stimme der Bürgerrechte</p>
         </div>
       </article>
@@ -829,7 +993,10 @@
             <span class="card__dates">✶ 1932 · † 2008</span>
             <span class="card__cat">Literatur &amp; Kultur</span>
           </div>
-          <h3><a href="p/miriam-makeba/" class="card-link">Miriam Makeba</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/miriam-makeba/" class="card-link">Miriam Makeba</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">„Mama Africa“, Grammy-Gewinnerin &amp; Stimme gegen die Apartheid</p>
         </div>
       </article>
@@ -840,7 +1007,10 @@
             <span class="card__dates">✶ ca. 1703 · † ca. 1759</span>
             <span class="card__cat">Wissenschaft &amp; Erfindungen</span>
           </div>
-          <h3><a href="p/anton-wilhelm-amo/" class="card-link">Anton Wilhelm Amo</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/anton-wilhelm-amo/" class="card-link">Anton Wilhelm Amo</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg></span>
+          </div>
           <p class="card__sub">Erster afrikanischer Aufklärungsphilosoph an deutschen Unis</p>
         </div>
       </article>
@@ -851,7 +1021,10 @@
             <span class="card__dates">✶ 1929 · † 1997</span>
             <span class="card__cat">Literatur &amp; Kultur</span>
           </div>
-          <h3><a href="p/fasia-jansen/" class="card-link">Fasia Jansen</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/fasia-jansen/" class="card-link">Fasia Jansen</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true"><svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg></span>
+          </div>
           <p class="card__sub">Afrodeutsche Liedermacherin, NS-Überlebende &amp; Friedensaktivistin</p>
         </div>
       </article>
