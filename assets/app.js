@@ -173,6 +173,7 @@ function initPrintButton() {
 
 function initOverviewFilters() {
   const searchInput = document.getElementById("search-input");
+  const clearBtn = document.getElementById("search-clear-btn");
   const filterButtons = Array.from(document.querySelectorAll(".filter-pill"));
   const grid = document.querySelector("[data-filter-grid]");
   const statusEl = document.getElementById("results-status");
@@ -189,8 +190,11 @@ function initOverviewFilters() {
   let activeCategory = "alle";
 
   function applyFilter() {
-    const tokens = (searchInput?.value || "")
-      .trim()
+    const rawQuery = (searchInput?.value || "").trim();
+    if (clearBtn) {
+      clearBtn.hidden = rawQuery.length === 0;
+    }
+    const tokens = rawQuery
       .toLowerCase()
       .split(/\s+/)
       .filter(Boolean);
@@ -231,6 +235,14 @@ function initOverviewFilters() {
 
   if (searchInput) {
     searchInput.addEventListener("input", applyFilter);
+  }
+
+  if (clearBtn && searchInput) {
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      applyFilter();
+      searchInput.focus();
+    });
   }
 
   if (resetBtn) {

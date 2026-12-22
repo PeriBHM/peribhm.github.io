@@ -1635,7 +1635,10 @@ def render_index_page(people: list, events: list) -> str:
         cards.append(f"""      <article class="card" data-filter-item data-category="{esc(p['cat_id'])}" data-search="{esc(search_blob)}" style="{card_style}">
         <img src="{esc(p['portrait_rel'])}" alt="Porträt von {esc(p['name'])}" width="454" height="701" {img_loading} decoding="async">
         <div class="card__body">
-          <p class="card__dates">{esc(card_dates)}</p>
+          <div class="card__meta">
+            <span class="card__dates">{esc(card_dates)}</span>
+            <span class="card__cat">{esc(p['cat_label'])}</span>
+          </div>
           <h3><a href="p/{esc(p['slug'])}/" class="card-link">{esc(p['name'])}</a></h3>
           <p class="card__sub">{esc(p['subtitle'])}</p>
         </div>
@@ -1649,6 +1652,7 @@ def render_index_page(people: list, events: list) -> str:
         "march-on-washington",
     ]
     events_by_slug = {e["slug"]: e for e in events}
+    people_by_slug = {p["slug"]: p for p in people}
     teaser_cards = []
     for es in teaser_slugs:
         if es not in events_by_slug:
@@ -1661,19 +1665,39 @@ def render_index_page(people: list, events: list) -> str:
             f'--card-accent: {pal["accent"]}; '
             f'--card-ink: {pal["ink"]};'
         )
+        n_rel = len(ev["related_people"])
+        rel_label = f"{n_rel} verknüpfte Persönlichkeit" if n_rel == 1 else f"{n_rel} verknüpfte Persönlichkeiten"
+        ev_photo = ev.get("photo")
+        if ev_photo:
+            ev_img_html = f'''          <figure class="event-card__media">
+            <img class="event-card__photo" src="{esc(ev_photo['photo_rel'])}" alt="{esc(ev['title'])}" data-source-url="{esc(ev_photo['url'])}" data-source-label="{esc(ev_photo['label'])}" width="420" height="236" loading="lazy" decoding="async">
+            <figcaption class="photo-credit photo-credit--card">Quelle: <a href="{esc(ev_photo['url'])}" target="_blank" rel="noopener noreferrer">{esc(ev_photo['license'])} ↗</a></figcaption>
+          </figure>\n'''
+        elif ev["related_people"] and ev["related_people"][0] in people_by_slug:
+            rp = people_by_slug[ev["related_people"][0]]
+            ev_img_html = f'''          <figure class="event-card__media">
+            <img class="event-card__photo event-card__photo--portrait" src="assets/portraits/{esc(rp['slug'])}.jpg" alt="Porträt von {esc(rp['name'])}" data-source-url="{esc(rp['portrait_source']['url'])}" data-source-label="{esc(rp['portrait_source']['label'])}" width="420" height="236" loading="lazy" decoding="async">
+            <figcaption class="photo-credit photo-credit--card">Quelle: <a href="{esc(rp['portrait_source']['url'])}" target="_blank" rel="noopener noreferrer">{esc(extract_domain(rp['portrait_source']['url']))} ↗</a></figcaption>
+          </figure>\n'''
+        else:
+            ev_img_html = ""
         teaser_cards.append(f"""        <article class="event-card" style="{ev_style}">
-          <div class="event-card__top">
+{ev_img_html}          <div class="event-card__top">
             <span class="event-card__period">{esc(ev['period'])}</span>
             <span class="event-card__cat">{esc(ev['cat_label'])}</span>
           </div>
           <h3><a href="ereignisse/{esc(ev['slug'])}/" class="card-link">{esc(ev['title'])}</a></h3>
           <p class="event-card__location">{esc(ev['location'])}</p>
           <p class="event-card__summary">{esc(ev['summary'])}</p>
+          <div class="event-card__foot">
+            <span>{esc(rel_label)}</span>
+            <span aria-hidden="true">Details →</span>
+          </div>
         </article>""")
 
     head = render_head(
-        title="Black History Month – 56 Persönlichkeiten & 20 historische Momente",
-        description="Informationen zum Black History Month, Porträts von 56 bedeutenden Schwarzen Persönlichkeiten sowie 20 zentrale historische Momente & Ereignisse mit geprüften Quellen.",
+        title=f"Black History Month – {n_people} Persönlichkeiten & {n_events} historische Momente",
+        description=f"Informationen zum Black History Month, Porträts von {n_people} bedeutenden Schwarzen Persönlichkeiten sowie {n_events} zentrale historische Momente & Ereignisse mit geprüften Quellen.",
         asset_prefix="",
         canonical_url=f"{BASE_URL}/",
         og_type="website",
@@ -1689,47 +1713,57 @@ def render_index_page(people: list, events: list) -> str:
 {header}
 
   <main class="main--wide">
-    <section class="home-hero">
+    <section class="home-hero home-hero--split">
       <div class="home-hero__main">
         <h1 id="main-content" tabindex="-1">Schwarze Geschichte, Persönlichkeiten &amp; Wendepunkte</h1>
         <p class="home-hero__lead">
           Der Black History Month macht weltweit die Geschichte, Errungenschaften und Perspektiven Schwarzer Menschen sichtbar –
-          darunter Pionier:innen aus Wissenschaft, Bürgerrechtsbewegung, Literatur, Kunst und globaler Befreiungsgeschichte, deren
-          Beiträge lange übersehen wurden. Unten findest du {n_people} bedeutende Schwarze Persönlichkeiten zum Entdecken sowie
-          einen eigenen Bereich zu {n_events} zentralen historischen Momenten und Ereignissen – jeweils mit vertieften Biografien,
-          Zeitstrahlen und geprüften Quellen.
+          von Pionier:innen aus Wissenschaft, Literatur, Kunst und Bürgerrechtsbewegung bis zu globalen Befreiungsbewegungen und Stimmen der Gegenwart.
+          Entdecke Biografien, Zeitstrahlen, historische Fotos und geprüfte Quellen im Überblick oder interaktiv auf der 3D-Weltkarte.
         </p>
-      </div>
-      <a href="ereignisse/" class="home-hero__medallion" aria-label="Zu den {n_events} historischen Momenten und Ereignissen">
-        <strong>{n_events}</strong>
-        <span>Historische<br>Momente</span>
-      </a>
-      <div class="hero-callout">
-        <p class="hero-callout__text">
-          <strong>Neu entdecken:</strong> Erkunde alle {n_people} Persönlichkeiten mit Fotos und {n_events} historischen Momenten auf der neuen <strong>interaktiven 3D-Relief-Weltkarte</strong> oder im historischen Überblick.
-        </p>
-        <div class="hero-callout__actions">
+        <div class="home-hero__actions">
           <a href="weltkarte/" class="btn btn--primary">3D-Weltkarte entdecken →</a>
+          <a href="jetztzeit/" class="btn btn--ghost">Jetztzeit (44) →</a>
+          <a href="touren/" class="btn btn--ghost">7 Themen-Touren →</a>
           <a href="quiz/" class="btn btn--ghost">Quiz-App starten →</a>
-          <a href="ereignisse/" class="btn btn--ghost">Historische Momente ({n_events}) →</a>
         </div>
       </div>
+      <nav class="home-hero__stats" aria-label="Ausstellungsbereiche im Überblick">
+        <a href="#people-grid-heading" class="hero-stat hero-stat--people">
+          <strong class="hero-stat__num">{n_people}</strong>
+          <span class="hero-stat__label">Persönlichkeiten</span>
+        </a>
+        <a href="ereignisse/" class="hero-stat hero-stat--events">
+          <strong class="hero-stat__num">{n_events}</strong>
+          <span class="hero-stat__label">Historische Momente</span>
+        </a>
+        <a href="gedenken/" class="hero-stat hero-stat--memorials">
+          <strong class="hero-stat__num">30</strong>
+          <span class="hero-stat__label">Mahnmale &amp; Gedenken</span>
+        </a>
+        <a href="quiz/" class="hero-stat hero-stat--quiz">
+          <strong class="hero-stat__num">100</strong>
+          <span class="hero-stat__label">Quiz-Fragen</span>
+        </a>
+      </nav>
     </section>
 
-    <section class="filter-toolbar" aria-label="Persönlichkeiten durchsuchen und filtern">
-      <search>
-        <label for="search-input" class="visually-hidden">Persönlichkeit, Erfindung, Epoche oder Thema suchen</label>
-        <div class="search-box">
-          <span aria-hidden="true">⌕</span>
-          <input type="search" id="search-input" placeholder="Nach Name, Erfindung, Epoche oder Stichwort suchen (z. B. GPS, Bürgerrechte, Musik, Wien) …">
-        </div>
-      </search>
+    <section class="filter-toolbar filter-toolbar--surface" aria-label="Persönlichkeiten durchsuchen und filtern">
+      <div class="filter-toolbar__top">
+        <search class="filter-toolbar__search">
+          <label for="search-input" class="visually-hidden">Persönlichkeit, Erfindung, Epoche oder Thema suchen</label>
+          <div class="search-box">
+            <span class="search-box__icon" aria-hidden="true">⌕</span>
+            <input type="search" id="search-input" placeholder="Nach Name, Erfindung, Epoche oder Stichwort suchen (z. B. GPS, Bürgerrechte, Musik, Wien) …">
+            <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Suchfeld leeren" hidden>✕</button>
+          </div>
+        </search>
+        <p id="results-status" class="results-status" aria-live="polite">Alle {n_people} Persönlichkeiten im Überblick</p>
+      </div>
       <div class="filter-pills" role="group" aria-label="Nach Themenbereich filtern">
 {chr(10).join(pills_html)}
       </div>
     </section>
-
-    <p id="results-status" class="results-status" aria-live="polite">Alle {n_people} Persönlichkeiten im Überblick</p>
 
     <div id="empty-state" class="empty-state" hidden>
       <p>Keine Persönlichkeit passt zur aktuellen Suche oder Filterauswahl.</p>
@@ -1840,8 +1874,10 @@ def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict
       <section class="poster-stage" aria-label="Porträt, Zitat und Kurzüberblick">
         <div class="poster-left">
           <figure class="person-portrait portrait-frame">
-            <img src="../../assets/portraits/{esc(p['slug'])}.jpg" alt="Porträt von {esc(p['name'])}" data-source-url="{esc(p['portrait_source']['url'])}" data-source-label="{esc(p['portrait_source']['label'])}" width="454" height="701" fetchpriority="high" decoding="async">
-            <button type="button" class="portrait-zoom-btn" data-cyborg-zoom aria-label="Porträt von {esc(p['name'])} im Vollbild öffnen und zoomen">🔍 Vollbild</button>
+            <div class="person-portrait__stage">
+              <img src="../../assets/portraits/{esc(p['slug'])}.jpg" alt="Porträt von {esc(p['name'])}" data-source-url="{esc(p['portrait_source']['url'])}" data-source-label="{esc(p['portrait_source']['label'])}" width="454" height="701" fetchpriority="high" decoding="async">
+              <button type="button" class="portrait-zoom-btn" data-cyborg-zoom aria-label="Porträt von {esc(p['name'])} im Vollbild öffnen und zoomen">🔍 Vollbild</button>
+            </div>
             <figcaption class="photo-credit">Bildquelle: <a href="{esc(p['portrait_source']['url'])}" target="_blank" rel="noopener noreferrer">{esc(p['portrait_source']['label'])} ↗</a></figcaption>
           </figure>
 {quote_html}
@@ -2033,20 +2069,22 @@ def render_events_index_page(events: list, people_by_slug: dict, n_people: int) 
       </div>
     </section>
 
-    <section class="filter-toolbar" aria-label="Historische Ereignisse durchsuchen und filtern">
-      <search>
-        <label for="search-input" class="visually-hidden">Ereignis, Jahr, Ort oder Thema suchen</label>
-        <div class="search-box">
-          <span aria-hidden="true">⌕</span>
-          <input type="search" id="search-input" placeholder="Nach Ereignis, Jahr, Ort oder Bewegung suchen (z. B. Timbuktu, 1963, Apartheid, Harlem) …">
-        </div>
-      </search>
+    <section class="filter-toolbar filter-toolbar--surface" aria-label="Historische Ereignisse durchsuchen und filtern">
+      <div class="filter-toolbar__top">
+        <search class="filter-toolbar__search">
+          <label for="search-input" class="visually-hidden">Ereignis, Jahr, Ort oder Thema suchen</label>
+          <div class="search-box">
+            <span class="search-box__icon" aria-hidden="true">⌕</span>
+            <input type="search" id="search-input" placeholder="Nach Ereignis, Jahr, Ort oder Bewegung suchen (z. B. Timbuktu, 1963, Apartheid, Harlem) …">
+            <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Suchfeld leeren" hidden>✕</button>
+          </div>
+        </search>
+        <p id="results-status" class="results-status" aria-live="polite">Alle {n_events} historischen Momente &amp; Ereignisse im Überblick</p>
+      </div>
       <div class="filter-pills" role="group" aria-label="Nach Themenbereich filtern">
 {chr(10).join(pills_html)}
       </div>
     </section>
-
-    <p id="results-status" class="results-status" aria-live="polite">Alle {n_events} historischen Momente &amp; Ereignisse im Überblick</p>
 
     <div id="empty-state" class="empty-state" hidden>
       <p>Kein Ereignis passt zur aktuellen Suche oder Filterauswahl.</p>
@@ -2374,20 +2412,22 @@ def render_memorials_index_page(memorials: list, people_by_slug: dict, n_people:
       <strong>Würdevoll &amp; FSK 0:</strong> Alle Texte und Porträts auf dieser Seite sind sachlich, respektvoll und ohne grafische Gewaltdarstellungen aufbereitet. Im Mittelpunkt stehen historische Fakten, Menschenrechte, Resilienz und lebendige Erinnerungskultur.
     </aside>
 
-    <section class="filter-toolbar" aria-label="Gedenk-Kapitel durchsuchen und filtern">
-      <search>
-        <label for="search-input" class="visually-hidden">Gedenk-Kapitel, Jahr, Ort oder Thema suchen</label>
-        <div class="search-box">
-          <span aria-hidden="true">⌕</span>
-          <input type="search" id="search-input" placeholder="Nach Ort, Jahr oder Thema suchen (z. B. Gorée, Tulsa, Soweto, Apartheid) …">
-        </div>
-      </search>
+    <section class="filter-toolbar filter-toolbar--surface" aria-label="Gedenk-Kapitel durchsuchen und filtern">
+      <div class="filter-toolbar__top">
+        <search class="filter-toolbar__search">
+          <label for="search-input" class="visually-hidden">Gedenk-Kapitel, Jahr, Ort oder Thema suchen</label>
+          <div class="search-box">
+            <span class="search-box__icon" aria-hidden="true">⌕</span>
+            <input type="search" id="search-input" placeholder="Nach Ort, Jahr oder Thema suchen (z. B. Gorée, Tulsa, Soweto, Apartheid) …">
+            <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Suchfeld leeren" hidden>✕</button>
+          </div>
+        </search>
+        <p id="results-status" class="results-status" aria-live="polite">Alle {n_memorials} Kapitel zu Mahnmalen &amp; Gedenken im Überblick</p>
+      </div>
       <div class="filter-pills" role="group" aria-label="Nach Themenbereich filtern">
 {chr(10).join(pills_html)}
       </div>
     </section>
-
-    <p id="results-status" class="results-status" aria-live="polite">Alle {n_memorials} Kapitel zu Mahnmalen &amp; Gedenken im Überblick</p>
 
     <div id="empty-state" class="empty-state" hidden>
       <p>Kein Kapitel passt zur aktuellen Suche oder Filterauswahl.</p>
@@ -2915,7 +2955,7 @@ def render_explore_page(people: list, events: list, memorials: list, sri: dict[s
 {header}
 
   <main class="main--wide">
-    <section class="home-hero">
+    <section class="home-hero home-hero--split">
       <div class="home-hero__main">
         <h1 id="main-content" tabindex="-1">Zeitreise</h1>
         <p class="home-hero__lead">
@@ -2923,10 +2963,29 @@ def render_explore_page(people: list, events: list, memorials: list, sri: dict[s
           Zeitstrahl über alle {n_total} Stationen zu filtern – oder entdecke alles auf der <strong>3D-Relief-Weltkarte</strong>
           mit Porträtfotos &amp; Zoom.
         </p>
+        <div class="home-hero__actions">
+          <a href="../weltkarte/" class="btn btn--primary">3D-Relief-Weltkarte öffnen →</a>
+          <a href="../touren/" class="btn btn--ghost">7 Themen-Touren →</a>
+        </div>
       </div>
-      <div class="dates-medallion" aria-label="{n_total} vereinte Ausstellungsstationen">
-        {n_total}<br>Stationen
-      </div>
+      <nav class="home-hero__stats" aria-label="Stationen im Zeitstrahl">
+        <a href="#timeline-heading" class="hero-stat hero-stat--people">
+          <strong class="hero-stat__num">{n_total}</strong>
+          <span class="hero-stat__label">Stationen gesamt</span>
+        </a>
+        <a href="../" class="hero-stat hero-stat--events">
+          <strong class="hero-stat__num">{n_people}</strong>
+          <span class="hero-stat__label">Persönlichkeiten</span>
+        </a>
+        <a href="../ereignisse/" class="hero-stat hero-stat--quiz">
+          <strong class="hero-stat__num">{n_events}</strong>
+          <span class="hero-stat__label">Historische Momente</span>
+        </a>
+        <a href="../gedenken/" class="hero-stat hero-stat--memorials">
+          <strong class="hero-stat__num">{n_memorials}</strong>
+          <span class="hero-stat__label">Mahnmale &amp; Gedenken</span>
+        </a>
+      </nav>
     </section>
 
     <section class="worldmap-card worldmap-card--filter-only" aria-labelledby="map-heading">
@@ -2935,7 +2994,6 @@ def render_explore_page(people: list, events: list, memorials: list, sri: dict[s
           <h2 id="map-heading">Zeitstrahl filtern</h2>
         </div>
         <div class="worldmap-card__actions">
-          <a href="../weltkarte/" id="launch-3d-map-btn" class="btn btn--primary">3D-Relief-Weltkarte öffnen →</a>
           <button type="button" id="reset-region-btn" class="btn btn--ghost" hidden>Filter zurücksetzen</button>
         </div>
       </div>
@@ -3553,6 +3611,7 @@ def render_tours_page(
         jump_links.append(f'        <a href="#{esc(tour["id"])}" class="btn btn--ghost">{esc(tour["num"])}: {esc(tour["title"])}</a>')
 
         station_html = []
+        preview_avatars = []
         for st_type, slug in tour["stations"]:
             if st_type == "person":
                 person = people_by_slug[slug]
@@ -3562,6 +3621,10 @@ def render_tours_page(
                     f"--card-accent: {ppal['accent']}; "
                     f"--card-ink: {ppal['ink']};"
                 )
+                if len(preview_avatars) < 4:
+                    preview_avatars.append(
+                        f'<img src="../assets/portraits/{esc(person["slug"])}.jpg" alt="{esc(person["name"])}" width="40" height="40" loading="lazy" decoding="async">'
+                    )
                 station_html.append(f"""              <li>
                 <a href="../p/{esc(person['slug'])}/" class="mini-person-card" style="{p_style}">
                   <img src="../assets/portraits/{esc(person['slug'])}.jpg" alt="Porträt von {esc(person['name'])}" width="56" height="76" loading="lazy" decoding="async">
@@ -3580,6 +3643,10 @@ def render_tours_page(
                     f"--card-accent: {epal['accent']}; "
                     f"--card-ink: {epal['ink']};"
                 )
+                if len(preview_avatars) < 4 and ev.get("photo"):
+                    preview_avatars.append(
+                        f'<img src="../{esc(ev["photo"]["photo_rel"])}" alt="{esc(ev["title"])}" width="40" height="40" loading="lazy" decoding="async">'
+                    )
                 station_html.append(f"""              <li>
                 <a href="../ereignisse/{esc(ev['slug'])}/" class="mini-event-card" style="{e_style}">
                   <span class="mini-event-card__top">
@@ -3591,18 +3658,28 @@ def render_tours_page(
                 </a>
               </li>""")
 
+        avatars_html = (
+            f'<div class="tour-card__avatars" aria-hidden="true">{"".join(preview_avatars)}<span class="tour-card__avatars-more">+{max(0, len(tour["stations"]) - len(preview_avatars))}</span></div>'
+            if preview_avatars
+            else ""
+        )
         tour_style = f"--tour-primary: {tour['primary']}; --tour-accent: {tour['accent']};"
         tour_cards.append(f"""      <article id="{esc(tour['id'])}" class="tour-card" style="{tour_style}">
         <header class="tour-card__header">
-          <div class="tour-card__header-main">
+          <div class="tour-card__top-row">
             <span class="tour-card__badge">{esc(tour['num'])}</span>
+            <div class="tour-card__meta-pills">
+              <span class="tour-card__count">{len(tour['stations'])} Stationen</span>
+              <span class="tour-card__progress" data-tour-progress="{esc(tour['id'])}" data-tour-total="{len(tour['stations'])}" hidden></span>
+            </div>
+          </div>
+          <div class="tour-card__header-main">
             <h3>{esc(tour['title'])}</h3>
             <p class="tour-card__desc">{esc(tour['description'])}</p>
           </div>
-          <div class="tour-card__aside">
-            <span class="tour-card__count">{len(tour['stations'])} Stationen</span>
-            <span class="tour-card__progress" data-tour-progress="{esc(tour['id'])}" data-tour-total="{len(tour['stations'])}" hidden></span>
-            <a href="{esc(tour['id'])}/" class="btn btn--primary tour-card__start" aria-label="{esc(tour['num'])} interaktiv starten: {esc(tour['title'])}">▶ Interaktive Tour starten →</a>
+          <div class="tour-card__footer-row">
+            {avatars_html}
+            <a href="{esc(tour['id'])}/" class="btn btn--primary tour-card__start" aria-label="{esc(tour['num'])} interaktiv starten: {esc(tour['title'])}">▶ Tour starten →</a>
           </div>
         </header>
         <details class="tour-card__details">
@@ -3634,7 +3711,7 @@ def render_tours_page(
 {header}
 
   <main class="main--wide">
-    <section class="home-hero">
+    <section class="home-hero home-hero--split">
       <div class="home-hero__main">
         <h1 id="main-content" tabindex="-1">Themen-Touren</h1>
         <p class="home-hero__lead">
@@ -3642,11 +3719,30 @@ def render_tours_page(
           Schwarze Geschichte in Wien und die US-Bürgerrechtsbewegung bis zu Musik, Literatur und Forschung.
           Jede Tour startet als eigener interaktiver Zeitstrahl.
         </p>
+        <div class="home-hero__actions">
+          <a href="#tour-alltagserfindungen" class="btn btn--primary">Erste Tour starten →</a>
+          <a href="../quiz/" class="btn btn--ghost">Quiz-App starten →</a>
+          <a href="../weltkarte/" class="btn btn--ghost">3D-Weltkarte →</a>
+        </div>
       </div>
-      <a href="../quiz/" class="home-hero__medallion" aria-label="Zur Quiz-App">
-        <strong>{n_tours}</strong>
-        <span>Touren<br>+ Quiz</span>
-      </a>
+      <nav class="home-hero__stats" aria-label="Touren und Ausstellung im Überblick">
+        <a href="#tours-heading" class="hero-stat hero-stat--people">
+          <strong class="hero-stat__num">{n_tours}</strong>
+          <span class="hero-stat__label">Themen-Touren</span>
+        </a>
+        <a href="#tours-heading" class="hero-stat hero-stat--events">
+          <strong class="hero-stat__num">{sum(len(t["stations"]) for t in TOURS)}</strong>
+          <span class="hero-stat__label">Tour-Stationen</span>
+        </a>
+        <a href="../quiz/" class="hero-stat hero-stat--quiz">
+          <strong class="hero-stat__num">100</strong>
+          <span class="hero-stat__label">Quiz-Fragen</span>
+        </a>
+        <a href="../weltkarte/" class="hero-stat hero-stat--memorials">
+          <strong class="hero-stat__num">3D</strong>
+          <span class="hero-stat__label">Relief-Weltkarte</span>
+        </a>
+      </nav>
     </section>
 
     <section aria-labelledby="tours-heading">

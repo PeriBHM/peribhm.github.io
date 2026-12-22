@@ -16,9 +16,9 @@
   <meta property="og:title" content="Zeitreise (136 Stationen) – Black History Month">
   <meta property="og:description" content="Chronologischer Gesamt-Zeitstrahl von 1235 bis heute: alle 56 Persönlichkeiten, 50 historischen Momente und 30 Gedenk-Kapitel nach Epoche, Ort, Typ und Stichwort entdecken.">
   <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/entdecken/">
-  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-1YQqN/2qpSnIu/+dwoZmbubNPM3YXb44K/yKvInKzQK36QCDrgF8LhXSNCGMqk3U" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-XdrnfEXfNwJh7hbEAWiIhKwDENUytzO3Uuz3MCRk3Syge70zhHUf2lMDeeDYtJxc" crossorigin="anonymous">
   <script src="../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../datenschutz/"></script>
-  <script defer src="../assets/app.js" integrity="sha384-QnJzObuf28+3S9xT9UyQJWZ0VKAH/lfSKoTFL1yVcxNr/x6aR/ZKuut+N32IGWF/" crossorigin="anonymous"></script>
+  <script defer src="../assets/app.js" integrity="sha384-+naMDtABuwit0aZX105+NommdNf/FcanK3rdl3JL4iEYYgeIvvXGo0CSViwXP8aM" crossorigin="anonymous"></script>
   <script defer src="../assets/cyborg-media.js" integrity="sha384-dabed/m0E6C6qaWj5L5J2RCv2GYjO1xVDNLPGAyetyR8BAuBazknl7AL1m4I9sJ/" crossorigin="anonymous"></script>
   <script defer src="../assets/interactive.js" integrity="sha384-dCXiMPTTRm2hXG3FC2QwP4Nx+0Hv7Csw7bhXMar8gVz+rZ/ghhp2H2ZGmBoPUnBY" crossorigin="anonymous"></script>
 </head>
@@ -175,7 +175,7 @@
   </dialog>
 
   <main class="main--wide">
-    <section class="home-hero">
+    <section class="home-hero home-hero--split">
       <div class="home-hero__main">
         <h1 id="main-content" tabindex="-1">Zeitreise</h1>
         <p class="home-hero__lead">
@@ -183,10 +183,29 @@
           Zeitstrahl über alle 136 Stationen zu filtern – oder entdecke alles auf der <strong>3D-Relief-Weltkarte</strong>
           mit Porträtfotos &amp; Zoom.
         </p>
+        <div class="home-hero__actions">
+          <a href="../weltkarte/" class="btn btn--primary">3D-Relief-Weltkarte öffnen →</a>
+          <a href="../touren/" class="btn btn--ghost">7 Themen-Touren →</a>
+        </div>
       </div>
-      <div class="dates-medallion" aria-label="136 vereinte Ausstellungsstationen">
-        136<br>Stationen
-      </div>
+      <nav class="home-hero__stats" aria-label="Stationen im Zeitstrahl">
+        <a href="#timeline-heading" class="hero-stat hero-stat--people">
+          <strong class="hero-stat__num">136</strong>
+          <span class="hero-stat__label">Stationen gesamt</span>
+        </a>
+        <a href="../" class="hero-stat hero-stat--events">
+          <strong class="hero-stat__num">56</strong>
+          <span class="hero-stat__label">Persönlichkeiten</span>
+        </a>
+        <a href="../ereignisse/" class="hero-stat hero-stat--quiz">
+          <strong class="hero-stat__num">50</strong>
+          <span class="hero-stat__label">Historische Momente</span>
+        </a>
+        <a href="../gedenken/" class="hero-stat hero-stat--memorials">
+          <strong class="hero-stat__num">30</strong>
+          <span class="hero-stat__label">Mahnmale &amp; Gedenken</span>
+        </a>
+      </nav>
     </section>
 
     <section class="worldmap-card worldmap-card--filter-only" aria-labelledby="map-heading">
@@ -195,7 +214,6 @@
           <h2 id="map-heading">Zeitstrahl filtern</h2>
         </div>
         <div class="worldmap-card__actions">
-          <a href="../weltkarte/" id="launch-3d-map-btn" class="btn btn--primary">3D-Relief-Weltkarte öffnen →</a>
           <button type="button" id="reset-region-btn" class="btn btn--ghost" hidden>Filter zurücksetzen</button>
         </div>
       </div>
