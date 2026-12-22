@@ -16,9 +16,9 @@
   <meta property="og:title" content="Historische Momente &amp; Ereignisse (50) – Black History Month">
   <meta property="og:description" content="Chronologische Übersicht über 50 zentrale historische Ereignisse, Widerstandsbewegungen und Wendepunkte in der Geschichte Schwarzer Menschen von 1235 bis heute (FSK 0).">
   <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/">
-  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-1YQqN/2qpSnIu/+dwoZmbubNPM3YXb44K/yKvInKzQK36QCDrgF8LhXSNCGMqk3U" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-XdrnfEXfNwJh7hbEAWiIhKwDENUytzO3Uuz3MCRk3Syge70zhHUf2lMDeeDYtJxc" crossorigin="anonymous">
   <script src="../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../datenschutz/"></script>
-  <script defer src="../assets/app.js" integrity="sha384-QnJzObuf28+3S9xT9UyQJWZ0VKAH/lfSKoTFL1yVcxNr/x6aR/ZKuut+N32IGWF/" crossorigin="anonymous"></script>
+  <script defer src="../assets/app.js" integrity="sha384-+naMDtABuwit0aZX105+NommdNf/FcanK3rdl3JL4iEYYgeIvvXGo0CSViwXP8aM" crossorigin="anonymous"></script>
   <script defer src="../assets/cyborg-media.js" integrity="sha384-dabed/m0E6C6qaWj5L5J2RCv2GYjO1xVDNLPGAyetyR8BAuBazknl7AL1m4I9sJ/" crossorigin="anonymous"></script>
 </head>
 <body data-section="events">
@@ -188,14 +188,18 @@
       </div>
     </section>
 
-    <section class="filter-toolbar" aria-label="Historische Ereignisse durchsuchen und filtern">
-      <search>
-        <label for="search-input" class="visually-hidden">Ereignis, Jahr, Ort oder Thema suchen</label>
-        <div class="search-box">
-          <span aria-hidden="true">⌕</span>
-          <input type="search" id="search-input" placeholder="Nach Ereignis, Jahr, Ort oder Bewegung suchen (z. B. Timbuktu, 1963, Apartheid, Harlem) …">
-        </div>
-      </search>
+    <section class="filter-toolbar filter-toolbar--surface" aria-label="Historische Ereignisse durchsuchen und filtern">
+      <div class="filter-toolbar__top">
+        <search class="filter-toolbar__search">
+          <label for="search-input" class="visually-hidden">Ereignis, Jahr, Ort oder Thema suchen</label>
+          <div class="search-box">
+            <span class="search-box__icon" aria-hidden="true">⌕</span>
+            <input type="search" id="search-input" placeholder="Nach Ereignis, Jahr, Ort oder Bewegung suchen (z. B. Timbuktu, 1963, Apartheid, Harlem) …">
+            <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Suchfeld leeren" hidden>✕</button>
+          </div>
+        </search>
+        <p id="results-status" class="results-status" aria-live="polite">Alle 50 historischen Momente &amp; Ereignisse im Überblick</p>
+      </div>
       <div class="filter-pills" role="group" aria-label="Nach Themenbereich filtern">
         <button type="button" class="filter-pill" data-filter="alle" aria-pressed="true">Alle (50)</button>
         <button type="button" class="filter-pill" data-filter="widerstand" aria-pressed="false">Widerstand &amp; Befreiung (12)</button>
@@ -204,8 +208,6 @@
         <button type="button" class="filter-pill" data-filter="solidaritaet" aria-pressed="false">Globale Solidarität &amp; Dekolonisierung (10)</button>
       </div>
     </section>
-
-    <p id="results-status" class="results-status" aria-live="polite">Alle 50 historischen Momente &amp; Ereignisse im Überblick</p>
 
     <div id="empty-state" class="empty-state" hidden>
       <p>Kein Ereignis passt zur aktuellen Suche oder Filterauswahl.</p>

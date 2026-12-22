@@ -9633,5 +9633,864 @@ body[data-section] .site-header__inner--narrow {
   }
 }
 
+/* ============================================================================
+   MOBBIN EDITORIAL ULTRA-TOP DESIGN SYSTEM (PAT-0007 — Passes 1–3 on v5)
+   ============================================================================ */
+
+/* --- MOVE 2: Framed Editorial Hero & 2x2 Clickable Exhibition Stat Matrix --- */
+main.main--wide {
+  padding-top: 1.15rem;
+}
+
+.home-hero {
+  background: var(--washi-bright);
+  border: 2.5px solid var(--kachi);
+  border-top: 7px solid var(--bengara);
+  border-radius: 22px;
+  padding: clamp(1.05rem, 2vw, 1.48rem) clamp(1.1rem, 2.4vw, 1.9rem);
+  margin-bottom: 1.05rem;
+  box-shadow: 0 12px 30px rgba(28, 36, 64, 0.07);
+  align-items: center;
+}
+
+.home-hero h1 {
+  font-size: clamp(1.78rem, 1.18rem + 2.2vw, 2.65rem);
+  line-height: 1.05;
+  margin-bottom: 0.45rem;
+}
+
+.home-hero__lead {
+  font-size: 0.97rem;
+  line-height: 1.56;
+  max-inline-size: 62ch;
+  margin: 0;
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.88rem;
+}
+
+.home-hero--split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 900px) {
+  .home-hero--split {
+    grid-template-columns: minmax(0, 1.34fr) minmax(296px, 0.86fr);
+    gap: 1.25rem 1.85rem;
+    align-items: stretch;
+  }
+}
+
+.home-hero__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.62rem;
+  align-content: center;
+}
+
+.hero-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.2rem;
+  padding: 0.72rem 0.88rem;
+  border-radius: 15px;
+  background: var(--torinoko);
+  border: 2px solid var(--kachi);
+  color: var(--kachi);
+  text-decoration: none;
+  box-shadow: 3px 3px 0 rgba(28, 36, 64, 0.1);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.hero-stat::after {
+  content: "→";
+  position: absolute;
+  inset-block-start: 0.64rem;
+  inset-inline-end: 0.76rem;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 900;
+  color: var(--kachi-soft);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.hero-stat--people {
+  border-top: 5px solid var(--bengara);
+}
+
+.hero-stat--events {
+  border-top: 5px solid var(--tokiwa);
+}
+
+.hero-stat--memorials {
+  border-top: 5px solid var(--kachi);
+}
+
+.hero-stat--quiz {
+  border-top: 5px solid var(--karashi);
+}
+
+.hero-stat:hover {
+  background: var(--washi);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--karashi);
+}
+
+.hero-stat:hover::after {
+  transform: translateX(2px);
+  color: var(--bengara);
+}
+
+.hero-stat:focus-visible {
+  outline: 3px solid var(--bengara);
+  outline-offset: 3px;
+}
+
+.hero-stat__num {
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 1.1rem + 0.9vw, 1.75rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--kachi);
+}
+
+.hero-stat__label {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.24;
+  color: var(--kachi-soft);
+}
+
+/* --- MOVE 3: Unified Command-Filter Surface with Inline Count & Quick-Clear --- */
+.filter-toolbar--surface {
+  background: var(--washi-bright);
+  border: 2.5px solid var(--kachi);
+  border-radius: 20px;
+  padding: 0.78rem 1rem 0.86rem;
+  margin-bottom: 1.15rem;
+  box-shadow: 0 8px 22px rgba(28, 36, 64, 0.06);
+  gap: 0.62rem;
+}
+
+.filter-toolbar__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 0.85rem;
+}
+
+.filter-toolbar__search {
+  flex: 1 1 360px;
+  min-inline-size: 0;
+}
+
+.filter-toolbar--surface .search-box {
+  background: var(--washi);
+  padding: 0.18rem 0.55rem 0.18rem 0.9rem;
+}
+
+@media (min-width: 721px) {
+  .filter-toolbar--surface .search-box input {
+    font-size: 0.91rem;
+    padding: 0.38rem 0;
+  }
+
+  .filter-toolbar--surface .filter-pills {
+    flex-wrap: wrap;
+    gap: 0.42rem;
+  }
+
+  .filter-toolbar--surface .filter-pill {
+    min-block-size: 34px;
+    padding: 0.28rem 0.78rem;
+    font-size: 0.8rem;
+  }
+}
+
+.search-box__icon {
+  font-size: 1.05rem;
+  color: var(--kachi-soft);
+  flex-shrink: 0;
+}
+
+.search-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--kachi);
+  background: var(--torinoko);
+  color: var(--kachi);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.search-clear-btn[hidden] {
+  display: none;
+}
+
+.search-clear-btn:hover {
+  background: var(--kachi);
+  color: var(--washi);
+}
+
+.filter-toolbar--surface .results-status {
+  margin: 0;
+  padding: 0.32rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: var(--torinoko);
+  border: 1.5px solid var(--torinoko-deep);
+  color: var(--kachi);
+  font-size: 0.79rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .filter-toolbar--surface {
+    padding: 0.8rem 0.85rem 0.88rem;
+    border-radius: 18px;
+  }
+
+  .filter-toolbar--surface .results-status {
+    white-space: normal;
+    font-size: 0.76rem;
+  }
+
+  .filter-toolbar--surface .filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0.15rem;
+    margin-inline: -0.15rem;
+    padding-inline: 0.15rem;
+  }
+
+  .filter-toolbar--surface .filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-toolbar--surface .filter-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+/* --- MOVE 4: Balanced 4:5 Portrait Cards with Category Chip & Crisp Event Cards --- */
+.card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(226px, 1fr));
+  gap: 1.25rem 1.15rem;
+}
+
+.card {
+  border-radius: 16px;
+}
+
+.card > img {
+  aspect-ratio: 4 / 5;
+  object-position: center 14%;
+}
+
+.card__body {
+  padding: 0.76rem 0.88rem 0.92rem;
+  gap: 0.34rem;
+}
+
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.38rem;
+}
+
+.card__cat {
+  display: inline-block;
+  padding: 0.13rem 0.52rem;
+  border-radius: var(--radius-pill);
+  background: var(--torinoko);
+  border: 1px solid var(--torinoko-deep);
+  color: var(--kachi-soft);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.3;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@container poster-card (inline-size < 195px) {
+  .card__cat {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+}
+
+.event-card {
+  border-radius: 18px;
+  padding: 1.1rem 1.15rem 1.18rem;
+}
+
+.event-card__media {
+  margin: -0.15rem -0.15rem 0.55rem;
+}
+
+/* Mobile /entdecken/ long compound German title & metadata wrap safety */
+.explore-station,
+.explore-station__card,
+.explore-station__body {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.explore-station__card h3,
+.explore-station__card a.card-link {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+/* --- MOVE 5: Framed Washi Museum Sheet & High-Contrast Torinoko Portrait Stage --- */
+body.poster-page main {
+  max-inline-size: min(1040px, 100%);
+  padding-top: 1.25rem;
+}
+
+.poster-sheet {
+  background: var(--washi-bright);
+  border: 2.5px solid var(--person-ink);
+  border-top: 8px solid var(--person-primary);
+  border-radius: 24px;
+  padding: clamp(1.15rem, 3vw, 2.35rem);
+  box-shadow: 0 16px 40px rgba(28, 36, 64, 0.08);
+}
+
+.person-portrait {
+  border-radius: 16px;
+  border: 4px solid var(--person-ink);
+  background: var(--torinoko);
+  box-shadow: 10px 10px 0 var(--person-accent);
+}
+
+.person-portrait__stage {
+  position: relative;
+  background: var(--person-ink);
+}
+
+.person-portrait__stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 454 / 540;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.person-portrait__stage .portrait-zoom-btn {
+  position: absolute;
+  inset-inline-end: 0.65rem;
+  inset-block-end: 0.65rem;
+  z-index: 2;
+  inline-size: auto;
+  min-block-size: 36px;
+  margin: 0;
+  padding: 0.32rem 0.78rem;
+  border: 2px solid var(--person-ink);
+  border-radius: var(--radius-pill);
+  background: rgba(253, 247, 231, 0.95);
+  color: var(--person-ink);
+  font-size: 0.78rem;
+  font-weight: 900;
+  box-shadow: 0 4px 14px rgba(20, 27, 45, 0.24);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@media (hover: hover) {
+  .person-portrait__stage .portrait-zoom-btn:hover {
+    background: var(--person-accent);
+    color: var(--person-ink);
+  }
+}
+
+.person-portrait > .photo-credit {
+  margin: 0;
+  padding: 0.58rem 0.88rem;
+  background: var(--torinoko);
+  border-top: 2.5px solid var(--person-ink);
+  color: var(--person-ink);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.person-portrait > .photo-credit a {
+  color: var(--person-primary);
+  font-weight: 800;
+}
+
+.person-portrait > .photo-credit a:hover {
+  color: var(--person-ink);
+}
+
+/* ============================================================================
+   MOBBIN PASS 2: /touren/ (2-Spalten-Lernkarten) & /quiz/ (Above-the-Fold Start)
+   Grounded in Codecademy, Uxcel & Imprint
+   ============================================================================ */
+.tours-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 880px) {
+  .tours-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+}
+
+.tour-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: clip;
+  border: 2.5px solid var(--kachi);
+  box-shadow: 0 10px 26px rgba(28, 36, 64, 0.08);
+}
+
+.tour-card__header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.8rem;
+  padding: 1.2rem 1.25rem 1.15rem;
+}
+
+.tour-card__top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tour-card__meta-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tour-card__header-main {
+  flex: 1 1 auto;
+}
+
+.tour-card__header h3 {
+  font-size: clamp(1.18rem, 1rem + 0.55vw, 1.42rem);
+  line-height: 1.18;
+  margin: 0 0 0.4rem;
+}
+
+.tour-card__desc {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.tour-card__footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(253, 247, 231, 0.22);
+}
+
+.tour-card__avatars {
+  display: inline-flex;
+  align-items: center;
+}
+
+.tour-card__avatars img {
+  inline-size: 38px;
+  block-size: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 2.5px solid var(--washi);
+  background: var(--torinoko);
+  margin-inline-start: -10px;
+  box-shadow: 0 2px 6px rgba(20, 27, 45, 0.24);
+}
+
+.tour-card__avatars img:first-child {
+  margin-inline-start: 0;
+}
+
+.tour-card__avatars-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 34px;
+  block-size: 34px;
+  padding: 0 0.45rem;
+  margin-inline-start: -8px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--washi);
+  background: var(--kachi);
+  color: var(--washi);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.tour-card__footer-row .tour-card__start.btn {
+  inline-size: auto;
+  min-block-size: 40px;
+  padding: 0.42rem 1rem;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 480px) {
+  .tour-card__footer-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tour-card__footer-row .tour-card__start.btn {
+    inline-size: 100%;
+  }
+}
+
+/* --- /quiz/ Start-Screen Above-the-Fold Polish --- */
+body.quizapp-page .qa-card {
+  border-top: 7px solid var(--bengara);
+}
+
+.qa-start__logo {
+  inline-size: clamp(4.6rem, 3.8rem + 2.6vw, 6.2rem);
+  margin: 0.1rem auto 0.7rem;
+  box-shadow: 0 0 0 4px var(--karashi), 0 0 0 7px var(--kachi);
+}
+
+.qa-start__logo-top {
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem);
+}
+
+.qa-start__logo-bottom {
+  margin-top: 0.2rem;
+  font-size: clamp(0.66rem, 0.6rem + 0.2vw, 0.78rem);
+}
+
+.qa-start__title,
+.qa-start h2 {
+  font-size: clamp(1.42rem, 1.05rem + 1.6vw, 2.05rem);
+  margin-bottom: 0.45rem;
+}
+
+.qa-start__lead {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin-bottom: 0.95rem;
+}
+
+.qa-modes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.qa-mode__body {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.28rem;
+  min-block-size: 82px;
+  padding: 0.68rem 0.78rem;
+  border-radius: 16px;
+}
+
+.qa-mode__icon {
+  font-size: 1.4rem;
+}
+
+.qa-mode__text strong {
+  font-size: 0.94rem;
+  line-height: 1.18;
+}
+
+.qa-mode__text span {
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+
+.qa-perks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 1.05rem;
+}
+
+.qa-perks li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.34rem 0.55rem;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  border: 1px solid var(--torinoko-deep);
+}
+
+@media (max-width: 640px) {
+  body.quizapp-page .qa-shell {
+    padding-top: 0.65rem;
+    padding-bottom: 1.25rem;
+  }
+
+  body.quizapp-page .qa-card {
+    padding: 1rem 0.95rem 1.1rem;
+  }
+
+  .qa-start__logo {
+    inline-size: 4.3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .qa-start__lead {
+    font-size: 0.86rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .qa-modes {
+    gap: 0.42rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .qa-mode__body {
+    align-items: center;
+    text-align: center;
+    padding: 0.52rem 0.38rem;
+    min-block-size: 74px;
+    border-width: 2.5px;
+  }
+
+  .qa-mode__icon {
+    font-size: 1.22rem;
+  }
+
+  .qa-mode__text strong {
+    font-size: 0.8rem;
+  }
+
+  .qa-mode__text span {
+    font-size: 0.68rem;
+  }
+
+  .qa-perks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.38rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .qa-perks li {
+    font-size: 0.72rem;
+    padding: 0.28rem 0.45rem;
+  }
+
+  .qa-start .qa-btn--go {
+    min-block-size: 48px;
+    font-size: 1.05rem;
+  }
+}
+
+/* ============================================================================
+   MOBBIN PASS 3: /entdecken/ (Zeitreise) & /weltkarte/ (3D-Relief-Weltkarte)
+   Grounded in Notion, komoot, Airbnb & GetYourGuide
+   ============================================================================ */
+
+/* --- /entdecken/: Kompakter Command-Filter & unbeschnittene Mobile-Selects --- */
+.worldmap-card--filter-only {
+  background: var(--washi-bright);
+  border: 2.5px solid var(--kachi);
+  border-top: 6px solid var(--tokiwa);
+  border-radius: 20px;
+  padding: 0.95rem 1.15rem 1.05rem;
+  box-shadow: 0 8px 22px rgba(28, 36, 64, 0.06);
+  margin-bottom: 1.45rem;
+}
+
+.worldmap-card--filter-only .worldmap-card__head {
+  margin-bottom: 0.65rem;
+}
+
+.worldmap-card--filter-only .worldmap-card__head h2 {
+  font-size: 1.08rem;
+  margin: 0;
+}
+
+.worldmap-card--filter-only .map-filter-bar {
+  background: var(--torinoko);
+  border: 1.5px solid var(--torinoko-deep);
+  border-radius: 16px;
+  padding: 0.55rem;
+  gap: 0.5rem;
+}
+
+.worldmap-card--filter-only .map-select {
+  font-size: 0.86rem;
+  padding: 0.45rem 1.9rem 0.45rem 0.8rem;
+}
+
+@media (max-width: 680px) {
+  .worldmap-card--filter-only {
+    padding: 0.85rem 0.9rem 0.95rem;
+  }
+
+  .worldmap-card--filter-only .map-filter-bar {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+
+  .worldmap-card--filter-only .map-select-wrap {
+    min-inline-size: 0;
+  }
+
+  .worldmap-card--filter-only .map-select-wrap ~ .map-select-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .worldmap-card--filter-only .map-select {
+    width: 100%;
+    font-size: 0.82rem;
+    padding: 0.45rem 1.75rem 0.45rem 0.72rem;
+  }
+}
+
+.explore-station__card {
+  border-radius: 18px;
+  padding: 1rem 1.15rem;
+  box-shadow: 0 6px 18px rgba(28, 36, 64, 0.05);
+}
+
+.explore-station__thumb--photo {
+  inline-size: 84px;
+  block-size: 64px;
+  border-radius: 10px;
+}
+
+/* --- /weltkarte/: Vereinigte Action-Kapsel & sauber lesbares Mobile-Dock --- */
+.map3d-hud__pill {
+  border: 1.5px solid rgba(229, 169, 59, 0.85);
+  border-inline-start: 5px solid var(--bengara);
+  border-radius: 16px;
+  background: rgba(253, 247, 231, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 26px rgba(6, 10, 22, 0.42);
+}
+
+.map3d-hud__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.map3d-rail {
+  gap: 0;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(229, 169, 59, 0.8);
+  background: rgba(253, 247, 231, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px rgba(6, 10, 22, 0.44);
+}
+
+.map3d-rail__btn {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.map3d-rail__btn + .map3d-rail__btn {
+  position: relative;
+}
+
+.map3d-rail__btn + .map3d-rail__btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8px;
+  right: 8px;
+  height: 1px;
+  background: rgba(28, 36, 64, 0.14);
+}
+
+@media (max-width: 540px) {
+  .map3d-dock {
+    width: calc(100% - 14px);
+    padding: 0.36rem 0.4rem;
+    gap: 0.3rem;
+    border-radius: 18px;
+  }
+
+  .map3d-dock .map-search-toggle {
+    inline-size: 38px;
+    block-size: 38px;
+    flex-shrink: 0;
+  }
+
+  .map3d-dock__select-wrap::after {
+    right: 0.45rem;
+    font-size: 0.7rem;
+  }
+
+  .map3d-dock__select {
+    min-block-size: 38px;
+    padding: 0.34rem 1.25rem 0.34rem 0.52rem;
+    font-size: 0.74rem;
+    border-radius: 12px;
+  }
+
+  .map3d-dock__type {
+    min-block-size: 38px;
+    padding: 0.34rem 0.54rem;
+    font-size: 0.74rem;
+    border-radius: 12px;
+  }
+}
+
 
 

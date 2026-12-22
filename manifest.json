@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T21:29:33Z",
+  "generated_at": "2026-12-22T16:09:21Z",
   "base_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung",
   "pages": {
     "explore_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/entdecken/",
@@ -8,21 +8,21 @@
     "quiz_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/quiz/",
     "events_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/",
     "gedenken_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/gedenken/",
-    "privacy_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/datenschutz/",
     "jetztzeit_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/jetztzeit/",
-    "podcasts_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/podcasts/"
+    "podcasts_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/podcasts/",
+    "privacy_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/datenschutz/"
   },
   "security": {
     "privacy_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/datenschutz/",
     "integrity_manifest": "security/integrity-manifest.sha256",
     "sri_sha384": {
-      "style": "sha384-1YQqN/2qpSnIu/+dwoZmbubNPM3YXb44K/yKvInKzQK36QCDrgF8LhXSNCGMqk3U",
+      "style": "sha384-XdrnfEXfNwJh7hbEAWiIhKwDENUytzO3Uuz3MCRk3Syge70zhHUf2lMDeeDYtJxc",
       "guard": "sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2",
-      "app": "sha384-QnJzObuf28+3S9xT9UyQJWZ0VKAH/lfSKoTFL1yVcxNr/x6aR/ZKuut+N32IGWF/",
+      "app": "sha384-+naMDtABuwit0aZX105+NommdNf/FcanK3rdl3JL4iEYYgeIvvXGo0CSViwXP8aM",
       "interactive": "sha384-dCXiMPTTRm2hXG3FC2QwP4Nx+0Hv7Csw7bhXMar8gVz+rZ/ghhp2H2ZGmBoPUnBY",
       "worldmap3d": "sha384-jyPWv90Rn6xoHKncUdTZ41SIoKmEklE8Gej7T4fDgXWuku0VndvBXi7I3BZmqaGG",
       "quizapp": "sha384-hoGqJts11DkJHFyGL4oB0UVsKANnB3uFO4b8oI0N+ZUrwY9Vg5fJghmfm0gTvG0H",
-      "tourdata": "sha384-EEEO9c5davCSUavZXZw0jvl6/On/7KDDWBIXhVClnRf3nSqIRptfwLyYBOD4iHIZ",
+      "tourdata": "sha384-oKUFIN1DedJyOJG0ogpqu3L2A5reketnZyK8MqBNp+zGpNdPBXrgTPy6lfuDvY/X",
       "tourapp": "sha384-RRmYl7lm+rS31TS8JjTZ1q2YJsE+Q223EdamVWXFh24zCz0062QTl34ZcYBQXQ24",
       "cyborg_media": "sha384-dabed/m0E6C6qaWj5L5J2RCv2GYjO1xVDNLPGAyetyR8BAuBazknl7AL1m4I9sJ/"
     }
@@ -33,11 +33,11 @@
     "web_only_people": 30,
     "events": 50,
     "memorials": 30,
-    "combined_stations": 136,
-    "tours": 7,
     "jetztzeit_profiles": 44,
     "podcasts": 17,
-    "dach_collectives": 7
+    "dach_collectives": 7,
+    "combined_stations": 136,
+    "tours": 7
   },
   "regions": [
     {

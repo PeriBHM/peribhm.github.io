@@ -16,9 +16,9 @@
   <meta property="og:title" content="Themen-Touren – Black History Month">
   <meta property="og:description" content="7 kuratierte Themen-Touren durch die digitale Black-History-Month-Ausstellung (Alltagserfindungen, Starke Frauen, Wien &amp; DACH, Globale Freiheit, Bürgerrechte USA, Musik &amp; Literatur, Wissenschaft &amp; Medizin) – plus direkter Einstieg in die Quiz-App.">
   <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/touren/">
-  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-1YQqN/2qpSnIu/+dwoZmbubNPM3YXb44K/yKvInKzQK36QCDrgF8LhXSNCGMqk3U" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-XdrnfEXfNwJh7hbEAWiIhKwDENUytzO3Uuz3MCRk3Syge70zhHUf2lMDeeDYtJxc" crossorigin="anonymous">
   <script src="../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../datenschutz/"></script>
-  <script defer src="../assets/app.js" integrity="sha384-QnJzObuf28+3S9xT9UyQJWZ0VKAH/lfSKoTFL1yVcxNr/x6aR/ZKuut+N32IGWF/" crossorigin="anonymous"></script>
+  <script defer src="../assets/app.js" integrity="sha384-+naMDtABuwit0aZX105+NommdNf/FcanK3rdl3JL4iEYYgeIvvXGo0CSViwXP8aM" crossorigin="anonymous"></script>
   <script defer src="../assets/cyborg-media.js" integrity="sha384-dabed/m0E6C6qaWj5L5J2RCv2GYjO1xVDNLPGAyetyR8BAuBazknl7AL1m4I9sJ/" crossorigin="anonymous"></script>
   <script defer src="../assets/tourapp.js" integrity="sha384-RRmYl7lm+rS31TS8JjTZ1q2YJsE+Q223EdamVWXFh24zCz0062QTl34ZcYBQXQ24" crossorigin="anonymous"></script>
 </head>
@@ -175,7 +175,7 @@
   </dialog>
 
   <main class="main--wide">
-    <section class="home-hero">
+    <section class="home-hero home-hero--split">
       <div class="home-hero__main">
         <h1 id="main-content" tabindex="-1">Themen-Touren</h1>
         <p class="home-hero__lead">
@@ -183,11 +183,30 @@
           Schwarze Geschichte in Wien und die US-Bürgerrechtsbewegung bis zu Musik, Literatur und Forschung.
           Jede Tour startet als eigener interaktiver Zeitstrahl.
         </p>
+        <div class="home-hero__actions">
+          <a href="#tour-alltagserfindungen" class="btn btn--primary">Erste Tour starten →</a>
+          <a href="../quiz/" class="btn btn--ghost">Quiz-App starten →</a>
+          <a href="../weltkarte/" class="btn btn--ghost">3D-Weltkarte →</a>
+        </div>
       </div>
-      <a href="../quiz/" class="home-hero__medallion" aria-label="Zur Quiz-App">
-        <strong>7</strong>
-        <span>Touren<br>+ Quiz</span>
-      </a>
+      <nav class="home-hero__stats" aria-label="Touren und Ausstellung im Überblick">
+        <a href="#tours-heading" class="hero-stat hero-stat--people">
+          <strong class="hero-stat__num">7</strong>
+          <span class="hero-stat__label">Themen-Touren</span>
+        </a>
+        <a href="#tours-heading" class="hero-stat hero-stat--events">
+          <strong class="hero-stat__num">65</strong>
+          <span class="hero-stat__label">Tour-Stationen</span>
+        </a>
+        <a href="../quiz/" class="hero-stat hero-stat--quiz">
+          <strong class="hero-stat__num">100</strong>
+          <span class="hero-stat__label">Quiz-Fragen</span>
+        </a>
+        <a href="../weltkarte/" class="hero-stat hero-stat--memorials">
+          <strong class="hero-stat__num">3D</strong>
+          <span class="hero-stat__label">Relief-Weltkarte</span>
+        </a>
+      </nav>
     </section>
 
     <section aria-labelledby="tours-heading">
@@ -195,15 +214,20 @@
       <div class="tours-grid">
       <article id="tour-alltagserfindungen" class="tour-card" style="--tour-primary: #1E5650; --tour-accent: #E5B543;">
         <header class="tour-card__header">
-          <div class="tour-card__header-main">
+          <div class="tour-card__top-row">
             <span class="tour-card__badge">Tour 1</span>
+            <div class="tour-card__meta-pills">
+              <span class="tour-card__count">8 Stationen</span>
+              <span class="tour-card__progress" data-tour-progress="tour-alltagserfindungen" data-tour-total="8" hidden></span>
+            </div>
+          </div>
+          <div class="tour-card__header-main">
             <h3>Erfindungen in deinem Alltag</h3>
             <p class="tour-card__desc">Von GPS, Videokonferenzen und Smartphone-Mikrofonen über die Ampel und Spielkonsole bis zu Kühl-Lkw, Glühlampe und Personal Computer: Diese 8 Stationen zeigen, wie Schwarze Erfinder:innen unsere tägliche Technik geprägt haben.</p>
           </div>
-          <div class="tour-card__aside">
-            <span class="tour-card__count">8 Stationen</span>
-            <span class="tour-card__progress" data-tour-progress="tour-alltagserfindungen" data-tour-total="8" hidden></span>
-            <a href="tour-alltagserfindungen/" class="btn btn--primary tour-card__start" aria-label="Tour 1 interaktiv starten: Erfindungen in deinem Alltag">▶ Interaktive Tour starten →</a>
+          <div class="tour-card__footer-row">
+            <div class="tour-card__avatars" aria-hidden="true"><img src="../assets/portraits/15-gladys-west.jpg" alt="Dr. Gladys West" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/16-marian-croak.jpg" alt="Dr. Marian Croak" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/14-james-e-west.jpg" alt="James E. West" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/18-garrett-morgan.jpg" alt="Garrett Morgan" width="40" height="40" loading="lazy" decoding="async"><span class="tour-card__avatars-more">+4</span></div>
+            <a href="tour-alltagserfindungen/" class="btn btn--primary tour-card__start" aria-label="Tour 1 interaktiv starten: Erfindungen in deinem Alltag">▶ Tour starten →</a>
           </div>
         </header>
         <details class="tour-card__details">
@@ -296,15 +320,20 @@
       </article>
       <article id="tour-starke-frauen" class="tour-card" style="--tour-primary: #8F2D36; --tour-accent: #E5A93B;">
         <header class="tour-card__header">
-          <div class="tour-card__header-main">
+          <div class="tour-card__top-row">
             <span class="tour-card__badge">Tour 2</span>
+            <div class="tour-card__meta-pills">
+              <span class="tour-card__count">10 Stationen</span>
+              <span class="tour-card__progress" data-tour-progress="tour-starke-frauen" data-tour-total="10" hidden></span>
+            </div>
+          </div>
+          <div class="tour-card__header-main">
             <h3>Starke Frauen des Widerstands &amp; der Wissenschaft</h3>
             <p class="tour-card__desc">Aktivistinnen, Befreiungsstrateginnen, Wissenschaftlerinnen, Journalistinnen und Dichterinnen aus fünf Jahrhunderten: Zehn außergewöhnliche Perspektiven auf Mut, Selbstbestimmung und Wissen.</p>
           </div>
-          <div class="tour-card__aside">
-            <span class="tour-card__count">10 Stationen</span>
-            <span class="tour-card__progress" data-tour-progress="tour-starke-frauen" data-tour-total="10" hidden></span>
-            <a href="tour-starke-frauen/" class="btn btn--primary tour-card__start" aria-label="Tour 2 interaktiv starten: Starke Frauen des Widerstands &amp; der Wissenschaft">▶ Interaktive Tour starten →</a>
+          <div class="tour-card__footer-row">
+            <div class="tour-card__avatars" aria-hidden="true"><img src="../assets/portraits/rosa-parks.jpg" alt="Rosa Parks" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/03-harriet-tubman.jpg" alt="Harriet Tubman" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/06-nanny-of-the-maroons.jpg" alt="Nanny of the Maroons" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/07-claudia-jones.jpg" alt="Claudia Jones" width="40" height="40" loading="lazy" decoding="async"><span class="tour-card__avatars-more">+6</span></div>
+            <a href="tour-starke-frauen/" class="btn btn--primary tour-card__start" aria-label="Tour 2 interaktiv starten: Starke Frauen des Widerstands &amp; der Wissenschaft">▶ Tour starten →</a>
           </div>
         </header>
         <details class="tour-card__details">
@@ -417,15 +446,20 @@
       </article>
       <article id="tour-dach-geschichte" class="tour-card" style="--tour-primary: #1E3A68; --tour-accent: #E5A93B;">
         <header class="tour-card__header">
-          <div class="tour-card__header-main">
+          <div class="tour-card__top-row">
             <span class="tour-card__badge">Tour 3</span>
+            <div class="tour-card__meta-pills">
+              <span class="tour-card__count">7 Stationen</span>
+              <span class="tour-card__progress" data-tour-progress="tour-dach-geschichte" data-tour-total="7" hidden></span>
+            </div>
+          </div>
+          <div class="tour-card__header-main">
             <h3>Schwarze Geschichte in Wien, Österreich &amp; Deutschland</h3>
             <p class="tour-card__desc">Von Angelo Soliman im Wien des 18. Jahrhunderts und Anton Wilhelm Amo in Halle über Dr. Percy Lavon Julians Promotion an der Universität Wien bis zu May Ayim, Fasia Jansen und der modernen Schwarzen Selbstorganisation im DACH-Raum.</p>
           </div>
-          <div class="tour-card__aside">
-            <span class="tour-card__count">7 Stationen</span>
-            <span class="tour-card__progress" data-tour-progress="tour-dach-geschichte" data-tour-total="7" hidden></span>
-            <a href="tour-dach-geschichte/" class="btn btn--primary tour-card__start" aria-label="Tour 3 interaktiv starten: Schwarze Geschichte in Wien, Österreich &amp; Deutschland">▶ Interaktive Tour starten →</a>
+          <div class="tour-card__footer-row">
+            <div class="tour-card__avatars" aria-hidden="true"><img src="../assets/portraits/10-angelo-soliman.jpg" alt="Angelo Soliman" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/anton-wilhelm-amo.jpg" alt="Anton Wilhelm Amo" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/percy-lavon-julian.jpg" alt="Dr. Percy Lavon Julian" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/22-may-ayim.jpg" alt="May Ayim" width="40" height="40" loading="lazy" decoding="async"><span class="tour-card__avatars-more">+3</span></div>
+            <a href="tour-dach-geschichte/" class="btn btn--primary tour-card__start" aria-label="Tour 3 interaktiv starten: Schwarze Geschichte in Wien, Österreich &amp; Deutschland">▶ Tour starten →</a>
           </div>
         </header>
         <details class="tour-card__details">
@@ -508,15 +542,20 @@
       </article>
       <article id="tour-globale-freiheit" class="tour-card" style="--tour-primary: #7A5210; --tour-accent: #E8B23B;">
         <header class="tour-card__header">
-          <div class="tour-card__header-main">
+          <div class="tour-card__top-row">
             <span class="tour-card__badge">Tour 4</span>
+            <div class="tour-card__meta-pills">
+              <span class="tour-card__count">11 Stationen</span>
+              <span class="tour-card__progress" data-tour-progress="tour-globale-freiheit" data-tour-total="11" hidden></span>
+            </div>
+          </div>
+          <div class="tour-card__header-main">
             <h3>Globale Freiheit, Wissen &amp; Dekolonisierung</h3>
             <p class="tour-card__desc">Eine transatlantische Reise durch afrikanische Wissensmetropolen, karibische Befreiungskämpfe und den globalen Widerstand gegen Kolonialismus und Apartheid – vom Mali-Reich (1235) bis zum Ende der Apartheid (1994).</p>
           </div>
-          <div class="tour-card__aside">
-            <span class="tour-card__count">11 Stationen</span>
-            <span class="tour-card__progress" data-tour-progress="tour-globale-freiheit" data-tour-total="11" hidden></span>
-            <a href="tour-globale-freiheit/" class="btn btn--primary tour-card__start" aria-label="Tour 4 interaktiv starten: Globale Freiheit, Wissen &amp; Dekolonisierung">▶ Interaktive Tour starten →</a>
+          <div class="tour-card__footer-row">
+            <div class="tour-card__avatars" aria-hidden="true"><img src="../assets/portraits/01-mansa-musa.jpg" alt="Mansa Musa" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/02-toussaint-louverture.jpg" alt="Toussaint Louverture" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/05-nelson-mandela.jpg" alt="Nelson Mandela" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/frantz-fanon.jpg" alt="Frantz Fanon" width="40" height="40" loading="lazy" decoding="async"><span class="tour-card__avatars-more">+7</span></div>
+            <a href="tour-globale-freiheit/" class="btn btn--primary tour-card__start" aria-label="Tour 4 interaktiv starten: Globale Freiheit, Wissen &amp; Dekolonisierung">▶ Tour starten →</a>
           </div>
         </header>
         <details class="tour-card__details">
@@ -639,15 +678,20 @@
       </article>
       <article id="tour-weg-zur-gleichberechtigung" class="tour-card" style="--tour-primary: #4E2F63; --tour-accent: #E9A7B5;">
         <header class="tour-card__header">
-          <div class="tour-card__header-main">
+          <div class="tour-card__top-row">
             <span class="tour-card__badge">Tour 5</span>
+            <div class="tour-card__meta-pills">
+              <span class="tour-card__count">13 Stationen</span>
+              <span class="tour-card__progress" data-tour-progress="tour-weg-zur-gleichberechtigung" data-tour-total="13" hidden></span>
+            </div>
+          </div>
+          <div class="tour-card__header-main">
             <h3>Der lange Weg zur Gleichberechtigung in den USA</h3>
             <p class="tour-card__desc">Von der Underground Railroad über den 381 Tage langen Busboykott von Montgomery bis zum Marsch auf Washington mit rund 250.000 Menschen: Diese Route zeigt, wie Mut, kluge Organisation und entschlossener Protest den Civil Rights Act (1964) und den Voting Rights Act (1965) erkämpften – und wie Shirley Chisholm 1968 als erste Schwarze Frau ins US-Repräsentantenhaus gewählt wurde.</p>
           </div>
-          <div class="tour-card__aside">
-            <span class="tour-card__count">13 Stationen</span>
-            <span class="tour-card__progress" data-tour-progress="tour-weg-zur-gleichberechtigung" data-tour-total="13" hidden></span>
-            <a href="tour-weg-zur-gleichberechtigung/" class="btn btn--primary tour-card__start" aria-label="Tour 5 interaktiv starten: Der lange Weg zur Gleichberechtigung in den USA">▶ Interaktive Tour starten →</a>
+          <div class="tour-card__footer-row">
+            <div class="tour-card__avatars" aria-hidden="true"><img src="../assets/photos/underground-railroad.jpg" alt="Die Underground Railroad" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/sojourner-truth.jpg" alt="Sojourner Truth" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/frederick-douglass.jpg" alt="Frederick Douglass" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/04-web-du-bois.jpg" alt="W. E. B. Du Bois" width="40" height="40" loading="lazy" decoding="async"><span class="tour-card__avatars-more">+9</span></div>
+            <a href="tour-weg-zur-gleichberechtigung/" class="btn btn--primary tour-card__start" aria-label="Tour 5 interaktiv starten: Der lange Weg zur Gleichberechtigung in den USA">▶ Tour starten →</a>
           </div>
         </header>
         <details class="tour-card__details">
@@ -790,15 +834,20 @@
       </article>
       <article id="tour-stimmen-klaenge-worte" class="tour-card" style="--tour-primary: #2D2833; --tour-accent: #EE7A4D;">
         <header class="tour-card__header">
-          <div class="tour-card__header-main">
+          <div class="tour-card__top-row">
             <span class="tour-card__badge">Tour 6</span>
+            <div class="tour-card__meta-pills">
+              <span class="tour-card__count">7 Stationen</span>
+              <span class="tour-card__progress" data-tour-progress="tour-stimmen-klaenge-worte" data-tour-total="7" hidden></span>
+            </div>
+          </div>
+          <div class="tour-card__header-main">
             <h3>Stimmen, Klänge &amp; Worte: Musik und Literatur</h3>
             <p class="tour-card__desc">Von der Harlem Renaissance über Sister Rosetta Tharpes frühen Rock ’n’ Roll bis zu Nina Simones Protestsongs, Miriam Makebas Stimme gegen die Apartheid und Toni Morrisons Literaturnobelpreis (1993): Hier wird Kunst zur Kraft für Würde und Freiheit.</p>
           </div>
-          <div class="tour-card__aside">
-            <span class="tour-card__count">7 Stationen</span>
-            <span class="tour-card__progress" data-tour-progress="tour-stimmen-klaenge-worte" data-tour-total="7" hidden></span>
-            <a href="tour-stimmen-klaenge-worte/" class="btn btn--primary tour-card__start" aria-label="Tour 6 interaktiv starten: Stimmen, Klänge &amp; Worte: Musik und Literatur">▶ Interaktive Tour starten →</a>
+          <div class="tour-card__footer-row">
+            <div class="tour-card__avatars" aria-hidden="true"><img src="../assets/photos/harlem-renaissance.jpg" alt="Die Harlem Renaissance" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/20-sister-rosetta-tharpe.jpg" alt="Sister Rosetta Tharpe" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/james-baldwin.jpg" alt="James Baldwin" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/maya-angelou.jpg" alt="Maya Angelou" width="40" height="40" loading="lazy" decoding="async"><span class="tour-card__avatars-more">+3</span></div>
+            <a href="tour-stimmen-klaenge-worte/" class="btn btn--primary tour-card__start" aria-label="Tour 6 interaktiv starten: Stimmen, Klänge &amp; Worte: Musik und Literatur">▶ Tour starten →</a>
           </div>
         </header>
         <details class="tour-card__details">
@@ -881,15 +930,20 @@
       </article>
       <article id="tour-forschen-heilen-erfinden" class="tour-card" style="--tour-primary: #1A5872; --tour-accent: #A9CB80;">
         <header class="tour-card__header">
-          <div class="tour-card__header-main">
+          <div class="tour-card__top-row">
             <span class="tour-card__badge">Tour 7</span>
+            <div class="tour-card__meta-pills">
+              <span class="tour-card__count">9 Stationen</span>
+              <span class="tour-card__progress" data-tour-progress="tour-forschen-heilen-erfinden" data-tour-total="9" hidden></span>
+            </div>
+          </div>
+          <div class="tour-card__header-main">
             <h3>Forschen, heilen, erfinden – bis ins All</h3>
             <p class="tour-card__desc">Von Mary Seacoles Krankenpflege im Krimkrieg über Alice Balls Lepra-Therapie, Charles R. Drews Blutbanken und Patricia Baths Laser-Behandlung des Grauen Stars bis zu Mae Jemisons Flug ins All (1992): Stationen über Forschung, Medizin und Erfindungen, die Leben verbessern.</p>
           </div>
-          <div class="tour-card__aside">
-            <span class="tour-card__count">9 Stationen</span>
-            <span class="tour-card__progress" data-tour-progress="tour-forschen-heilen-erfinden" data-tour-total="9" hidden></span>
-            <a href="tour-forschen-heilen-erfinden/" class="btn btn--primary tour-card__start" aria-label="Tour 7 interaktiv starten: Forschen, heilen, erfinden – bis ins All">▶ Interaktive Tour starten →</a>
+          <div class="tour-card__footer-row">
+            <div class="tour-card__avatars" aria-hidden="true"><img src="../assets/portraits/mary-seacole.jpg" alt="Mary Seacole" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/george-washington-carver.jpg" alt="George Washington Carver" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/08-alice-ball.jpg" alt="Alice Ball" width="40" height="40" loading="lazy" decoding="async"><img src="../assets/portraits/charles-r-drew.jpg" alt="Dr. Charles R. Drew" width="40" height="40" loading="lazy" decoding="async"><span class="tour-card__avatars-more">+5</span></div>
+            <a href="tour-forschen-heilen-erfinden/" class="btn btn--primary tour-card__start" aria-label="Tour 7 interaktiv starten: Forschen, heilen, erfinden – bis ins All">▶ Tour starten →</a>
           </div>
         </header>
         <details class="tour-card__details">
