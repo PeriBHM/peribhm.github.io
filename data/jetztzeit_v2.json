@@ -881,7 +881,7 @@
       "region": "DACH – Deutschland (Frankfurt am Main)",
       "country": "DE",
       "born": "08.06.1989 (Buea, Kamerun; aufgewachsen im Hunsrück)",
-      "role": "Autorin, Theatermacherin, Kommunalpolitikerin & Diversitäts-Referentin",
+      "role": "Autorin, Theatermacherin, ehem. Frankfurter Stadtverordnete (2021–2026) & Diversitäts-Referentin",
       "categories": [
         "Literatur & Kultur",
         "Antirassismus & Feminismus",
@@ -889,12 +889,12 @@
       ],
       "platforms": [
         "Literatur (Rowohlt)",
-        "Stadtpolitik Frankfurt",
+        "Theater & Diversitätsbildung",
         "Podcast-Gästin (u. a. Live-TUPODCAST)"
       ],
       "key_works": [
         "Vielgelobter Debütroman Issa (Rowohlt, 2024) über Generationen Schwarzer Frauen zwischen Kamerun und Deutschland",
-        "Engagierte Referentin für Diversitätsentwicklung, Theatermacherin & Frankfurter Stadtpolitikerin"
+        "Referentin für Diversitätsentwicklung (KJTZ), Theatermacherin & ehem. Frankfurter Stadtverordnete (2021–2026)"
       ],
       "summary": "Junge, reflektierte Stimme zwischen Literatur, Theater und kommunaler Demokratie, die Schwarze weibliche Perspektiven einfühlsam und literarisch stark erzählt.",
       "sources": [
@@ -1006,7 +1006,7 @@
       ],
       "key_works": [
         "Erfinderin der viralen Kurzvideo-Bildungsreihe Smarter in Seconds (Antirassismus, Privilegien, Queer-Geschichte)",
-        "TIME100 Creator (2026) & Ms. Foundation Mary C. Wilson Award (2026)",
+        "TIME100 Creator (2026) & Ms. Foundation Marie C. Wilson Award (2026)",
         "Bücher: Read This to Get Smarter, Making Our Way Home (2020), Modern HERstory (2018)"
       ],
       "summary": "Eine der reichweitenstärksten Schwarzen, queeren, muslimischen Online-Educators weltweit; vermittelt komplexe intersektionale Theorie in prägnanten Kurzvideos.",
@@ -1141,7 +1141,7 @@
       "name": "Kat Blaque",
       "region": "International – USA",
       "country": "US",
-      "born": "1990/1992 (Lynwood, Kalifornien)",
+      "born": "14.09.1990 (Lynwood, Kalifornien)",
       "role": "YouTuberin, Illustratorin, Schwarze Trans-Feministin & Aktivistin",
       "categories": [
         "Queer- & Trans-Feminismus",
@@ -1557,7 +1557,7 @@
       "key_works": [
         "Startete im Alter von 11 Jahren die weltweite Kampagne #1000BlackGirlBooks (über 11.000 gesammelte Kinder- & Jugendbücher)",
         "Host & Executive Producer der Netflix-Serie Bookmarks: Celebrating Black Voices (NAACP Image Award Nominierung)",
-        "UN Young Activist Summit Youth Laureate (2024), Harvard-Studentin & neues Buch I Am The Dream Come True (2026)"
+        "UN Young Activist Summit Youth Laureate (2024), Harvard-Absolventin (B.A., Mai 2026) & Buch I Am The Dream Come True (Juni 2026)"
       ],
       "summary": "Inspirierendes Beispiel dafür, dass schon Kinder und Jugendliche mit einer konstruktiven Idee die Bildungs- und Bücherwelt nachhaltig verändern können.",
       "sources": [
@@ -1589,13 +1589,13 @@
       ],
       "platforms": [
         "Film & TV (Black-ish, Grown-ish)",
-        "UN Youth Forum",
+        "We Vote Next",
         "Instagram"
       ],
       "key_works": [
         "Hauptrollen in Black-ish & Grown-ish (NAACP Image Award) sowie Produzentin eigener Projekte (7th Sun Productions)",
-        "Harvard-Absolventin (Interdisciplinary Social Studies & African American Studies)",
-        "Keynote beim United Nations Youth Forum (2026) & TIME 30 Most Influential Teens"
+        "Harvard-Absolventin (2022, Interdisciplinary Social Studies & African American Studies)",
+        "Gründerin der Jugendwahl-Initiative We Vote Next (zuvor Eighteen x 18), Engagement für UN Girl Up & TIME 30 Most Influential Teens"
       ],
       "summary": "Verbindet Schauspielerei, akademische Bildung und konstruktives Jugend-Engagement für Demokratie, Vielfalt und Selbstbewusstsein.",
       "sources": [
@@ -1618,7 +1618,7 @@
       "region": "International – USA",
       "country": "US",
       "born": "26.08.1993 (Harvey, Illinois)",
-      "role": "Podcasterin, 2× Emmy-Gewinnerin, Schauspielerin & Moderatorin",
+      "role": "Podcasterin, 3× Emmy-Gewinnerin, Schauspielerin & Moderatorin",
       "categories": [
         "Top-Podcast",
         "Popkultur & Gen Z",
@@ -1630,8 +1630,8 @@
         "Film & TV"
       ],
       "key_works": [
-        "Host des erfolgreichen Podcasts Baby, This Is Keke Palmer (Gespräche über Kultur, Identität, Karriere & Mental Health)",
-        "Zweifache Primetime-Emmy-Gewinnerin & Gründerin des eigenen digitalen Creator-Netzwerks KeyTV",
+        "Host des preisgekrönten Podcasts Baby, This Is Keke Palmer (Apple Podcast of the Year 2026)",
+        "Dreifache Emmy-Gewinnerin (2× Primetime Emmy, 1× Daytime Emmy 2026) & Gründerin des Creator-Netzwerks KeyTV",
         "Bekannte, sympathische und authentische Stimme für junge Schwarze Kreative"
       ],
       "summary": "Eine der vielseitigsten und beliebtesten jungen Moderatorinnen und Podcasterinnen, die mit Energie, Humor und Klugheit Räume für die nächste Generation öffnet.",
@@ -1815,7 +1815,7 @@
       "url": "https://histnoire.ch/"
     }
   ],
-  "updatedAt": "2026-12-21T14:48:00+01:00",
+  "updatedAt": "2026-12-22T15:25:51Z",
   "vettingPolicy": {
     "standard": "Strikte Qualitäts- & Sicherheitsprüfung (FSK 0, demokratisch, menschenrechtsbasiert, konstruktiv)",
     "excluded": "Keine radikalen, extremistischen, gewaltverherrlichenden, antisemitischen, verschwörungsideologischen oder Fehlinformation verbreitenden Akteur:innen.",
@@ -1827,13 +1827,16 @@
   },
   "zensorLastAudit": {
     "algorithm": "ZENSOR-3V",
-    "auditedAt": "2026-12-21T21:25:00Z",
-    "status": "VERIFIED_AND_PATCHED",
-    "patchesApplied": [
-      "mireille-ngosso: Rolle auf ehem. Wiener Landtagsabgeordnete (2020–2025) korrigiert (Mandat im März 2025 beendet)",
-      "ibram-x-kendi: Wechsel 2025/2026 an die Howard University (Carter G. Woodson Chair) ergänzt",
-      "natasha-a-kelly: Lehrstuhl Global African Arts (Uni Bayreuth) & Iwalewahaus (seit Okt. 2025) verifiziert & ergänzt",
-      "5 Profile (tarik-tesfu, aurel-mertz, mo-asumang, munroe-bergdorf, keke-palmer) auf >= 2 Primärquellen trianguliert"
-    ]
+    "auditedAt": "2026-12-22T15:25:51Z",
+    "scope": "Gesamte BHM-Datenbank (56 Personen, 50 Ereignisse, 30 Gedenken, 44 Jetztzeit, 17 Podcasts, 7 Kollektive, 100 Quizfragen, 79 Fotoquellen, 7 Audiotouren)",
+    "patchedProfiles": [
+      "mirrianne-mahn",
+      "yara-shahidi",
+      "marley-dias",
+      "keke-palmer",
+      "kat-blaque",
+      "blair-imani"
+    ],
+    "status": "VERIFIED_FULL_DB"
   }
 }

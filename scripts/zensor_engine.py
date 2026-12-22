@@ -169,24 +169,85 @@ def scan_historical_html(repo_dir: Path) -> dict:
     return {"scanned_pages": scanned, "anomalies_count": len(anomalies), "anomalies": anomalies}
 
 
+def scan_structured_collections(repo_dir: Path) -> dict:
+    """Scannt events_30_extra.json, gedenken_30.json, quiz-katalog-100.json und photo_sources.json auf Struktur-, Quellen- & Link-Integrität."""
+    p_slugs = {d.name for d in (repo_dir / "p").iterdir() if d.is_dir()} if (repo_dir / "p").exists() else set()
+    issues = []
+
+    # 1. events_30_extra.json & gedenken_30.json
+    counts = {}
+    for fname in ("events_30_extra.json", "gedenken_30.json"):
+        path = repo_dir / "data" / fname
+        if not path.exists():
+            continue
+        arr = json.loads(path.read_text(encoding="utf-8"))
+        counts[fname] = len(arr)
+        for item in arr:
+            slug = item.get("slug", "")
+            if len(item.get("sources", [])) < 2:
+                issues.append({"dataset": fname, "slug": slug, "agent": "QUELLE", "code": "SRC_LOW_TRIANGULATION", "severity": "MEDIUM", "detail": "Weniger als 2 Quellen hinterlegt."})
+            for rp in item.get("related_people", []):
+                rp_slug = rp if isinstance(rp, str) else rp.get("slug", "")
+                if rp_slug and rp_slug not in p_slugs:
+                    issues.append({"dataset": fname, "slug": slug, "agent": "SPIEGEL", "code": "BROKEN_RELATED_PERSON", "severity": "HIGH", "detail": f"Unbekannter related_people-Slug: {rp_slug}"})
+
+    # 2. quiz-katalog-100.json
+    quiz_path = repo_dir / "data" / "quiz-katalog-100.json"
+    if quiz_path.exists():
+        quiz = json.loads(quiz_path.read_text(encoding="utf-8"))
+        counts["quiz-katalog-100.json"] = len(quiz)
+        seen_ids = set()
+        for q in quiz:
+            qid = q.get("id", "")
+            if qid in seen_ids:
+                issues.append({"dataset": "quiz-katalog-100.json", "slug": qid, "agent": "SPIEGEL", "code": "DUPLICATE_QUIZ_ID", "severity": "HIGH", "detail": f"Doppelte Quiz-ID: {qid}"})
+            seen_ids.add(qid)
+            opts = q.get("options", [])
+            idx = q.get("correctIndex", -1)
+            if not (0 <= idx < len(opts)):
+                issues.append({"dataset": "quiz-katalog-100.json", "slug": qid, "agent": "SPIEGEL", "code": "INVALID_CORRECT_INDEX", "severity": "CRITICAL", "detail": f"Ungültiger correctIndex={idx}"})
+            href = q.get("linkHref", "")
+            if href and not (repo_dir / "quiz" / href).resolve().exists():
+                issues.append({"dataset": "quiz-katalog-100.json", "slug": qid, "agent": "QUELLE", "code": "BROKEN_QUIZ_LINK", "severity": "HIGH", "detail": f"Ziel existiert nicht: {href}"})
+
+    # 3. photo_sources.json
+    ps_path = repo_dir / "data" / "photo_sources.json"
+    if ps_path.exists():
+        ps = json.loads(ps_path.read_text(encoding="utf-8")).get("events_and_memorials", {})
+        counts["photo_sources.json"] = len(ps)
+        for slug, meta in ps.items():
+            rel = meta.get("photo_rel", "")
+            if not rel or not (repo_dir / rel).exists():
+                issues.append({"dataset": "photo_sources.json", "slug": slug, "agent": "QUELLE", "code": "MISSING_PHOTO_FILE", "severity": "HIGH", "detail": f"Lokale Bilddatei fehlt: {rel}"})
+            if not meta.get("label") or not meta.get("url"):
+                issues.append({"dataset": "photo_sources.json", "slug": slug, "agent": "QUELLE", "code": "MISSING_PHOTO_CREDIT", "severity": "MEDIUM", "detail": "Fehlende Bildquelle/Lizenzangabe."})
+
+    return {"datasets": counts, "issues_count": len(issues), "issues": issues}
+
+
 def main() -> None:
     jz_report = scan_jetztzeit(REPO_DIR / "data" / "jetztzeit_v2.json")
     hist_report = scan_historical_html(REPO_DIR)
+    struct_report = scan_structured_collections(REPO_DIR)
 
     report = {
         "algorithm": "ZENSOR-3V",
         "audited_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "reference_year": CURRENT_YEAR,
         "jetztzeit": jz_report,
+        "structured_collections": struct_report,
         "historical_html": hist_report,
     }
 
-    print(f"=== ZENSOR-3V AUDIT (Stichtag {CURRENT_YEAR}) ===")
+    print(f"=== ZENSOR-3V FULL-DB AUDIT (Stichtag {CURRENT_YEAR}) ===")
     print(f"Jetztzeit geprüft : {jz_report['total_profiles']} Profile, {jz_report['total_podcasts']} Podcasts, {jz_report['total_collectives']} Kollektive")
     print(f"Jetztzeit Flags   : {jz_report['flagged_count']}")
     for item in jz_report["findings"]:
         sevs = ",".join(f"{f['agent']}:{f['code']}({f['severity']})" for f in item["flags"])
         print(f"  [Risk {item['risk_score']:3d}] {item['name']} ({item['slug']}) -> {sevs}")
+    print(f"\nStruktur-Datasets : {struct_report['datasets']} -> {struct_report['issues_count']} Fehler")
+    for iss in struct_report["issues"][:15]:
+        print(f"  [{iss['agent']}:{iss['code']}({iss['severity']})] {iss['dataset']}:{iss['slug']} -> {iss['detail']}")
     print(f"\nHistorische Seiten: {hist_report['scanned_pages']} HTML-Seiten gescannt, {hist_report['anomalies_count']} Hinweise")
     for a in hist_report["anomalies"][:15]:
         print(f"  [{a['agent']}:{a['code']}] {a['file']} -> {a['detail']}")
