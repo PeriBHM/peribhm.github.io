@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initActiveNavCentering();
   initOverviewFilters();
   initShareButton();
+  initScrollProgressFallback();
   initPrintButton();
 });
 
@@ -291,4 +292,19 @@ function initShareButton() {
       }
     }
   });
+}
+
+
+function initScrollProgressFallback() {
+  const bar = document.getElementById("scroll-progress");
+  if (!bar) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.CSS && CSS.supports && CSS.supports("animation-timeline", "scroll()")) return;
+  const update = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    bar.style.transform = `scaleX(${pct})`;
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
 }

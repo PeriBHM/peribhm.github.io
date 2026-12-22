@@ -1253,6 +1253,36 @@ SECTION_LABELS = {
 }
 
 
+
+STITCH_ICONS = {
+    "crest": '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="4.5" stroke="#8E2B3A" fill="#D99B26" fill-opacity="0.22"/><path d="M14 2.5v3.5M14 22v3.5M2.5 14H6M22 14h3.5M5.87 5.87l2.47 2.47M19.66 19.66l2.47 2.47M22.13 5.87l-2.47 2.47M8.34 19.66l-2.47 2.47" stroke="#8E2B3A"/></svg>',
+    "globe": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/></svg>',
+    "clock": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>',
+    "routes": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/><circle cx="19" cy="16" r="2.2"/></svg>',
+    "quiz": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m9 12 2 2 4-4"/></svg>',
+    "play": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5"/></svg>',
+    "share": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 13.2 7.6 4.5M15.8 6.3 8.2 10.8"/></svg>',
+    "expand": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2M11 8.5v5M8.5 11h5"/></svg>',
+    "search": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>',
+    "calendar": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17"/></svg>',
+    "scales": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 8h14"/><path d="m6 8-2.5 5a3 3 0 0 0 5 0L6 8Zm12 0-2.5 5a3 3 0 0 0 5 0L18 8Z"/></svg>',
+    "life": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12.5v16.5H7a2.5 2.5 0 0 0-2.5 2.5V5.5Z"/><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/></svg>',
+    "award": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m9 14-1.2 6.5L12 18.2l4.2 2.3L15 14"/></svg>',
+    "bulb": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.3 1.5 1.5 2.4h4.6c.2-.9.8-1.8 1.5-2.4A6 6 0 0 0 12 3Z"/></svg>',
+    "people_stat": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.2"/><path d="M6 19a6 6 0 0 1 12 0"/></svg>',
+    "moments_stat": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 4 3 7-8"/><path d="M16 7h4v4"/></svg>',
+    "memorial_stat": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20V10a6 6 0 0 1 12 0v10"/><path d="M12 11v5"/></svg>',
+    "quiz_stat": '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.1-2.4 3.5"/><circle cx="12" cy="17" r="0.7" fill="currentColor"/></svg>',
+}
+
+CATEGORY_SYMBOLS = {
+    "buergerrechte": '<svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 5.5v9M5.5 10h9"/></svg>',
+    "wissenschaft": '<svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(35 10 10)"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2" transform="rotate(-35 10 10)"/></svg>',
+    "literatur": '<svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 12.2 7.8 16.5 10 12.2 12.2 10 16.5 7.8 12.2 3.5 10 7.8 7.8Z"/></svg>',
+    "global": '<svg class="card__symbol" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10 3 17 10 10 17 3 10 10 3"/><circle cx="10" cy="10" r="2"/></svg>',
+}
+
+
 def render_header(
     root_prefix: str,
     active_section: str,
@@ -1331,13 +1361,14 @@ def render_header(
 
     share_html = ""
     if show_detail_actions:
-        share_html = '        <button type="button" id="share-btn" class="btn btn--ghost header-share-btn" aria-label="Diese Seite teilen">↗ Teilen</button>\n'
+        share_html = f'        <button type="button" id="share-btn" class="btn btn--ghost header-share-btn" aria-label="Diese Seite teilen">{STITCH_ICONS["share"]}<span>Teilen</span></button>\n'
 
-    return f"""  <header class="site-header">
+    return f"""  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
     <div class="{inner_cls}">
       <a href="{people_href}" class="brand-link">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>BLACK HISTORY MONTH</span>
+        <span class="brand-mark" aria-hidden="true">{STITCH_ICONS["crest"]}</span>
+        <span class="brand-wordmark"><strong>PeriBHM</strong><small>BLACK HISTORY MONTH</small></span>
       </a>
       <div class="header-controls">
         <span class="header-section-pill" aria-label="Aktueller Bereich: {esc(active_label)}">
@@ -1639,7 +1670,10 @@ def render_index_page(people: list, events: list) -> str:
             <span class="card__dates">{esc(card_dates)}</span>
             <span class="card__cat">{esc(p['cat_label'])}</span>
           </div>
-          <h3><a href="p/{esc(p['slug'])}/" class="card-link">{esc(p['name'])}</a></h3>
+          <div class="card__title-row">
+            <h3><a href="p/{esc(p['slug'])}/" class="card-link">{esc(p['name'])}</a></h3>
+            <span class="card__symbol-wrap" aria-hidden="true">{CATEGORY_SYMBOLS.get(p['cat_id'], CATEGORY_SYMBOLS['global'])}</span>
+          </div>
           <p class="card__sub">{esc(p['subtitle'])}</p>
         </div>
       </article>""")
@@ -1722,26 +1756,30 @@ def render_index_page(people: list, events: list) -> str:
           Entdecke Biografien, Zeitstrahlen, historische Fotos und geprüfte Quellen im Überblick oder interaktiv auf der 3D-Weltkarte.
         </p>
         <div class="home-hero__actions">
-          <a href="weltkarte/" class="btn btn--primary">3D-Weltkarte entdecken →</a>
-          <a href="jetztzeit/" class="btn btn--ghost">Jetztzeit (44) →</a>
-          <a href="touren/" class="btn btn--ghost">7 Themen-Touren →</a>
-          <a href="quiz/" class="btn btn--ghost">Quiz-App starten →</a>
+          <a href="weltkarte/" class="btn btn--primary">{STITCH_ICONS["globe"]}<span>3D-Weltkarte entdecken</span></a>
+          <a href="jetztzeit/" class="btn btn--ghost">{STITCH_ICONS["clock"]}<span>Jetztzeit (44)</span></a>
+          <a href="touren/" class="btn btn--ghost">{STITCH_ICONS["routes"]}<span>7 Themen-Touren</span></a>
+          <a href="quiz/" class="btn btn--tertiary">{STITCH_ICONS["quiz"]}<span>Quiz-App starten</span></a>
         </div>
       </div>
       <nav class="home-hero__stats" aria-label="Ausstellungsbereiche im Überblick">
         <a href="#people-grid-heading" class="hero-stat hero-stat--people">
+          <span class="hero-stat__icon" aria-hidden="true">{STITCH_ICONS["people_stat"]}</span>
           <strong class="hero-stat__num">{n_people}</strong>
           <span class="hero-stat__label">Persönlichkeiten</span>
         </a>
         <a href="ereignisse/" class="hero-stat hero-stat--events">
+          <span class="hero-stat__icon" aria-hidden="true">{STITCH_ICONS["moments_stat"]}</span>
           <strong class="hero-stat__num">{n_events}</strong>
           <span class="hero-stat__label">Historische Momente</span>
         </a>
         <a href="gedenken/" class="hero-stat hero-stat--memorials">
+          <span class="hero-stat__icon" aria-hidden="true">{STITCH_ICONS["memorial_stat"]}</span>
           <strong class="hero-stat__num">30</strong>
           <span class="hero-stat__label">Mahnmale &amp; Gedenken</span>
         </a>
         <a href="quiz/" class="hero-stat hero-stat--quiz">
+          <span class="hero-stat__icon" aria-hidden="true">{STITCH_ICONS["quiz_stat"]}</span>
           <strong class="hero-stat__num">100</strong>
           <span class="hero-stat__label">Quiz-Fragen</span>
         </a>
@@ -1753,7 +1791,7 @@ def render_index_page(people: list, events: list) -> str:
         <search class="filter-toolbar__search">
           <label for="search-input" class="visually-hidden">Persönlichkeit, Erfindung, Epoche oder Thema suchen</label>
           <div class="search-box">
-            <span class="search-box__icon" aria-hidden="true">⌕</span>
+            <span class="search-box__icon" aria-hidden="true">{STITCH_ICONS["search"]}</span>
             <input type="search" id="search-input" placeholder="Nach Name, Erfindung, Epoche oder Stichwort suchen (z. B. GPS, Bürgerrechte, Musik, Wien) …">
             <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Suchfeld leeren" hidden>✕</button>
           </div>
@@ -1862,12 +1900,17 @@ def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict
           <h1 id="main-content" tabindex="-1" class="poster-title">{esc(p['name'])}</h1>
           <p class="person-subtitle">{esc(p['subtitle'])}</p>
           <div class="meta-row">
-            <span class="meta-chip">{esc(p['zeitraum'])}</span>
-            <span class="meta-chip">{esc(p['wirkungsfeld'])}</span>
+            <span class="meta-chip">{STITCH_ICONS["calendar"]}<span>{esc(p['zeitraum'])}</span></span>
+            <span class="meta-chip meta-chip--highlight">{STITCH_ICONS["scales"]}<span>{esc(p['wirkungsfeld'])}</span></span>
           </div>
         </div>
-        <div class="dates-medallion" aria-label="Lebensdaten oder Meilenstein: {esc(p['dates'])}">
-          {medallion_html}
+        <div class="poster-header__emblems">
+          <div class="dates-medallion" aria-label="Lebensdaten oder Meilenstein: {esc(p['dates'])}">
+            {medallion_html}
+          </div>
+          <div class="person-symbol-badge" aria-hidden="true" title="{esc(p['cat_label'])}">
+            {CATEGORY_SYMBOLS.get(p['cat_id'], CATEGORY_SYMBOLS['global'])}
+          </div>
         </div>
       </header>
 
@@ -1876,7 +1919,7 @@ def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict
           <figure class="person-portrait portrait-frame">
             <div class="person-portrait__stage">
               <img src="../../assets/portraits/{esc(p['slug'])}.jpg" alt="Porträt von {esc(p['name'])}" data-source-url="{esc(p['portrait_source']['url'])}" data-source-label="{esc(p['portrait_source']['label'])}" width="454" height="701" fetchpriority="high" decoding="async">
-              <button type="button" class="portrait-zoom-btn" data-cyborg-zoom aria-label="Porträt von {esc(p['name'])} im Vollbild öffnen und zoomen">🔍 Vollbild</button>
+              <button type="button" class="portrait-zoom-btn" data-cyborg-zoom aria-label="Porträt von {esc(p['name'])} im Vollbild öffnen und zoomen">{STITCH_ICONS["expand"]}<span>Vollbild</span></button>
             </div>
             <figcaption class="photo-credit">Bildquelle: <a href="{esc(p['portrait_source']['url'])}" target="_blank" rel="noopener noreferrer">{esc(p['portrait_source']['label'])} ↗</a></figcaption>
           </figure>
@@ -1885,17 +1928,26 @@ def render_person_page(p: dict, prev_p: dict, next_p: dict, events_by_slug: dict
 
         <div class="story-stack">
           <section class="story-panel story-panel--primary" aria-labelledby="sec-leben">
-            <h2 id="sec-leben" class="story-badge">Leben</h2>
+            <div class="story-panel__head">
+              <span class="story-panel__icon story-panel__icon--primary" aria-hidden="true">{STITCH_ICONS["life"]}</span>
+              <h2 id="sec-leben" class="story-badge">Leben</h2>
+            </div>
             <p>{render_inline_html(p['leben'])}</p>
           </section>
 
           <section class="story-panel story-panel--secondary" aria-labelledby="sec-leistung">
-            <h2 id="sec-leistung" class="story-badge">Außergewöhnliche Leistung</h2>
+            <div class="story-panel__head">
+              <span class="story-panel__icon story-panel__icon--secondary" aria-hidden="true">{STITCH_ICONS["award"]}</span>
+              <h2 id="sec-leistung" class="story-badge">Außergewöhnliche Leistung</h2>
+            </div>
             <p>{render_inline_html(p['leistung'])}</p>
           </section>
 
-          <section class="story-panel story-panel--primary" aria-labelledby="sec-wusstest">
-            <h2 id="sec-wusstest" class="story-badge">Wusstest du?</h2>
+          <section class="story-panel story-panel--accent" aria-labelledby="sec-wusstest">
+            <div class="story-panel__head">
+              <span class="story-panel__icon story-panel__icon--accent" aria-hidden="true">{STITCH_ICONS["bulb"]}</span>
+              <h2 id="sec-wusstest" class="story-badge">Wusstest du?</h2>
+            </div>
             <p>{render_inline_html(p['wusstest'])}</p>
           </section>
         </div>
@@ -2074,7 +2126,7 @@ def render_events_index_page(events: list, people_by_slug: dict, n_people: int) 
         <search class="filter-toolbar__search">
           <label for="search-input" class="visually-hidden">Ereignis, Jahr, Ort oder Thema suchen</label>
           <div class="search-box">
-            <span class="search-box__icon" aria-hidden="true">⌕</span>
+            <span class="search-box__icon" aria-hidden="true">{STITCH_ICONS["search"]}</span>
             <input type="search" id="search-input" placeholder="Nach Ereignis, Jahr, Ort oder Bewegung suchen (z. B. Timbuktu, 1963, Apartheid, Harlem) …">
             <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Suchfeld leeren" hidden>✕</button>
           </div>
@@ -2417,7 +2469,7 @@ def render_memorials_index_page(memorials: list, people_by_slug: dict, n_people:
         <search class="filter-toolbar__search">
           <label for="search-input" class="visually-hidden">Gedenk-Kapitel, Jahr, Ort oder Thema suchen</label>
           <div class="search-box">
-            <span class="search-box__icon" aria-hidden="true">⌕</span>
+            <span class="search-box__icon" aria-hidden="true">{STITCH_ICONS["search"]}</span>
             <input type="search" id="search-input" placeholder="Nach Ort, Jahr oder Thema suchen (z. B. Gorée, Tulsa, Soweto, Apartheid) …">
             <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Suchfeld leeren" hidden>✕</button>
           </div>
