@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const REPO = "C:\\Users\\tobia\\.gemini\\antigravity\\scratch\\peribhm.github.io";
+const REPO = path.resolve(import.meta.dirname, "..");
 const DB_PATH = path.join(REPO, "data", "jetztzeit_v2.json");
 const PHOTO_DIR = path.join(REPO, "assets", "jetztzeit");
 
@@ -54,12 +54,20 @@ const allProfiles = [
   ...db.international.map((p) => ({ ...p, _cat: "international" })),
 ];
 
+const photoCount = allProfiles.filter((p) => {
+  const fn = p.photo?.status === "VERIFIED_WIKIMEDIA_DOWNLOADED" && p.photo?.local_file
+    ? path.basename(p.photo.local_file)
+    : `${p.slug}.jpg`;
+  return p.photo?.status === "VERIFIED_WIKIMEDIA_DOWNLOADED" && fs.existsSync(path.join(PHOTO_DIR, fn));
+}).length;
+
 const counts = {
   all: allProfiles.length,
   at: allProfiles.filter((p) => p._cat === "at").length,
   de: allProfiles.filter((p) => p._cat === "de").length,
   ch: allProfiles.filter((p) => p._cat === "ch").length,
   international: allProfiles.filter((p) => p._cat === "international").length,
+  photos: photoCount,
 };
 
 function renderProfileCard(p) {
@@ -158,11 +166,11 @@ const jetztzeitHtml = `<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <title>Jetztzeit: 44 Stimmen, 17 Podcasts &amp; 7 Kollektive – Black History Month</title>
   <meta name="description" content="Black History Month in der Jetztzeit: 44 zeitgenössische Schwarze Persönlichkeiten, Aktivist:innen &amp; Creator aus Österreich, Deutschland, der Schweiz und weltweit, plus 17 Podcasts und 7 DACH-Kollektive (FSK 0).">
-  <meta name="theme-color" content="#FDF7E7">
+  <meta name="theme-color" content="#FAF7F0">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="canonical" href="https://peribhm.github.io/jetztzeit/">
   <meta property="og:type" content="website">
@@ -205,7 +213,7 @@ const jetztzeitHtml = `<!DOCTYPE html>
         <p class="home-hero__lead">
           Schwarze Geschichte findet nicht nur in der Vergangenheit statt – sie wird jeden Tag neu geschrieben.
           Hier entdeckst du <strong>${counts.all} zeitgenössische Stimmen</strong> aus Österreich (${counts.at}), Deutschland (${counts.de}), der Schweiz (${counts.ch}) und weltweit (${counts.international}) sowie
-          <strong>${db.podcasts_und_formate.length} kuratierte Podcasts &amp; Formate</strong> und <strong>${db.kollektive_und_netzwerke_dach.length} DACH-Kollektive</strong> – vollständig FSK 0 mit geprüften Quellen und 27 verifizierten Wikimedia-Porträts.
+          <strong>${db.podcasts_und_formate.length} kuratierte Podcasts &amp; Formate</strong> und <strong>${db.kollektive_und_netzwerke_dach.length} DACH-Kollektive</strong> – vollständig FSK 0 mit geprüften Quellen und ${counts.photos} verifizierten Wikimedia-Porträts.
         </p>
       </div>
       <div class="dates-medallion dates-medallion--now" aria-label="${counts.all} Stimmen der Jetztzeit">
@@ -278,7 +286,7 @@ ${collectivesHtml}
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <p><strong>Black History Month – Digitale Ausstellung</strong> · Jetztzeit-Datenbank v2.0 (FSK 0 · 27 verifizierte Wikimedia-Porträts)</p>
+      <p><strong>Black History Month – Digitale Ausstellung</strong> · Jetztzeit-Datenbank v2.0 (FSK 0 · ${counts.photos} verifizierte Wikimedia-Porträts)</p>
       <p><a href="../">Startseite</a> · <a href="../touren/">Audio-Touren</a> · <a href="../datenschutz/">Datenschutz &amp; Impressum</a></p>
     </div>
   </footer>

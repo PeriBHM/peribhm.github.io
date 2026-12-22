@@ -140,6 +140,65 @@ def scan_jetztzeit(jz_path: Path) -> dict:
     }
 
 
+def _is_whitelisted_future_year(plain: str, year: int, match_start: int, match_end: int) -> bool:
+    """Erlaubt belegte offizielle Zukunftsreferenzen wie die 2. UN-Dekade (2025–2034)."""
+    if 2027 <= year <= 2034:
+        ctx = plain[max(0, match_start - 80):min(len(plain), match_end + 80)]
+        if re.search(r"UN-Dekade|Dekade|2025\s*[–-]\s*2034|afrikanischer Herkunft", ctx, re.I):
+            return True
+    return False
+
+
+def _filter_vague_present(plain: str) -> list[str]:
+    """Filtert bekannte Eigennamen/Reihentitel wie die bpb-Reihe 'Hintergrund aktuell' heraus."""
+    cleaned = re.sub(r"Hintergrund\s+aktuell", "", plain, flags=re.I)
+    return PRESENT_VAGUE_RE.findall(cleaned)
+
+
+def scan_photo_count_consistency(repo_dir: Path) -> list[dict]:
+    """Prüft Abgleich zwischen realen assets/jetztzeit/*.jpg und HTML-/Generator-Zählern."""
+    issues = []
+    actual_jpgs = len(list((repo_dir / "assets" / "jetztzeit").glob("*.jpg"))) if (repo_dir / "assets" / "jetztzeit").exists() else 0
+    jz_path = repo_dir / "data" / "jetztzeit_v2.json"
+    if jz_path.exists():
+        jz = json.loads(jz_path.read_text(encoding="utf-8"))
+        manifest_cnt = (jz.get("counts") or {}).get("verifiedWikimediaPhotos")
+        if manifest_cnt is not None and manifest_cnt != actual_jpgs:
+            issues.append({
+                "file": "data/jetztzeit_v2.json",
+                "agent": "CHRONOS",
+                "code": "PHOTO_COUNT_DRIFT",
+                "detail": f"verifiedWikimediaPhotos={manifest_cnt} vs assets/jetztzeit/*.jpg={actual_jpgs}",
+            })
+    build_py = repo_dir / "scripts" / "build_bhm_v3.py"
+    if build_py.exists():
+        src = build_py.read_text(encoding="utf-8")
+        for m in re.finditer(r"\b(\d+)\s+CC-Porträts", src):
+            found = int(m.group(1))
+            if found != actual_jpgs:
+                issues.append({
+                    "file": "scripts/build_bhm_v3.py",
+                    "agent": "CHRONOS",
+                    "code": "HARDCODED_PHOTO_COUNT",
+                    "detail": f"Hart codierte Angabe '{m.group(0)}' != {actual_jpgs}",
+                })
+    for rel in ("index.html", "jetztzeit/index.html", "ereignisse/index.html", "gedenken/index.html", "podcasts/index.html", "touren/index.html"):
+        hp = repo_dir / rel
+        if not hp.exists():
+            continue
+        html_txt = hp.read_text(encoding="utf-8")
+        for m in re.finditer(r"\b(\d+)\s+CC-Porträts", html_txt):
+            found = int(m.group(1))
+            if found != actual_jpgs:
+                issues.append({
+                    "file": rel,
+                    "agent": "CHRONOS",
+                    "code": "PHOTO_COUNT_DRIFT_HTML",
+                    "detail": f"HTML nennt '{m.group(0)}', real vorhanden: {actual_jpgs}",
+                })
+    return issues
+
+
 def scan_historical_html(repo_dir: Path) -> dict:
     """Scannt alle bestehenden Personen-, Ereignis- und Gedenk-HTML-Seiten auf zeitliche Drift, tote Platzhalter & KI-Anomalien."""
     anomalies = []
@@ -159,13 +218,18 @@ def scan_historical_html(repo_dir: Path) -> dict:
             plain = re.sub(r"\s+", " ", plain)
 
             # Prüfe auf unaufgelöste Platzhalter, vage Gegenwarts-Marker oder unplausible Zukunftsjahre (> 2026)
-            future_years = [int(y) for y in re.findall(r"\b(20[2-9]\d)\b", plain) if int(y) > CURRENT_YEAR]
-            vague_hits = PRESENT_VAGUE_RE.findall(plain)
+            future_years = []
+            for ym in re.finditer(r"\b(20[2-9]\d)\b", plain):
+                y = int(ym.group(1))
+                if y > CURRENT_YEAR and not _is_whitelisted_future_year(plain, y, ym.start(), ym.end()):
+                    future_years.append(y)
+            vague_hits = _filter_vague_present(plain)
             if future_years:
                 anomalies.append({"file": rel, "agent": "CHRONOS", "code": "FUTURE_YEAR", "detail": f"Zukunftsjahr > {CURRENT_YEAR}: {future_years}"})
             if vague_hits:
                 anomalies.append({"file": rel, "agent": "CHRONOS", "code": "VAGUE_PRESENT_HTML", "detail": f"Vage Gegenwarts-Marker: {sorted(set(vague_hits))}"})
 
+    anomalies.extend(scan_photo_count_consistency(repo_dir))
     return {"scanned_pages": scanned, "anomalies_count": len(anomalies), "anomalies": anomalies}
 
 

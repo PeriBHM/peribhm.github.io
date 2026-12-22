@@ -2,254 +2,972 @@
 <html lang="de-AT">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
-  <title>Alle 26 QR-Codes – Black History Month Ausstellung</title>
-  <meta name="description" content="Druckbare Übersicht und Download aller 26 farbcodierten QR-Codes im japanischen Farbkonzept für die Black History Month Plakate.">
-  <meta name="theme-color" content="#FDF7E7">
-  <link rel="stylesheet" href="assets/style.css" integrity="sha384-RThfSm8OaYvAv0E8MkCFkF2mtNRCcZe/7TUs1dmvmeyecyUTjLD7M9RRB5t/HOI7" crossorigin="anonymous">
-  <script src="assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="datenschutz/"></script>
-  <script defer src="assets/app.js" integrity="sha384-AT/fpblTTO1GdfQxm1EpZ9w+LvZv5C0VHnWQMEP/c2a97feSvG4Ja/TOWDG3hdVO" crossorigin="anonymous"></script>
+  <meta name="robots" content="noindex, nofollow">
+  <title>QR-Druckbogen (61 Codes) – Black History Month</title>
+  <meta name="description" content="Druckbare A4-Übersicht und Einzel-Downloads aller 61 farbcodierten QR-Codes der digitalen Black-History-Month-Ausstellung.">
+  <meta name="theme-color" content="#FAF7F0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="canonical" href="https://peribhm.github.io/qr-uebersicht.html">
+  <link rel="expect" href="#main-content" blocking="render">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_AT">
+  <meta property="og:site_name" content="Black History Month – Digitale Ausstellung">
+  <meta property="og:title" content="QR-Druckbogen (61 Codes) – Black History Month">
+  <meta property="og:description" content="Druckbare A4-Übersicht und Einzel-Downloads aller 61 farbcodierten QR-Codes der digitalen Black-History-Month-Ausstellung.">
+  <meta property="og:url" content="https://peribhm.github.io/qr-uebersicht.html">
+  <meta property="og:image" content="https://peribhm.github.io/assets/portraits/rosa-parks.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://peribhm.github.io/assets/portraits/rosa-parks.jpg">
+  <link rel="stylesheet" href="assets/style.css" integrity="sha384-3Tt7RUqE+sJKkDcUGi+SWCLssB8h5cp5IBQoAFO2xJaFIxpHn3hi1++VGEt9njnV" crossorigin="anonymous">
+  <script src="assets/cyborg-guard.js" integrity="sha384-6u9Lhz6+3p78qU++HosPuSgG7CAMADuzUneZJYvrk07n+tVaFhh5Dm0MmDdhrTXK" crossorigin="anonymous" data-privacy-href="datenschutz/"></script>
+  <script defer src="assets/app.js" integrity="sha384-UVvoukydPtNjiSQfMeQbMthWCz/sx8jOn8hSyOREgD2fxK3LHktjiFqZvorlzy8W" crossorigin="anonymous"></script>
+  <script defer src="assets/cyborg-media.js" integrity="sha384-bzmN4R34sYvxGApTpEnfsm9uzQYUI7tu5XAGsJLzBj863I76r2WhUMgQqRxT8M1t" crossorigin="anonymous"></script>
 </head>
-<body>
+<body data-section="people">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
   <header class="site-header">
     <div class="site-header__inner">
       <a href="./" class="brand-link">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span>← Zurück zur Übersicht</span>
+        <span>BLACK HISTORY MONTH</span>
       </a>
-      <button type="button" id="print-btn" class="btn btn--primary">Übersicht drucken</button>
+      <div class="header-controls">
+        <span class="header-section-pill" aria-label="Aktueller Bereich: Persönlichkeiten">
+          <span class="header-section-pill__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="9.5" r="2.8"/><path d="M7.2 18.2a5.2 5.2 0 0 1 9.6 0"/><circle cx="12" cy="5.2" r="0.6" fill="currentColor" stroke="none"/></svg></span>
+          <span>Persönlichkeiten</span>
+          <span class="header-section-pill__dot" aria-hidden="true"></span>
+        </span>
+        <button type="button" id="nav-drawer-open" class="menu-trigger" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menü und Bereiche öffnen">
+          <span class="menu-trigger__bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="menu-trigger__label">Menü</span>
+        </button>
+      </div>
     </div>
   </header>
+  <dialog class="nav-drawer" id="nav-drawer" closedby="any" aria-label="Bereiche der Ausstellung">
+    <div class="nav-drawer__scroller">
+      <nav class="nav-drawer__sheet" aria-label="Hauptnavigation">
+        <div class="nav-drawer__head">
+          <div class="nav-drawer__brand">
+            <span class="nav-drawer__eyebrow">Black History Month</span>
+            <span class="nav-drawer__title">Bereiche der Ausstellung</span>
+          </div>
+          <button type="button" id="nav-drawer-close" class="nav-drawer__close" aria-label="Menü schließen" autofocus>✕</button>
+        </div>
+        <div class="nav-drawer__body">
+          <div class="nav-drawer__group">
+            <p class="nav-drawer__group-title">Ausstellung &amp; Geschichte</p>
+            <ul class="nav-drawer__list">
+              <li>
+                <a href="./" class="nav-drawer__link" aria-current="page" style="--item-color: #8F2D36; --item-i: 0;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="9.5" r="2.8"/><path d="M7.2 18.2a5.2 5.2 0 0 1 9.6 0"/><circle cx="12" cy="5.2" r="0.6" fill="currentColor" stroke="none"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Persönlichkeiten </span>
+                    <span class="nav-drawer__sub">Porträts, Biografien &amp; Zeitstrahlen</span>
+                  </span>
+                  <span class="nav-drawer__badge">56</span>
+                </a>
+              </li>
+              <li>
+                <a href="ereignisse/" class="nav-drawer__link" style="--item-color: #1D3564; --item-i: 1;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 14.6 9.4 21.2 12 14.6 14.6 12 21.2 9.4 14.6 2.8 12 9.4 9.4Z"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Momente </span>
+                    <span class="nav-drawer__sub">Meilensteine von 1235 bis heute</span>
+                  </span>
+                  <span class="nav-drawer__badge">50</span>
+                </a>
+              </li>
+              <li>
+                <a href="gedenken/" class="nav-drawer__link" style="--item-color: #2B3245; --item-i: 2;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5c1.9 2.3 3 4.1 3 5.8a3 3 0 1 1-6 0c0-1.7 1.1-3.5 3-5.8Z"/><path d="M8.5 17.5h7"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Gedenken </span>
+                    <span class="nav-drawer__sub">Mahnmale · würdevoll &amp; FSK 0</span>
+                  </span>
+                  <span class="nav-drawer__badge">30</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="nav-drawer__group">
+            <p class="nav-drawer__group-title">Gegenwart &amp; Community</p>
+            <ul class="nav-drawer__list">
+              <li>
+                <a href="jetztzeit/" class="nav-drawer__link" style="--item-color: #0F5C5C; --item-i: 3;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.3M12 18.2v2.3M3.5 12h2.3M18.2 12h2.3"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Jetztzeit <span class="nav-drawer__new">NEU</span></span>
+                    <span class="nav-drawer__sub">44 Stimmen · DACH &amp; International</span>
+                  </span>
+                  <span class="nav-drawer__badge">44</span>
+                </a>
+              </li>
+              <li>
+                <a href="podcasts/" class="nav-drawer__link" style="--item-color: #7A2444; --item-i: 4;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9.2" y="4" width="5.6" height="9.2" rx="2.8"/><path d="M6.2 11.4a5.8 5.8 0 0 0 11.6 0"/><path d="M12 17.2V20M9 20h6"/><path d="M3.5 9.5v3M20.5 9.5v3"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Podcasts &amp; Vereine <span class="nav-drawer__new">NEU</span></span>
+                    <span class="nav-drawer__sub">17 Podcasts &amp; 7 DACH-Kollektive</span>
+                  </span>
+                  <span class="nav-drawer__badge">24</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="nav-drawer__group">
+            <p class="nav-drawer__group-title">Interaktiv entdecken</p>
+            <ul class="nav-drawer__list">
+              <li>
+                <a href="entdecken/" class="nav-drawer__link" style="--item-color: #1E5650; --item-i: 5;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/><polygon points="15.8 8.2 13.6 13.6 8.2 15.8 10.4 10.4 15.8 8.2"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Zeitreise </span>
+                    <span class="nav-drawer__sub">Gesamt-Zeitstrahl &amp; Regionen</span>
+                  </span>
+                  <span class="nav-drawer__badge" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="weltkarte/" class="nav-drawer__link" style="--item-color: #134E5E; --item-i: 6;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3.4 9.2h17.2M3.4 14.8h17.2"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">3D-Weltkarte </span>
+                    <span class="nav-drawer__sub">Stationen weltweit anfliegen</span>
+                  </span>
+                  <span class="nav-drawer__badge" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="touren/" class="nav-drawer__link" style="--item-color: #9C4221; --item-i: 7;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.2-5.4-6.2-10.4a6.2 6.2 0 1 1 12.4 0C18.2 15.6 12 21 12 21Z"/><polygon points="12 7.8 14.5 10.6 12 13.4 9.5 10.6 12 7.8"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Touren </span>
+                    <span class="nav-drawer__sub">7 kuratierte Entdeckungsreisen</span>
+                  </span>
+                  <span class="nav-drawer__badge">7</span>
+                </a>
+              </li>
+              <li>
+                <a href="quiz/" class="nav-drawer__link" style="--item-color: #4A2C6B; --item-i: 8;">
+                  <span class="nav-drawer__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5h9v4.8a4.5 4.5 0 0 1-9 0V4.5Z"/><path d="M7.5 6.2H4.5v1.6a2.6 2.6 0 0 0 3 2.5M16.5 6.2h3v1.6a2.6 2.6 0 0 1-3 2.5"/><path d="M12 13.8v4.7M8.5 19.5h7"/></svg></span>
+                  <span class="nav-drawer__text">
+                    <span class="nav-drawer__label">Quiz </span>
+                    <span class="nav-drawer__sub">100 Fragen · Zufallsmodus</span>
+                  </span>
+                  <span class="nav-drawer__badge">100</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="nav-drawer__foot">
+          <a href="datenschutz/">Datenschutz &amp; Sicherheit</a>
+          <span class="nav-drawer__fsk">FSK 0</span>
+        </div>
+      </nav>
+      <div class="nav-drawer__spacer" aria-hidden="true"></div>
+    </div>
+  </dialog>
 
   <main class="main--wide">
     <section class="home-hero">
-      <p class="kicker">Japanische Farblehre · Kachi-iro &amp; Bengara-iro auf Shironeri</p>
-      <h1 id="main-content" tabindex="-1">Alle 26 farbcodierten QR-Codes</h1>
-      <p class="home-hero__lead">
-        Jeder QR-Code ist mit hohem Kontrast (<strong>13,62:1</strong>) im Farbkonzept der Plakate gestaltet
-        und führt direkt zur mobiloptimierten Informationsseite der jeweiligen Person.
-      </p>
+      <div class="home-hero__main">
+        <h1 id="main-content" tabindex="-1">QR-Code-Druckbogen (61 Codes)</h1>
+        <p class="home-hero__lead">
+          Farblich abgestimmte QR-Codes im Elevated Canva-Poster Classic Design-System (Washi-Palette, hoher Scan-Kontrast)
+          für die digitale Black-History-Month-Ausstellung unter <strong>peribhm.github.io</strong>.
+          Optimal formatiert für den A4-Schnittbogen-Druck.
+        </p>
+        <div class="home-hero__actions">
+          <button type="button" id="print-btn" class="btn btn--primary"><svg class="poster-ui-icon" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="8" width="20" height="10" rx="2" fill="#FAF7F0"/><rect x="8" y="18" width="32" height="14" rx="4" fill="#1B4D4F"/><rect x="14" y="28" width="20" height="12" rx="2" fill="#FAF7F0"/><circle cx="33" cy="24" r="2" fill="#D99B26" stroke="none"/></svg><span>Druckbogen drucken (A4)</span></button>
+          <a href="./" class="btn btn--ghost">Zur Startseite →</a>
+        </div>
+      </div>
+      <div class="dates-medallion" aria-label="Insgesamt 61 QR-Codes">
+        <strong>61</strong><br>QR-Codes
+      </div>
     </section>
 
-    <section class="qr-grid" aria-label="QR-Code-Raster">
-      <article class="qr-card">
-        <img src="qr/rosa-parks.png" alt="Farbcodierter QR-Code zur Informationsseite von Rosa Parks" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Sonderplakat · 06/10<br>Rosa Parks</p>
-        <div class="qr-card__links">
-          <a href="p/rosa-parks/">Infoseite</a>
-          <a href="qr/rosa-parks.png" download="rosa-parks-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/01-mansa-musa.png" alt="Farbcodierter QR-Code zur Informationsseite von Mansa Musa" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 01 / 25<br>Mansa Musa</p>
-        <div class="qr-card__links">
-          <a href="p/01-mansa-musa/">Infoseite</a>
-          <a href="qr/01-mansa-musa.png" download="01-mansa-musa-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/02-toussaint-louverture.png" alt="Farbcodierter QR-Code zur Informationsseite von Toussaint Louverture" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 02 / 25<br>Toussaint Louverture</p>
-        <div class="qr-card__links">
-          <a href="p/02-toussaint-louverture/">Infoseite</a>
-          <a href="qr/02-toussaint-louverture.png" download="02-toussaint-louverture-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/03-harriet-tubman.png" alt="Farbcodierter QR-Code zur Informationsseite von Harriet Tubman" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 03 / 25<br>Harriet Tubman</p>
-        <div class="qr-card__links">
-          <a href="p/03-harriet-tubman/">Infoseite</a>
-          <a href="qr/03-harriet-tubman.png" download="03-harriet-tubman-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/04-web-du-bois.png" alt="Farbcodierter QR-Code zur Informationsseite von W. E. B. Du Bois" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 04 / 25<br>W. E. B. Du Bois</p>
-        <div class="qr-card__links">
-          <a href="p/04-web-du-bois/">Infoseite</a>
-          <a href="qr/04-web-du-bois.png" download="04-web-du-bois-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/05-nelson-mandela.png" alt="Farbcodierter QR-Code zur Informationsseite von Nelson Mandela" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 05 / 25<br>Nelson Mandela</p>
-        <div class="qr-card__links">
-          <a href="p/05-nelson-mandela/">Infoseite</a>
-          <a href="qr/05-nelson-mandela.png" download="05-nelson-mandela-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/06-nanny-of-the-maroons.png" alt="Farbcodierter QR-Code zur Informationsseite von Nanny of the Maroons" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 06 / 25<br>Nanny of the Maroons</p>
-        <div class="qr-card__links">
-          <a href="p/06-nanny-of-the-maroons/">Infoseite</a>
-          <a href="qr/06-nanny-of-the-maroons.png" download="06-nanny-of-the-maroons-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/07-claudia-jones.png" alt="Farbcodierter QR-Code zur Informationsseite von Claudia Jones" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 07 / 25<br>Claudia Jones</p>
-        <div class="qr-card__links">
-          <a href="p/07-claudia-jones/">Infoseite</a>
-          <a href="qr/07-claudia-jones.png" download="07-claudia-jones-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/08-alice-ball.png" alt="Farbcodierter QR-Code zur Informationsseite von Alice Ball" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 08 / 25<br>Alice Ball</p>
-        <div class="qr-card__links">
-          <a href="p/08-alice-ball/">Infoseite</a>
-          <a href="qr/08-alice-ball.png" download="08-alice-ball-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/09-wangari-maathai.png" alt="Farbcodierter QR-Code zur Informationsseite von Wangari Maathai" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 09 / 25<br>Wangari Maathai</p>
-        <div class="qr-card__links">
-          <a href="p/09-wangari-maathai/">Infoseite</a>
-          <a href="qr/09-wangari-maathai.png" download="09-wangari-maathai-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/10-angelo-soliman.png" alt="Farbcodierter QR-Code zur Informationsseite von Angelo Soliman" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 10 / 25<br>Angelo Soliman</p>
-        <div class="qr-card__links">
-          <a href="p/10-angelo-soliman/">Infoseite</a>
-          <a href="qr/10-angelo-soliman.png" download="10-angelo-soliman-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/11-lonnie-johnson.png" alt="Farbcodierter QR-Code zur Informationsseite von Lonnie Johnson" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 11 / 25<br>Lonnie Johnson</p>
-        <div class="qr-card__links">
-          <a href="p/11-lonnie-johnson/">Infoseite</a>
-          <a href="qr/11-lonnie-johnson.png" download="11-lonnie-johnson-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/12-jerry-lawson.png" alt="Farbcodierter QR-Code zur Informationsseite von Jerry Lawson" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 12 / 25<br>Jerry Lawson</p>
-        <div class="qr-card__links">
-          <a href="p/12-jerry-lawson/">Infoseite</a>
-          <a href="qr/12-jerry-lawson.png" download="12-jerry-lawson-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/13-marie-und-albert-brown.png" alt="Farbcodierter QR-Code zur Informationsseite von Marie Van Brittan Brown &amp; Albert Brown" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 13 / 25<br>Marie Van Brittan Brown &amp; Albert Brown</p>
-        <div class="qr-card__links">
-          <a href="p/13-marie-und-albert-brown/">Infoseite</a>
-          <a href="qr/13-marie-und-albert-brown.png" download="13-marie-und-albert-brown-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/14-james-e-west.png" alt="Farbcodierter QR-Code zur Informationsseite von James E. West" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 14 / 25<br>James E. West</p>
-        <div class="qr-card__links">
-          <a href="p/14-james-e-west/">Infoseite</a>
-          <a href="qr/14-james-e-west.png" download="14-james-e-west-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/15-gladys-west.png" alt="Farbcodierter QR-Code zur Informationsseite von Dr. Gladys West" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 15 / 25<br>Dr. Gladys West</p>
-        <div class="qr-card__links">
-          <a href="p/15-gladys-west/">Infoseite</a>
-          <a href="qr/15-gladys-west.png" download="15-gladys-west-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/16-marian-croak.png" alt="Farbcodierter QR-Code zur Informationsseite von Dr. Marian Croak" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 16 / 25<br>Dr. Marian Croak</p>
-        <div class="qr-card__links">
-          <a href="p/16-marian-croak/">Infoseite</a>
-          <a href="qr/16-marian-croak.png" download="16-marian-croak-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/17-frederick-mckinley-jones.png" alt="Farbcodierter QR-Code zur Informationsseite von Frederick McKinley Jones" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 17 / 25<br>Frederick McKinley Jones</p>
-        <div class="qr-card__links">
-          <a href="p/17-frederick-mckinley-jones/">Infoseite</a>
-          <a href="qr/17-frederick-mckinley-jones.png" download="17-frederick-mckinley-jones-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/18-garrett-morgan.png" alt="Farbcodierter QR-Code zur Informationsseite von Garrett Morgan" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 18 / 25<br>Garrett Morgan</p>
-        <div class="qr-card__links">
-          <a href="p/18-garrett-morgan/">Infoseite</a>
-          <a href="qr/18-garrett-morgan.png" download="18-garrett-morgan-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/19-patricia-bath.png" alt="Farbcodierter QR-Code zur Informationsseite von Dr. Patricia Bath" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 19 / 25<br>Dr. Patricia Bath</p>
-        <div class="qr-card__links">
-          <a href="p/19-patricia-bath/">Infoseite</a>
-          <a href="qr/19-patricia-bath.png" download="19-patricia-bath-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/20-sister-rosetta-tharpe.png" alt="Farbcodierter QR-Code zur Informationsseite von Sister Rosetta Tharpe" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 20 / 25<br>Sister Rosetta Tharpe</p>
-        <div class="qr-card__links">
-          <a href="p/20-sister-rosetta-tharpe/">Infoseite</a>
-          <a href="qr/20-sister-rosetta-tharpe.png" download="20-sister-rosetta-tharpe-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/21-bayard-rustin.png" alt="Farbcodierter QR-Code zur Informationsseite von Bayard Rustin" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 21 / 25<br>Bayard Rustin</p>
-        <div class="qr-card__links">
-          <a href="p/21-bayard-rustin/">Infoseite</a>
-          <a href="qr/21-bayard-rustin.png" download="21-bayard-rustin-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/22-may-ayim.png" alt="Farbcodierter QR-Code zur Informationsseite von May Ayim" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 22 / 25<br>May Ayim</p>
-        <div class="qr-card__links">
-          <a href="p/22-may-ayim/">Infoseite</a>
-          <a href="qr/22-may-ayim.png" download="22-may-ayim-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/23-lewis-latimer.png" alt="Farbcodierter QR-Code zur Informationsseite von Lewis Latimer" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 23 / 25<br>Lewis Latimer</p>
-        <div class="qr-card__links">
-          <a href="p/23-lewis-latimer/">Infoseite</a>
-          <a href="qr/23-lewis-latimer.png" download="23-lewis-latimer-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/24-mary-beatrice-davidson-kenner.png" alt="Farbcodierter QR-Code zur Informationsseite von Mary Beatrice Davidson Kenner" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 24 / 25<br>Mary Beatrice Davidson Kenner</p>
-        <div class="qr-card__links">
-          <a href="p/24-mary-beatrice-davidson-kenner/">Infoseite</a>
-          <a href="qr/24-mary-beatrice-davidson-kenner.png" download="24-mary-beatrice-davidson-kenner-qr.png">PNG laden</a>
-        </div>
-      </article>
-      <article class="qr-card">
-        <img src="qr/25-mark-dean.png" alt="Farbcodierter QR-Code zur Informationsseite von Mark Dean" width="170" height="205" loading="lazy">
-        <p class="qr-card__title">Plakat 25 / 25<br>Mark Dean</p>
-        <div class="qr-card__links">
-          <a href="p/25-mark-dean/">Infoseite</a>
-          <a href="qr/25-mark-dean.png" download="25-mark-dean-qr.png">PNG laden</a>
-        </div>
-      </article>
+    <section aria-labelledby="qr-special-heading">
+      <h2 id="qr-special-heading" class="qr-section-title">Spezial- &amp; Orientierungsposter (5)</h2>
+      <div class="qr-grid">
+        <article class="qr-card" style="--card-primary: #8F2D36; --card-accent: #E5A93B;">
+          <img src="qr/spezial/ausstellung-start.png" alt="QR-Code für Startseite &amp; Orientierung" width="170" height="205" loading="lazy" decoding="async">
+          <h3 class="qr-card__title">Startseite &amp; Orientierung</h3>
+          <p class="qr-card__sym-label">Willkommen, Überblick &amp; Navigation</p>
+          <div class="qr-card__links">
+            <a href="./">Infoseite</a>
+            <a href="qr/spezial/ausstellung-start.png" download="ausstellung-start.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #7A5210; --card-accent: #E8B23B;">
+          <img src="qr/spezial/ev-mali-timbuktu.png" alt="QR-Code für Mali-Reich &amp; Timbuktu" width="170" height="205" loading="lazy" decoding="async">
+          <h3 class="qr-card__title">Mali-Reich &amp; Timbuktu</h3>
+          <p class="qr-card__sym-label">Wissensmetropole &amp; Mansa Musa</p>
+          <div class="qr-card__links">
+            <a href="ereignisse/mali-reich-und-timbuktu/">Infoseite</a>
+            <a href="qr/spezial/ev-mali-timbuktu.png" download="ev-mali-timbuktu.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1D3564; --card-accent: #E4BE54;">
+          <img src="qr/spezial/ev-haitianische-revolution.png" alt="QR-Code für Haitianische Revolution" width="170" height="205" loading="lazy" decoding="async">
+          <h3 class="qr-card__title">Haitianische Revolution</h3>
+          <p class="qr-card__sym-label">Erste freie Republik (1804)</p>
+          <div class="qr-card__links">
+            <a href="ereignisse/haitianische-revolution/">Infoseite</a>
+            <a href="qr/spezial/ev-haitianische-revolution.png" download="ev-haitianische-revolution.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1E563B; --card-accent: #E8AE33;">
+          <img src="qr/spezial/ev-entstehung-bhm.png" alt="QR-Code für 100 Jahre Black History Month" width="170" height="205" loading="lazy" decoding="async">
+          <h3 class="qr-card__title">100 Jahre Black History Month</h3>
+          <p class="qr-card__sym-label">Von 1926 bis heute</p>
+          <div class="qr-card__links">
+            <a href="ereignisse/entstehung-black-history-month/">Infoseite</a>
+            <a href="qr/spezial/ev-entstehung-bhm.png" download="ev-entstehung-bhm.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #4E2F63; --card-accent: #E9A7B5;">
+          <img src="qr/spezial/ev-afrodeutsche-bewegung.png" alt="QR-Code für Afrodeutsche Bewegung" width="170" height="205" loading="lazy" decoding="async">
+          <h3 class="qr-card__title">Afrodeutsche Bewegung</h3>
+          <p class="qr-card__sym-label">ISD &amp; Farbe bekennen</p>
+          <div class="qr-card__links">
+            <a href="ereignisse/afrodeutsche-bewegung-isd-farbe-bekennen/">Infoseite</a>
+            <a href="qr/spezial/ev-afrodeutsche-bewegung.png" download="ev-afrodeutsche-bewegung.png">PNG laden</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="qr-orig-heading">
+      <h2 id="qr-orig-heading" class="qr-section-title">Ausstellungs-Persönlichkeiten (26)</h2>
+      <div class="qr-grid">
+        <article class="qr-card" style="--card-primary: #8F2D36; --card-accent: #E5A93B; --sym-p: #8F2D36; --sym-s: #1F4A5C; --sym-a: #E5A93B; --sym-ink: #1C2440;">
+          <img src="qr/rosa-parks.png" alt="QR-Code zur Informationsseite von Rosa Parks" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="12" width="38" height="21" rx="5" fill="var(--sym-s, #1B4D4F)"/><rect x="17" y="9" width="14" height="4" rx="1.5" fill="var(--sym-p, #8E2B3A)"/><rect x="5" y="23" width="38" height="6" fill="var(--sym-a, #D99B26)"/><rect x="9" y="15.5" width="8" height="6" rx="1.5" fill="#FAF7F0"/><rect x="20" y="15.5" width="8" height="6" rx="1.5" fill="#FAF7F0"/><rect x="31" y="15.5" width="8" height="6" rx="1.5" fill="#FAF7F0"/><circle cx="40" cy="26" r="1.4" fill="#FAF7F0" stroke="none"/><circle cx="14" cy="34" r="4.8" fill="var(--sym-p, #8E2B3A)"/><circle cx="14" cy="34" r="2.2" fill="#FAF7F0" stroke="none"/><circle cx="34" cy="34" r="4.8" fill="var(--sym-p, #8E2B3A)"/><circle cx="34" cy="34" r="2.2" fill="#FAF7F0" stroke="none"/></svg></span>
+            <h3 class="qr-card__title">Rosa Parks</h3>
+          </div>
+          <p class="qr-card__sym-label">Montgomery-Bus</p>
+          <div class="qr-card__links">
+            <a href="p/rosa-parks/">Infoseite</a>
+            <a href="qr/rosa-parks.png" download="rosa-parks-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #7A5210; --card-accent: #E8B238; --sym-p: #7A5210; --sym-s: #1E3A68; --sym-a: #E8B238; --sym-ink: #221B14;">
+          <img src="qr/01-mansa-musa.png" alt="QR-Code zur Informationsseite von Mansa Musa" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 33h30l3-17-9 6.5L24 12l-8 10.5L7 16l1 17Z" fill="var(--sym-a, #D99B26)"/><rect x="8" y="33" width="30" height="5" rx="2" fill="var(--sym-p, #8E2B3A)"/><circle cx="23" cy="25" r="2.8" fill="#FAF7F0"/><circle cx="13.5" cy="27" r="2" fill="var(--sym-s, #1B4D4F)"/><circle cx="32.5" cy="27" r="2" fill="var(--sym-s, #1B4D4F)"/><circle cx="37.5" cy="37.5" r="4.5" fill="var(--sym-a, #D99B26)"/><circle cx="37.5" cy="37.5" r="1.6" fill="var(--sym-p, #8E2B3A)" stroke="none"/></svg></span>
+            <h3 class="qr-card__title">Mansa Musa</h3>
+          </div>
+          <p class="qr-card__sym-label">Krone von Mali</p>
+          <div class="qr-card__links">
+            <a href="p/01-mansa-musa/">Infoseite</a>
+            <a href="qr/01-mansa-musa.png" download="01-mansa-musa-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1D3564; --card-accent: #E4BE54; --sym-p: #1D3564; --sym-s: #96342D; --sym-a: #E4BE54; --sym-ink: #16203A;">
+          <img src="qr/02-toussaint-louverture.png" alt="QR-Code zur Informationsseite von Toussaint Louverture" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 31c4-11 11-18 18-18s14 7 18 18c-8 3-28 3-36 0Z" fill="var(--sym-s, #1B4D4F)"/><path d="M8 31c8 4 24 4 32 0l-2 5c-8 3-20 3-28 0l-2-5Z" fill="var(--sym-a, #D99B26)"/><circle cx="24" cy="22" r="4.5" fill="var(--sym-p, #8E2B3A)"/><circle cx="24" cy="22" r="1.8" fill="#FAF7F0" stroke="none"/></svg></span>
+            <h3 class="qr-card__title">Toussaint Louverture</h3>
+          </div>
+          <p class="qr-card__sym-label">Freiheitshut &amp; Kokarde</p>
+          <div class="qr-card__links">
+            <a href="p/02-toussaint-louverture/">Infoseite</a>
+            <a href="qr/02-toussaint-louverture.png" download="02-toussaint-louverture-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1B3B4B; --card-accent: #E6C35C; --sym-p: #1B3B4B; --sym-s: #6D3E2E; --sym-a: #E6C35C; --sym-ink: #16242E;">
+          <img src="qr/03-harriet-tubman.png" alt="QR-Code zur Informationsseite von Harriet Tubman" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13h12l2 5H16l2-5Z" fill="var(--sym-s, #1B4D4F)"/><rect x="15" y="18" width="18" height="16" rx="3" fill="var(--sym-a, #D99B26)"/><path d="M24 21v10M20 26h8" stroke="#FAF7F0" stroke-width="2"/><rect x="13" y="34" width="22" height="5" rx="2" fill="var(--sym-p, #8E2B3A)"/><path d="M20 13a4 4 0 0 1 8 0" fill="none"/><path d="M10 8l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2L10 8Z" fill="var(--sym-a, #D99B26)" stroke-width="1.6"/></svg></span>
+            <h3 class="qr-card__title">Harriet Tubman</h3>
+          </div>
+          <p class="qr-card__sym-label">Laterne &amp; Nordstern</p>
+          <div class="qr-card__links">
+            <a href="p/03-harriet-tubman/">Infoseite</a>
+            <a href="qr/03-harriet-tubman.png" download="03-harriet-tubman-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #6B2D38; --card-accent: #E2A83B; --sym-p: #6B2D38; --sym-s: #26534C; --sym-a: #E2A83B; --sym-ink: #241C24;">
+          <img src="qr/04-web-du-bois.png" alt="QR-Code zur Informationsseite von W. E. B. Du Bois" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15c6-2 12-1 17 3 5-4 11-5 17-3v21c-6-2-12-1-17 3-5-4-11-5-17-3V15Z" fill="var(--sym-p, #8E2B3A)"/><path d="M24 18v21" stroke="var(--sym-s, #1B4D4F)" stroke-width="3"/><path d="M24 18v21" stroke="#FAF7F0" stroke-width="1.6"/><path d="M12 22h7M12 27h7M29 22h7M29 27h7" stroke="#FAF7F0" stroke-width="2"/><path d="M39 8c-5 1-8 5-9 11 4-1 8-5 9-11Z" fill="var(--sym-a, #D99B26)"/><path d="M30 19l6-8" stroke="var(--sym-s, #1B4D4F)" stroke-width="2"/></svg></span>
+            <h3 class="qr-card__title">W. E. B. Du Bois</h3>
+          </div>
+          <p class="qr-card__sym-label">Buch &amp; Feder</p>
+          <div class="qr-card__links">
+            <a href="p/04-web-du-bois/">Infoseite</a>
+            <a href="qr/04-web-du-bois.png" download="04-web-du-bois-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1E563B; --card-accent: #E8AE33; --sym-p: #1E563B; --sym-s: #1E2E58; --sym-a: #E8AE33; --sym-ink: #172620;">
+          <img src="qr/05-nelson-mandela.png" alt="QR-Code zur Informationsseite von Nelson Mandela" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 34h32" stroke-width="2.6"/><path d="M13 34a11 11 0 0 1 22 0Z" fill="var(--sym-a, #D99B26)"/><path d="M24 9v6M11 15l4 4M37 15l-4 4M7 26h5M36 26h5" stroke="var(--sym-p, #8E2B3A)" stroke-width="2.5"/><rect x="10" y="34" width="28" height="5" rx="2" fill="var(--sym-s, #1B4D4F)"/></svg></span>
+            <h3 class="qr-card__title">Nelson Mandela</h3>
+          </div>
+          <p class="qr-card__sym-label">Sonne der Freiheit</p>
+          <div class="qr-card__links">
+            <a href="p/05-nelson-mandela/">Infoseite</a>
+            <a href="qr/05-nelson-mandela.png" download="05-nelson-mandela-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #28543C; --card-accent: #E6B83C; --sym-p: #28543C; --sym-s: #8E3D2E; --sym-a: #E6B83C; --sym-ink: #192920;">
+          <img src="qr/06-nanny-of-the-maroons.png" alt="QR-Code zur Informationsseite von Nanny of the Maroons" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 37 17 17l7 10 6-8 12 18H6Z" fill="var(--sym-s, #1B4D4F)"/><path d="M17 17l4 6.5-4 2-4-2L17 17Z" fill="#FAF7F0" stroke="none"/><path d="M24 27l6-8 6 9.5-5 1.5-7-3Z" fill="var(--sym-p, #8E2B3A)"/><path d="M30 14c3-5 8-6 11-4-2 5-6 7-10 7" fill="var(--sym-a, #D99B26)"/></svg></span>
+            <h3 class="qr-card__title">Nanny of the Maroons</h3>
+          </div>
+          <p class="qr-card__sym-label">Blue Mountains &amp; Abeng</p>
+          <div class="qr-card__links">
+            <a href="p/06-nanny-of-the-maroons/">Infoseite</a>
+            <a href="qr/06-nanny-of-the-maroons.png" download="06-nanny-of-the-maroons-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #5B2C6F; --card-accent: #E9C046; --sym-p: #5B2C6F; --sym-s: #9A3248; --sym-a: #E9C046; --sym-ink: #261830;">
+          <img src="qr/07-claudia-jones.png" alt="QR-Code zur Informationsseite von Claudia Jones" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="26" height="28" rx="3" fill="#FAF7F0"/><rect x="12" y="14" width="18" height="6" rx="1.5" fill="var(--sym-p, #8E2B3A)"/><path d="M12 24h18M12 29h12M12 34h10" stroke="var(--sym-s, #1B4D4F)" stroke-width="2.1"/><path d="M35 19l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="var(--sym-a, #D99B26)"/></svg></span>
+            <h3 class="qr-card__title">Claudia Jones</h3>
+          </div>
+          <p class="qr-card__sym-label">Zeitung &amp; Karnevalsstern</p>
+          <div class="qr-card__links">
+            <a href="p/07-claudia-jones/">Infoseite</a>
+            <a href="qr/07-claudia-jones.png" download="07-claudia-jones-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1E5C5E; --card-accent: #DFB94E; --sym-p: #1E5C5E; --sym-s: #4A5D2A; --sym-a: #DFB94E; --sym-ink: #172B2D;">
+          <img src="qr/08-alice-ball.png" alt="QR-Code zur Informationsseite von Alice Ball" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9h10v7l9 16a5 5 0 0 1-4.3 7.5H14.3A5 5 0 0 1 10 32l9-16V9Z" fill="#FAF7F0"/><path d="M13 28h22l3 4a5 5 0 0 1-4.3 7.5H14.3A5 5 0 0 1 10 32l3-4Z" fill="var(--sym-s, #1B4D4F)"/><path d="M29 14c5-3 9-2 10 2-4 3-8 2-10-2Z" fill="var(--sym-p, #8E2B3A)"/><circle cx="22" cy="33" r="2.2" fill="var(--sym-a, #D99B26)" stroke="none"/><circle cx="28" cy="35" r="1.6" fill="#FAF7F0" stroke="none"/><path d="M17 9h14"/></svg></span>
+            <h3 class="qr-card__title">Alice Ball</h3>
+          </div>
+          <p class="qr-card__sym-label">Chemiekolben &amp; Heilblatt</p>
+          <div class="qr-card__links">
+            <a href="p/08-alice-ball/">Infoseite</a>
+            <a href="qr/08-alice-ball.png" download="08-alice-ball-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #215B3E; --card-accent: #C4D15A; --sym-p: #215B3E; --sym-s: #75492B; --sym-a: #C4D15A; --sym-ink: #16291F;">
+          <img src="qr/09-wangari-maathai.png" alt="QR-Code zur Informationsseite von Wangari Maathai" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="18" r="10" fill="var(--sym-s, #1B4D4F)"/><circle cx="16" cy="22" r="6" fill="var(--sym-s, #1B4D4F)"/><circle cx="32" cy="22" r="6" fill="var(--sym-s, #1B4D4F)"/><rect x="21" y="25" width="6" height="14" rx="1.5" fill="var(--sym-p, #8E2B3A)"/><path d="M12 39h24" stroke-width="2.4"/><circle cx="24" cy="16" r="2.8" fill="var(--sym-a, #D99B26)"/></svg></span>
+            <h3 class="qr-card__title">Wangari Maathai</h3>
+          </div>
+          <p class="qr-card__sym-label">Baum des Green Belt Movement</p>
+          <div class="qr-card__links">
+            <a href="p/09-wangari-maathai/">Infoseite</a>
+            <a href="qr/09-wangari-maathai.png" download="09-wangari-maathai-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #3A2E5C; --card-accent: #DFB04C; --sym-p: #3A2E5C; --sym-s: #7D3535; --sym-a: #DFB04C; --sym-ink: #201B2E;">
+          <img src="qr/10-angelo-soliman.png" alt="QR-Code zur Informationsseite von Angelo Soliman" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="31" width="22" height="8" rx="2" fill="var(--sym-p, #3A2E5C)"/><path d="M10 35h16" stroke="#FAF7F0" stroke-width="2"/><circle cx="18" cy="19" r="9.5" fill="var(--sym-s, #7D3535)"/><path d="M11 19h14M18 9.5v19" stroke="#FAF7F0" stroke-width="2"/><path d="M35 10v16" stroke-width="2.6"/><ellipse cx="35" cy="31" rx="6" ry="7.5" fill="var(--sym-a, #DFB04C)"/><circle cx="35" cy="31" r="1.8" fill="var(--sym-ink, #1C1F33)" stroke="none"/></svg></span>
+            <h3 class="qr-card__title">Angelo Soliman</h3>
+          </div>
+          <p class="qr-card__sym-label">Globus, Geige &amp; Buch der Aufklärung</p>
+          <div class="qr-card__links">
+            <a href="p/10-angelo-soliman/">Infoseite</a>
+            <a href="qr/10-angelo-soliman.png" download="10-angelo-soliman-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #165773; --card-accent: #EBB738; --sym-p: #165773; --sym-s: #9E3E1F; --sym-a: #EBB738; --sym-ink: #152836;">
+          <img src="qr/11-lonnie-johnson.png" alt="QR-Code zur Informationsseite von Lonnie Johnson" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="18" width="22" height="14" rx="4" fill="var(--sym-p, #165773)"/><path d="M11 32l-3 8h6l2-8" fill="var(--sym-s, #9E3E1F)"/><rect x="29" y="21" width="6" height="8" rx="1.5" fill="var(--sym-a, #EBB738)"/><path d="M38 19c4 0 5 3 5 6s-1 6-5 6" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.4"/><path d="M18 20v10M13 25h10" stroke="#FAF7F0" stroke-width="2"/></svg></span>
+            <h3 class="qr-card__title">Lonnie Johnson</h3>
+          </div>
+          <p class="qr-card__sym-label">Druckstrahl &amp; Energieerfindung</p>
+          <div class="qr-card__links">
+            <a href="p/11-lonnie-johnson/">Infoseite</a>
+            <a href="qr/11-lonnie-johnson.png" download="11-lonnie-johnson-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #234185; --card-accent: #E7C048; --sym-p: #234185; --sym-s: #9B3438; --sym-a: #E7C048; --sym-ink: #182038;">
+          <img src="qr/12-jerry-lawson.png" alt="QR-Code zur Informationsseite von Jerry Lawson" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="25" width="16" height="12" rx="3" fill="var(--sym-a, #E7C048)"/><path d="M14 25V13" stroke-width="2.6"/><circle cx="14" cy="11" r="3.6" fill="var(--sym-s, #9B3438)"/><rect x="25" y="10" width="17" height="27" rx="3" fill="var(--sym-p, #234185)"/><rect x="28" y="15" width="11" height="12" rx="1.5" fill="#FAF7F0"/><path d="M29 21h9" stroke="var(--sym-s, #9B3438)" stroke-width="2.4"/><path d="M28 33h11" stroke="var(--sym-a, #E7C048)" stroke-width="2.2"/></svg></span>
+            <h3 class="qr-card__title">Jerry Lawson</h3>
+          </div>
+          <p class="qr-card__sym-label">ROM-Spielmodul &amp; Joystick</p>
+          <div class="qr-card__links">
+            <a href="p/12-jerry-lawson/">Infoseite</a>
+            <a href="qr/12-jerry-lawson.png" download="12-jerry-lawson-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1E3D59; --card-accent: #E2A742; --sym-p: #1E3D59; --sym-s: #2B5B50; --sym-a: #E2A742; --sym-ink: #172330;">
+          <img src="qr/13-marie-und-albert-brown.png" alt="QR-Code zur Informationsseite von Marie Van Brittan Brown &amp; Albert Brown" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="13" width="24" height="17" rx="3" fill="var(--sym-p, #8E2B3A)"/><polygon points="31,18 41,13 41,30 31,25" fill="var(--sym-a, #D99B26)"/><circle cx="19" cy="21.5" r="4.5" fill="#FAF7F0"/><circle cx="19" cy="21.5" r="2" fill="var(--sym-s, #1B4D4F)" stroke="none"/><path d="M14 36h18"/></svg></span>
+            <h3 class="qr-card__title">Marie Van Brittan Brown &amp; Albert Brown</h3>
+          </div>
+          <p class="qr-card__sym-label">Videosicherheitssystem</p>
+          <div class="qr-card__links">
+            <a href="p/13-marie-und-albert-brown/">Infoseite</a>
+            <a href="qr/13-marie-und-albert-brown.png" download="13-marie-und-albert-brown-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #3F3D7A; --card-accent: #E3AD45; --sym-p: #3F3D7A; --sym-s: #215661; --sym-a: #E3AD45; --sym-ink: #1C1B33;">
+          <img src="qr/14-james-e-west.png" alt="QR-Code zur Informationsseite von James E. West" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="8" width="12" height="18" rx="6" fill="var(--sym-a, #D99B26)"/><path d="M12 21a12 12 0 0 0 24 0" fill="none" stroke="var(--sym-s, #1B4D4F)" stroke-width="2.6"/><path d="M24 33v7" stroke-width="2.4"/><rect x="16" y="38" width="16" height="4" rx="2" fill="var(--sym-s, #1B4D4F)"/><path d="M8 14c-1.5 2-1.5 5 0 7M40 14c1.5 2 1.5 5 0 7" stroke="var(--sym-p, #8E2B3A)"/></svg></span>
+            <h3 class="qr-card__title">James E. West</h3>
+          </div>
+          <p class="qr-card__sym-label">Elektret-Mikrofon</p>
+          <div class="qr-card__links">
+            <a href="p/14-james-e-west/">Infoseite</a>
+            <a href="qr/14-james-e-west.png" download="14-james-e-west-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #194B7A; --card-accent: #E5B543; --sym-p: #194B7A; --sym-s: #225D52; --sym-a: #E5B543; --sym-ink: #142338;">
+          <img src="qr/15-gladys-west.png" alt="QR-Code zur Informationsseite von Dr. Gladys West" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="25" r="12" fill="var(--sym-s, #225D52)"/><ellipse cx="24" cy="25" rx="5.5" ry="12" fill="none" stroke="#FAF7F0" stroke-width="2"/><path d="M12.5 25h23" stroke="#FAF7F0" stroke-width="2"/><path d="M8 15c10-6 24-4 32 4" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="5"/><path d="M8 15c10-6 24-4 32 4" fill="none" stroke="var(--sym-a, #E5B543)" stroke-width="2.6"/><circle cx="36" cy="14" r="4" fill="var(--sym-p, #194B7A)"/></svg></span>
+            <h3 class="qr-card__title">Dr. Gladys West</h3>
+          </div>
+          <p class="qr-card__sym-label">GPS-Erde &amp; Satellit</p>
+          <div class="qr-card__links">
+            <a href="p/15-gladys-west/">Infoseite</a>
+            <a href="qr/15-gladys-west.png" download="15-gladys-west-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1C5675; --card-accent: #E8B844; --sym-p: #1C5675; --sym-s: #583673; --sym-a: #E8B844; --sym-ink: #162636;">
+          <img src="qr/16-marian-croak.png" alt="QR-Code zur Informationsseite von Dr. Marian Croak" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="24" r="5" fill="var(--sym-p, #8E2B3A)"/><circle cx="34" cy="15" r="5" fill="var(--sym-a, #D99B26)"/><circle cx="34" cy="33" r="5" fill="var(--sym-s, #1B4D4F)"/><path d="M18.5 21.8 29.5 17M18.5 26.2 29.5 31" stroke-width="2.4"/></svg></span>
+            <h3 class="qr-card__title">Dr. Marian Croak</h3>
+          </div>
+          <p class="qr-card__sym-label">VoIP &amp; digitale Kommunikation</p>
+          <div class="qr-card__links">
+            <a href="p/16-marian-croak/">Infoseite</a>
+            <a href="qr/16-marian-croak.png" download="16-marian-croak-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #19586E; --card-accent: #95CBE0; --sym-p: #19586E; --sym-s: #7E3B2B; --sym-a: #95CBE0; --sym-ink: #152933;">
+          <img src="qr/17-frederick-mckinley-jones.png" alt="QR-Code zur Informationsseite von Frederick McKinley Jones" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="15.5" fill="var(--sym-s, #1B4D4F)"/><circle cx="24" cy="24" r="11.5" fill="none" stroke="var(--sym-p, #19586E)" stroke-width="2.4"/><path d="M24 12v24M12 24h24M15.5 15.5l17 17M32.5 15.5l-17 17" stroke="#FAF7F0" stroke-width="2.2"/><circle cx="24" cy="24" r="4.2" fill="var(--sym-a, #D99B26)"/></svg></span>
+            <h3 class="qr-card__title">Frederick McKinley Jones</h3>
+          </div>
+          <p class="qr-card__sym-label">Kältetechnik-Kristall</p>
+          <div class="qr-card__links">
+            <a href="p/17-frederick-mckinley-jones/">Infoseite</a>
+            <a href="qr/17-frederick-mckinley-jones.png" download="17-frederick-mckinley-jones-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #9C2F23; --card-accent: #EAB332; --sym-p: #9C2F23; --sym-s: #215B44; --sym-a: #EAB332; --sym-ink: #241D1B;">
+          <img src="qr/18-garrett-morgan.png" alt="QR-Code zur Informationsseite von Garrett Morgan" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="15" y="6" width="18" height="36" rx="5" fill="#2B3447"/><circle cx="24" cy="14" r="3.9" fill="var(--sym-p, #9C2F23)"/><circle cx="24" cy="24" r="3.9" fill="var(--sym-a, #E6BD42)"/><circle cx="24" cy="34" r="3.9" fill="var(--sym-s, #3DA36D)"/></svg></span>
+            <h3 class="qr-card__title">Garrett Morgan</h3>
+          </div>
+          <p class="qr-card__sym-label">Drei-Phasen-Ampel</p>
+          <div class="qr-card__links">
+            <a href="p/18-garrett-morgan/">Infoseite</a>
+            <a href="qr/18-garrett-morgan.png" download="18-garrett-morgan-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #165E68; --card-accent: #E8AD4A; --sym-p: #165E68; --sym-s: #483770; --sym-a: #E8AD4A; --sym-ink: #15282E;">
+          <img src="qr/19-patricia-bath.png" alt="QR-Code zur Informationsseite von Dr. Patricia Bath" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24c4.5-8 11-11.5 18-11.5S37.5 16 42 24c-4.5 8-11 11.5-18 11.5S10.5 32 6 24Z" fill="#FAF7F0"/><circle cx="24" cy="24" r="7" fill="var(--sym-s, #1B4D4F)"/><circle cx="24" cy="24" r="3" fill="var(--sym-a, #D99B26)" stroke="none"/><path d="M24 7v4M37 11l-2.5 2.5" stroke="var(--sym-p, #8E2B3A)" stroke-width="2.4"/></svg></span>
+            <h3 class="qr-card__title">Dr. Patricia Bath</h3>
+          </div>
+          <p class="qr-card__sym-label">Laserphaco-Auge</p>
+          <div class="qr-card__links">
+            <a href="p/19-patricia-bath/">Infoseite</a>
+            <a href="qr/19-patricia-bath.png" download="19-patricia-bath-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #8C274C; --card-accent: #E8B23B; --sym-p: #8C274C; --sym-s: #5A2D28; --sym-a: #E8B23B; --sym-ink: #291620;">
+          <img src="qr/20-sister-rosetta-tharpe.png" alt="QR-Code zur Informationsseite von Sister Rosetta Tharpe" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c-3 3-4 8-1 12 3 4 8 6 12 3 2-1.5 3-3 5-5l-4-4c-2 2-3.5 3-5 1.5l4-4-4-4c-3-1-5-1-7 1.5Z" fill="var(--sym-a, #D99B26)"/><path d="M24 23 35 12" stroke-width="3"/><path d="M33 9l6 6-2.5 2.5-6-6L33 9Z" fill="var(--sym-p, #8E2B3A)"/><circle cx="15" cy="31" r="3" fill="var(--sym-s, #1B4D4F)"/><path d="M37 28v-8l5-1.5v7" stroke-width="2"/><circle cx="35.5" cy="28.5" r="2.2" fill="var(--sym-p, #8E2B3A)"/></svg></span>
+            <h3 class="qr-card__title">Sister Rosetta Tharpe</h3>
+          </div>
+          <p class="qr-card__sym-label">E-Gitarre</p>
+          <div class="qr-card__links">
+            <a href="p/20-sister-rosetta-tharpe/">Infoseite</a>
+            <a href="qr/20-sister-rosetta-tharpe.png" download="20-sister-rosetta-tharpe-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1E466E; --card-accent: #E5B742; --sym-p: #1E466E; --sym-s: #8C4130; --sym-a: #E5B742; --sym-ink: #172236;">
+          <img src="qr/21-bayard-rustin.png" alt="QR-Code zur Informationsseite von Bayard Rustin" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 20h9l16-8v24l-16-8h-9v-8Z" fill="var(--sym-p, #8E2B3A)"/><rect x="13" y="28" width="5" height="9" rx="2" fill="var(--sym-a, #D99B26)"/><path d="M39 18c2 2 2 10 0 12" stroke="var(--sym-s, #1B4D4F)" stroke-width="2.4"/></svg></span>
+            <h3 class="qr-card__title">Bayard Rustin</h3>
+          </div>
+          <p class="qr-card__sym-label">Megafon des Marsches</p>
+          <div class="qr-card__links">
+            <a href="p/21-bayard-rustin/">Infoseite</a>
+            <a href="qr/21-bayard-rustin.png" download="21-bayard-rustin-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #4A2B5B; --card-accent: #E5A952; --sym-p: #4A2B5B; --sym-s: #21475E; --sym-a: #E5A952; --sym-ink: #21172B;">
+          <img src="qr/22-may-ayim.png" alt="QR-Code zur Informationsseite von May Ayim" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 26c5-2 11-1 17 3 6-4 12-5 17-3v13c-6-2-12-1-17 2-5-3-11-4-17-2V26Z" fill="var(--sym-s, #21475E)"/><path d="M24 29v12" stroke="#FAF7F0" stroke-width="2"/><path d="M36 9c-7 1-11 7-12 18 6-1 11-6 12-18Z" fill="var(--sym-p, #4A2B5B)"/><circle cx="15" cy="16" r="5" fill="var(--sym-a, #E5A952)"/><path d="M10 17l-4 1 3 2" fill="var(--sym-p, #4A2B5B)"/><circle cx="13.5" cy="15" r="1.2" fill="var(--sym-ink, #1C1F33)" stroke="none"/></svg></span>
+            <h3 class="qr-card__title">May Ayim</h3>
+          </div>
+          <p class="qr-card__sym-label">Poesiebuch, Feder &amp; Vogel</p>
+          <div class="qr-card__links">
+            <a href="p/22-may-ayim/">Infoseite</a>
+            <a href="qr/22-may-ayim.png" download="22-may-ayim-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #7F4812; --card-accent: #F0C24B; --sym-p: #7F4812; --sym-s: #1E355E; --sym-a: #F0C24B; --sym-ink: #211D18;">
+          <img src="qr/23-lewis-latimer.png" alt="QR-Code zur Informationsseite von Lewis Latimer" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 9a11 11 0 0 0-6.5 19.9V33h13v-4.1A11 11 0 0 0 24 9Z" fill="var(--sym-a, #D99B26)"/><path d="M20 24c0-5 8-5 8 0" fill="none" stroke="#FAF7F0" stroke-width="2"/><path d="M24 4v2.5M9 12l2 2M39 12l-2 2" stroke="var(--sym-p, #8E2B3A)" stroke-width="2.2"/><rect x="18" y="33" width="12" height="4" rx="1.5" fill="var(--sym-s, #1B4D4F)"/><rect x="19.5" y="37" width="9" height="4" rx="1.5" fill="var(--sym-p, #8E2B3A)"/></svg></span>
+            <h3 class="qr-card__title">Lewis Latimer</h3>
+          </div>
+          <p class="qr-card__sym-label">Glühlampe mit Kohlefaden</p>
+          <div class="qr-card__links">
+            <a href="p/23-lewis-latimer/">Infoseite</a>
+            <a href="qr/23-lewis-latimer.png" download="23-lewis-latimer-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #7E354E; --card-accent: #E4B254; --sym-p: #7E354E; --sym-s: #285452; --sym-a: #E4B254; --sym-ink: #291922;">
+          <img src="qr/24-mary-beatrice-davidson-kenner.png" alt="QR-Code zur Informationsseite von Mary Beatrice Davidson Kenner" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="13" fill="var(--sym-a, #D99B26)"/><circle cx="24" cy="24" r="7" fill="#FAF7F0" stroke="var(--sym-s, #1B4D4F)" stroke-width="2.4"/><path d="M24 20.5v7M20.5 24h7" stroke="var(--sym-p, #8E2B3A)" stroke-width="2.6"/><path d="M24 7v4M24 37v4M7 24h4M37 24h4M12 12l3 3M33 33l3 3M36 12l-3 3M15 33l-3 3" stroke="var(--sym-p, #8E2B3A)" stroke-width="2.6"/></svg></span>
+            <h3 class="qr-card__title">Mary Beatrice Davidson Kenner</h3>
+          </div>
+          <p class="qr-card__sym-label">Zahnrad &amp; Fürsorge</p>
+          <div class="qr-card__links">
+            <a href="p/24-mary-beatrice-davidson-kenner/">Infoseite</a>
+            <a href="qr/24-mary-beatrice-davidson-kenner.png" download="24-mary-beatrice-davidson-kenner-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1A3E7A; --card-accent: #E4B33E; --sym-p: #1A3E7A; --sym-s: #23594A; --sym-a: #E4B33E; --sym-ink: #152038;">
+          <img src="qr/25-mark-dean.png" alt="QR-Code zur Informationsseite von Mark Dean" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="13" width="22" height="22" rx="4" fill="var(--sym-s, #1B4D4F)"/><rect x="18.5" y="18.5" width="11" height="11" rx="2" fill="var(--sym-a, #D99B26)" stroke="var(--sym-p, #8E2B3A)" stroke-width="2.2"/><path d="M18 7v6M24 7v6M30 7v6M18 35v6M24 35v6M30 35v6M7 18h6M7 24h6M7 30h6M35 18h6M35 24h6M35 30h6" stroke-width="2.2"/></svg></span>
+            <h3 class="qr-card__title">Mark Dean</h3>
+          </div>
+          <p class="qr-card__sym-label">PC-Mikroprozessor</p>
+          <div class="qr-card__links">
+            <a href="p/25-mark-dean/">Infoseite</a>
+            <a href="qr/25-mark-dean.png" download="25-mark-dean-qr.png">PNG laden</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="qr-ext-heading">
+      <h2 id="qr-ext-heading" class="qr-section-title">Erweiterte Persönlichkeiten (30)</h2>
+      <div class="qr-grid">
+        <article class="qr-card" style="--card-primary: #1E5650; --card-accent: #E5B543; --sym-p: #1E5650; --sym-s: #1E3A68; --sym-a: #E5B543; --sym-ink: #162636;">
+          <img src="qr/erweitert/carter-g-woodson.png" alt="QR-Code zur Informationsseite von Carter G. Woodson" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 7c5 5 6 10 2 14h-4c-4-4-3-9 2-14Z" fill="var(--sym-a, #D99B26)"/><path d="M17 21h14l-3 19h-8l-3-19Z" fill="var(--sym-p, #8E2B3A)"/><rect x="16" y="21" width="16" height="4.5" rx="1.5" fill="var(--sym-s, #1B4D4F)"/><rect x="19" y="36" width="10" height="4" rx="1.5" fill="var(--sym-s, #1B4D4F)"/></svg></span>
+            <h3 class="qr-card__title">Carter G. Woodson</h3>
+          </div>
+          <p class="qr-card__sym-label">Fackel der Geschichte</p>
+          <div class="qr-card__links">
+            <a href="p/carter-g-woodson/">Infoseite</a>
+            <a href="qr/erweitert/carter-g-woodson.png" download="carter-g-woodson-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #8F2D36; --card-accent: #E5A93B; --sym-p: #8F2D36; --sym-s: #1F4A5C; --sym-a: #E5A93B; --sym-ink: #1C2440;">
+          <img src="qr/erweitert/martin-luther-king-jr.png" alt="QR-Code zur Informationsseite von Dr. Martin Luther King Jr." width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 29c4-11 12-16 20-14 3 1 5 3 8 2-2 6-5 11-11 14-6 3-13 2-17-2Z" fill="#FAF7F0"/><path d="M17 20c4-4 10-7 16-8-2 5-6 9-11 10" fill="var(--sym-a, #D99B26)"/><path d="M36 16c3-1 5 1 6 4" fill="none" stroke="var(--sym-s, #1B4D4F)" stroke-width="2.2"/><circle cx="40.5" cy="18.5" r="1.8" fill="var(--sym-s, #1B4D4F)" stroke="none"/><circle cx="31" cy="19" r="1.5" fill="var(--sym-ink, #1C1F33)" stroke="none"/><path d="M8 35h32" stroke="var(--sym-p, #8E2B3A)" stroke-width="2.6"/></svg></span>
+            <h3 class="qr-card__title">Dr. Martin Luther King Jr.</h3>
+          </div>
+          <p class="qr-card__sym-label">Friedenstaube</p>
+          <div class="qr-card__links">
+            <a href="p/martin-luther-king-jr/">Infoseite</a>
+            <a href="qr/erweitert/martin-luther-king-jr.png" download="martin-luther-king-jr-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #8F2D36; --card-accent: #E5A93B; --sym-p: #8F2D36; --sym-s: #1F4A5C; --sym-a: #E5A93B; --sym-ink: #1C2440;">
+          <img src="qr/erweitert/malcolm-x.png" alt="QR-Code zur Informationsseite von Malcolm X" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="19" width="15" height="12" rx="3" fill="#FAF7F0"/><rect x="27" y="19" width="15" height="12" rx="3" fill="#FAF7F0"/><path d="M6 19.5h15v3H6zM27 19.5h15v3H27z" fill="var(--sym-p, #8E2B3A)" stroke="var(--sym-ink, #1C1F33)" stroke-width="1.8"/><path d="M10 27.5l3-3M31 27.5l3-3" stroke="var(--sym-s, #1B4D4F)" stroke-width="2"/><path d="M21 23h6" stroke-width="2.4"/><path d="M24 8l1.6 3.6 3.6 1.2-3.6 1.2L24 17.6l-1.6-3.6-3.6-1.2 3.6-1.2L24 8Z" fill="var(--sym-a, #D99B26)" stroke-width="1.6"/></svg></span>
+            <h3 class="qr-card__title">Malcolm X</h3>
+          </div>
+          <p class="qr-card__sym-label">Brille &amp; Klarblick</p>
+          <div class="qr-card__links">
+            <a href="p/malcolm-x/">Infoseite</a>
+            <a href="qr/erweitert/malcolm-x.png" download="malcolm-x-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #8F2D36; --card-accent: #E5A93B; --sym-p: #8F2D36; --sym-s: #1F4A5C; --sym-a: #E5A93B; --sym-ink: #1C2440;">
+          <img src="qr/erweitert/angela-davis.png" alt="QR-Code zur Informationsseite von Angela Davis" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 9v27M13 37h22M11 15h26" stroke-width="2.4"/><path d="M11 15 6 26a5 5 0 0 0 10 0l-5-11Z" fill="var(--sym-a, #D99B26)"/><path d="M37 15 32 26a5 5 0 0 0 10 0l-5-11Z" fill="var(--sym-s, #1B4D4F)"/><rect x="19" y="34.5" width="10" height="4.5" rx="2" fill="var(--sym-p, #8E2B3A)"/></svg></span>
+            <h3 class="qr-card__title">Angela Davis</h3>
+          </div>
+          <p class="qr-card__sym-label">Waage der Gerechtigkeit</p>
+          <div class="qr-card__links">
+            <a href="p/angela-davis/">Infoseite</a>
+            <a href="qr/erweitert/angela-davis.png" download="angela-davis-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #5B2C6F; --card-accent: #E8B23B; --sym-p: #5B2C6F; --sym-s: #9A3248; --sym-a: #E8B23B; --sym-ink: #24182D;">
+          <img src="qr/erweitert/audre-lorde.png" alt="QR-Code zur Informationsseite von Audre Lorde" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 7c7.5 7.5 11 14 11 20a11 11 0 0 1-22 0c0-6 3.5-12.5 11-20Z" fill="var(--sym-p, #8E2B3A)"/><path d="M24 18c3.5 3.8 4.8 7 4.8 10a4.8 4.8 0 0 1-9.6 0c0-3 1.3-6.2 4.8-10Z" fill="var(--sym-a, #D99B26)"/><path d="M11 36h26c-1 4-6 6-13 6s-12-2-13-6Z" fill="var(--sym-s, #1B4D4F)"/></svg></span>
+            <h3 class="qr-card__title">Audre Lorde</h3>
+          </div>
+          <p class="qr-card__sym-label">Flamme des Wortes</p>
+          <div class="qr-card__links">
+            <a href="p/audre-lorde/">Infoseite</a>
+            <a href="qr/erweitert/audre-lorde.png" download="audre-lorde-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #5B2C6F; --card-accent: #E8B23B; --sym-p: #5B2C6F; --sym-s: #9A3248; --sym-a: #E8B23B; --sym-ink: #24182D;">
+          <img src="qr/erweitert/james-baldwin.png" alt="QR-Code zur Informationsseite von James Baldwin" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="8" width="20" height="13" rx="2" fill="#FAF7F0"/><rect x="8" y="19" width="32" height="4.5" rx="2" fill="var(--sym-p, #8E2B3A)"/><rect x="7" y="23" width="34" height="16" rx="4" fill="var(--sym-s, #1B4D4F)"/><path d="M18 12.5h12M18 16h8" stroke-width="2"/><circle cx="15" cy="31" r="2" fill="var(--sym-a, #D99B26)" stroke="none"/><circle cx="21" cy="31" r="2" fill="var(--sym-a, #D99B26)" stroke="none"/><circle cx="27" cy="31" r="2" fill="var(--sym-a, #D99B26)" stroke="none"/><circle cx="33" cy="31" r="2" fill="var(--sym-a, #D99B26)" stroke="none"/></svg></span>
+            <h3 class="qr-card__title">James Baldwin</h3>
+          </div>
+          <p class="qr-card__sym-label">Schreibmaschine</p>
+          <div class="qr-card__links">
+            <a href="p/james-baldwin/">Infoseite</a>
+            <a href="qr/erweitert/james-baldwin.png" download="james-baldwin-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #5B2C6F; --card-accent: #E8B23B; --sym-p: #5B2C6F; --sym-s: #9A3248; --sym-a: #E8B23B; --sym-ink: #24182D;">
+          <img src="qr/erweitert/toni-morrison.png" alt="QR-Code zur Informationsseite von Toni Morrison" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 28 12 41l12-5V28h-7Z" fill="var(--sym-p, #8E2B3A)"/><path d="M31 28 36 41l-12-5V28h7Z" fill="var(--sym-s, #1B4D4F)"/><circle cx="24" cy="20" r="11" fill="var(--sym-a, #D99B26)"/><path d="M24 13l2 4.5 5 .7-3.6 3.5.9 5-4.3-2.3-4.3 2.3.9-5L17 18.2l5-.7L24 13Z" fill="#FAF7F0"/></svg></span>
+            <h3 class="qr-card__title">Toni Morrison</h3>
+          </div>
+          <p class="qr-card__sym-label">Literatur-Nobelpreis-Medaille</p>
+          <div class="qr-card__links">
+            <a href="p/toni-morrison/">Infoseite</a>
+            <a href="qr/erweitert/toni-morrison.png" download="toni-morrison-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #5B2C6F; --card-accent: #E8B23B; --sym-p: #5B2C6F; --sym-s: #9A3248; --sym-a: #E8B23B; --sym-ink: #24182D;">
+          <img src="qr/erweitert/maya-angelou.png" alt="QR-Code zur Informationsseite von Maya Angelou" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 29c5-9 12-13 17-9 4-6 10-8 15-5-4 5-7 10-12 13-5 4-13 5-20 1Z" fill="var(--sym-a, #D99B26)"/><path d="M18 22c3-5 7-9 12-11" stroke="var(--sym-p, #8E2B3A)" stroke-width="2.4"/><path d="M8 29l4 6 6-3" fill="var(--sym-s, #1B4D4F)"/><circle cx="33" cy="18" r="1.6" fill="var(--sym-ink, #1C1F33)" stroke="none"/></svg></span>
+            <h3 class="qr-card__title">Maya Angelou</h3>
+          </div>
+          <p class="qr-card__sym-label">Freier Vogel</p>
+          <div class="qr-card__links">
+            <a href="p/maya-angelou/">Infoseite</a>
+            <a href="qr/erweitert/maya-angelou.png" download="maya-angelou-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #8F2D36; --card-accent: #E5A93B; --sym-p: #8F2D36; --sym-s: #1F4A5C; --sym-a: #E5A93B; --sym-ink: #1C2440;">
+          <img src="qr/erweitert/frederick-douglass.png" alt="QR-Code zur Informationsseite von Frederick Douglass" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12l7.5 10L24 24l-2-4.5L12 12Z" fill="var(--sym-s, #1B4D4F)"/><path d="M36 12l-10 7.5L24 24l4.5-2L36 12Z" fill="var(--sym-s, #1B4D4F)"/><path d="M36 36l-7.5-10L24 24l2 4.5L36 36Z" fill="var(--sym-s, #1B4D4F)"/><path d="M12 36l10-7.5L24 24l-4.5 2L12 36Z" fill="var(--sym-s, #1B4D4F)"/><path d="M24 6l4.5 13.5L42 24l-13.5 4.5L24 42l-4.5-13.5L6 24l13.5-4.5L24 6Z" fill="var(--sym-a, #D99B26)"/><circle cx="24" cy="24" r="4.5" fill="var(--sym-p, #8E2B3A)"/></svg></span>
+            <h3 class="qr-card__title">Frederick Douglass</h3>
+          </div>
+          <p class="qr-card__sym-label">The North Star</p>
+          <div class="qr-card__links">
+            <a href="p/frederick-douglass/">Infoseite</a>
+            <a href="qr/erweitert/frederick-douglass.png" download="frederick-douglass-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #8F2D36; --card-accent: #E5A93B; --sym-p: #8F2D36; --sym-s: #1F4A5C; --sym-a: #E5A93B; --sym-ink: #1C2440;">
+          <img src="qr/erweitert/sojourner-truth.png" alt="QR-Code zur Informationsseite von Sojourner Truth" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 7 38 13v11c0 9-6 14-14 17-8-3-14-8-14-17V13L24 7Z" fill="var(--sym-s, #1B4D4F)" stroke="var(--sym-p, #8E2B3A)" stroke-width="2.6"/><path d="M24 14l2.2 5.2 5.3.6-4 3.6 1.1 5.4L24 26l-4.6 2.8 1.1-5.4-4-3.6 5.3-.6L24 14Z" fill="var(--sym-a, #D99B26)"/></svg></span>
+            <h3 class="qr-card__title">Sojourner Truth</h3>
+          </div>
+          <p class="qr-card__sym-label">Schild der Wahrheit</p>
+          <div class="qr-card__links">
+            <a href="p/sojourner-truth/">Infoseite</a>
+            <a href="qr/erweitert/sojourner-truth.png" download="sojourner-truth-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #8F2D36; --card-accent: #E5A93B; --sym-p: #8F2D36; --sym-s: #1F4A5C; --sym-a: #E5A93B; --sym-ink: #1C2440;">
+          <img src="qr/erweitert/ida-b-wells.png" alt="QR-Code zur Informationsseite von Ida B. Wells-Barnett" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="12" width="24" height="27" rx="3" fill="#FAF7F0"/><rect x="11" y="16" width="16" height="6" rx="1" fill="var(--sym-p, #8E2B3A)"/><path d="M11 26h16M11 31h12M11 35h9" stroke="var(--sym-s, #1B4D4F)" stroke-width="2"/><path d="M40 9c-9 2-15 10-17 24 8-2 15-9 17-24Z" fill="var(--sym-a, #D99B26)"/><path d="M23 33l12-16" stroke="#FAF7F0" stroke-width="2"/></svg></span>
+            <h3 class="qr-card__title">Ida B. Wells-Barnett</h3>
+          </div>
+          <p class="qr-card__sym-label">Presse &amp; Feder der Wahrheit</p>
+          <div class="qr-card__links">
+            <a href="p/ida-b-wells/">Infoseite</a>
+            <a href="qr/erweitert/ida-b-wells.png" download="ida-b-wells-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #8F2D36; --card-accent: #E5A93B; --sym-p: #8F2D36; --sym-s: #1F4A5C; --sym-a: #E5A93B; --sym-ink: #1C2440;">
+          <img src="qr/erweitert/fannie-lou-hamer.png" alt="QR-Code zur Informationsseite von Fannie Lou Hamer" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="19" width="30" height="20" rx="3" fill="var(--sym-s, #1B4D4F)"/><rect x="16" y="9" width="16" height="13" rx="2" fill="#FAF7F0"/><path d="M20 15l3 3 5-5" stroke="var(--sym-p, #8E2B3A)" stroke-width="2.4"/><rect x="13" y="21.5" width="22" height="3.2" rx="1.2" fill="var(--sym-ink, #1C1F33)" stroke="var(--sym-a, #D99B26)" stroke-width="1.4"/></svg></span>
+            <h3 class="qr-card__title">Fannie Lou Hamer</h3>
+          </div>
+          <p class="qr-card__sym-label">Wahlurne</p>
+          <div class="qr-card__links">
+            <a href="p/fannie-lou-hamer/">Infoseite</a>
+            <a href="qr/erweitert/fannie-lou-hamer.png" download="fannie-lou-hamer-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #8F2D36; --card-accent: #E5A93B; --sym-p: #8F2D36; --sym-s: #1F4A5C; --sym-a: #E5A93B; --sym-ink: #1C2440;">
+          <img src="qr/erweitert/shirley-chisholm.png" alt="QR-Code zur Informationsseite von Shirley Chisholm" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 36h26M14 36V25h20v11" fill="#FAF7F0"/><path d="M15 25a9 9 0 0 1 18 0Z" fill="var(--sym-p, #8E2B3A)"/><path d="M18 25v11M24 25v11M30 25v11" stroke="var(--sym-s, #1B4D4F)" stroke-width="2.2"/><path d="M11 36h26" stroke="var(--sym-s, #1B4D4F)" stroke-width="3"/><path d="M24 10v6" stroke-width="2.4"/><circle cx="24" cy="10" r="2.6" fill="var(--sym-a, #D99B26)"/></svg></span>
+            <h3 class="qr-card__title">Shirley Chisholm</h3>
+          </div>
+          <p class="qr-card__sym-label">Kapitol-Kuppel</p>
+          <div class="qr-card__links">
+            <a href="p/shirley-chisholm/">Infoseite</a>
+            <a href="qr/erweitert/shirley-chisholm.png" download="shirley-chisholm-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #8F2D36; --card-accent: #E5A93B; --sym-p: #8F2D36; --sym-s: #1F4A5C; --sym-a: #E5A93B; --sym-ink: #1C2440;">
+          <img src="qr/erweitert/john-lewis.png" alt="QR-Code zur Informationsseite von John Lewis" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 34h36" stroke="var(--sym-s, #1B4D4F)" stroke-width="3.2"/><path d="M9 34a15 15 0 0 1 30 0" fill="none" stroke="var(--sym-p, #8E2B3A)" stroke-width="3.2"/><path d="M16 22v12M24 19v15M32 22v12" stroke="var(--sym-s, #1B4D4F)" stroke-width="2.2"/><circle cx="24" cy="12" r="3.4" fill="var(--sym-a, #D99B26)"/></svg></span>
+            <h3 class="qr-card__title">John Lewis</h3>
+          </div>
+          <p class="qr-card__sym-label">Brücke von Selma</p>
+          <div class="qr-card__links">
+            <a href="p/john-lewis/">Infoseite</a>
+            <a href="qr/erweitert/john-lewis.png" download="john-lewis-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #8F2D36; --card-accent: #E5A93B; --sym-p: #8F2D36; --sym-s: #1F4A5C; --sym-a: #E5A93B; --sym-ink: #1C2440;">
+          <img src="qr/erweitert/marsha-p-johnson.png" alt="QR-Code zur Informationsseite von Marsha P. Johnson" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="14" r="5.5" fill="var(--sym-p, #8E2B3A)"/><circle cx="34" cy="22" r="5.5" fill="var(--sym-a, #D99B26)"/><circle cx="30" cy="33" r="5.5" fill="var(--sym-s, #1B4D4F)"/><circle cx="18" cy="33" r="5.5" fill="var(--sym-p, #8E2B3A)"/><circle cx="14" cy="22" r="5.5" fill="var(--sym-a, #D99B26)"/><circle cx="24" cy="24" r="5.5" fill="#FAF7F0"/></svg></span>
+            <h3 class="qr-card__title">Marsha P. Johnson</h3>
+          </div>
+          <p class="qr-card__sym-label">Blüte der Befreiung</p>
+          <div class="qr-card__links">
+            <a href="p/marsha-p-johnson/">Infoseite</a>
+            <a href="qr/erweitert/marsha-p-johnson.png" download="marsha-p-johnson-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1E5650; --card-accent: #E5B543; --sym-p: #1E5650; --sym-s: #1E3A68; --sym-a: #E5B543; --sym-ink: #162636;">
+          <img src="qr/erweitert/katherine-johnson.png" alt="QR-Code zur Informationsseite von Katherine Johnson" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="8.5" fill="var(--sym-s, #1B4D4F)"/><ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(-28 24 24)" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="5"/><ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(-28 24 24)" fill="none" stroke="var(--sym-a, #D99B26)" stroke-width="2.6"/><circle cx="37" cy="16" r="4" fill="var(--sym-p, #8E2B3A)"/></svg></span>
+            <h3 class="qr-card__title">Katherine Johnson</h3>
+          </div>
+          <p class="qr-card__sym-label">Umlaufbahn &amp; Raumfahrtmathematik</p>
+          <div class="qr-card__links">
+            <a href="p/katherine-johnson/">Infoseite</a>
+            <a href="qr/erweitert/katherine-johnson.png" download="katherine-johnson-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1E5650; --card-accent: #E5B543; --sym-p: #1E5650; --sym-s: #1E3A68; --sym-a: #E5B543; --sym-ink: #162636;">
+          <img src="qr/erweitert/mae-jemison.png" alt="QR-Code zur Informationsseite von Dr. Mae Jemison" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 7c5 6 7 13 7 22H17c0-9 2-16 7-22Z" fill="#FAF7F0"/><path d="M17 23 8 33h9v-10ZM31 23l9 10h-9V23Z" fill="var(--sym-s, #1B4D4F)"/><circle cx="24" cy="18" r="3" fill="var(--sym-a, #D99B26)"/><path d="M21 29l3 9 3-9h-6Z" fill="var(--sym-p, #8E2B3A)"/></svg></span>
+            <h3 class="qr-card__title">Dr. Mae Jemison</h3>
+          </div>
+          <p class="qr-card__sym-label">Raumfähre &amp; Sterne</p>
+          <div class="qr-card__links">
+            <a href="p/mae-jemison/">Infoseite</a>
+            <a href="qr/erweitert/mae-jemison.png" download="mae-jemison-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1E5650; --card-accent: #E5B543; --sym-p: #1E5650; --sym-s: #1E3A68; --sym-a: #E5B543; --sym-ink: #162636;">
+          <img src="qr/erweitert/george-washington-carver.png" alt="QR-Code zur Informationsseite von George Washington Carver" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 36V19" stroke-width="2.6"/><path d="M24 24c-8 0-14-5-14-12 8 0 14 5 14 12Z" fill="var(--sym-s, #1B4D4F)"/><path d="M24 20c8 0 14-5 14-12-8 0-14 5-14 12Z" fill="var(--sym-a, #D99B26)"/><path d="M14 35h20l-3 6H17l-3-6Z" fill="var(--sym-p, #8E2B3A)"/></svg></span>
+            <h3 class="qr-card__title">George Washington Carver</h3>
+          </div>
+          <p class="qr-card__sym-label">Botanik &amp; Nachhaltigkeit</p>
+          <div class="qr-card__links">
+            <a href="p/george-washington-carver/">Infoseite</a>
+            <a href="qr/erweitert/george-washington-carver.png" download="george-washington-carver-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1E5650; --card-accent: #E5B543; --sym-p: #1E5650; --sym-s: #1E3A68; --sym-a: #E5B543; --sym-ink: #162636;">
+          <img src="qr/erweitert/charles-r-drew.png" alt="QR-Code zur Informationsseite von Dr. Charles R. Drew" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7h12v11h11v12H30v11H18V30H7V18h11V7Z" fill="#FAF7F0"/><path d="M20 9h8v11h11v8H28v11h-8V28H9v-8h11V9Z" stroke="var(--sym-s, #1E3A68)" stroke-width="2.2" fill="none"/><path d="M24 14c4.5 5.4 6 8.5 6 11a6 6 0 0 1-12 0c0-2.5 1.5-5.6 6-11Z" fill="var(--sym-p, #8E2B3A)"/><circle cx="22" cy="24" r="1.5" fill="var(--sym-a, #E5B543)" stroke="none"/></svg></span>
+            <h3 class="qr-card__title">Dr. Charles R. Drew</h3>
+          </div>
+          <p class="qr-card__sym-label">Blutspende-Kreuz &amp; Plasma</p>
+          <div class="qr-card__links">
+            <a href="p/charles-r-drew/">Infoseite</a>
+            <a href="qr/erweitert/charles-r-drew.png" download="charles-r-drew-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1E5650; --card-accent: #E5B543; --sym-p: #1E5650; --sym-s: #1E3A68; --sym-a: #E5B543; --sym-ink: #162636;">
+          <img src="qr/erweitert/percy-lavon-julian.png" alt="QR-Code zur Informationsseite von Dr. Percy Lavon Julian" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="24,8 37,16 37,32 24,40 11,32 11,16" fill="var(--sym-a, #D99B26)"/><circle cx="24" cy="24" r="7" fill="#FAF7F0"/><circle cx="24" cy="8" r="2.8" fill="var(--sym-p, #8E2B3A)"/><circle cx="37" cy="32" r="2.8" fill="var(--sym-s, #1B4D4F)"/><circle cx="11" cy="32" r="2.8" fill="var(--sym-s, #1B4D4F)"/></svg></span>
+            <h3 class="qr-card__title">Dr. Percy Lavon Julian</h3>
+          </div>
+          <p class="qr-card__sym-label">Organisch-chemische Struktur</p>
+          <div class="qr-card__links">
+            <a href="p/percy-lavon-julian/">Infoseite</a>
+            <a href="qr/erweitert/percy-lavon-julian.png" download="percy-lavon-julian-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #7A5210; --card-accent: #E5A93B; --sym-p: #7A5210; --sym-s: #215B3E; --sym-a: #E5A93B; --sym-ink: #1F1E18;">
+          <img src="qr/erweitert/frantz-fanon.png" alt="QR-Code zur Informationsseite von Frantz Fanon" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="18" r="8" fill="var(--sym-a, #D99B26)"/><path d="M8 26h16v12H8V26Z" fill="var(--sym-p, #8E2B3A)"/><path d="M24 26h16v12H24V26Z" fill="var(--sym-s, #1B4D4F)"/><path d="M24 26v12" stroke="#FAF7F0" stroke-width="2"/></svg></span>
+            <h3 class="qr-card__title">Frantz Fanon</h3>
+          </div>
+          <p class="qr-card__sym-label">Postkoloniale Theorie</p>
+          <div class="qr-card__links">
+            <a href="p/frantz-fanon/">Infoseite</a>
+            <a href="qr/erweitert/frantz-fanon.png" download="frantz-fanon-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #7A5210; --card-accent: #E5A93B; --sym-p: #7A5210; --sym-s: #215B3E; --sym-a: #E5A93B; --sym-ink: #1F1E18;">
+          <img src="qr/erweitert/thomas-sankara.png" alt="QR-Code zur Informationsseite von Thomas Sankara" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="var(--sym-s, #1B4D4F)" stroke="var(--sym-p, #8E2B3A)" stroke-width="2.6"/><path d="M24 11l3.6 8.2 8.9.8-6.7 5.8 2 8.7L24 30l-7.8 4.5 2-8.7-6.7-5.8 8.9-.8L24 11Z" fill="var(--sym-a, #D99B26)"/></svg></span>
+            <h3 class="qr-card__title">Thomas Sankara</h3>
+          </div>
+          <p class="qr-card__sym-label">Stern der Selbstbestimmung</p>
+          <div class="qr-card__links">
+            <a href="p/thomas-sankara/">Infoseite</a>
+            <a href="qr/erweitert/thomas-sankara.png" download="thomas-sankara-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #7A5210; --card-accent: #E5A93B; --sym-p: #7A5210; --sym-s: #215B3E; --sym-a: #E5A93B; --sym-ink: #1F1E18;">
+          <img src="qr/erweitert/patrice-lumumba.png" alt="QR-Code zur Informationsseite von Patrice Lumumba" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="9" fill="var(--sym-a, #D99B26)"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6" stroke="var(--sym-p, #8E2B3A)" stroke-width="2.8"/><path d="M11 11l4.5 4.5M32.5 32.5 37 37M37 11l-4.5 4.5M15.5 32.5 11 37" stroke="var(--sym-s, #1B4D4F)" stroke-width="2.6"/></svg></span>
+            <h3 class="qr-card__title">Patrice Lumumba</h3>
+          </div>
+          <p class="qr-card__sym-label">Unabhängigkeits-Sonne</p>
+          <div class="qr-card__links">
+            <a href="p/patrice-lumumba/">Infoseite</a>
+            <a href="qr/erweitert/patrice-lumumba.png" download="patrice-lumumba-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #7A5210; --card-accent: #E5A93B; --sym-p: #7A5210; --sym-s: #215B3E; --sym-a: #E5A93B; --sym-ink: #1F1E18;">
+          <img src="qr/erweitert/queen-nzinga.png" alt="QR-Code zur Informationsseite von Königin Nzinga von Ndongo und Matamba" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 9 37 14v11c0 8-5.5 13-13 16-7.5-3-13-8-13-16V14L24 9Z" fill="var(--sym-p, #8E2B3A)" stroke="var(--sym-s, #1B4D4F)" stroke-width="2.6"/><path d="M16 27h16l1.5-8-4.5 3-5-5-5 5-4.5-3L16 27Z" fill="var(--sym-a, #D99B26)"/><circle cx="24" cy="33" r="2.1" fill="var(--sym-s, #1B4D4F)" stroke="#FAF7F0" stroke-width="1.3"/></svg></span>
+            <h3 class="qr-card__title">Königin Nzinga von Ndongo und Matamba</h3>
+          </div>
+          <p class="qr-card__sym-label">Königliche Krone &amp; Schild</p>
+          <div class="qr-card__links">
+            <a href="p/queen-nzinga/">Infoseite</a>
+            <a href="qr/erweitert/queen-nzinga.png" download="queen-nzinga-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #7A5210; --card-accent: #E5A93B; --sym-p: #7A5210; --sym-s: #215B3E; --sym-a: #E5A93B; --sym-ink: #1F1E18;">
+          <img src="qr/erweitert/yaa-asantewaa.png" alt="QR-Code zur Informationsseite von Yaa Asantewaa" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14c8 4 22 4 30 0l-2 7c-8 3-18 3-26 0l-2-7Z" fill="var(--sym-a, #D99B26)"/><rect x="19" y="21" width="10" height="12" fill="var(--sym-p, #8E2B3A)"/><rect x="11" y="33" width="26" height="6" rx="2" fill="var(--sym-a, #D99B26)"/><path d="M15 36h18" stroke="var(--sym-s, #1B4D4F)" stroke-width="2.2"/></svg></span>
+            <h3 class="qr-card__title">Yaa Asantewaa</h3>
+          </div>
+          <p class="qr-card__sym-label">Goldener Stuhl der Aschanti</p>
+          <div class="qr-card__links">
+            <a href="p/yaa-asantewaa/">Infoseite</a>
+            <a href="qr/erweitert/yaa-asantewaa.png" download="yaa-asantewaa-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1E5650; --card-accent: #E5B543; --sym-p: #1E5650; --sym-s: #1E3A68; --sym-a: #E5B543; --sym-ink: #162636;">
+          <img src="qr/erweitert/mary-seacole.png" alt="QR-Code zur Informationsseite von Mary Seacole" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="#FAF7F0" stroke="var(--sym-s, #1B4D4F)" stroke-width="2.5"/><path d="M20 13h8v7h7v8h-7v7h-8v-7h-7v-8h7v-7Z" fill="var(--sym-p, #8E2B3A)"/><circle cx="24" cy="24" r="2.4" fill="var(--sym-a, #D99B26)" stroke="none"/></svg></span>
+            <h3 class="qr-card__title">Mary Seacole</h3>
+          </div>
+          <p class="qr-card__sym-label">Heilkunde &amp; Fürsorge</p>
+          <div class="qr-card__links">
+            <a href="p/mary-seacole/">Infoseite</a>
+            <a href="qr/erweitert/mary-seacole.png" download="mary-seacole-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #5B2C6F; --card-accent: #E8B23B; --sym-p: #5B2C6F; --sym-s: #9A3248; --sym-a: #E8B23B; --sym-ink: #24182D;">
+          <img src="qr/erweitert/nina-simone.png" alt="QR-Code zur Informationsseite von Nina Simone" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="13" width="32" height="22" rx="3" fill="#FAF7F0"/><rect x="8" y="13" width="32" height="4" rx="2" fill="var(--sym-s, #1B4D4F)"/><rect x="14" y="13" width="5" height="13" fill="var(--sym-ink, #1C1F33)"/><rect x="22" y="13" width="5" height="13" fill="var(--sym-ink, #1C1F33)"/><rect x="30" y="13" width="5" height="13" fill="var(--sym-ink, #1C1F33)"/><circle cx="34" cy="34" r="4.8" fill="var(--sym-a, #D99B26)"/><path d="M38.5 34V22l4 2.5" fill="none" stroke="var(--sym-p, #8E2B3A)" stroke-width="2.6"/></svg></span>
+            <h3 class="qr-card__title">Nina Simone</h3>
+          </div>
+          <p class="qr-card__sym-label">Klaviertasten &amp; Musik</p>
+          <div class="qr-card__links">
+            <a href="p/nina-simone/">Infoseite</a>
+            <a href="qr/erweitert/nina-simone.png" download="nina-simone-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #5B2C6F; --card-accent: #E8B23B; --sym-p: #5B2C6F; --sym-s: #9A3248; --sym-a: #E8B23B; --sym-ink: #24182D;">
+          <img src="qr/erweitert/miriam-makeba.png" alt="QR-Code zur Informationsseite von Miriam Makeba" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="17" r="9" fill="var(--sym-a, #D99B26)"/><path d="M16 17h16M24 8v18" stroke="var(--sym-ink, #1C1F33)" stroke-width="2"/><path d="M19 26h10l-2 13h-6l-2-13Z" fill="var(--sym-p, #8E2B3A)"/><rect x="18" y="37" width="12" height="4" rx="1.5" fill="var(--sym-s, #1B4D4F)"/></svg></span>
+            <h3 class="qr-card__title">Miriam Makeba</h3>
+          </div>
+          <p class="qr-card__sym-label">Bühnenmikrofon &amp; Weltmusik</p>
+          <div class="qr-card__links">
+            <a href="p/miriam-makeba/">Infoseite</a>
+            <a href="qr/erweitert/miriam-makeba.png" download="miriam-makeba-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #1E5650; --card-accent: #E5B543; --sym-p: #1E5650; --sym-s: #1E3A68; --sym-a: #E5B543; --sym-ink: #162636;">
+          <img src="qr/erweitert/anton-wilhelm-amo.png" alt="QR-Code zur Informationsseite von Anton Wilhelm Amo" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="10" width="26" height="28" rx="4" fill="#FAF7F0"/><rect x="8" y="10" width="32" height="6" rx="3" fill="var(--sym-a, #D99B26)"/><rect x="8" y="32" width="32" height="6" rx="3" fill="var(--sym-a, #D99B26)"/><path d="M16 21h14M16 26h9" stroke="var(--sym-s, #1B4D4F)" stroke-width="2.2"/><circle cx="31" cy="27" r="4" fill="var(--sym-p, #8E2B3A)"/></svg></span>
+            <h3 class="qr-card__title">Anton Wilhelm Amo</h3>
+          </div>
+          <p class="qr-card__sym-label">Philosophie-Schriftrolle</p>
+          <div class="qr-card__links">
+            <a href="p/anton-wilhelm-amo/">Infoseite</a>
+            <a href="qr/erweitert/anton-wilhelm-amo.png" download="anton-wilhelm-amo-qr.png">PNG laden</a>
+          </div>
+        </article>
+        <article class="qr-card" style="--card-primary: #5B2C6F; --card-accent: #E8B23B; --sym-p: #5B2C6F; --sym-s: #9A3248; --sym-a: #E8B23B; --sym-ink: #24182D;">
+          <img src="qr/erweitert/fasia-jansen.png" alt="QR-Code zur Informationsseite von Fasia Jansen" width="170" height="205" loading="lazy" decoding="async">
+          <div class="qr-card__meta">
+            <span class="qr-card__sym" aria-hidden="true"><svg class="poster-sym poster-sym--sm" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="31" r="9" fill="var(--sym-a, #D99B26)"/><circle cx="24" cy="24" r="5.5" fill="var(--sym-a, #D99B26)"/><circle cx="17" cy="31" r="3" fill="var(--sym-p, #8E2B3A)"/><path d="M27.5 20.5 37 11" stroke-width="2.6"/><rect x="35" y="7" width="6" height="6" rx="1.5" transform="rotate(45 38 10)" fill="var(--sym-s, #1B4D4F)"/></svg></span>
+            <h3 class="qr-card__title">Fasia Jansen</h3>
+          </div>
+          <p class="qr-card__sym-label">Friedensgitarre</p>
+          <div class="qr-card__links">
+            <a href="p/fasia-jansen/">Infoseite</a>
+            <a href="qr/erweitert/fasia-jansen.png" download="fasia-jansen-qr.png">PNG laden</a>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <span>Black History Month Ausstellung · QR-Code-Übersicht</span>
-      <span><a href="./">Alle 26 Persönlichkeiten</a></span>
+      <div class="site-footer__grid">
+        <div class="site-footer__col site-footer__col--brand">
+          <span class="site-footer__brand">★ BLACK HISTORY MONTH ★</span>
+          <p class="site-footer__tagline">Digitale Ausstellung zum Black History Month · FSK 0 · Österreich, Deutschland &amp; Schweiz</p>
+        </div>
+        <nav class="site-footer__col" aria-label="Ausstellung">
+          <p class="site-footer__heading">Ausstellung</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="./">Persönlichkeiten (56)</a></li>
+            <li><a href="ereignisse/">Momente (50)</a></li>
+            <li><a href="gedenken/">Gedenken (30)</a></li>
+          </ul>
+        </nav>
+        <nav class="site-footer__col" aria-label="Gegenwart">
+          <p class="site-footer__heading">Gegenwart</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="jetztzeit/">Jetztzeit (44)</a></li>
+            <li><a href="podcasts/">Podcasts &amp; Vereine (24)</a></li>
+            <li><a href="datenschutz/">Datenschutz &amp; Sicherheit</a></li>
+          </ul>
+        </nav>
+        <nav class="site-footer__col" aria-label="Entdecken">
+          <p class="site-footer__heading">Entdecken</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="entdecken/">Zeitreise</a></li>
+            <li><a href="weltkarte/">3D-Weltkarte</a></li>
+            <li><a href="touren/">7 Touren</a></li>
+            <li><a href="quiz/">Quiz-App (100)</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="site-footer__colophon">0 Tracking-Cookies · 0 Drittanbieter-Schriftarten · HTTPS, CSP &amp; SHA-384-SRI · peribhm.github.io</p>
     </div>
   </footer>
 </body>

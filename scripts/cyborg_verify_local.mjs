@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
-const repo = "C:\\Users\\tobia\\.gemini\\antigravity\\scratch\\peribhm.github.io";
+const repo = path.resolve(import.meta.dirname, "..");
 const manifest = fs
   .readFileSync(path.join(repo, "security", "integrity-manifest.sha256"), "utf8")
   .trim()
@@ -48,7 +48,10 @@ for (const fp of htmls) {
     const srcM = tag.match(/(?:href|src)="([^"]+)"/);
     const sriM = tag.match(/integrity="(sha384-[^"]+)"/);
     if (!srcM || !sriM) continue;
-    const target = path.resolve(path.dirname(fp), srcM[1]);
+    const cleanRef = srcM[1].split("?")[0].split("#")[0];
+    const target = cleanRef.startsWith("/")
+      ? path.resolve(repo, cleanRef.replace(/^\/+/, ""))
+      : path.resolve(path.dirname(fp), cleanRef);
     const actualSri = "sha384-" + crypto.createHash("sha384").update(fs.readFileSync(target)).digest("base64");
     if (actualSri !== sriM[1]) {
       console.error("SRI MISMATCH:", fp, srcM[1]);

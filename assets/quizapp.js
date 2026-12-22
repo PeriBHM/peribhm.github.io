@@ -1817,15 +1817,161 @@
   const STORE_KEY = "bhm_quiz_app";
   const MAX_JOKERS = 3;
   const MODES = {
-    full: { count: 12, label: "Klassik-Runde", short: "Klassik", time: "ca. 5 Minuten", icon: "🏆" },
-    quick: { count: 6, label: "Schnellrunde", short: "Schnellrunde", time: "ca. 2 Minuten", icon: "⚡" },
-    marathon: { count: 20, label: "Marathon", short: "Marathon", time: "ca. 8 Minuten", icon: "🚀" },
+    full: { count: 12, label: "Klassik-Runde", short: "Klassik", time: "ca. 5 Minuten", icon: "trophy" },
+    quick: { count: 6, label: "Schnellrunde", short: "Schnellrunde", time: "ca. 2 Minuten", icon: "bolt" },
+    marathon: { count: 20, label: "Marathon", short: "Marathon", time: "ca. 8 Minuten", icon: "rocket" },
   };
+  const TOPIC_FILTERS = [
+    { id: "alle", label: "Alle 100 (Zufall)", cats: null, slugs: null },
+    {
+      id: "dach",
+      label: "Wien & DACH",
+      cats: new Set(["Wien & Österreich", "Wien & DACH", "Europa & Migration"]),
+      slugs: new Set(["10-angelo-soliman", "22-may-ayim", "fasia-jansen", "anton-wilhelm-amo", "percy-lavon-julian", "afrodeutsche-bewegung-isd-farbe-bekennen", "black-lives-matter-und-schwarze-geschichte-dach"]),
+    },
+    {
+      id: "tech",
+      label: "Alltag & Technik",
+      cats: new Set(["Erfindungen", "Gaming & Alltag", "Sommer & Technik", "Handy & Navigation", "Alltag & Sicherheit", "Handy & Internet", "Smartphone & Sound"]),
+      slugs: null,
+    },
+    {
+      id: "kultur",
+      label: "Musik & Kultur",
+      cats: new Set(["Musik", "Musik & Popkultur", "Literatur", "Kultur & Protest", "Kultur & Kunst", "Medien & Gesellschaft", "Journalismus", "Black History Month", "Erinnerungskultur"]),
+      slugs: null,
+    },
+    {
+      id: "rechte",
+      label: "Bürgerrechte",
+      cats: new Set(["Bürgerrechte", "Freiheitskampf", "Zivilcourage", "Schule & Jugend", "Schule & Mut", "Queer-Geschichte", "Politik", "Freiheit & Weltgeschichte"]),
+      slugs: null,
+    },
+    {
+      id: "wissen",
+      label: "Wissenschaft & Afrika",
+      cats: new Set(["Wissenschaft", "Medizin", "Weltraum & NASA", "Klima & Zukunft", "Afrika"]),
+      slugs: null,
+    },
+  ];
   const VALID_IDS = new Set(QUIZ_QUESTIONS.map((q) => q.id));
   const OPTION_KEYS = ["A", "B", "C", "D"];
   const PRAISE = ["Volltreffer!", "Stark gewusst!", "Mega – genau richtig!", "Perfekt kombiniert!", "Richtig stark!"];
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- Poster-SVG-Helfer (ausschließlich createElementNS, 0 HTML-Strings) ---------- */
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function svgEl(tag, attrs, ...children) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v === null || v === undefined || v === false) continue;
+        node.setAttribute(k, String(v));
+      }
+    }
+    for (const child of children) {
+      if (child) node.appendChild(child);
+    }
+    return node;
+  }
+
+  const ICON_SPECS = {
+    trophy: () => [
+      svgEl("path", { d: "M7 4h10v5a5 5 0 0 1-10 0V4Z" }),
+      svgEl("path", { d: "M7 6H4.5a2 2 0 0 0 0 4H7M17 6h2.5a2 2 0 0 1 0 4H17M12 14v4M8.5 20h7" }),
+    ],
+    bolt: () => [
+      svgEl("polygon", { points: "13 2.5 4.5 13.5 11.5 13.5 10.5 21.5 19.5 10.5 12.5 10.5 13 2.5", fill: "currentColor" }),
+    ],
+    rocket: () => [
+      svgEl("path", { d: "M12 3c3.5 2.5 5 6.5 5 11l-2.5 2.5h-5L7 14c0-4.5 1.5-8.5 5-11Z" }),
+      svgEl("circle", { cx: 12, cy: 10.5, r: 1.7, fill: "currentColor", stroke: "none" }),
+      svgEl("path", { d: "M7 13l-3 3h3M17 13l3 3h-3M10 19.5l2 2 2-2" }),
+    ],
+    dice: () => [
+      svgEl("rect", { x: 4, y: 4, width: 16, height: 16, rx: 3.5 }),
+      svgEl("circle", { cx: 8.5, cy: 8.5, r: 1.1, fill: "currentColor", stroke: "none" }),
+      svgEl("circle", { cx: 15.5, cy: 15.5, r: 1.1, fill: "currentColor", stroke: "none" }),
+      svgEl("circle", { cx: 12, cy: 12, r: 1.1, fill: "currentColor", stroke: "none" }),
+    ],
+    bulb: () => [
+      svgEl("path", { d: "M9 18h6M10 21h4" }),
+      svgEl("path", { d: "M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.2 2.2h4.8c.1-.8.5-1.6 1.2-2.2A6 6 0 0 0 12 3Z" }),
+    ],
+    target: () => [
+      svgEl("circle", { cx: 12, cy: 12, r: 8.5 }),
+      svgEl("circle", { cx: 12, cy: 12, r: 4.5 }),
+      svgEl("circle", { cx: 12, cy: 12, r: 1.4, fill: "currentColor", stroke: "none" }),
+    ],
+    star: () => [
+      svgEl("path", { d: "M12 3l2.7 5.8 6.3.7-4.7 4.4 1.3 6.2L12 17l-5.6 3.1 1.3-6.2L3 9.5l6.3-.7L12 3Z", fill: "currentColor" }),
+    ],
+    flame: () => [
+      svgEl("path", { d: "M12.2 3c.5 3 4.8 5.2 4.8 10a5 5 0 0 1-10 0c0-2.6 1.4-4.7 2.8-6.3.1 1.5.9 2.4 1.6 2.8-.2-2.2-.1-4.3.8-6.5Z", fill: "currentColor" }),
+    ],
+    soundOn: () => [
+      svgEl("polygon", { points: "4 9.5 8.5 9.5 13 5.5 13 18.5 8.5 14.5 4 14.5 4 9.5", fill: "currentColor" }),
+      svgEl("path", { d: "M16.2 9.2a4 4 0 0 1 0 5.6" }),
+      svgEl("path", { d: "M18.8 6.8a7.4 7.4 0 0 1 0 10.4" }),
+    ],
+    soundOff: () => [
+      svgEl("polygon", { points: "4 9.5 8.5 9.5 13 5.5 13 18.5 8.5 14.5 4 14.5 4 9.5", fill: "currentColor" }),
+      svgEl("path", { d: "M16.5 9.5l4.5 5M21 9.5l-4.5 5" }),
+    ],
+    search: () => [
+      svgEl("circle", { cx: 11, cy: 11, r: 6.5 }),
+      svgEl("path", { d: "M16 16l4.5 4.5" }),
+    ],
+    cap: () => [
+      svgEl("polygon", { points: "12 4 21 9 12 14 3 9 12 4" }),
+      svgEl("path", { d: "M6 10.8V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-5.2" }),
+    ],
+    crown: () => [
+      svgEl("path", { d: "M4 18L3 7l5 4 4-6 4 6 5-4-1 11H4Z", fill: "currentColor" }),
+    ],
+    share: () => [
+      svgEl("circle", { cx: 18, cy: 5.5, r: 2.5, fill: "currentColor" }),
+      svgEl("circle", { cx: 6, cy: 12, r: 2.5, fill: "currentColor" }),
+      svgEl("circle", { cx: 18, cy: 18.5, r: 2.5, fill: "currentColor" }),
+      svgEl("path", { d: "M8.3 10.8l7.4-4.1M8.3 13.2l7.4 4.1" }),
+    ],
+    retry: () => [
+      svgEl("path", { d: "M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9" }),
+      svgEl("path", { d: "M4.5 4.5V9H9" }),
+    ],
+  };
+
+  function posterIcon(name, extraClass) {
+    const build = ICON_SPECS[name] || ICON_SPECS.star;
+    const cls = extraClass ? `qa-icon ${extraClass}` : "qa-icon";
+    return svgEl(
+      "svg",
+      {
+        class: cls,
+        viewBox: "0 0 24 24",
+        width: "16",
+        height: "16",
+        fill: "none",
+        stroke: "currentColor",
+        "stroke-width": "2.1",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "aria-hidden": "true",
+        focusable: "false",
+      },
+      ...build()
+    );
+  }
+
+  function getTopicPool(topicId) {
+    const topic = TOPIC_FILTERS.find((t) => t.id === topicId) || TOPIC_FILTERS[0];
+    if (!topic.cats && !topic.slugs) return QUIZ_QUESTIONS;
+    return QUIZ_QUESTIONS.filter(
+      (q) => (topic.cats && topic.cats.has(q.category)) || (topic.slugs && topic.slugs.has(q.slug))
+    );
+  }
 
   /* ---------- Lokaler Speicher (Rekorde, Ton & gesehene Fragen für den Zufallsgenerator) ---------- */
   function loadStore() {
@@ -1898,7 +2044,7 @@
     return { kind: "other", slug: "", name };
   }
 
-  /* ---------- Intelligenter Zufallsgenerator (100-Fragen-Katalog) ---------- */
+  /* ---------- Intelligenter Zufallsgenerator (100-Fragen-Katalog + Themenfilter) ---------- */
   function shuffleOptions(q) {
     const tagged = q.options.map((text, idx) => ({ text, ok: idx === q.correctIndex }));
     const mixed = shuffle(tagged);
@@ -1909,10 +2055,13 @@
     };
   }
 
-  function buildRandomRound(count) {
+  function buildRandomRound(requestedCount, topicId) {
+    const basePool = getTopicPool(topicId);
+    const isFiltered = topicId && topicId !== "alle";
+    const count = Math.max(1, Math.min(requestedCount, basePool.length));
     const seenSet = new Set(store.seenIds);
-    const unseen = QUIZ_QUESTIONS.filter((q) => !seenSet.has(q.id));
-    const seen = QUIZ_QUESTIONS.filter((q) => seenSet.has(q.id));
+    const unseen = basePool.filter((q) => !seenSet.has(q.id));
+    const seen = basePool.filter((q) => seenSet.has(q.id));
     const targetEasy = Math.round(count * 0.68);
     const picked = [];
     const usedSlugs = new Set();
@@ -1943,7 +2092,7 @@
     let remMid = drawFrom(unseen, "mittel", count - targetEasy);
     if (picked.length < count) drawFrom(unseen, null, count - picked.length);
 
-    // 2. Falls Zyklus fast durch ist, Rest aus bereits gespielten Fragen ergänzen & Zyklus neu starten
+    // 2. Falls Zyklus fast durch ist, Rest aus bereits gespielten Fragen ergänzen
     let cycled = false;
     if (picked.length < count) {
       cycled = true;
@@ -1954,7 +2103,7 @@
 
     // 3. Fallback falls Slug-Limit zu eng war
     if (picked.length < count) {
-      for (const q of shuffle(QUIZ_QUESTIONS)) {
+      for (const q of shuffle(basePool)) {
         if (picked.length >= count) break;
         if (!usedIds.has(q.id)) {
           picked.push(q);
@@ -1963,9 +2112,9 @@
       }
     }
 
-    // Gesehene Fragen im Browser merken (nach 100/100 automatischer Neustart)
+    // Gesehene Fragen im Browser merken (bei aktivem Themenfilter nicht den Gesamtzyklus löschen!)
     const drawnIds = picked.map((q) => q.id);
-    if (cycled || seenSet.size + drawnIds.length >= QUIZ_QUESTIONS.length) {
+    if (!isFiltered && (cycled || seenSet.size + drawnIds.length >= QUIZ_QUESTIONS.length)) {
       store.seenIds = drawnIds;
     } else {
       store.seenIds = Array.from(new Set([...store.seenIds, ...drawnIds]));
@@ -2022,6 +2171,13 @@
     finish: () => playTones([[523, 0.12], [659, 0.12], [784, 0.12], [1047, 0.32]]),
   };
 
+  window.addEventListener("pagehide", () => {
+    if (audioCtx) {
+      audioCtx.close().catch(() => {});
+      audioCtx = null;
+    }
+  });
+
   function buzz(pattern) {
     if (navigator.vibrate && !prefersReducedMotion.matches) {
       try { navigator.vibrate(pattern); } catch { /* ignorieren */ }
@@ -2032,7 +2188,9 @@
     if (!soundBtn) return;
     soundBtn.setAttribute("aria-pressed", String(store.sound));
     const icon = soundBtn.querySelector(".qa-appbar__sound-icon");
-    if (icon) icon.textContent = store.sound ? "🔊" : "🔇";
+    if (icon) {
+      icon.replaceChildren(posterIcon(store.sound ? "soundOn" : "soundOff", "qa-icon--md"));
+    }
   }
   if (soundBtn) {
     syncSoundBtn();
@@ -2047,6 +2205,7 @@
   /* ---------- Spielzustand ---------- */
   const state = {
     mode: "full",
+    topic: "alle",
     round: [],
     pos: 0,
     xp: 0,
@@ -2061,7 +2220,6 @@
   };
 
   let keyHandler = null;
-
   let sheetObserver = null;
 
   function setScreen(node, focusTarget) {
@@ -2082,15 +2240,58 @@
     const catalogSize = QUIZ_QUESTIONS.length;
     const seenCount = store.seenIds.length;
 
+    const modeCountEls = {};
     const modeCards = ["quick", "full", "marathon"].map((key) => {
       const m = MODES[key];
+      const subSpan = el("span", null, `${m.count} zufällige Fragen · ${m.time}`);
+      modeCountEls[key] = subSpan;
       return el("label", { class: "qa-mode" },
         el("input", { type: "radio", name: "qa-mode", value: key, checked: state.mode === key }),
         el("span", { class: "qa-mode__body" },
-          el("span", { class: "qa-mode__icon", "aria-hidden": "true" }, m.icon),
+          el("span", { class: "qa-mode__icon", "aria-hidden": "true" }, posterIcon(m.icon, "qa-icon--lg")),
           el("span", { class: "qa-mode__text" },
             el("strong", null, m.label),
-            el("span", null, `${m.count} zufällige Fragen · ${m.time}`))));
+            subSpan)));
+    });
+
+    // Themen-Filter-Chips über die bestehenden 100 Fragen
+    const topicNote = el("p", { class: "qa-topic-note", role: "status", "aria-live": "polite", hidden: true });
+    const topicPillsWrap = el("div", { class: "qa-topic-pills", role: "group", "aria-label": "Themenbereich wählen" });
+    const topicBtns = [];
+
+    function syncTopicHint() {
+      const activeTopic = TOPIC_FILTERS.find((t) => t.id === state.topic) || TOPIC_FILTERS[0];
+      const poolLen = getTopicPool(state.topic).length;
+      const cfg = MODES[state.mode] || MODES.full;
+      Object.entries(modeCountEls).forEach(([key, spanEl]) => {
+        const m = MODES[key];
+        const actual = Math.min(m.count, poolLen);
+        spanEl.textContent = `${actual} zufällige Fragen · ${m.time}`;
+      });
+      if (state.topic !== "alle" && poolLen < cfg.count) {
+        topicNote.textContent = `Hinweis: In „${activeTopic.label}“ gibt es ${poolLen} Fragen – deine Runde wird automatisch auf ${poolLen} Fragen angepasst.`;
+        topicNote.hidden = false;
+      } else {
+        topicNote.hidden = true;
+      }
+    }
+
+    TOPIC_FILTERS.forEach((topic) => {
+      const count = getTopicPool(topic.id).length;
+      const labelText = topic.id === "alle" ? topic.label : `${topic.label} (${count})`;
+      const btn = el("button", {
+        type: "button",
+        class: "qa-topic-pill",
+        "data-topic": topic.id,
+        "aria-pressed": String(state.topic === topic.id),
+      }, labelText);
+      btn.addEventListener("click", () => {
+        state.topic = topic.id;
+        topicBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        syncTopicHint();
+      });
+      topicBtns.push(btn);
+      topicPillsWrap.append(btn);
     });
 
     const records = [
@@ -2108,32 +2309,40 @@
         el("span", { class: "qa-start__logo-bottom" }, "Quiz")),
       title,
       el("p", { class: "qa-start__lead" },
-        `Jede Runde wird frisch aus ${catalogSize} Fragen zu allen Persönlichkeiten und historischen Momenten gewürfelt – mit Tipps, 2. Chance und Jokern.`),
+        `Jede Runde wird frisch aus ${catalogSize} Fragen zu allen Persönlichkeiten, historischen Momenten und Gedenk-Kapiteln gewürfelt – mit Tipps, 2. Chance und Jokern.`),
       el("fieldset", { class: "qa-modes" },
         el("legend", { class: "qa-modes__legend" }, "Spielmodus wählen"),
         ...modeCards),
+      el("div", { class: "qa-topics" },
+        el("p", { class: "qa-modes__legend" }, "Themenfokus (optional)"),
+        topicPillsWrap,
+        topicNote),
       el("ul", { class: "qa-perks", role: "list" },
-        el("li", null, `🎲 ${catalogSize} Fragen im Pool${seenCount > 0 ? ` (${seenCount} entdeckt)` : ""}`),
-        el("li", null, "💡 Tipp bei jeder Frage"),
-        el("li", null, "↺ 2. Chance"),
-        el("li", null, `🎯 ${MAX_JOKERS}× 50:50-Joker`)),
+        el("li", null, posterIcon("dice", "qa-icon--sm"), ` ${catalogSize} Fragen im Pool${seenCount > 0 ? ` (${seenCount} entdeckt)` : ""}`),
+        el("li", null, posterIcon("bulb", "qa-icon--sm"), " Tipp bei jeder Frage"),
+        el("li", null, posterIcon("retry", "qa-icon--sm"), " 2. Chance"),
+        el("li", null, posterIcon("target", "qa-icon--sm"), ` ${MAX_JOKERS}× 50:50-Joker`)),
       startBtn,
       records.length > 0
-        ? el("p", { class: "qa-start__best" }, `🏆 Deine Rekorde: ${records.join(" · ")}`)
+        ? el("p", { class: "qa-start__best" }, posterIcon("trophy", "qa-icon--sm"), ` Deine Rekorde: ${records.join(" · ")}`)
         : null);
     title.id = "qa-start-title";
 
     node.querySelectorAll('input[name="qa-mode"]').forEach((input) => {
-      input.addEventListener("change", () => { state.mode = input.value; });
+      input.addEventListener("change", () => {
+        state.mode = input.value;
+        syncTopicHint();
+      });
     });
     startBtn.addEventListener("click", () => navigate(startGame, "forward"));
 
+    syncTopicHint();
     setScreen(node, moveFocus ? title : null);
   }
 
   function startGame() {
     const cfg = MODES[state.mode] || MODES.full;
-    state.round = buildRandomRound(cfg.count);
+    state.round = buildRandomRound(cfg.count, state.topic);
     state.pos = 0;
     state.xp = 0;
     state.correct = 0;
@@ -2172,21 +2381,28 @@
       "aria-valuetext": `Frage ${state.pos + 1} von ${total}`,
     });
 
-    const xpChip = el("span", { class: "qa-chip qa-chip--xp" }, `⭐ ${formatXp(state.xp)} XP`);
+    const xpChip = el("span", { class: "qa-chip qa-chip--xp" }, posterIcon("star", "qa-icon--xs"), ` ${formatXp(state.xp)} XP`);
     const stats = el("div", { class: "qa-stats" },
       el("span", { class: "qa-chip qa-chip--step" }, `Frage ${state.pos + 1}/${total}`),
       el("span", { class: "qa-chip qa-chip--cat" }, q.category),
-      state.streak >= 2 ? el("span", { class: "qa-chip qa-chip--streak" }, `🔥 ${state.streak} in Folge`) : null,
+      state.streak >= 2
+        ? el("span", { class: "qa-chip qa-chip--streak" }, posterIcon("flame", "qa-icon--xs"), ` ${state.streak} in Folge`)
+        : null,
       xpChip);
 
     const heading = el("h2", { id: "qa-question", class: "qa-question", tabindex: "-1" }, q.question);
 
-    const hintBox = el("p", { id: "qa-hint-box", class: "qa-hint", hidden: true }, el("strong", null, "💡 Tipp: "), q.hint || "");
+    const hintBox = el("p", { id: "qa-hint-box", class: "qa-hint", hidden: true },
+      el("strong", null, posterIcon("bulb", "qa-icon--xs"), " Tipp: "),
+      q.hint || "");
     const retryNote = el("p", { class: "qa-retry", role: "status", "aria-live": "polite" });
 
-    const hintBtn = el("button", { type: "button", class: "qa-helper", "aria-expanded": "false", "aria-controls": "qa-hint-box" }, "💡 Tipp");
+    const hintBtn = el("button", { type: "button", class: "qa-helper", "aria-expanded": "false", "aria-controls": "qa-hint-box" },
+      posterIcon("bulb", "qa-icon--sm"),
+      " Tipp");
     const jokerBtn = el("button", { type: "button", class: "qa-helper", disabled: state.jokers <= 0 },
-      `🎯 50:50 · ${state.jokers}×`);
+      posterIcon("target", "qa-icon--sm"),
+      ` 50:50 · ${state.jokers}×`);
     const helpers = el("div", { class: "qa-helpers" }, hintBtn, jokerBtn);
 
     const optionsGrid = el("div", { class: "qa-options", role: "group", "aria-labelledby": "qa-question" });
@@ -2220,7 +2436,7 @@
       state.jokers--;
       state.jokersUsed++;
       jokerBtn.disabled = true;
-      jokerBtn.textContent = `🎯 50:50 aktiv · ${state.jokers}×`;
+      jokerBtn.replaceChildren(posterIcon("target", "qa-icon--sm"), document.createTextNode(` 50:50 aktiv · ${state.jokers}×`));
       wrong.slice(0, toRemove).forEach((b) => {
         b.disabled = true;
         b.classList.add("is-eliminated");
@@ -2280,6 +2496,13 @@
         gained,
       });
 
+      // Aktuelles Fortschritts-Segment bereits während offenem Feedback-Sheet einfärben
+      const curSeg = segments.children[state.pos];
+      if (curSeg) {
+        curSeg.classList.remove("is-current");
+        curSeg.classList.add(isCorrect ? "is-correct" : "is-missed");
+      }
+
       hintBtn.disabled = true;
       jokerBtn.disabled = true;
       retryNote.textContent = "";
@@ -2293,7 +2516,7 @@
           b.querySelector(".qa-opt__state").textContent = "✕";
         }
       });
-      xpChip.textContent = `⭐ ${formatXp(state.xp)} XP`;
+      xpChip.replaceChildren(posterIcon("star", "qa-icon--xs"), document.createTextNode(` ${formatXp(state.xp)} XP`));
       xpChip.classList.add("is-bumped");
 
       if (isCorrect) { SFX.correct(); buzz(30); } else { SFX.wrong(); buzz([30, 60, 30]); }
@@ -2310,7 +2533,7 @@
       const isLast = state.pos + 1 >= total;
       const nextBtn = el("button", { type: "button", class: "qa-btn qa-btn--next" }, isLast ? "Ergebnis ansehen →" : "Weiter →");
       const sheetTitle = el("p", { id: "qa-sheet-title", class: "qa-sheet__title" },
-        el("span", { class: "qa-sheet__icon", "aria-hidden": "true" }, isCorrect ? "✓" : "★"),
+        el("span", { class: "qa-sheet__icon", "aria-hidden": "true" }, isCorrect ? "✓" : posterIcon("star", "qa-icon--xs")),
         el("span", { class: "qa-sheet__verdict" }, verdict),
         el("span", { class: "qa-sheet__xp" }, `+${gained} XP`));
 
@@ -2324,11 +2547,12 @@
             decoding: "async",
           })
         : subject.kind === "event"
-          ? el("span", { class: "qa-sheet__emblem", "aria-hidden": "true" }, "★")
+          ? el("span", { class: "qa-sheet__emblem", "aria-hidden": "true" }, posterIcon("star", "qa-icon--md"))
           : null;
       const whoText = subject.name
         ? (subject.kind === "event" ? `Historischer Moment: ${subject.name}` : `Lerne kennen: ${subject.name}`)
         : "";
+      const shortLinkLabel = subject.kind === "event" ? "Moment öffnen →" : "Story nachlesen →";
 
       const sheet = el("div", {
           class: `qa-sheet ${isCorrect ? "qa-sheet--correct" : "qa-sheet--learn"}`,
@@ -2343,7 +2567,7 @@
             el("div", { class: "qa-sheet__text" },
               whoText ? el("p", { class: "qa-sheet__who" }, whoText) : null,
               el("p", { class: "qa-sheet__expl" }, q.explanation),
-              el("a", { class: "qa-sheet__link", href: q.linkHref }, `${q.linkLabel} →`))),
+              el("a", { class: "qa-sheet__link", href: q.linkHref }, shortLinkLabel))),
           nextBtn));
 
       nextBtn.addEventListener("click", () => {
@@ -2372,12 +2596,14 @@
     keyHandler = (ev) => {
       if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
       if (answered) return;
+      if (document.querySelector("dialog[open]")) return;
       const key = ev.key.toUpperCase();
       let idx = OPTION_KEYS.indexOf(key);
       if (idx < 0 && /^[1-4]$/.test(ev.key)) idx = Number(ev.key) - 1;
       if (idx >= 0 && idx < optionBtns.length) {
-        const tag = (document.activeElement?.tagName || "").toLowerCase();
-        if (tag === "input" || tag === "textarea") return;
+        const ae = document.activeElement;
+        const tag = (ae?.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || tag === "select" || ae?.isContentEditable) return;
         ev.preventDefault();
         choose(idx);
       }
@@ -2402,22 +2628,28 @@
     const total = state.round.length;
     const pct = Math.round((state.correct / total) * 100);
 
-    let tierTitle;
+    let tierIcon;
+    let tierText;
     let tierMsg;
     if (state.correct === total) {
-      tierTitle = "Absolute Legende! 🏆";
+      tierIcon = "trophy";
+      tierText = "Absolute Legende!";
       tierMsg = "Alles richtig – du hast jede einzelne Frage geknackt! Fordere jetzt deine Freund:innen heraus!";
     } else if (pct >= 90) {
-      tierTitle = "Absolute Legende! 🏆";
+      tierIcon = "trophy";
+      tierText = "Absolute Legende!";
       tierMsg = "Du hast fast alles gewusst – richtig stark! Fordere jetzt deine Freund:innen heraus!";
     } else if (pct >= 65) {
-      tierTitle = "Mega stark – echtes BHM-Profiwissen! 🌟";
+      tierIcon = "star";
+      tierText = "Mega stark – echtes BHM-Profiwissen!";
       tierMsg = "Du hast richtig viel drauf. Klick dich in die Geschichten, die dich am meisten überrascht haben.";
     } else if (pct >= 40) {
-      tierTitle = "Stark gemacht – Geschichts-Spürnase! 🔎";
+      tierIcon = "search";
+      tierText = "Stark gemacht – Geschichts-Spürnase!";
       tierMsg = "Viele dieser Fakten lernt man in der Schule kaum – und du hast schon einige geknackt. Mit den Touren entdeckst du noch mehr.";
     } else {
-      tierTitle = "Guter Start – du weißt jetzt mehr als vorher! 🚀";
+      tierIcon = "rocket";
+      tierText = "Guter Start – du weißt jetzt mehr als vorher!";
       tierMsg = "Genau zum Entdecken ist die Ausstellung da. Schau dir die Touren an und hol dir beim nächsten Versuch mehr XP.";
     }
 
@@ -2428,7 +2660,7 @@
       marathon: ["marathonXp", "marathonScore"],
     };
     const [xpKey, scoreKey] = recMap[state.mode] || recMap.full;
-    const isNewBest = state.xp > store[xpKey];
+    const isNewBest = state.topic === "alle" && state.xp > store[xpKey];
     if (isNewBest) {
       store[xpKey] = state.xp;
       store[scoreKey] = `${state.correct}/${total}`;
@@ -2437,11 +2669,11 @@
 
     // Abzeichen (alle erreichbar, stärken Erfolgserlebnisse)
     const badges = [];
-    badges.push(["🎓", "Neugier-Abzeichen", "Quiz bis zum Ende gespielt"]);
-    if (state.bestStreak >= 3) badges.push(["🔥", "Serien-Held:in", `${state.bestStreak} Treffer in Folge`]);
-    if (state.firstTry >= Math.ceil(total / 2)) badges.push(["⚡", "Blitzmerker:in", `${state.firstTry} Volltreffer beim 1. Versuch`]);
-    if (state.jokersUsed === 0) badges.push(["🎯", "Ohne Joker", "Kein 50:50 gebraucht"]);
-    if (state.correct === total) badges.push(["👑", "Perfekte Runde", "Alle Fragen richtig"]);
+    badges.push(["cap", "Neugier-Abzeichen", "Quiz bis zum Ende gespielt"]);
+    if (state.bestStreak >= 3) badges.push(["flame", "Serien-Held:in", `${state.bestStreak} Treffer in Folge`]);
+    if (state.firstTry >= Math.ceil(total / 2)) badges.push(["bolt", "Blitzmerker:in", `${state.firstTry} Volltreffer beim 1. Versuch`]);
+    if (state.jokersUsed === 0) badges.push(["target", "Ohne Joker", "Kein 50:50 gebraucht"]);
+    if (state.correct === total) badges.push(["crown", "Perfekte Runde", "Alle Fragen richtig"]);
 
     const ring = el("progress", {
       class: "qa-ring",
@@ -2452,27 +2684,77 @@
     });
     ring.style.setProperty("--value", "0");
 
-    const title = el("h2", { class: "qa-result__title", tabindex: "-1" }, tierTitle);
+    const title = el("h2", { class: "qa-result__title", tabindex: "-1" },
+      tierText,
+      " ",
+      posterIcon(tierIcon, "qa-icon--lg"));
 
-    const confetti = el("div", { class: "qa-confetti", "aria-hidden": "true" });
-    for (let i = 0; i < 28; i++) {
-      const piece = el("span");
-      piece.style.setProperty("--x", `${Math.round(Math.random() * 100)}%`);
-      piece.style.setProperty("--d", `${(Math.random() * 0.6).toFixed(2)}s`);
-      piece.style.setProperty("--r", `${Math.round(Math.random() * 540 - 270)}deg`);
-      piece.style.setProperty("--c", ["#E5A93B", "#8F2D36", "#1E5650", "#E9A7B5", "#A9CB80"][i % 5]);
-      confetti.append(piece);
+    const confetti = prefersReducedMotion.matches ? null : el("div", { class: "qa-confetti", "aria-hidden": "true" });
+    if (confetti) {
+      for (let i = 0; i < 28; i++) {
+        const piece = el("span");
+        piece.style.setProperty("--x", `${Math.round(Math.random() * 100)}%`);
+        piece.style.setProperty("--d", `${(Math.random() * 0.6).toFixed(2)}s`);
+        piece.style.setProperty("--r", `${Math.round(Math.random() * 540 - 270)}deg`);
+        piece.style.setProperty("--c", ["#E5A93B", "#8F2D36", "#1E5650", "#E9A7B5", "#A9CB80"][i % 5]);
+        confetti.append(piece);
+      }
     }
 
     const reviewList = el("ol", { class: "qa-review", role: "list" });
     state.answers.forEach((a, i) => {
+      const badgeEl = el("span", { class: "qa-review__badge" });
+      if (a.isCorrect && !a.secondTry) {
+        badgeEl.append(posterIcon("bolt", "qa-icon--xs"), ` Frage ${i + 1} · Volltreffer`);
+      } else if (a.isCorrect) {
+        badgeEl.textContent = `✓ Frage ${i + 1} · 2. Versuch`;
+      } else {
+        badgeEl.append(posterIcon("star", "qa-icon--xs"), ` Frage ${i + 1} · Dazugelernt`);
+      }
       reviewList.append(el("li", { class: `qa-review__item ${a.isCorrect ? "is-correct" : "is-missed"}` },
-        el("span", { class: "qa-review__badge" },
-          a.isCorrect ? (a.secondTry ? `✓ Frage ${i + 1} · 2. Versuch` : `⚡ Frage ${i + 1} · Volltreffer`) : `★ Frage ${i + 1} · Dazugelernt`),
+        badgeEl,
         el("p", { class: "qa-review__q" }, a.q.question),
         el("p", { class: "qa-review__a" },
           a.isCorrect ? `Antwort: ${a.q.options[a.q.correctIndex]}` : `Deine Wahl: ${a.chosenText} · Richtig: ${a.q.options[a.q.correctIndex]}`),
         el("a", { class: "qa-review__link", href: a.q.linkHref }, `${a.q.linkLabel} →`)));
+    });
+
+    // 0-Tracking Ergebnis-Teilen / Kopieren-Button (SVG bleibt bei Textwechsel 100 % erhalten!)
+    const shareLabel = el("span", { class: "qa-share-btn__label" }, "Ergebnis teilen");
+    const shareStatus = el("p", { class: "qa-share-status visually-hidden", role: "status", "aria-live": "polite" });
+    const shareBtn = el("button", { type: "button", class: "qa-btn qa-btn--ghost qa-share-btn" },
+      posterIcon("share", "qa-icon--sm"),
+      shareLabel);
+    let shareResetTimer = null;
+    shareBtn.addEventListener("click", async () => {
+      const shareText = `Ich habe ${state.correct}/${total} im BHM-Quiz geschafft – knackst du meinen Rekord? ${window.location.href}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, text: shareText, url: window.location.href });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(shareText);
+          shareLabel.textContent = "Ergebnis kopiert!";
+          shareStatus.textContent = "Ergebnis in die Zwischenablage kopiert.";
+          shareBtn.classList.add("is-copied");
+          if (shareResetTimer) clearTimeout(shareResetTimer);
+          shareResetTimer = setTimeout(() => {
+            shareLabel.textContent = "Ergebnis teilen";
+            shareBtn.classList.remove("is-copied");
+            shareResetTimer = null;
+          }, 2200);
+          return;
+        } catch {
+          // Zwischenablage blockiert
+        }
+      }
+      shareStatus.classList.remove("visually-hidden");
+      shareStatus.textContent = shareText;
     });
 
     const againBtn = el("button", { type: "button", class: "qa-btn qa-btn--go" }, "Neue Zufallsrunde spielen");
@@ -2488,19 +2770,23 @@
       title,
       el("p", { class: "qa-result__msg" }, tierMsg),
       el("ul", { class: "qa-result__stats", role: "list" },
-        el("li", null, `⭐ ${formatXp(state.xp)} XP`),
-        el("li", null, `⚡ ${state.firstTry} Volltreffer`),
-        el("li", null, `🔥 Beste Serie: ${state.bestStreak}`)),
-      isNewBest ? el("p", { class: "qa-result__record" }, "🏆 Neuer persönlicher Rekord!") : null,
+        el("li", null, posterIcon("star", "qa-icon--xs"), ` ${formatXp(state.xp)} XP`),
+        el("li", null, posterIcon("bolt", "qa-icon--xs"), ` ${state.firstTry} Volltreffer`),
+        el("li", null, posterIcon("flame", "qa-icon--xs"), ` Beste Serie: ${state.bestStreak}`)),
+      isNewBest
+        ? el("p", { class: "qa-result__record" }, posterIcon("trophy", "qa-icon--sm"), " Neuer persönlicher Rekord!")
+        : null,
       el("h3", { class: "qa-result__sub" }, "Deine Abzeichen"),
       el("ul", { class: "qa-badges", role: "list" },
-        ...badges.map(([icon, name, desc]) => el("li", { class: "qa-badge" },
-          el("span", { class: "qa-badge__icon", "aria-hidden": "true" }, icon),
+        ...badges.map(([iconName, name, desc]) => el("li", { class: "qa-badge" },
+          el("span", { class: "qa-badge__icon", "aria-hidden": "true" }, posterIcon(iconName, "qa-icon--md")),
           el("span", { class: "qa-badge__text" }, el("strong", null, name), el("span", null, desc))))),
       el("div", { class: "qa-result__actions" },
         againBtn,
+        shareBtn,
         el("a", { class: "qa-btn qa-btn--ghost", href: "../touren/" }, "Themen-Touren entdecken"),
         el("a", { class: "qa-btn qa-btn--ghost", href: "../weltkarte/" }, "3D-Weltkarte")),
+      shareStatus,
       el("details", { class: "qa-review-wrap" },
         el("summary", null, "Rückblick: alle Fragen & Aha-Fakten"),
         reviewList));

@@ -37,21 +37,6 @@
     },
   };
 
-  function el(tag, attrs, text) {
-    const node = document.createElement(tag);
-    if (attrs) {
-      Object.entries(attrs).forEach(([k, v]) => {
-        if (v !== null && v !== undefined) {
-          node.setAttribute(k, String(v));
-        }
-      });
-    }
-    if (text !== undefined) {
-      node.textContent = text;
-    }
-    return node;
-  }
-
   function initExploreWorldMapAndTimeline() {
     const timelineList = document.getElementById("explore-timeline");
     if (!timelineList) return;
@@ -106,7 +91,27 @@
       // URLSearchParams nicht verfügbar – Standardwerte bleiben aktiv
     }
 
-    function syncControls() {
+    function syncUrlParams() {
+      if (!window.history || typeof window.history.replaceState !== "function") return;
+      try {
+        const url = new URL(window.location.href);
+        if (activeRegion !== "alle") url.searchParams.set("region", activeRegion);
+        else url.searchParams.delete("region");
+        if (activeType !== "alle") url.searchParams.set("typ", activeType);
+        else url.searchParams.delete("typ");
+        if (activeEpoch !== "alle") url.searchParams.set("epoche", activeEpoch);
+        else url.searchParams.delete("epoche");
+        const next = url.pathname + url.search + url.hash;
+        const current = window.location.pathname + window.location.search + window.location.hash;
+        if (next !== current) {
+          window.history.replaceState(null, "", next);
+        }
+      } catch {
+        // URL-Sync optional
+      }
+    }
+
+    function syncControls(updateUrl = true) {
       if (regionSelect) regionSelect.value = activeRegion;
       if (epochSelect) epochSelect.value = activeEpoch;
       if (typeSelect) typeSelect.value = activeType;
@@ -139,8 +144,13 @@
         const q = new URLSearchParams();
         if (activeRegion !== "alle") q.set("region", activeRegion);
         if (activeEpoch !== "alle") q.set("epoche", activeEpoch);
+        if (activeType !== "alle") q.set("typ", activeType);
         const qs = q.toString();
         launch3dBtn.setAttribute("href", qs ? `../weltkarte/?${qs}` : "../weltkarte/");
+      }
+
+      if (updateUrl) {
+        syncUrlParams();
       }
     }
 
@@ -250,7 +260,7 @@
       } else {
         activeRegion = regionId;
       }
-      syncControls();
+      syncControls(true);
       applyFilters();
     }
 
@@ -263,7 +273,7 @@
     if (epochSelect) {
       epochSelect.addEventListener("change", () => {
         activeEpoch = epochSelect.value || "alle";
-        syncControls();
+        syncControls(true);
         applyFilters();
       });
     }
@@ -271,7 +281,7 @@
     if (typeSelect) {
       typeSelect.addEventListener("change", () => {
         activeType = typeSelect.value || "alle";
-        syncControls();
+        syncControls(true);
         applyFilters();
       });
     }
@@ -295,6 +305,7 @@
         });
       }
       document.addEventListener("keydown", (e) => {
+        if (document.querySelector("dialog[open]")) return;
         if (e.key === "Escape" && !searchPopover.hidden) {
           toggleSearchPopover(false);
           searchToggleBtn.focus({ preventScroll: true });
@@ -329,7 +340,7 @@
     typeButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         activeType = btn.dataset.type || "alle";
-        syncControls();
+        syncControls(true);
         applyFilters();
       });
     });
@@ -337,7 +348,7 @@
     epochButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         activeEpoch = btn.dataset.epoch || "alle";
-        syncControls();
+        syncControls(true);
         applyFilters();
       });
     });
@@ -347,7 +358,7 @@
       searchInput.addEventListener("input", () => {
         if (debounceTimer) clearTimeout(debounceTimer);
         debounceTimer = setTimeout(() => {
-          syncControls();
+          syncControls(false);
           applyFilters();
         }, 80);
       });
@@ -358,7 +369,7 @@
       activeType = "alle";
       activeEpoch = "alle";
       if (searchInput) searchInput.value = "";
-      syncControls();
+      syncControls(true);
       applyFilters();
     }
 
@@ -370,7 +381,7 @@
       resetBtn.addEventListener("click", resetAllExploreFilters);
     }
 
-    syncControls();
+    syncControls(false);
     applyFilters();
   }
 
@@ -378,18 +389,40 @@
     const btn = document.getElementById("scroll-top-btn");
     if (!btn) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let hideTimer = null;
+    let scrollRaf = 0;
+
+    const clearHideTimer = () => {
+      if (hideTimer) {
+        window.clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+    };
 
     const syncVisibility = () => {
+      scrollRaf = 0;
       const show = window.scrollY > 320;
       if (show) {
-        btn.hidden = false;
-        window.requestAnimationFrame(() => btn.classList.add("is-visible"));
+        clearHideTimer();
+        if (btn.hidden) {
+          btn.hidden = false;
+          window.requestAnimationFrame(() => btn.classList.add("is-visible"));
+        } else {
+          btn.classList.add("is-visible");
+        }
       } else {
         btn.classList.remove("is-visible");
-        window.setTimeout(() => {
+        clearHideTimer();
+        hideTimer = window.setTimeout(() => {
+          hideTimer = null;
           if (window.scrollY <= 320) btn.hidden = true;
         }, 220);
       }
+    };
+
+    const onScroll = () => {
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(syncVisibility);
     };
 
     btn.addEventListener("click", () => {
@@ -399,7 +432,7 @@
       });
     });
 
-    window.addEventListener("scroll", syncVisibility, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     syncVisibility();
   }
 

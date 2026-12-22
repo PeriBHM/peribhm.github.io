@@ -3,27 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <title>Malcolm X – Black History Month</title>
   <meta name="description" content="Malcolm X: Menschenrechtsaktivist, Redner &amp; Vordenker von Black Power. Porträt, vertiefte Biografie, Zeitstrahl, Fakten und geprüfte Quellen zum Black History Month.">
-  <meta name="theme-color" content="#FDF7E7">
+  <meta name="theme-color" content="#FAF7F0">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
-  <link rel="canonical" href="https://tobiasjana11-bot.github.io/bhm-ausstellung/p/malcolm-x/">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="canonical" href="https://peribhm.github.io/p/malcolm-x/">
+  <link rel="expect" href="#main-content" blocking="render">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="de_AT">
   <meta property="og:site_name" content="Black History Month – Digitale Ausstellung">
   <meta property="og:title" content="Malcolm X – Black History Month">
   <meta property="og:description" content="Malcolm X: Menschenrechtsaktivist, Redner &amp; Vordenker von Black Power. Porträt, vertiefte Biografie, Zeitstrahl, Fakten und geprüfte Quellen zum Black History Month.">
-  <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/p/malcolm-x/">
-  <meta property="og:image" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/malcolm-x.jpg">
-  <link rel="stylesheet" href="../../assets/style.css" integrity="sha384-RThfSm8OaYvAv0E8MkCFkF2mtNRCcZe/7TUs1dmvmeyecyUTjLD7M9RRB5t/HOI7" crossorigin="anonymous">
-  <script src="../../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../../datenschutz/"></script>
-  <script defer src="../../assets/app.js" integrity="sha384-AT/fpblTTO1GdfQxm1EpZ9w+LvZv5C0VHnWQMEP/c2a97feSvG4Ja/TOWDG3hdVO" crossorigin="anonymous"></script>
-  <script defer src="../../assets/cyborg-media.js" integrity="sha384-dabed/m0E6C6qaWj5L5J2RCv2GYjO1xVDNLPGAyetyR8BAuBazknl7AL1m4I9sJ/" crossorigin="anonymous"></script>
+  <meta property="og:url" content="https://peribhm.github.io/p/malcolm-x/">
+  <meta property="og:image" content="https://peribhm.github.io/assets/portraits/malcolm-x.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://peribhm.github.io/assets/portraits/malcolm-x.jpg">
+  <link rel="stylesheet" href="../../assets/style.css" integrity="sha384-3Tt7RUqE+sJKkDcUGi+SWCLssB8h5cp5IBQoAFO2xJaFIxpHn3hi1++VGEt9njnV" crossorigin="anonymous">
+  <script src="../../assets/cyborg-guard.js" integrity="sha384-6u9Lhz6+3p78qU++HosPuSgG7CAMADuzUneZJYvrk07n+tVaFhh5Dm0MmDdhrTXK" crossorigin="anonymous" data-privacy-href="../../datenschutz/"></script>
+  <script defer src="../../assets/app.js" integrity="sha384-UVvoukydPtNjiSQfMeQbMthWCz/sx8jOn8hSyOREgD2fxK3LHktjiFqZvorlzy8W" crossorigin="anonymous"></script>
+  <script defer src="../../assets/cyborg-media.js" integrity="sha384-bzmN4R34sYvxGApTpEnfsm9uzQYUI7tu5XAGsJLzBj863I76r2WhUMgQqRxT8M1t" crossorigin="anonymous"></script>
 </head>
 <body class="poster-page" data-section="people" style="--person-primary: #8F2D36; --person-secondary: #1F4A5C; --person-accent: #E5A93B; --person-ink: #1C2440;">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+  <div class="read-progress" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="site-header__inner site-header__inner--narrow">
@@ -37,7 +42,7 @@
           <span>Persönlichkeiten</span>
           <span class="header-section-pill__dot" aria-hidden="true"></span>
         </span>
-        <button type="button" id="share-btn" class="btn btn--ghost header-share-btn" aria-label="Diese Seite teilen"><svg class="poster-ui-icon" viewBox="0 0 48 48" fill="none" stroke="#1C1F33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="34" cy="12" r="4.5" fill="#D99B26"/><circle cx="13" cy="24" r="4.5" fill="#8E2B3A"/><circle cx="34" cy="36" r="4.5" fill="#1B4D4F"/><path d="m17 21.8 13-7.6M17 26.2l13 7.6" stroke-width="2.4"/></svg><span>Teilen</span></button>
+        <button type="button" id="share-btn" class="btn btn--ghost header-share-btn" aria-label="Diese Seite teilen"><svg class="poster-ui-icon" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="34" cy="12" r="4.5" fill="#D99B26"/><circle cx="13" cy="24" r="4.5" fill="#8E2B3A"/><circle cx="34" cy="36" r="4.5" fill="#1B4D4F"/><path d="m17 21.8 13-7.6M17 26.2l13 7.6" stroke-width="2.4"/></svg><span class="header-share-btn__label">Teilen</span></button>
         <button type="button" id="nav-drawer-open" class="menu-trigger" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menü und Bereiche öffnen">
           <span class="menu-trigger__bars" aria-hidden="true">
             <span></span>
@@ -49,7 +54,7 @@
       </div>
     </div>
   </header>
-  <dialog class="nav-drawer" id="nav-drawer" aria-label="Bereiche der Ausstellung">
+  <dialog class="nav-drawer" id="nav-drawer" closedby="any" aria-label="Bereiche der Ausstellung">
     <div class="nav-drawer__scroller">
       <nav class="nav-drawer__sheet" aria-label="Hauptnavigation">
         <div class="nav-drawer__head">
@@ -187,9 +192,10 @@
           </div>
         </div>
         <div class="poster-header__emblems">
-          <div class="person-poster-symbol" style="--sym-p: #8F2D36; --sym-s: #1F4A5C; --sym-a: #E5A93B;" aria-hidden="true">
-            <svg class="poster-sym poster-sym--lg" viewBox="0 0 48 48" fill="none" stroke="#1C1F33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="18" width="15" height="12" rx="3" fill="#FAF7F0"/><rect x="27" y="18" width="15" height="12" rx="3" fill="#FAF7F0"/><path d="M6 19h15M27 19h15" stroke="var(--sym-p, #8E2B3A)" stroke-width="4"/><path d="M21 23h6"/></svg>
-          </div>
+          <figure class="person-poster-symbol-wrap" style="--sym-p: #8F2D36; --sym-s: #1F4A5C; --sym-a: #E5A93B; --sym-ink: #1C2440;">
+            <span class="person-poster-symbol"><svg class="poster-sym poster-sym--lg" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Brille &amp; Klarblick"><title>Brille &amp; Klarblick</title><rect x="6" y="19" width="15" height="12" rx="3" fill="#FAF7F0"/><rect x="27" y="19" width="15" height="12" rx="3" fill="#FAF7F0"/><path d="M6 19.5h15v3H6zM27 19.5h15v3H27z" fill="var(--sym-p, #8E2B3A)" stroke="var(--sym-ink, #1C1F33)" stroke-width="1.8"/><path d="M10 27.5l3-3M31 27.5l3-3" stroke="var(--sym-s, #1B4D4F)" stroke-width="2"/><path d="M21 23h6" stroke-width="2.4"/><path d="M24 8l1.6 3.6 3.6 1.2-3.6 1.2L24 17.6l-1.6-3.6-3.6-1.2 3.6-1.2L24 8Z" fill="var(--sym-a, #D99B26)" stroke-width="1.6"/></svg></span>
+            <figcaption class="person-poster-symbol__caption">Brille &amp; Klarblick</figcaption>
+          </figure>
           <div class="dates-medallion" aria-label="Lebensdaten oder Meilenstein: ✶ 1925 · † 1965">
             ✶ 1925<br>† 1965
           </div>
@@ -201,7 +207,7 @@
           <figure class="person-portrait portrait-frame">
             <div class="person-portrait__stage">
               <img src="../../assets/portraits/malcolm-x.jpg" alt="Porträt von Malcolm X" data-source-url="https://www.britannica.com/biography/Malcolm-X" data-source-label="Encyclopaedia Britannica – Malcolm X (britannica.com)" width="454" height="701" fetchpriority="high" decoding="async">
-              <button type="button" class="portrait-zoom-btn" data-cyborg-zoom aria-label="Porträt von Malcolm X im Vollbild öffnen und zoomen"><svg class="poster-ui-icon" viewBox="0 0 48 48" fill="none" stroke="#1C1F33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="21" r="11" fill="#FAF7F0"/><path d="m38 38-9-9M21 16v10M16 21h10" stroke="#8E2B3A" stroke-width="2.8"/></svg><span>Vollbild</span></button>
+              <button type="button" class="portrait-zoom-btn" data-cyborg-zoom aria-label="Porträt von Malcolm X im Vollbild öffnen und zoomen"><svg class="poster-ui-icon" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="21" r="11" fill="#FAF7F0"/><path d="m38 38-9-9M21 16v10M16 21h10" stroke="#8E2B3A" stroke-width="2.8"/></svg><span>Vollbild</span></button>
             </div>
             <figcaption class="photo-credit">Bildquelle: <a href="https://www.britannica.com/biography/Malcolm-X" target="_blank" rel="noopener noreferrer">Encyclopaedia Britannica – Malcolm X (britannica.com) ↗</a></figcaption>
           </figure>
@@ -286,6 +292,12 @@
           <li>Die 1965 posthum erschienene The Autobiography of Malcolm X (mit Alex Haley) zählt zu den einflussreichsten politischen Büchern des 20. Jahrhunderts.</li>
           <li>Im Jahr 2021 wurden zwei 1966 verurteilte Männer (Muhammad Aziz und Khalil Islam) nach jahrzehntelanger Recherche offiziell entlastet, da FBI und NYPD entscheidende Beweise zurückgehalten hatten.</li>
         </ul>
+      </section>
+      <section class="tour-badges-section" aria-label="Zugehörige Themen-Touren">
+        <p class="tour-badges-section__label">Teil von Themen-Tour (inkl. Audio-Guide DE/EN):</p>
+        <div class="tour-badges-list">
+          <a href="../../touren/tour-weg-zur-gleichberechtigung/?station=malcolm-x" class="tour-badge-link" style="--tour-primary: #4E2F63; --tour-accent: #E9A7B5;"><span class="tour-badge-link__num">Tour 5</span><span class="tour-badge-link__title">Der lange Weg zur Gleichberechtigung in den USA</span><span aria-hidden="true">→</span></a>
+        </div>
       </section>
 
       <section class="related-section" aria-labelledby="sec-related-events">
@@ -420,24 +432,89 @@
           <span class="pager-link__name">Angela Davis</span>
         </a>
       </nav>
+      <footer class="poster-footband" aria-label="Plakat-Signatur">
+        <span class="poster-footband__star" aria-hidden="true">★</span>
+        <span class="poster-footband__text">BÜRGERRECHTE &amp; WIDERSTAND · BLACK HISTORY MONTH</span>
+        <span class="poster-footband__star" aria-hidden="true">★</span>
+      </footer>
     </article>
+
+    <nav class="journey-strip" aria-label="Weiter durch die Ausstellung">
+      <div class="journey-strip__head">
+        <h2 class="journey-strip__title">Weiter durch die Ausstellung</h2>
+        <span class="journey-strip__fsk">FSK 0 · Für alle Altersgruppen</span>
+      </div>
+      <div class="journey-strip__grid">
+        <a href="../../" class="journey-card" aria-current="page">
+          <span class="journey-card__top"><span>Persönlichkeiten (56)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Porträts, Biografien, Zeitstrahlen & Quellen</span>
+        </a>
+        <a href="../../ereignisse/" class="journey-card">
+          <span class="journey-card__top"><span>Momente (50)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Meilensteine von 1235 bis heute</span>
+        </a>
+        <a href="../../gedenken/" class="journey-card">
+          <span class="journey-card__top"><span>Mahnmale & Gedenken (30)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Schwere Kapitel · würdevoll & FSK 0</span>
+        </a>
+        <a href="../../jetztzeit/" class="journey-card">
+          <span class="journey-card__top"><span>Jetztzeit (44)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">44 Stimmen · DACH & International · 31 CC-Porträts</span>
+        </a>
+        <a href="../../podcasts/" class="journey-card">
+          <span class="journey-card__top"><span>Podcasts & Vereine (24)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">17 Podcasts & 7 DACH-Kollektive zum Weiterhören</span>
+        </a>
+        <a href="../../weltkarte/" class="journey-card">
+          <span class="journey-card__top"><span>3D-Weltkarte</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">136 Stationen interaktiv anfliegen</span>
+        </a>
+        <a href="../../touren/" class="journey-card">
+          <span class="journey-card__top"><span>7 Touren</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Klickbare Zeitstrahl-Entdeckungsreisen</span>
+        </a>
+        <a href="../../quiz/" class="journey-card">
+          <span class="journey-card__top"><span>Quiz-App</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">100 Fragen · Zufallsmodus & Rekorde</span>
+        </a>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__inner site-footer__inner--narrow">
-      <span class="site-footer__brand">★ BLACK HISTORY MONTH · DIGITALE AUSSTELLUNG ★</span>
-      <span class="site-footer__links">
-        <a href="../../">Persönlichkeiten (56)</a>
-        <a href="../../ereignisse/">Momente (50)</a>
-        <a href="../../gedenken/">Gedenken (30)</a>
-        <a href="../../jetztzeit/">Jetztzeit (44)</a>
-        <a href="../../podcasts/">Podcasts &amp; Vereine (24)</a>
-        <a href="../../entdecken/">Zeitreise</a>
-        <a href="../../weltkarte/">3D-Weltkarte</a>
-        <a href="../../touren/">Touren</a>
-        <a href="../../quiz/">Quiz-App</a>
-        <a href="../../datenschutz/">Datenschutz &amp; Sicherheit</a>
-      </span>
+      <div class="site-footer__grid">
+        <div class="site-footer__col site-footer__col--brand">
+          <span class="site-footer__brand">★ BLACK HISTORY MONTH ★</span>
+          <p class="site-footer__tagline">Digitale Ausstellung zum Black History Month · FSK 0 · Österreich, Deutschland &amp; Schweiz</p>
+        </div>
+        <nav class="site-footer__col" aria-label="Ausstellung">
+          <p class="site-footer__heading">Ausstellung</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="../../">Persönlichkeiten (56)</a></li>
+            <li><a href="../../ereignisse/">Momente (50)</a></li>
+            <li><a href="../../gedenken/">Gedenken (30)</a></li>
+          </ul>
+        </nav>
+        <nav class="site-footer__col" aria-label="Gegenwart">
+          <p class="site-footer__heading">Gegenwart</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="../../jetztzeit/">Jetztzeit (44)</a></li>
+            <li><a href="../../podcasts/">Podcasts &amp; Vereine (24)</a></li>
+            <li><a href="../../datenschutz/">Datenschutz &amp; Sicherheit</a></li>
+          </ul>
+        </nav>
+        <nav class="site-footer__col" aria-label="Entdecken">
+          <p class="site-footer__heading">Entdecken</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="../../entdecken/">Zeitreise</a></li>
+            <li><a href="../../weltkarte/">3D-Weltkarte</a></li>
+            <li><a href="../../touren/">7 Touren</a></li>
+            <li><a href="../../quiz/">Quiz-App (100)</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="site-footer__colophon">0 Tracking-Cookies · 0 Drittanbieter-Schriftarten · HTTPS, CSP &amp; SHA-384-SRI · peribhm.github.io</p>
     </div>
   </footer>
 </body>

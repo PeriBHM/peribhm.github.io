@@ -3,23 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <title>Datenschutz &amp; Sicherheit – Black History Month</title>
   <meta name="description" content="Transparente Informationen zu Datenschutz (DSGVO/DSG Österreich), HTTPS, Content Security Policy, Subresource Integrity, regionalem Zugriffsschutz und 24/7-Sicherheitsmonitoring.">
-  <meta name="theme-color" content="#FDF7E7">
+  <meta name="theme-color" content="#FAF7F0">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="canonical" href="https://tobiasjana11-bot.github.io/bhm-ausstellung/datenschutz/">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="canonical" href="https://peribhm.github.io/datenschutz/">
+  <link rel="expect" href="#main-content" blocking="render">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_AT">
   <meta property="og:site_name" content="Black History Month – Digitale Ausstellung">
   <meta property="og:title" content="Datenschutz &amp; Sicherheit – Black History Month">
   <meta property="og:description" content="Transparente Informationen zu Datenschutz (DSGVO/DSG Österreich), HTTPS, Content Security Policy, Subresource Integrity, regionalem Zugriffsschutz und 24/7-Sicherheitsmonitoring.">
-  <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/datenschutz/">
-  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-RThfSm8OaYvAv0E8MkCFkF2mtNRCcZe/7TUs1dmvmeyecyUTjLD7M9RRB5t/HOI7" crossorigin="anonymous">
-  <script src="../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../datenschutz/" data-cyborg-mode="privacy"></script>
-  <script defer src="../assets/app.js" integrity="sha384-AT/fpblTTO1GdfQxm1EpZ9w+LvZv5C0VHnWQMEP/c2a97feSvG4Ja/TOWDG3hdVO" crossorigin="anonymous"></script>
-  <script defer src="../assets/cyborg-media.js" integrity="sha384-dabed/m0E6C6qaWj5L5J2RCv2GYjO1xVDNLPGAyetyR8BAuBazknl7AL1m4I9sJ/" crossorigin="anonymous"></script>
+  <meta property="og:url" content="https://peribhm.github.io/datenschutz/">
+  <meta property="og:image" content="https://peribhm.github.io/assets/portraits/rosa-parks.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://peribhm.github.io/assets/portraits/rosa-parks.jpg">
+  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-3Tt7RUqE+sJKkDcUGi+SWCLssB8h5cp5IBQoAFO2xJaFIxpHn3hi1++VGEt9njnV" crossorigin="anonymous">
+  <script src="../assets/cyborg-guard.js" integrity="sha384-6u9Lhz6+3p78qU++HosPuSgG7CAMADuzUneZJYvrk07n+tVaFhh5Dm0MmDdhrTXK" crossorigin="anonymous" data-privacy-href="../datenschutz/" data-cyborg-mode="privacy"></script>
+  <script defer src="../assets/app.js" integrity="sha384-UVvoukydPtNjiSQfMeQbMthWCz/sx8jOn8hSyOREgD2fxK3LHktjiFqZvorlzy8W" crossorigin="anonymous"></script>
+  <script defer src="../assets/cyborg-media.js" integrity="sha384-bzmN4R34sYvxGApTpEnfsm9uzQYUI7tu5XAGsJLzBj863I76r2WhUMgQqRxT8M1t" crossorigin="anonymous"></script>
 </head>
 <body data-section="privacy">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -47,7 +52,7 @@
       </div>
     </div>
   </header>
-  <dialog class="nav-drawer" id="nav-drawer" aria-label="Bereiche der Ausstellung">
+  <dialog class="nav-drawer" id="nav-drawer" closedby="any" aria-label="Bereiche der Ausstellung">
     <div class="nav-drawer__scroller">
       <nav class="nav-drawer__sheet" aria-label="Hauptnavigation">
         <div class="nav-drawer__head">
@@ -178,7 +183,7 @@
       <h1 id="main-content" tabindex="-1">Datenschutz &amp; Sicherheit</h1>
       <p class="home-hero__lead">
         Diese digitale Ausstellung zum Black History Month folgt dem Grundsatz strikter Datensparsamkeit
-        (Art.&nbsp;5 DSGVO) und moderner Web-Sicherheit. Auf dieser Seite erfährst du vollständig und
+        (Art.&nbsp;5 DSGVO) und moderner Web-Sicherheit (Stand: Dezember 2026). Auf dieser Seite erfährst du vollständig und
         transparent, welche Schutzmechanismen aktiv sind und welche technischen Daten beim Besuch anfallen.
       </p>
       <div class="privacy-status-grid" aria-label="Aktive Schutzmaßnahmen im Überblick">
@@ -196,7 +201,7 @@
         </div>
         <div class="privacy-badge-card">
           <p class="privacy-badge-card__title">24/7-Integritätsmonitoring</p>
-          <p class="privacy-badge-card__desc">Stündliche automatische SHA-256-, TLS- und Schadcode-Prüfung rund um die Uhr.</p>
+          <p class="privacy-badge-card__desc">Automatisierte SHA-256-, TLS- und Schadcode-Prüfung über GitHub Actions.</p>
         </div>
       </div>
     </header>
@@ -208,12 +213,16 @@
         Formulare, Kommentare oder Datei-Uploads. Es werden <strong>keine Tracking-Cookies</strong>,
         <strong>keine Analyse-Tracker</strong> und <strong>keine Drittanbieter-Schriftarten</strong>
         (wie Google Fonts) geladen – die Darstellung erfolgt ausschließlich über lokale Systemschriften.
+        Das gilt auch für die Gegenwarts-Bereiche <code>/jetztzeit/</code> (44 Profile,
+        31 lokal gehostete Creative-Commons-Porträts) und <code>/podcasts/</code>
+        (17 Podcasts &amp; 7 DACH-Kollektive): Alle Bilder liegen direkt
+        im eigenen Repository; externe Links zu Podcasts, Vereinen und Quellen werden erst durch deinen Klick geöffnet.
       </p>
       <ul>
         <li><strong>Durchgängige HTTPS-Verschlüsselung (TLS):</strong> Sämtliche Seiten und Assets werden ausschließlich verschlüsselt ausgeliefert; unverschlüsselte HTTP-Anfragen werden automatisch auf HTTPS umgeleitet.</li>
-        <li><strong>Content Security Policy (CSP):</strong> Verhindert die Ausführung nicht autorisierter Skripte (<code>script-src 'self'</code>), sperrt Plugins (<code>object-src 'none'</code>) sowie Formular-Datenabfluss (<code>form-action 'none'</code>) und erzwingt HTTPS.</li>
+        <li><strong>Content Security Policy (CSP):</strong> Verhindert die Ausführung nicht autorisierter Skripte (<code>script-src 'self'</code>), sperrt Plugins (<code>object-src 'none'</code>), schützt gegen Base-Tag-Manipulation (<code>base-uri 'none'</code>) sowie Formular-Datenabfluss (<code>form-action 'none'</code>) und erzwingt HTTPS.</li>
         <li><strong>Subresource Integrity (SHA-384):</strong> Alle Stylesheets und Skripte tragen kryptografische SHA-384-Prüfsummen, damit der Browser manipulierte Dateien sofort blockiert.</li>
-        <li><strong>Referrer-Schutz (<code>no-referrer</code>):</strong> Beim Klick auf externe Quellenlinks wird deine Herkunftsadresse nicht an Drittseiten übermittelt; externe Links öffnen sicher mit <code>rel="noopener noreferrer"</code>.</li>
+        <li><strong>Referrer-Schutz (<code>no-referrer</code>):</strong> Beim Klick auf externe Quellen-, Podcast- oder Vereinslinks wird deine Herkunftsadresse nicht an Drittseiten übermittelt; externe Links öffnen sicher mit <code>rel="noopener noreferrer"</code>.</li>
       </ul>
     </section>
 
@@ -236,30 +245,29 @@
     <section class="privacy-section" aria-labelledby="sec-geolocation">
       <h2 id="sec-geolocation">3. Regionaler Zugangsschutz (Österreich – Wien &amp; Umgebung)</h2>
       <p>
-        Diese digitale Ausstellung ist aktuell gezielt für Besucher:innen in <strong>Wien und Umgebung (Österreich,
-        Radius 65&nbsp;km um das Wiener Stadtzentrum)</strong> freigeschaltet. Zur Umsetzung dieses regionalen
+        Diese digitale Ausstellung ist gezielt für Besucher:innen in <strong>Wien und Umgebung (Österreich,
+        Radius 65&nbsp;km um das Wiener Stadtzentrum)</strong> freigeschaltet (Stand: Dezember 2026). Zur Umsetzung dieses regionalen
         Zugangsschutzes prüft das lokale Schutzmodul (<code>assets/cyborg-guard.js</code>) beim Aufruf einer
         Ausstellungsseite über eine verschlüsselte HTTPS-Abfrage die ungefähre geografische Region deiner
         Verbindung (Rechtsgrundlage: berechtigtes Interesse an Zugriffsschutz und Missbrauchsabwehr gemäß
         Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO).
       </p>
       <ul>
-        <li><strong>Abfragekette (datensparsam, ohne Cookies &amp; ohne Referrer):</strong> Zuerst <code>get.geojs.io</code>, bei Ausfall als Fallback <code>ipwho.is</code> bzw. <code>ipapi.co</code>.</li>
-        <li><strong>Keine dauerhafte IP-Speicherung:</strong> Deine IP-Adresse wird von unserer Webseite zu keinem Zeitpunkt gespeichert oder protokolliert. Lediglich das Prüfergebnis (Zulassungsstatus und grober Regionscode, z.&nbsp;B. <code>AT · Vienna</code>) wird für 30&nbsp;Minuten im flüchtigen <code>sessionStorage</code> deines Browsers zwischengespeichert und beim Schließen des Tabs automatisch gelöscht.</li>
+        <li><strong>Parallele Abfrage (<code>Promise.any</code>, ohne Cookies &amp; ohne Referrer):</strong> <code>get.geojs.io</code>, <code>ipwho.is</code> und <code>ipapi.co</code> werden parallel mit kurzem Timeout (2,5&nbsp;s) abgefragt; sobald der erste Dienst ein gültiges Ergebnis liefert, werden die übrigen Abfragen sofort abgebrochen.</li>
+        <li><strong>Keine dauerhafte IP-Speicherung:</strong> Deine IP-Adresse wird von unserer Webseite zu keinem Zeitpunkt gespeichert oder protokolliert. Lediglich das Prüfergebnis (Zulassungsstatus und grober Regionscode, z.&nbsp;B. <code>AT · Vienna</code>) wird für 30&nbsp;Minuten im flüchtigen <code>sessionStorage</code> (Schlüssel <code>cyborg_geo_v1</code>) zwischengespeichert und beim Schließen des Tabs automatisch gelöscht.</li>
         <li><strong>Immer zugängliche Datenschutzseite:</strong> Diese Seite (<code>datenschutz/</code>) ist bewusst von der regionalen Sperre ausgenommen, damit die Datenschutzinformationen jederzeit weltweit abrufbar bleiben.</li>
       </ul>
     </section>
 
     <section class="privacy-section" aria-labelledby="sec-monitoring">
-      <h2 id="sec-monitoring">4. Stündliches 24/7-Sicherheitsmonitoring &amp; datensparsames Zugriffs-Protokoll</h2>
+      <h2 id="sec-monitoring">4. Sicherheitsmonitoring &amp; lokaler Browser-Speicher</h2>
       <p>
         Zum Schutz vor Manipulation, Defacement, Schadcode-Einschleusung und unbefugten Änderungen überwacht
-        der automatisierte <strong>CYBORG-Sicherheitswächter</strong> diese Webseite rund um die Uhr
-        <strong>jede Stunde automatisch (24/7)</strong> über GitHub Actions:
+        der automatisierte <strong>CYBORG-Sicherheitswächter</strong> diese Webseite über GitHub Actions:
       </p>
       <ul>
         <li>Überprüfung der HTTPS-/TLS-Zertifikatsgültigkeit und der automatischen HTTP-zu-HTTPS-Weiterleitung.</li>
-        <li>Kryptografischer Byte-für-Byte-SHA-256-Integritätsvergleich aller ausgelieferten Live-Dateien gegen das signierte Manifest (<code>security/integrity-manifest.sha256</code>).</li>
+        <li>Kryptografischer Byte-für-Byte-SHA-256-Integritätsvergleich aller ausgelieferten Live-Dateien gegen das Manifest (<code>security/integrity-manifest.sha256</code>).</li>
         <li>Automatischer Scan aller HTML-, CSS- und JavaScript-Dateien auf Schadcode, unzulässige Skripte, CSP- und SRI-Vollständigkeit sowie Repository-Berechtigungen.</li>
         <li>Auswertung rein aggregierter, anonymer 14-Tage-Seitenaufrufzahlen über die GitHub-Traffic-Statistik (ohne Personenbezug oder einzelne IP-Adressen).</li>
       </ul>
@@ -275,21 +283,19 @@
       </div>
       <p>
         <strong>CYBORG Fotoschutz &amp; Vollbild-Zoom:</strong> Alle historischen Porträts auf dieser Website sind
-        im Browser durch den CYBORG-Mediaschutz abgesichert (Deaktivierung von Rechtsklick/Drag-and-Drop, Druck-Schutz,
+        im Browser durch den CYBORG-Mediaschutz abgesichert (Deaktivierung von Rechtsklick/Drag-and-Drop,
         Vollbild-Ansicht über geschütztes Canvas mit dezentem Wasserzeichen sowie automatisches Ausblenden bei
         bekannten Screenshot-Tastenkürzeln oder Fokusverlust). <em>Offener technischer Hinweis:</em> Kein Webbrowser
         kann Betriebssystem-Screenshots oder externe Kameras vollständig blockieren – der Schutz greift so weit, wie
         moderne Webstandards es zulassen.
       </p>
       <p>
-        Die <strong>Quiz-App</strong> (<code>quiz/</code>) merkt sich in deinem Browser nur deine persönlichen
-        Rekorde (XP und Anzahl richtiger Antworten je Modus), die IDs bereits gespielter Fragen für den
-        Zufallsgenerator (damit jede Runde möglichst neue Fragen bringt) sowie, ob die Soundeffekte an- oder
-        ausgeschaltet sind (<code>bhm_quiz_app</code> im <code>localStorage</code>). Ebenso merken sich die
-        <strong>interaktiven Touren</strong> (<code>touren/</code>) lokal deine besuchten Stationen, aufgedeckten
-        Aha-Fakten und gesammelten Stempel (<code>bhm_tour_progress</code> im <code>localStorage</code>). Es gibt
-        dabei kein Konto, keine Namen und keine Übertragung an Server – die Daten bleiben ausschließlich auf
-        deinem Gerät. Du kannst sie jederzeit über die Browser-Einstellungen („Websitedaten löschen“) entfernen.
+        <strong>Weitere rein lokale Speicher-Schlüssel (<code>localStorage</code>):</strong>
+        Die <strong>Quiz-App</strong> (<code>quiz/</code>) merkt sich lokal unter <code>bhm_quiz_app</code> deine persönlichen
+        Rekorde (XP und richtige Antworten je Modus), bereits gespielte Frage-IDs sowie den Sound-Status.
+        Die <strong>interaktiven Touren</strong> (<code>touren/</code>) speichern unter <code>bhm_tour_progress</code>
+        deine besuchten Stationen, aufgedeckten Aha-Fakten und Stempelpass-Einträge. Es gibt kein Konto, keine Namen
+        und keine Übertragung an Server – du kannst alle Werte jederzeit über die Browser-Einstellungen („Websitedaten löschen“) entfernen.
       </p>
     </section>
 
@@ -314,23 +320,83 @@
         Website: <a href="https://www.dsb.gv.at/" target="_blank" rel="noopener noreferrer">dsb.gv.at ↗</a>.
       </p>
     </section>
+
+    <nav class="journey-strip" aria-label="Weiter durch die Ausstellung">
+      <div class="journey-strip__head">
+        <h2 class="journey-strip__title">Weiter durch die Ausstellung</h2>
+        <span class="journey-strip__fsk">FSK 0 · Für alle Altersgruppen</span>
+      </div>
+      <div class="journey-strip__grid">
+        <a href="../" class="journey-card">
+          <span class="journey-card__top"><span>Persönlichkeiten (56)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Porträts, Biografien, Zeitstrahlen & Quellen</span>
+        </a>
+        <a href="../ereignisse/" class="journey-card">
+          <span class="journey-card__top"><span>Momente (50)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Meilensteine von 1235 bis heute</span>
+        </a>
+        <a href="../gedenken/" class="journey-card">
+          <span class="journey-card__top"><span>Mahnmale & Gedenken (30)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Schwere Kapitel · würdevoll & FSK 0</span>
+        </a>
+        <a href="../jetztzeit/" class="journey-card">
+          <span class="journey-card__top"><span>Jetztzeit (44)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">44 Stimmen · DACH & International · 31 CC-Porträts</span>
+        </a>
+        <a href="../podcasts/" class="journey-card">
+          <span class="journey-card__top"><span>Podcasts & Vereine (24)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">17 Podcasts & 7 DACH-Kollektive zum Weiterhören</span>
+        </a>
+        <a href="../weltkarte/" class="journey-card">
+          <span class="journey-card__top"><span>3D-Weltkarte</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">136 Stationen interaktiv anfliegen</span>
+        </a>
+        <a href="../touren/" class="journey-card">
+          <span class="journey-card__top"><span>7 Touren</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Klickbare Zeitstrahl-Entdeckungsreisen</span>
+        </a>
+        <a href="../quiz/" class="journey-card">
+          <span class="journey-card__top"><span>Quiz-App</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">100 Fragen · Zufallsmodus & Rekorde</span>
+        </a>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__inner site-footer__inner--narrow">
-      <span class="site-footer__brand">★ BLACK HISTORY MONTH · DIGITALE AUSSTELLUNG ★</span>
-      <span class="site-footer__links">
-        <a href="../">Persönlichkeiten (56)</a>
-        <a href="../ereignisse/">Momente (50)</a>
-        <a href="../gedenken/">Gedenken (30)</a>
-        <a href="../jetztzeit/">Jetztzeit (44)</a>
-        <a href="../podcasts/">Podcasts &amp; Vereine (24)</a>
-        <a href="../entdecken/">Zeitreise</a>
-        <a href="../weltkarte/">3D-Weltkarte</a>
-        <a href="../touren/">Touren</a>
-        <a href="../quiz/">Quiz-App</a>
-        <a href="../datenschutz/">Datenschutz &amp; Sicherheit</a>
-      </span>
+      <div class="site-footer__grid">
+        <div class="site-footer__col site-footer__col--brand">
+          <span class="site-footer__brand">★ BLACK HISTORY MONTH ★</span>
+          <p class="site-footer__tagline">Digitale Ausstellung zum Black History Month · FSK 0 · Österreich, Deutschland &amp; Schweiz</p>
+        </div>
+        <nav class="site-footer__col" aria-label="Ausstellung">
+          <p class="site-footer__heading">Ausstellung</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="../">Persönlichkeiten (56)</a></li>
+            <li><a href="../ereignisse/">Momente (50)</a></li>
+            <li><a href="../gedenken/">Gedenken (30)</a></li>
+          </ul>
+        </nav>
+        <nav class="site-footer__col" aria-label="Gegenwart">
+          <p class="site-footer__heading">Gegenwart</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="../jetztzeit/">Jetztzeit (44)</a></li>
+            <li><a href="../podcasts/">Podcasts &amp; Vereine (24)</a></li>
+            <li><a href="../datenschutz/">Datenschutz &amp; Sicherheit</a></li>
+          </ul>
+        </nav>
+        <nav class="site-footer__col" aria-label="Entdecken">
+          <p class="site-footer__heading">Entdecken</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="../entdecken/">Zeitreise</a></li>
+            <li><a href="../weltkarte/">3D-Weltkarte</a></li>
+            <li><a href="../touren/">7 Touren</a></li>
+            <li><a href="../quiz/">Quiz-App (100)</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="site-footer__colophon">0 Tracking-Cookies · 0 Drittanbieter-Schriftarten · HTTPS, CSP &amp; SHA-384-SRI · peribhm.github.io</p>
     </div>
   </footer>
 </body>

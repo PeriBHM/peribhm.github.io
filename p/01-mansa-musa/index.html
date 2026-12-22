@@ -3,27 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <title>Mansa Musa – Black History Month</title>
   <meta name="description" content="Mansa Musa: Herrscher des Malireiches &amp; Förderer von Timbuktu. Porträt, vertiefte Biografie, Zeitstrahl, Fakten und geprüfte Quellen zum Black History Month.">
-  <meta name="theme-color" content="#FDF7E7">
+  <meta name="theme-color" content="#FAF7F0">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
-  <link rel="canonical" href="https://tobiasjana11-bot.github.io/bhm-ausstellung/p/01-mansa-musa/">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="canonical" href="https://peribhm.github.io/p/01-mansa-musa/">
+  <link rel="expect" href="#main-content" blocking="render">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="de_AT">
   <meta property="og:site_name" content="Black History Month – Digitale Ausstellung">
   <meta property="og:title" content="Mansa Musa – Black History Month">
   <meta property="og:description" content="Mansa Musa: Herrscher des Malireiches &amp; Förderer von Timbuktu. Porträt, vertiefte Biografie, Zeitstrahl, Fakten und geprüfte Quellen zum Black History Month.">
-  <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/p/01-mansa-musa/">
-  <meta property="og:image" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/01-mansa-musa.jpg">
-  <link rel="stylesheet" href="../../assets/style.css" integrity="sha384-RThfSm8OaYvAv0E8MkCFkF2mtNRCcZe/7TUs1dmvmeyecyUTjLD7M9RRB5t/HOI7" crossorigin="anonymous">
-  <script src="../../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../../datenschutz/"></script>
-  <script defer src="../../assets/app.js" integrity="sha384-AT/fpblTTO1GdfQxm1EpZ9w+LvZv5C0VHnWQMEP/c2a97feSvG4Ja/TOWDG3hdVO" crossorigin="anonymous"></script>
-  <script defer src="../../assets/cyborg-media.js" integrity="sha384-dabed/m0E6C6qaWj5L5J2RCv2GYjO1xVDNLPGAyetyR8BAuBazknl7AL1m4I9sJ/" crossorigin="anonymous"></script>
+  <meta property="og:url" content="https://peribhm.github.io/p/01-mansa-musa/">
+  <meta property="og:image" content="https://peribhm.github.io/assets/portraits/01-mansa-musa.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://peribhm.github.io/assets/portraits/01-mansa-musa.jpg">
+  <link rel="stylesheet" href="../../assets/style.css" integrity="sha384-3Tt7RUqE+sJKkDcUGi+SWCLssB8h5cp5IBQoAFO2xJaFIxpHn3hi1++VGEt9njnV" crossorigin="anonymous">
+  <script src="../../assets/cyborg-guard.js" integrity="sha384-6u9Lhz6+3p78qU++HosPuSgG7CAMADuzUneZJYvrk07n+tVaFhh5Dm0MmDdhrTXK" crossorigin="anonymous" data-privacy-href="../../datenschutz/"></script>
+  <script defer src="../../assets/app.js" integrity="sha384-UVvoukydPtNjiSQfMeQbMthWCz/sx8jOn8hSyOREgD2fxK3LHktjiFqZvorlzy8W" crossorigin="anonymous"></script>
+  <script defer src="../../assets/cyborg-media.js" integrity="sha384-bzmN4R34sYvxGApTpEnfsm9uzQYUI7tu5XAGsJLzBj863I76r2WhUMgQqRxT8M1t" crossorigin="anonymous"></script>
 </head>
 <body class="poster-page" data-section="people" style="--person-primary: #7A5210; --person-secondary: #1E3A68; --person-accent: #E8B238; --person-ink: #221B14;">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+  <div class="read-progress" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="site-header__inner site-header__inner--narrow">
@@ -37,7 +42,7 @@
           <span>Persönlichkeiten</span>
           <span class="header-section-pill__dot" aria-hidden="true"></span>
         </span>
-        <button type="button" id="share-btn" class="btn btn--ghost header-share-btn" aria-label="Diese Seite teilen"><svg class="poster-ui-icon" viewBox="0 0 48 48" fill="none" stroke="#1C1F33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="34" cy="12" r="4.5" fill="#D99B26"/><circle cx="13" cy="24" r="4.5" fill="#8E2B3A"/><circle cx="34" cy="36" r="4.5" fill="#1B4D4F"/><path d="m17 21.8 13-7.6M17 26.2l13 7.6" stroke-width="2.4"/></svg><span>Teilen</span></button>
+        <button type="button" id="share-btn" class="btn btn--ghost header-share-btn" aria-label="Diese Seite teilen"><svg class="poster-ui-icon" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="34" cy="12" r="4.5" fill="#D99B26"/><circle cx="13" cy="24" r="4.5" fill="#8E2B3A"/><circle cx="34" cy="36" r="4.5" fill="#1B4D4F"/><path d="m17 21.8 13-7.6M17 26.2l13 7.6" stroke-width="2.4"/></svg><span class="header-share-btn__label">Teilen</span></button>
         <button type="button" id="nav-drawer-open" class="menu-trigger" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menü und Bereiche öffnen">
           <span class="menu-trigger__bars" aria-hidden="true">
             <span></span>
@@ -49,7 +54,7 @@
       </div>
     </div>
   </header>
-  <dialog class="nav-drawer" id="nav-drawer" aria-label="Bereiche der Ausstellung">
+  <dialog class="nav-drawer" id="nav-drawer" closedby="any" aria-label="Bereiche der Ausstellung">
     <div class="nav-drawer__scroller">
       <nav class="nav-drawer__sheet" aria-label="Hauptnavigation">
         <div class="nav-drawer__head">
@@ -187,9 +192,10 @@
           </div>
         </div>
         <div class="poster-header__emblems">
-          <div class="person-poster-symbol" style="--sym-p: #7A5210; --sym-s: #1E3A68; --sym-a: #E8B238;" aria-hidden="true">
-            <svg class="poster-sym poster-sym--lg" viewBox="0 0 48 48" fill="none" stroke="#1C1F33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 34h32l3-18-10 7-9-11-9 11-10-7 3 18Z" fill="var(--sym-a, #D99B26)"/><rect x="8" y="34" width="32" height="5" rx="2" fill="var(--sym-p, #8E2B3A)"/><circle cx="24" cy="26" r="3" fill="#FAF7F0"/><circle cx="14" cy="28" r="2" fill="var(--sym-s, #1B4D4F)"/><circle cx="34" cy="28" r="2" fill="var(--sym-s, #1B4D4F)"/></svg>
-          </div>
+          <figure class="person-poster-symbol-wrap" style="--sym-p: #7A5210; --sym-s: #1E3A68; --sym-a: #E8B238; --sym-ink: #221B14;">
+            <span class="person-poster-symbol"><svg class="poster-sym poster-sym--lg" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Krone von Mali"><title>Krone von Mali</title><path d="M8 33h30l3-17-9 6.5L24 12l-8 10.5L7 16l1 17Z" fill="var(--sym-a, #D99B26)"/><rect x="8" y="33" width="30" height="5" rx="2" fill="var(--sym-p, #8E2B3A)"/><circle cx="23" cy="25" r="2.8" fill="#FAF7F0"/><circle cx="13.5" cy="27" r="2" fill="var(--sym-s, #1B4D4F)"/><circle cx="32.5" cy="27" r="2" fill="var(--sym-s, #1B4D4F)"/><circle cx="37.5" cy="37.5" r="4.5" fill="var(--sym-a, #D99B26)"/><circle cx="37.5" cy="37.5" r="1.6" fill="var(--sym-p, #8E2B3A)" stroke="none"/></svg></span>
+            <figcaption class="person-poster-symbol__caption">Krone von Mali</figcaption>
+          </figure>
           <div class="dates-medallion" aria-label="Lebensdaten oder Meilenstein: ✶ ~1280 † ~1337">
             ✶ ~1280<br>† ~1337
           </div>
@@ -201,7 +207,7 @@
           <figure class="person-portrait portrait-frame">
             <div class="person-portrait__stage">
               <img src="../../assets/portraits/01-mansa-musa.jpg" alt="Porträt von Mansa Musa" data-source-url="https://www.metmuseum.org/essays/the-trans-saharan-gold-trade-7th-14th-century" data-source-label="The Trans-Saharan Gold Trade (7th–14th Century) (metmuseum.org)" width="454" height="701" fetchpriority="high" decoding="async">
-              <button type="button" class="portrait-zoom-btn" data-cyborg-zoom aria-label="Porträt von Mansa Musa im Vollbild öffnen und zoomen"><svg class="poster-ui-icon" viewBox="0 0 48 48" fill="none" stroke="#1C1F33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="21" r="11" fill="#FAF7F0"/><path d="m38 38-9-9M21 16v10M16 21h10" stroke="#8E2B3A" stroke-width="2.8"/></svg><span>Vollbild</span></button>
+              <button type="button" class="portrait-zoom-btn" data-cyborg-zoom aria-label="Porträt von Mansa Musa im Vollbild öffnen und zoomen"><svg class="poster-ui-icon" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="21" r="11" fill="#FAF7F0"/><path d="m38 38-9-9M21 16v10M16 21h10" stroke="#8E2B3A" stroke-width="2.8"/></svg><span>Vollbild</span></button>
             </div>
             <figcaption class="photo-credit">Bildquelle: <a href="https://www.metmuseum.org/essays/the-trans-saharan-gold-trade-7th-14th-century" target="_blank" rel="noopener noreferrer">The Trans-Saharan Gold Trade (7th–14th Century) (metmuseum.org) ↗</a></figcaption>
           </figure>
@@ -287,6 +293,12 @@
           <li>Das mittelalterliche Mali verfügte über eine komplexe Verwaltung, religiöse Toleranz gegenüber traditionellen westafrikanischen Glaubensformen neben dem Islam sowie diplomatische Beziehungen bis nach Marokko und Ägypten.</li>
           <li>Die unter Mali und später Songhai gewachsenen Bibliotheken von Timbuktu bewahrten Hunderttausende Manuskripte in Arabisch und afrikanischen Sprachen zu Recht, Mathematik, Medizin und Philosophie.</li>
         </ul>
+      </section>
+      <section class="tour-badges-section" aria-label="Zugehörige Themen-Touren">
+        <p class="tour-badges-section__label">Teil von Themen-Tour (inkl. Audio-Guide DE/EN):</p>
+        <div class="tour-badges-list">
+          <a href="../../touren/tour-globale-freiheit/?station=01-mansa-musa" class="tour-badge-link" style="--tour-primary: #7A5210; --tour-accent: #E8B23B;"><span class="tour-badge-link__num">Tour 4</span><span class="tour-badge-link__title">Globale Freiheit, Wissen &amp; Dekolonisierung</span><span aria-hidden="true">→</span></a>
+        </div>
       </section>
 
       <section class="related-section" aria-labelledby="sec-related-events">
@@ -439,24 +451,89 @@
           <span class="pager-link__name">Toussaint Louverture</span>
         </a>
       </nav>
+      <footer class="poster-footband" aria-label="Plakat-Signatur">
+        <span class="poster-footband__star" aria-hidden="true">★</span>
+        <span class="poster-footband__text">GLOBALE GESCHICHTE · BLACK HISTORY MONTH</span>
+        <span class="poster-footband__star" aria-hidden="true">★</span>
+      </footer>
     </article>
+
+    <nav class="journey-strip" aria-label="Weiter durch die Ausstellung">
+      <div class="journey-strip__head">
+        <h2 class="journey-strip__title">Weiter durch die Ausstellung</h2>
+        <span class="journey-strip__fsk">FSK 0 · Für alle Altersgruppen</span>
+      </div>
+      <div class="journey-strip__grid">
+        <a href="../../" class="journey-card" aria-current="page">
+          <span class="journey-card__top"><span>Persönlichkeiten (56)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Porträts, Biografien, Zeitstrahlen & Quellen</span>
+        </a>
+        <a href="../../ereignisse/" class="journey-card">
+          <span class="journey-card__top"><span>Momente (50)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Meilensteine von 1235 bis heute</span>
+        </a>
+        <a href="../../gedenken/" class="journey-card">
+          <span class="journey-card__top"><span>Mahnmale & Gedenken (30)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Schwere Kapitel · würdevoll & FSK 0</span>
+        </a>
+        <a href="../../jetztzeit/" class="journey-card">
+          <span class="journey-card__top"><span>Jetztzeit (44)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">44 Stimmen · DACH & International · 31 CC-Porträts</span>
+        </a>
+        <a href="../../podcasts/" class="journey-card">
+          <span class="journey-card__top"><span>Podcasts & Vereine (24)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">17 Podcasts & 7 DACH-Kollektive zum Weiterhören</span>
+        </a>
+        <a href="../../weltkarte/" class="journey-card">
+          <span class="journey-card__top"><span>3D-Weltkarte</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">136 Stationen interaktiv anfliegen</span>
+        </a>
+        <a href="../../touren/" class="journey-card">
+          <span class="journey-card__top"><span>7 Touren</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Klickbare Zeitstrahl-Entdeckungsreisen</span>
+        </a>
+        <a href="../../quiz/" class="journey-card">
+          <span class="journey-card__top"><span>Quiz-App</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">100 Fragen · Zufallsmodus & Rekorde</span>
+        </a>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__inner site-footer__inner--narrow">
-      <span class="site-footer__brand">★ BLACK HISTORY MONTH · DIGITALE AUSSTELLUNG ★</span>
-      <span class="site-footer__links">
-        <a href="../../">Persönlichkeiten (56)</a>
-        <a href="../../ereignisse/">Momente (50)</a>
-        <a href="../../gedenken/">Gedenken (30)</a>
-        <a href="../../jetztzeit/">Jetztzeit (44)</a>
-        <a href="../../podcasts/">Podcasts &amp; Vereine (24)</a>
-        <a href="../../entdecken/">Zeitreise</a>
-        <a href="../../weltkarte/">3D-Weltkarte</a>
-        <a href="../../touren/">Touren</a>
-        <a href="../../quiz/">Quiz-App</a>
-        <a href="../../datenschutz/">Datenschutz &amp; Sicherheit</a>
-      </span>
+      <div class="site-footer__grid">
+        <div class="site-footer__col site-footer__col--brand">
+          <span class="site-footer__brand">★ BLACK HISTORY MONTH ★</span>
+          <p class="site-footer__tagline">Digitale Ausstellung zum Black History Month · FSK 0 · Österreich, Deutschland &amp; Schweiz</p>
+        </div>
+        <nav class="site-footer__col" aria-label="Ausstellung">
+          <p class="site-footer__heading">Ausstellung</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="../../">Persönlichkeiten (56)</a></li>
+            <li><a href="../../ereignisse/">Momente (50)</a></li>
+            <li><a href="../../gedenken/">Gedenken (30)</a></li>
+          </ul>
+        </nav>
+        <nav class="site-footer__col" aria-label="Gegenwart">
+          <p class="site-footer__heading">Gegenwart</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="../../jetztzeit/">Jetztzeit (44)</a></li>
+            <li><a href="../../podcasts/">Podcasts &amp; Vereine (24)</a></li>
+            <li><a href="../../datenschutz/">Datenschutz &amp; Sicherheit</a></li>
+          </ul>
+        </nav>
+        <nav class="site-footer__col" aria-label="Entdecken">
+          <p class="site-footer__heading">Entdecken</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="../../entdecken/">Zeitreise</a></li>
+            <li><a href="../../weltkarte/">3D-Weltkarte</a></li>
+            <li><a href="../../touren/">7 Touren</a></li>
+            <li><a href="../../quiz/">Quiz-App (100)</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="site-footer__colophon">0 Tracking-Cookies · 0 Drittanbieter-Schriftarten · HTTPS, CSP &amp; SHA-384-SRI · peribhm.github.io</p>
     </div>
   </footer>
 </body>

@@ -11,11 +11,25 @@
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ---------- Lokaler Speicher (nur Tour-Stempel & besuchte Stationen) ---------- */
+  function sanitizeSlugList(raw) {
+    if (!Array.isArray(raw)) return [];
+    const out = [];
+    const seen = new Set();
+    for (const item of raw) {
+      if (typeof item !== "string") continue;
+      const clean = item.trim();
+      if (!clean || clean.length > 120 || seen.has(clean)) continue;
+      seen.add(clean);
+      out.push(clean);
+    }
+    return out;
+  }
+
   function loadProgress() {
     try {
       const raw = window.localStorage.getItem(STORE_KEY);
       const parsed = raw ? JSON.parse(raw) : {};
-      return parsed && typeof parsed === "object" ? parsed : {};
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
     } catch {
       return {};
     }
@@ -30,13 +44,139 @@
   }
 
   function getTourState(all, tourId) {
-    const cur = all[tourId];
+    const cur = all && typeof all[tourId] === "object" && all[tourId] ? all[tourId] : {};
     return {
-      visited: Array.isArray(cur?.visited) ? Array.from(new Set(cur.visited)) : [],
-      stamped: Array.isArray(cur?.stamped) ? Array.from(new Set(cur.stamped)) : [],
-      revealed: Array.isArray(cur?.revealed) ? Array.from(new Set(cur.revealed)) : [],
-      done: cur?.done === true,
+      visited: sanitizeSlugList(cur.visited),
+      stamped: sanitizeSlugList(cur.stamped),
+      revealed: sanitizeSlugList(cur.revealed),
+      done: cur.done === true,
     };
+  }
+
+  /* ---------- Poster-SVG-Helfer (ausschließlich createElementNS, 0 HTML-Strings) ---------- */
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function svgEl(tag, attrs, ...children) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v === null || v === undefined || v === false) continue;
+        node.setAttribute(k, String(v));
+      }
+    }
+    for (const child of children) {
+      if (child) node.appendChild(child);
+    }
+    return node;
+  }
+
+  const ICON_SPECS = {
+    medal: () => [
+      svgEl("circle", { cx: 12, cy: 14, r: 6 }),
+      svgEl("path", { d: "M9 3h6l-1.5 5h-3L9 3Z" }),
+      svgEl("path", { d: "M12 11.2l1.1 2.1 2.3.3-1.7 1.6.4 2.3-2.1-1.1-2.1 1.1.4-2.3-1.7-1.6 2.3-.3 1.1-2.1Z", fill: "currentColor", stroke: "none" }),
+    ],
+    compass: () => [
+      svgEl("circle", { cx: 12, cy: 12, r: 9 }),
+      svgEl("polygon", { points: "16 8 13.8 13.8 8 16 10.2 10.2 16 8", fill: "currentColor", stroke: "none" }),
+    ],
+    play: () => [
+      svgEl("polygon", { points: "7 5 19 12 7 19 7 5", fill: "currentColor" }),
+    ],
+    pause: () => [
+      svgEl("rect", { x: 6.5, y: 5, width: 4, height: 14, rx: 1, fill: "currentColor" }),
+      svgEl("rect", { x: 13.5, y: 5, width: 4, height: 14, rx: 1, fill: "currentColor" }),
+    ],
+    headphones: () => [
+      svgEl("path", { d: "M4 13a8 8 0 0 1 16 0" }),
+      svgEl("rect", { x: 3.5, y: 12.5, width: 3.5, height: 6.5, rx: 1.5, fill: "currentColor" }),
+      svgEl("rect", { x: 17, y: 12.5, width: 3.5, height: 6.5, rx: 1.5, fill: "currentColor" }),
+    ],
+    speaker: () => [
+      svgEl("polygon", { points: "4 9.5 8.5 9.5 13 5.5 13 18.5 8.5 14.5 4 14.5 4 9.5", fill: "currentColor" }),
+      svgEl("path", { d: "M16.2 9.2a4 4 0 0 1 0 5.6" }),
+      svgEl("path", { d: "M18.8 6.8a7.4 7.4 0 0 1 0 10.4" }),
+    ],
+    eye: () => [
+      svgEl("path", { d: "M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" }),
+      svgEl("circle", { cx: 12, cy: 12, r: 2.8, fill: "currentColor" }),
+    ],
+    star: () => [
+      svgEl("path", { d: "M12 3l2.7 5.8 6.3.7-4.7 4.4 1.3 6.2L12 17l-5.6 3.1 1.3-6.2L3 9.5l6.3-.7L12 3Z", fill: "currentColor" }),
+    ],
+    pin: () => [
+      svgEl("path", { d: "M12 21s6.5-5.8 6.5-11a6.5 6.5 0 0 0-13 0c0 5.2 6.5 11 6.5 11Z" }),
+      svgEl("circle", { cx: 12, cy: 10, r: 2.4, fill: "currentColor" }),
+    ],
+    bulb: () => [
+      svgEl("path", { d: "M9 18h6M10 21h4" }),
+      svgEl("path", { d: "M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.2 2.2h4.8c.1-.8.5-1.6 1.2-2.2A6 6 0 0 0 12 3Z" }),
+    ],
+    book: () => [
+      svgEl("path", { d: "M4 6a2.5 2.5 0 0 1 2.5-2.5H12v16H6.5A2.5 2.5 0 0 0 4 22V6Z" }),
+      svgEl("path", { d: "M20 6a2.5 2.5 0 0 0-2.5-2.5H12v16h5.5A2.5 2.5 0 0 1 20 22V6Z" }),
+    ],
+    spark: () => [
+      svgEl("path", { d: "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z", fill: "currentColor" }),
+    ],
+    calendar: () => [
+      svgEl("rect", { x: 4, y: 5.5, width: 16, height: 14.5, rx: 2 }),
+      svgEl("path", { d: "M8 3.5v4M16 3.5v4M4 10h16" }),
+    ],
+    globe: () => [
+      svgEl("circle", { cx: 12, cy: 12, r: 8.5 }),
+      svgEl("ellipse", { cx: 12, cy: 12, rx: 3.8, ry: 8.5 }),
+      svgEl("path", { d: "M3.8 12h16.4" }),
+    ],
+    chat: () => [
+      svgEl("path", { d: "M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7Z" }),
+    ],
+    library: () => [
+      svgEl("path", { d: "M4 19.5V5.5A1.5 1.5 0 0 1 5.5 4H9v15.5M9 19.5V7h4v12.5M13 19.5V4.5l5 1v14" }),
+      svgEl("path", { d: "M3 19.5h18" }),
+    ],
+    bolt: () => [
+      svgEl("polygon", { points: "13 2.5 4.5 13.5 11.5 13.5 10.5 21.5 19.5 10.5 12.5 10.5 13 2.5", fill: "currentColor" }),
+    ],
+    trophy: () => [
+      svgEl("path", { d: "M7 4h10v5a5 5 0 0 1-10 0V4Z" }),
+      svgEl("path", { d: "M7 6H4.5a2 2 0 0 0 0 4H7M17 6h2.5a2 2 0 0 1 0 4H17M12 14v4M8.5 20h7" }),
+    ],
+    check: () => [
+      svgEl("path", { d: "M5 12.5l4.8 4.8L19 7.5" }),
+    ],
+    alert: () => [
+      svgEl("circle", { cx: 12, cy: 12, r: 9 }),
+      svgEl("path", { d: "M12 7.5v5.5" }),
+      svgEl("circle", { cx: 12, cy: 16.5, r: 0.9, fill: "currentColor", stroke: "none" }),
+    ],
+  };
+
+  function posterIcon(name, extraClass) {
+    const build = ICON_SPECS[name] || ICON_SPECS.star;
+    const cls = extraClass ? `ta-icon ${extraClass}` : "ta-icon";
+    return svgEl(
+      "svg",
+      {
+        class: cls,
+        viewBox: "0 0 24 24",
+        width: "16",
+        height: "16",
+        fill: "none",
+        stroke: "currentColor",
+        "stroke-width": "2.1",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "aria-hidden": "true",
+        focusable: "false",
+      },
+      ...build()
+    );
+  }
+
+  function setButtonIconLabel(target, iconName, text, iconClass) {
+    if (!target) return;
+    target.replaceChildren(posterIcon(iconName, iconClass || "ta-icon--sm"), document.createTextNode(" " + text));
   }
 
   /* ---------- 1. Fortschritts-Badges auf /touren/ (Übersichtsseite) ---------- */
@@ -49,11 +189,11 @@
       if (!tid || !total) return;
       const st = getTourState(allProg, tid);
       if (st.done || (st.stamped.length >= total && total > 0)) {
-        badge.textContent = `✓ Abgeschlossen (${st.stamped.length}/${total} Stempel)`;
+        setButtonIconLabel(badge, "check", `Abgeschlossen (${st.stamped.length}/${total} Stempel)`);
         badge.classList.add("is-done");
         badge.hidden = false;
       } else if (st.stamped.length > 0 || st.visited.length > 0) {
-        badge.textContent = `🏅 ${st.stamped.length}/${total} Stempel`;
+        setButtonIconLabel(badge, "medal", `${st.stamped.length}/${total} Stempel`);
         badge.hidden = false;
       }
     });
@@ -189,7 +329,7 @@
   const stationIdxBySlug = new Map();
   tour.stations.forEach((st, i) => stationIdxBySlug.set(st.slug, i));
 
-  /* ---------- Kompakte Audio-Tour am Zeitstrahl (0 Videos, ohne Marcel, animierter Stations-Fokus) ---------- */
+  /* ---------- Kompakte Audio-Tour am Zeitstrahl (0 Videos, animierter Stations-Fokus) ---------- */
   function formatTime(secs) {
     const s = Math.max(0, Math.floor(Number.isFinite(secs) ? secs : 0));
     const m = Math.floor(s / 60);
@@ -203,7 +343,15 @@
   let showCaptions = true;
   let currentSegKey = "";
   let currentNarratedIdx = -1;
+  let lastCueText = "";
+  let lastPlayStateKey = "";
+  let lastHeroStateKey = "";
+  let lastFollowLang = "";
   let audioDockRefs = null;
+  let audioLoadToken = 0;
+  let audioLoadAbort = null;
+  let audioErrorMessage = "";
+  let lastRetryTime = 0;
   const audioStopChipEls = [];
 
   function getActiveTrack() {
@@ -239,6 +387,67 @@
     });
   }
 
+  function setAudioError(msg) {
+    audioErrorMessage = msg || "";
+    if (!audioDockRefs || !audioDockRefs.errorBox) return;
+    if (audioErrorMessage) {
+      audioDockRefs.errorText.textContent = audioErrorMessage;
+      audioDockRefs.errorBox.hidden = false;
+    } else {
+      audioDockRefs.errorBox.hidden = true;
+      audioDockRefs.errorText.textContent = "";
+    }
+  }
+
+  function clearPendingAudioLoad() {
+    if (audioLoadAbort) {
+      try { audioLoadAbort.abort(); } catch { /* ignorieren */ }
+      audioLoadAbort = null;
+    }
+  }
+
+  function attemptPlay(retryAtSec) {
+    if (!audioEl) return;
+    lastRetryTime = Number.isFinite(retryAtSec) ? retryAtSec : (audioEl.currentTime || 0);
+    setAudioError("");
+    const playPromise = audioEl.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch((err) => {
+        if (!err || err.name === "AbortError") return;
+        if (err.name === "NotAllowedError") {
+          setAudioError(
+            audioLang === "en"
+              ? "Playback was blocked by the browser. Please tap Listen again."
+              : "Die Wiedergabe wurde vom Browser blockiert. Bitte tippe erneut auf Anhören."
+          );
+          return;
+        }
+        setAudioError(
+          audioLang === "en"
+            ? "Audio track could not be loaded. Check your connection and retry."
+            : "Die Tonspur konnte nicht geladen werden. Bitte erneut versuchen."
+        );
+      });
+    }
+  }
+
+  function syncListenButton(listenBtn, activeHere, isPlaying, isEn) {
+    if (!listenBtn) return;
+    listenBtn.classList.toggle("is-playing-here", activeHere && isPlaying);
+    listenBtn.setAttribute("aria-pressed", String(activeHere && isPlaying));
+    const nextText = activeHere && isPlaying
+      ? (isEn ? "Narrator here" : "Erzähler hier")
+      : (isEn ? "Listen here" : "Ab hier hören");
+    const labelSpan = listenBtn.querySelector(".tl-node__listen-label");
+    if (labelSpan) {
+      if (labelSpan.textContent !== nextText) {
+        labelSpan.textContent = nextText;
+      }
+    } else if (listenBtn.textContent !== nextText) {
+      listenBtn.textContent = nextText;
+    }
+  }
+
   function syncAudioUI(forceScroll = false) {
     const track = getActiveTrack();
     if (!track || !audioEl || !audioDockRefs) return;
@@ -250,33 +459,57 @@
 
     audioDockRefs.dock.classList.toggle("is-playing", isPlaying);
     audioDockRefs.playBtn.setAttribute("aria-pressed", String(isPlaying));
-    audioDockRefs.playBtn.textContent = isPlaying
-      ? "⏸ Pause"
-      : (isEn ? "▶ Listen" : "▶ Anhören");
 
-    if (audioDockRefs.followBtn) {
-      audioDockRefs.followBtn.textContent = isEn ? "🧭 Follow" : "🧭 Folgen";
+    const playKey = `${audioLang}:${isPlaying}`;
+    if (playKey !== lastPlayStateKey) {
+      lastPlayStateKey = playKey;
+      setButtonIconLabel(
+        audioDockRefs.playBtn,
+        isPlaying ? "pause" : "play",
+        isPlaying ? "Pause" : (isEn ? "Listen" : "Anhören")
+      );
     }
-    if (audioDockRefs.ccBtn) {
-      audioDockRefs.ccBtn.textContent = isEn ? "CC" : "CC";
+
+    if (audioDockRefs.followBtn && audioLang !== lastFollowLang) {
+      lastFollowLang = audioLang;
+      setButtonIconLabel(audioDockRefs.followBtn, "compass", isEn ? "Follow" : "Folgen");
+      if (audioDockRefs.retryBtn) {
+        audioDockRefs.retryBtn.textContent = isEn ? "Retry" : "Erneut laden";
+      }
     }
 
     if (audioDockRefs.heroAudioBtn) {
-      audioDockRefs.heroAudioBtn.textContent = isPlaying
-        ? (isEn ? "⏸ Pause audio tour" : "⏸ Audio-Tour pausieren")
-        : (isEn ? "🎧 Start audio tour" : "🎧 Audio-Tour starten");
+      const heroKey = `${audioLang}:${isPlaying}`;
+      if (heroKey !== lastHeroStateKey) {
+        lastHeroStateKey = heroKey;
+        setButtonIconLabel(
+          audioDockRefs.heroAudioBtn,
+          isPlaying ? "pause" : "headphones",
+          isPlaying
+            ? (isEn ? "Pause audio tour" : "Audio-Tour pausieren")
+            : (isEn ? "Start audio tour" : "Audio-Tour starten")
+        );
+      }
     }
 
     audioDockRefs.scrub.max = String(Math.round(dur * 10) / 10);
     audioDockRefs.scrub.value = String(Math.round(cur * 10) / 10);
-    audioDockRefs.timeEl.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+    const timeText = `${formatTime(cur)} / ${formatTime(dur)}`;
+    if (audioDockRefs.timeEl.textContent !== timeText) {
+      audioDockRefs.timeEl.textContent = timeText;
+    }
 
-    // Live-Untertitel aus WebVTT-Cues
+    // Live-Untertitel aus WebVTT-Cues (bei 0:00 Pause sauber ausgeblendet!)
     const cueText = findCueAt(track, cur);
     if (audioDockRefs.captionEl) {
-      audioDockRefs.captionEl.hidden = !showCaptions || (!cueText && !isPlaying && cur < 0.2);
-      if (cueText) {
+      const hideCap = !showCaptions || !cueText || (!isPlaying && cur < 0.2);
+      audioDockRefs.captionEl.hidden = hideCap;
+      if (!hideCap && cueText !== lastCueText) {
+        lastCueText = cueText;
         audioDockRefs.captionTextEl.textContent = cueText;
+      } else if (hideCap && lastCueText !== "") {
+        lastCueText = "";
+        audioDockRefs.captionTextEl.textContent = "";
       }
     }
 
@@ -303,51 +536,67 @@
         if (!node) return;
         const activeHere = i === targetIdx;
         node.classList.toggle("is-narrating", activeHere);
-        const listenBtn = node.querySelector(".tl-node__listen");
-        if (listenBtn) {
-          listenBtn.classList.toggle("is-playing-here", activeHere && isPlaying);
-          listenBtn.textContent = activeHere && isPlaying
-            ? (isEn ? "🔊 Narrator here" : "🔊 Erzähler hier")
-            : (isEn ? "🔊 Listen here" : "🔊 Ab hier hören");
-        }
+        syncListenButton(node.querySelector(".tl-node__listen"), activeHere, isPlaying, isEn);
       });
       pillEls.forEach((pill, i) => {
         if (pill) pill.classList.toggle("is-narrating", i === targetIdx);
       });
       audioStopChipEls.forEach((chip) => {
         const chipIdx = Number(chip.getAttribute("data-seg-idx"));
-        chip.classList.toggle("is-active", chipIdx === index);
+        const isActive = chipIdx === index;
+        chip.classList.toggle("is-active", isActive);
+        if (isActive) chip.setAttribute("aria-current", "true");
+        else chip.removeAttribute("aria-current");
       });
 
       if (targetIdx >= 0 && ((isPlaying && autoFollow && !popup.open) || forceScroll)) {
         scrollNodeIntoView(targetIdx);
       }
     } else if (currentNarratedIdx >= 0 && nodeEls[currentNarratedIdx]) {
-      const listenBtn = nodeEls[currentNarratedIdx].querySelector(".tl-node__listen");
-      if (listenBtn) {
-        listenBtn.classList.toggle("is-playing-here", isPlaying);
-        listenBtn.textContent = isPlaying
-          ? (isEn ? "🔊 Narrator here" : "🔊 Erzähler hier")
-          : (isEn ? "🔊 Listen here" : "🔊 Ab hier hören");
-      }
+      syncListenButton(nodeEls[currentNarratedIdx].querySelector(".tl-node__listen"), true, isPlaying, isEn);
     }
   }
 
   function jumpAudioTo(timeSec, autoPlay = true) {
     const track = getActiveTrack();
     if (!track || !audioEl) return;
+    const safeTime = Math.max(0, Number.isFinite(timeSec) ? timeSec : 0);
+    lastRetryTime = safeTime;
+    setAudioError("");
+
+    const token = ++audioLoadToken;
+    clearPendingAudioLoad();
+
     const seekAndPlay = () => {
-      try { audioEl.currentTime = Math.max(0, timeSec); } catch { /* ignorieren */ }
+      if (token !== audioLoadToken) return;
+      if (audioEl.readyState >= 1) {
+        try { audioEl.currentTime = safeTime; } catch { /* ignorieren */ }
+      }
       currentSegKey = "";
       if (autoPlay) {
-        audioEl.play().catch(() => { /* Autoplay blockiert */ });
+        attemptPlay(safeTime);
       }
       syncAudioUI(true);
     };
+
     if (audioEl.readyState >= 1) {
       seekAndPlay();
     } else {
-      audioEl.addEventListener("loadedmetadata", seekAndPlay, { once: true });
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      audioLoadAbort = controller;
+      const opts = controller ? { once: true, signal: controller.signal } : { once: true };
+      audioEl.addEventListener("loadedmetadata", seekAndPlay, opts);
+      audioEl.addEventListener("error", () => {
+        if (token !== audioLoadToken) return;
+        setAudioError(
+          audioLang === "en"
+            ? "Audio track could not be loaded. Check your connection and retry."
+            : "Die Tonspur konnte nicht geladen werden. Bitte erneut versuchen."
+        );
+      }, opts);
+      if (!audioEl.getAttribute("src")) {
+        audioEl.src = track.src;
+      }
       audioEl.load();
     }
   }
@@ -356,15 +605,20 @@
     if (!tourAudio || !tourAudio[newLang] || newLang === audioLang) return;
     const prevTrack = getActiveTrack();
     const wasPlaying = audioEl && !audioEl.paused && !audioEl.ended;
-    const ratio = prevTrack && audioEl && (audioEl.duration || prevTrack.duration)
-      ? (audioEl.currentTime / (audioEl.duration || prevTrack.duration))
-      : 0;
+    const prevDur = audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0
+      ? audioEl.duration
+      : (prevTrack?.duration || 0);
+    const ratio = prevDur > 0 && audioEl ? (audioEl.currentTime / prevDur) : 0;
+
+    clearPendingAudioLoad();
+    audioLoadToken++;
+    setAudioError("");
 
     audioLang = newLang;
     const nextTrack = getActiveTrack();
     currentSegKey = "";
+    lastCueText = "";
     audioEl.src = nextTrack.src;
-    audioEl.load();
 
     if (audioDockRefs) {
       audioDockRefs.langBtns.forEach((b) => {
@@ -388,7 +642,7 @@
     const track = getActiveTrack();
     audioStopChipEls.length = 0;
     audioDockRefs.stopsWrap.replaceChildren();
-    if (!track) return;
+    if (!track || !Array.isArray(track.segments)) return;
 
     track.segments.forEach((seg, segIdx) => {
       if (!seg.stationSlug) return;
@@ -409,18 +663,20 @@
   function createAudioDock(heroAudioBtn) {
     if (!tourAudio) return null;
     const initTrack = getActiveTrack();
-    audioEl = new Audio(initTrack.src);
-    audioEl.preload = "metadata";
+    audioEl = new Audio();
+    audioEl.preload = "none";
+    audioEl.src = initTrack.src;
 
     const playBtn = el("button", {
       type: "button",
       class: "qa-btn qa-btn--go tl-audio__play",
       "aria-pressed": "false",
-    }, "▶ Anhören");
+    });
+    setButtonIconLabel(playBtn, "play", "Anhören");
     playBtn.addEventListener("click", () => {
       if (audioEl.paused || audioEl.ended) {
-        if (audioEl.ended) audioEl.currentTime = 0;
-        audioEl.play().catch(() => { /* ignorieren */ });
+        if (audioEl.ended && audioEl.readyState >= 1) audioEl.currentTime = 0;
+        attemptPlay(audioEl.currentTime || 0);
       } else {
         audioEl.pause();
       }
@@ -447,7 +703,8 @@
       class: "tl-audio__pill is-active",
       "aria-pressed": "true",
       title: "Zeitstrahl automatisch zum Erzähler mitscrollen",
-    }, "🧭 Folgen");
+    });
+    setButtonIconLabel(followBtn, "compass", "Folgen");
     followBtn.addEventListener("click", () => {
       autoFollow = !autoFollow;
       followBtn.setAttribute("aria-pressed", String(autoFollow));
@@ -467,8 +724,9 @@
       syncAudioUI(false);
     });
 
-    const focusYear = el("span", { class: "tl-audio__focus-year" }, initTrack.segments[0]?.year || tour.span || "");
-    const focusLabel = el("span", { class: "tl-audio__focus-label" }, initTrack.segments[0]?.label || tour.title);
+    const firstSeg = Array.isArray(initTrack.segments) ? initTrack.segments[0] : null;
+    const focusYear = el("span", { class: "tl-audio__focus-year" }, firstSeg?.year || tour.span || "");
+    const focusLabel = el("span", { class: "tl-audio__focus-label" }, firstSeg?.label || tour.title);
     const focusBtn = el("button", {
       type: "button",
       class: "tl-audio__focus",
@@ -493,17 +751,39 @@
     });
     scrub.addEventListener("input", () => {
       const t = parseFloat(scrub.value);
-      if (Number.isFinite(t)) {
-        audioEl.currentTime = t;
+      if (!Number.isFinite(t)) return;
+      if (audioEl.readyState >= 1) {
+        try { audioEl.currentTime = t; } catch { /* ignorieren */ }
         syncAudioUI(false);
+      } else {
+        jumpAudioTo(t, false);
       }
     });
 
     const timeEl = el("span", { class: "tl-audio__time" }, `0:00 / ${formatTime(initTrack.duration || 60)}`);
     const stopsWrap = el("div", { class: "tl-audio__stops", role: "group", "aria-label": "Direkt zu einer Person in der Tonspur springen" });
 
+    // Untertitel während Wiedergabe mit aria-live="off", Status/Fehler separat mit role="status"
     const captionTextEl = el("span", { class: "tl-audio__caption-text" }, "");
-    const captionEl = el("p", { class: "tl-audio__caption", "aria-live": "polite", hidden: true }, captionTextEl);
+    const captionEl = el("p", { class: "tl-audio__caption", "aria-live": "off", hidden: true }, captionTextEl);
+
+    const errorText = el("span", { class: "tl-audio__error-text" }, "");
+    const retryBtn = el("button", { type: "button", class: "tl-audio__error-btn" }, "Erneut laden");
+    retryBtn.addEventListener("click", () => {
+      const track = getActiveTrack();
+      if (!track) return;
+      setAudioError("");
+      audioEl.src = track.src;
+      audioEl.load();
+      jumpAudioTo(lastRetryTime, true);
+    });
+    const errorBox = el(
+      "div",
+      { class: "tl-audio__error", role: "status", "aria-live": "polite", hidden: true },
+      posterIcon("alert", "ta-icon--sm"),
+      errorText,
+      retryBtn
+    );
 
     const dock = el("section", {
       id: "tl-audio-dock",
@@ -516,6 +796,7 @@
         el("div", { class: "tl-audio__pills", role: "group", "aria-label": "Audio-Optionen" },
           langDeBtn, langEnBtn, followBtn, ccBtn)),
       el("div", { class: "tl-audio__subrow" }, focusBtn, stopsWrap),
+      errorBox,
       captionEl);
 
     audioDockRefs = {
@@ -533,24 +814,43 @@
       stopsWrap,
       captionEl,
       captionTextEl,
+      errorBox,
+      errorText,
+      retryBtn,
     };
 
     rebuildStopChips();
 
     audioEl.addEventListener("timeupdate", () => syncAudioUI(false));
     audioEl.addEventListener("loadedmetadata", () => syncAudioUI(false));
-    audioEl.addEventListener("play", () => syncAudioUI(false));
+    audioEl.addEventListener("play", () => {
+      setAudioError("");
+      syncAudioUI(false);
+    });
     audioEl.addEventListener("pause", () => syncAudioUI(false));
     audioEl.addEventListener("ended", () => syncAudioUI(false));
     audioEl.addEventListener("seeked", () => syncAudioUI(false));
+    audioEl.addEventListener("error", () => {
+      if (!audioEl.getAttribute("src")) return;
+      setAudioError(
+        audioLang === "en"
+          ? "Audio track could not be loaded. Check your connection and retry."
+          : "Die Tonspur konnte nicht geladen werden. Bitte erneut versuchen."
+      );
+      syncAudioUI(false);
+    });
 
     return dock;
   }
 
   function syncTimelineUI() {
     if (stepLabel) stepLabel.textContent = tour.span ? `${tour.num} · ${tour.span}` : tour.num;
-    if (stampCounterEl) stampCounterEl.textContent = `🏅 ${tState.stamped.length}/${total} Stempel`;
-    if (visitedCounterEl) visitedCounterEl.textContent = `🧭 ${tState.visited.length}/${total} Stationen geöffnet`;
+    if (stampCounterEl) {
+      setButtonIconLabel(stampCounterEl, "medal", `${tState.stamped.length}/${total} Stempel`);
+    }
+    if (visitedCounterEl) {
+      setButtonIconLabel(visitedCounterEl, "compass", `${tState.visited.length}/${total} Stationen geöffnet`);
+    }
     const pct = Math.round((tState.stamped.length / total) * 100);
     if (ringEl) {
       ringEl.setAttribute("value", String(pct));
@@ -569,7 +869,13 @@
         node.classList.toggle("is-active", i === activeIdx);
         const status = node.querySelector(".tl-node__status");
         if (status) {
-          status.textContent = isStamped ? "✓ Gestempelt" : isVisited ? "👁 Gesehen · Tippen" : "Antippen →";
+          if (isStamped) {
+            setButtonIconLabel(status, "check", "Gestempelt", "ta-icon--xs");
+          } else if (isVisited) {
+            setButtonIconLabel(status, "eye", "Gesehen · Tippen", "ta-icon--xs");
+          } else {
+            status.textContent = "Antippen →";
+          }
         }
       }
       const pill = pillEls[i];
@@ -585,22 +891,24 @@
   function renderTimelinePage() {
     if (stepLabel) stepLabel.textContent = tour.span ? `${tour.num} · ${tour.span}` : tour.num;
 
-    stampCounterEl = el("span", { class: "ta-chip ta-chip--stamp", "aria-live": "polite" }, `🏅 ${tState.stamped.length}/${total} Stempel`);
-    visitedCounterEl = el("span", { class: "ta-chip" }, `🧭 ${tState.visited.length}/${total} Stationen geöffnet`);
+    stampCounterEl = el("span", { class: "ta-chip ta-chip--stamp", "aria-live": "polite" });
+    setButtonIconLabel(stampCounterEl, "medal", `${tState.stamped.length}/${total} Stempel`);
+    visitedCounterEl = el("span", { class: "ta-chip" });
+    setButtonIconLabel(visitedCounterEl, "compass", `${tState.visited.length}/${total} Stationen geöffnet`);
 
-    const startBtn = el("button", { type: "button", class: "qa-btn qa-btn--go tl-hero__btn" },
-      `▶ Zeitreise starten (ab ${tour.stations[0].yearLabel})`);
+    const startBtn = el("button", { type: "button", class: "qa-btn qa-btn--go tl-hero__btn" });
+    setButtonIconLabel(startBtn, "play", `Zeitreise starten (ab ${tour.stations[0].yearLabel})`);
     startBtn.addEventListener("click", () => openStationPopup(0));
 
     let heroAudioBtn = null;
     if (tourAudio) {
-      heroAudioBtn = el("button", { type: "button", class: "qa-btn qa-btn--ghost tl-hero__audio-btn" },
-        "🎧 Audio-Tour starten");
+      heroAudioBtn = el("button", { type: "button", class: "qa-btn qa-btn--ghost tl-hero__audio-btn" });
+      setButtonIconLabel(heroAudioBtn, "headphones", "Audio-Tour starten");
       heroAudioBtn.addEventListener("click", () => {
         if (!audioEl) return;
         if (audioEl.paused || audioEl.ended) {
-          if (audioEl.ended) audioEl.currentTime = 0;
-          audioEl.play().catch(() => { /* ignorieren */ });
+          if (audioEl.ended && audioEl.readyState >= 1) audioEl.currentTime = 0;
+          attemptPlay(audioEl.currentTime || 0);
           document.getElementById("tl-audio-dock")?.scrollIntoView({
             behavior: prefersReducedMotion.matches ? "auto" : "smooth",
             block: "nearest",
@@ -641,8 +949,11 @@
       el("div", { class: "tl-hero__actions" }, startBtn, heroAudioBtn),
       yearBar);
 
-    // Visueller chronologischer Zeitstrahl (klickbare Foto-Knoten)
+    // Visueller chronologischer Zeitstrahl (WCAG 4.1.2 Vertrag 0.3.1: <article> mit Geschwister-Buttons!)
     const track = el("ol", { class: "tl-track", role: "list" });
+    const trackForBtns = getActiveTrack();
+    const hasSegments = trackForBtns && Array.isArray(trackForBtns.segments);
+
     tour.stations.forEach((st, i) => {
       const thumb = st.portraitSrc
         ? el("img", {
@@ -654,60 +965,69 @@
             loading: i < 3 ? "eager" : "lazy",
             decoding: "async",
           })
-        : el("span", { class: "tl-node__emblem", "aria-hidden": "true" }, "★");
+        : el("span", { class: "tl-node__emblem", "aria-hidden": "true" }, posterIcon("star", "ta-icon--lg"));
 
-      const teaser = st.story.length > 135 ? `${st.story.slice(0, 132).trim()} …` : st.story;
-      const trackForBtns = getActiveTrack();
-      const firstSeg = trackForBtns
+      const rawStory = typeof st.story === "string" ? st.story : "";
+      const teaser = rawStory.length > 135 ? `${rawStory.slice(0, 132).trim()} …` : rawStory;
+
+      // Nullsafe für neu aufgenommene Stationen ohne eigenes Audio-Segment (z. B. carter-g-woodson, marsha-p-johnson)
+      const firstSeg = hasSegments
         ? trackForBtns.segments.find((s) => s.stationSlug === st.slug)
         : null;
-      const listenChip = firstSeg
-        ? el("span", {
-            class: "tl-node__listen",
-            role: "button",
-            tabindex: "0",
-            "data-station-slug": st.slug,
-            "aria-label": `Audio-Tour ab ${st.name} abspielen`,
-          }, "🔊 Ab hier hören")
-        : null;
 
-      if (listenChip) {
-        const triggerListen = (ev) => {
-          ev.preventDefault();
-          ev.stopPropagation();
-          const activeTr = getActiveTrack();
-          const segMatch = activeTr?.segments.find((s) => s.stationSlug === st.slug);
-          if (segMatch) jumpAudioTo(segMatch.start, true);
-        };
-        listenChip.addEventListener("click", triggerListen);
-        listenChip.addEventListener("keydown", (ev) => {
-          if (ev.key === "Enter" || ev.key === " ") triggerListen(ev);
-        });
-      }
-
-      const btn = el("button", {
+      const openBtn = el("button", {
         type: "button",
-        class: "tl-node__card",
+        class: "tl-node__open",
         "aria-label": `${st.yearLabel} – ${st.name}: Pop-up mit Foto und Infos öffnen`,
       },
         el("div", { class: "tl-node__media" },
           thumb,
-          st.type === "event" ? el("span", { class: "tl-node__ev-tag", "aria-hidden": "true" }, "★ Moment") : null),
+          st.type === "event"
+            ? el("span", { class: "tl-node__ev-tag", "aria-hidden": "true" }, posterIcon("star", "ta-icon--xs"), " Moment")
+            : null),
         el("div", { class: "tl-node__body" },
           el("div", { class: "tl-node__meta" },
             el("span", { class: "tl-node__year" }, st.yearLabel),
             el("span", { class: "tl-node__type" }, st.type === "event" ? "Historischer Moment" : "Persönlichkeit"),
-            listenChip,
             el("span", { class: "tl-node__status" }, "Antippen →")),
           el("h3", { class: "tl-node__title" }, st.name),
           st.subtitle ? el("p", { class: "tl-node__sub" }, st.subtitle) : null,
           el("p", { class: "tl-node__teaser" }, teaser)));
 
-      btn.addEventListener("click", () => openStationPopup(i));
+      openBtn.addEventListener("click", () => openStationPopup(i));
 
-      const li = el("li", { class: `tl-node ${i % 2 === 0 ? "tl-node--left" : "tl-node--right"}` },
+      const listenBtn = firstSeg
+        ? el("button", {
+            type: "button",
+            class: "tl-node__listen",
+            "data-station-slug": st.slug,
+            "aria-pressed": "false",
+            "aria-label": `Audio-Tour ab ${st.name} abspielen`,
+          },
+            posterIcon("speaker", "ta-icon--sm"),
+            el("span", { class: "tl-node__listen-label" }, "Ab hier hören"))
+        : null;
+
+      if (listenBtn) {
+        listenBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const activeTr = getActiveTrack();
+          const segMatch = activeTr && Array.isArray(activeTr.segments)
+            ? activeTr.segments.find((s) => s.stationSlug === st.slug)
+            : null;
+          if (segMatch) jumpAudioTo(segMatch.start, true);
+        });
+      }
+
+      const card = el("article", { class: "tl-node__card" }, openBtn, listenBtn);
+
+      const li = el("li", {
+        id: `station-${st.slug}`,
+        class: `tl-node ${i % 2 === 0 ? "tl-node--left" : "tl-node--right"}`,
+        "data-station-slug": st.slug,
+      },
         el("span", { class: "tl-node__dot", "aria-hidden": "true" }, String(i + 1)),
-        btn);
+        card);
       nodeEls[i] = li;
       track.append(li);
     });
@@ -730,9 +1050,9 @@
         const li = el("li", { class: "ta-takeaway" },
           el("strong", null, `${st.yearLabel} · ${st.name}`),
           el("p", null, st.wowFact || st.story));
-        const openBtn = el("button", { type: "button", class: "tl-takeaway__btn" }, "Im Pop-up öffnen →");
-        openBtn.addEventListener("click", () => openStationPopup(i));
-        li.append(openBtn);
+        const openTakeawayBtn = el("button", { type: "button", class: "tl-takeaway__btn ta-takeaway__btn" }, "Im Pop-up öffnen →");
+        openTakeawayBtn.addEventListener("click", () => openStationPopup(i));
+        li.append(openTakeawayBtn);
         return li;
       }));
 
@@ -755,6 +1075,33 @@
     screen.replaceChildren(hero, audioDock, track, summaryCard);
     syncTimelineUI();
     syncAudioUI(false);
+    handleDeepLink();
+  }
+
+  function handleDeepLink() {
+    let targetSlug = "";
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qStation = (params.get("station") || "").trim();
+      if (qStation && stationIdxBySlug.has(qStation)) {
+        targetSlug = qStation;
+      } else if (window.location.hash) {
+        const hashSlug = window.location.hash.replace(/^#(station-)?/, "").trim();
+        if (hashSlug && stationIdxBySlug.has(hashSlug)) {
+          targetSlug = hashSlug;
+        }
+      }
+    } catch {
+      return;
+    }
+    if (!targetSlug) return;
+    const idx = stationIdxBySlug.get(targetSlug);
+    window.requestAnimationFrame(() => {
+      scrollNodeIntoView(idx);
+      const node = nodeEls[idx];
+      if (node) node.classList.add("is-deep-linked");
+      openStationPopup(idx);
+    });
   }
 
   /* ======================= 2. FOTO- & INFO-POP-UP (<dialog>) ======================= */
@@ -774,14 +1121,20 @@
     }, "✕");
     closeBtn.addEventListener("click", () => popup.close());
 
+    // Doppel-Jahreszahl vermeiden: wenn st.dates unten als Chip angezeigt wird, hier nur Stationsnummer
+    const stepText = st.dates
+      ? `Station ${idx + 1}/${total}`
+      : `Station ${idx + 1}/${total} · ${st.yearLabel}`;
     const topBar = el("div", { class: "ta-popup__bar" },
-      el("span", { class: "ta-popup__step" }, `Station ${idx + 1}/${total} · ${st.yearLabel}`),
+      el("span", { class: "ta-popup__step" }, stepText),
       el("div", { class: "ta-popup__bar-actions" }, closeBtn));
 
-    // Foto + Kern-Infos (draufklickbar für mehr Infos!)
+    // Foto + Kern-Infos (Caption/Button sauber unter dem Bild statt als Scrim darüber!)
     const stampBadge = el("span", {
       class: `ta-stamp-pill${isStampedNow ? " is-earned" : ""}`,
-    }, isStampedNow ? "✓ Gestempelt" : "○ Stempel offen");
+    });
+    if (isStampedNow) setButtonIconLabel(stampBadge, "check", "Gestempelt", "ta-icon--xs");
+    else stampBadge.textContent = "○ Stempel offen";
 
     const photo = st.portraitSrc
       ? el("img", {
@@ -792,7 +1145,7 @@
           height: "148",
           decoding: "async",
         })
-      : el("span", { class: "ta-station__emblem", "aria-hidden": "true" }, "★");
+      : el("span", { class: "ta-station__emblem", "aria-hidden": "true" }, posterIcon("star", "ta-icon--lg"));
 
     const moreBox = el("div", { id: "ta-popup-more", class: "ta-popup__more", hidden: !isExpanded });
     const moreBtn = el("button", {
@@ -802,13 +1155,13 @@
       "aria-controls": "ta-popup-more",
     }, isExpanded ? "− Weniger Infos anzeigen" : "＋ Draufklicken für mehr Infos (Biografie, Fakten & Zeitstrahl)");
 
-    const photoCap = el("span", { class: "ta-popup__photo-cap", "aria-hidden": "true" },
+    const photoCap = el("span", { class: "ta-popup__photo-cap ta-popup__photo-cap--below", "aria-hidden": "true" },
       isExpanded ? "− Weniger Infos" : "＋ Mehr Infos");
 
     // Auch Klick direkt auf das Foto klappt die vertiefenden Infos auf!
     const photoWrap = el("button", {
       type: "button",
-      class: "ta-popup__photo-btn",
+      class: "ta-popup__photo-btn ta-popup__photo-btn--stacked",
       "aria-expanded": String(isExpanded),
       "aria-controls": "ta-popup-more",
       "aria-label": `${st.name}: Foto antippen für mehr Infos`,
@@ -833,22 +1186,33 @@
 
     const heading = el("h2", { id: "ta-popup-title", class: "ta-popup__title" }, st.name);
 
+    const typeChip = el("span", { class: "ta-chip ta-chip--type" });
+    if (st.type === "event") {
+      setButtonIconLabel(typeChip, "star", "Historischer Moment", "ta-icon--xs");
+    } else {
+      typeChip.textContent = "Persönlichkeit";
+    }
+
+    const locEl = st.location
+      ? el("p", { class: "ta-station__loc" }, posterIcon("pin", "ta-icon--xs"), ` ${st.location}`)
+      : null;
+
     const hero = el("div", { class: "ta-popup__hero" },
       photoWrap,
       el("div", { class: "ta-popup__head" },
         el("div", { class: "ta-station__meta-row" },
-          el("span", { class: "ta-chip ta-chip--type" }, st.type === "event" ? "★ Historischer Moment" : "Persönlichkeit"),
+          typeChip,
           st.dates ? el("span", { class: "ta-chip" }, st.dates) : null,
           stampBadge),
         heading,
         st.subtitle ? el("p", { class: "ta-station__sub" }, st.subtitle) : null,
-        st.location ? el("p", { class: "ta-station__loc" }, `📍 ${st.location}`) : null));
+        locEl));
 
-    const story = el("p", { class: "ta-station__story" }, st.story);
+    const story = el("p", { class: "ta-station__story" }, st.story || "");
 
     const wowBox = st.wowFact
       ? el("div", { class: "ta-popup__wow" },
-          el("strong", null, "💡 Wusstest du …? "),
+          el("strong", null, posterIcon("bulb", "ta-icon--xs"), " Wusstest du …? "),
           st.wowFact)
       : null;
 
@@ -861,17 +1225,19 @@
     // Stufe 2: Tiefe Zusatzinfos direkt im Pop-up (Biografie, Fakten, Zeitstrahl, Kontext, Vermächtnis, Quellen)
     if (st.bio && st.bio.length) {
       moreBox.append(
-        el("h3", { class: "ta-popup__subhead" }, st.type === "event" ? "📖 Ausführliche Geschichte" : "📖 Ausführliche Biografie"),
+        el("h3", { class: "ta-popup__subhead" },
+          posterIcon("book", "ta-icon--sm"),
+          st.type === "event" ? " Ausführliche Geschichte" : " Ausführliche Biografie"),
         ...st.bio.map((para) => el("p", { class: "ta-popup__para" }, para)));
     }
     if (st.facts && st.facts.length) {
       moreBox.append(
-        el("h3", { class: "ta-popup__subhead" }, "✨ Wichtige Fakten auf einen Blick"),
+        el("h3", { class: "ta-popup__subhead" }, posterIcon("spark", "ta-icon--sm"), " Wichtige Fakten auf einen Blick"),
         el("ul", { class: "ta-popup__facts" }, ...st.facts.map((f) => el("li", null, f))));
     }
     if (st.timeline && st.timeline.length) {
       moreBox.append(
-        el("h3", { class: "ta-popup__subhead" }, "🗓️ Wichtige Meilensteine"),
+        el("h3", { class: "ta-popup__subhead" }, posterIcon("calendar", "ta-icon--sm"), " Wichtige Meilensteine"),
         el("ol", { class: "ta-popup__tl", role: "list" },
           ...st.timeline.map(([yr, txt]) => el("li", null,
             el("strong", null, yr),
@@ -879,23 +1245,23 @@
     }
     if (st.context) {
       moreBox.append(
-        el("h3", { class: "ta-popup__subhead" }, "🌍 Historischer Zusammenhang"),
+        el("h3", { class: "ta-popup__subhead" }, posterIcon("globe", "ta-icon--sm"), " Historischer Zusammenhang"),
         el("p", { class: "ta-popup__para" }, st.context));
     }
     if (st.legacy) {
       moreBox.append(
-        el("h3", { class: "ta-popup__subhead" }, "🌟 Bedeutung & Wirkung bis heute"),
+        el("h3", { class: "ta-popup__subhead" }, posterIcon("star", "ta-icon--sm"), " Bedeutung & Wirkung bis heute"),
         el("p", { class: "ta-popup__para" }, st.legacy));
     }
     if (st.reflection) {
       moreBox.append(
         el("div", { class: "ta-popup__think" },
-          el("strong", null, "💬 Zum Weiterdenken: "),
+          el("strong", null, posterIcon("chat", "ta-icon--xs"), " Zum Weiterdenken: "),
           st.reflection));
     }
     if (st.sources && st.sources.length) {
       moreBox.append(
-        el("h3", { class: "ta-popup__subhead" }, "📚 Geprüfte Quellen"),
+        el("h3", { class: "ta-popup__subhead" }, posterIcon("library", "ta-icon--sm"), " Geprüfte Quellen"),
         el("ul", { class: "ta-popup__sources" },
           ...st.sources.map(([lbl, url]) => el("li", null,
             el("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, `${lbl} ↗`)))));
@@ -906,7 +1272,9 @@
     if (check) {
       const alreadyDone = tState.stamped.includes(st.slug);
       const feedback = el("p", { class: "ta-check__fb", role: "status", "aria-live": "polite" });
-      const hintEl = el("p", { class: "ta-check__hint", hidden: true }, el("strong", null, "💡 Tipp: "), check.hint || "");
+      const hintEl = el("p", { class: "ta-check__hint", hidden: true },
+        el("strong", null, posterIcon("bulb", "ta-icon--xs"), " Tipp: "),
+        check.hint || "");
       const optsWrap = el("div", { class: "ta-check__opts", role: "group", "aria-label": "Antwortmöglichkeiten" });
       let solved = alreadyDone;
 
@@ -929,8 +1297,8 @@
             hintEl.hidden = true;
             const freshly = markStamped(st.slug);
             feedback.className = "ta-check__fb is-correct";
-            feedback.textContent = `✓ Stark! ${check.explanation}`;
-            stampBadge.textContent = "✓ Gestempelt";
+            setButtonIconLabel(feedback, "check", `Stark! ${check.explanation}`, "ta-icon--xs");
+            setButtonIconLabel(stampBadge, "check", "Gestempelt", "ta-icon--xs");
             stampBadge.classList.add("is-earned", "is-pop");
             syncTimelineUI();
             if (freshly) buzz(35);
@@ -949,11 +1317,13 @@
 
       if (alreadyDone) {
         feedback.className = "ta-check__fb is-correct";
-        feedback.textContent = `✓ Schon gestempelt! ${check.explanation}`;
+        setButtonIconLabel(feedback, "check", `Schon gestempelt! ${check.explanation}`, "ta-icon--xs");
       }
 
       checkBox = el("section", { class: "ta-check", "aria-labelledby": "ta-pop-check-title" },
-        el("h3", { id: "ta-pop-check-title", class: "ta-check__title" }, "⚡ Mini-Check – hol dir den Stations-Stempel"),
+        el("h3", { id: "ta-pop-check-title", class: "ta-check__title" },
+          posterIcon("bolt", "ta-icon--sm"),
+          " Mini-Check – hol dir den Stations-Stempel"),
         el("p", { class: "ta-check__q" }, check.question),
         optsWrap,
         feedback,
@@ -974,7 +1344,12 @@
     const nextBtn = el("button", {
       type: "button",
       class: "ta-nav__btn ta-nav__btn--go",
-    }, nextSt ? `${nextSt.yearLabel}: Weiter →` : "🏆 Zum Tour-Pass");
+    });
+    if (nextSt) {
+      nextBtn.textContent = `${nextSt.yearLabel}: Weiter →`;
+    } else {
+      setButtonIconLabel(nextBtn, "trophy", "Zum Tour-Pass", "ta-icon--sm");
+    }
     nextBtn.addEventListener("click", () => {
       if (nextSt) {
         openStationPopup(idx + 1);

@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
-const REPO = "C:\\Users\\tobia\\.gemini\\antigravity\\scratch\\peribhm.github.io";
+const REPO = path.resolve(import.meta.dirname, "..");
 
 function sha384Sri(filePath) {
   const buf = fs.readFileSync(filePath);
@@ -59,8 +59,8 @@ const manifestPath = path.join(REPO, "security", "integrity-manifest.sha256");
 const prevLines = fs.readFileSync(manifestPath, "utf8").split(/\r?\n/).filter(Boolean);
 const trackedSet = new Set(prevLines.map((l) => l.split(/\s+/).slice(1).join(" ")));
 
-// Add all new audio & marcel webp assets
-for (const sub of ["assets/audio/tours", "assets/marcel"]) {
+// Add all tour audio assets
+for (const sub of ["assets/audio/tours"]) {
   const dir = path.join(REPO, sub);
   if (fs.existsSync(dir)) {
     for (const f of fs.readdirSync(dir)) {

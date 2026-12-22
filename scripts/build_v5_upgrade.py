@@ -2,7 +2,7 @@
 """
 PeriBHM v5 Upgrade Builder (Self-Contained & Idempotent)
 --------------------------------------------------------
-1. Generiert die neuen eigenständigen Bereiche /jetztzeit/ (44 Profile, 27 CC-Porträts)
+1. Generiert die neuen eigenständigen Bereiche /jetztzeit/ (44 Profile, 31 CC-Porträts)
    und /podcasts/ (17 Podcasts + 7 DACH-Vereine/Kollektive) aus data/jetztzeit_v2.json.
 2. Aktualisiert alle 152 bestehenden HTML-Seiten sauber in-place mit:
    - 3-Streifen-Menü + animiertem <dialog>-Navigation-Drawer & Bereichs-Icons
@@ -191,7 +191,8 @@ def verify_all(sri: dict[str, str], html_files: list[Path]) -> None:
         for target in href_re.findall(content):
             if target.startswith(("http://", "https://", "#", "mailto:")):
                 continue
-            resolved = (hf.parent / target).resolve()
+            clean_target = target.split("?", 1)[0].split("#", 1)[0]
+            resolved = (REPO_DIR / clean_target.lstrip("/")).resolve() if clean_target.startswith("/") else (hf.parent / clean_target).resolve()
             if resolved.is_dir():
                 resolved = resolved / "index.html"
             if not resolved.exists():
@@ -200,7 +201,8 @@ def verify_all(sri: dict[str, str], html_files: list[Path]) -> None:
         for src in src_re.findall(content):
             if src.startswith(("http://", "https://", "data:")):
                 continue
-            resolved = (hf.parent / src).resolve()
+            clean_src = src.split("?", 1)[0].split("#", 1)[0]
+            resolved = (REPO_DIR / clean_src.lstrip("/")).resolve() if clean_src.startswith("/") else (hf.parent / clean_src).resolve()
             if not resolved.exists():
                 missing_assets.append((rel, src))
 
@@ -252,11 +254,20 @@ def verify_all(sri: dict[str, str], html_files: list[Path]) -> None:
             security_issues.append((req, "missing from integrity manifest"))
 
     qr_files = list((REPO_DIR / "qr").glob("*.png"))
+    qr_ext_files = list((REPO_DIR / "qr" / "erweitert").glob("*.png"))
+    qr_spec_files = list((REPO_DIR / "qr" / "spezial").glob("*.png"))
     portrait_files = list((REPO_DIR / "assets" / "portraits").glob("*.jpg"))
     jz_photos = list((REPO_DIR / "assets" / "jetztzeit").glob("*.jpg"))
+    jz_data = bhm.load_jetztzeit_data()
+    expected_jz_photos = sum(
+        1 for prof in (jz_data.get("dach_raum", []) + jz_data.get("international", []))
+        if prof.get("photo", {}).get("status") == "VERIFIED_WIKIMEDIA_DOWNLOADED"
+    )
     assert len(qr_files) == 26, f"Erwartet 26 QR-PNGs, gefunden {len(qr_files)}"
+    assert len(qr_ext_files) == 30, f"Erwartet 30 erweiterte QR-PNGs, gefunden {len(qr_ext_files)}"
+    assert len(qr_spec_files) == 5, f"Erwartet 5 Spezial-QR-PNGs, gefunden {len(qr_spec_files)}"
     assert len(portrait_files) == 56, f"Erwartet 56 Portraits, gefunden {len(portrait_files)}"
-    assert len(jz_photos) >= 31, f"Erwartet >= 31 Jetztzeit-Porträts, gefunden {len(jz_photos)}"
+    assert len(jz_photos) == expected_jz_photos, f"Erwartet {expected_jz_photos} Jetztzeit-Porträts, gefunden {len(jz_photos)}"
 
     print(f"VERIFIED {len(html_files)} HTML pages (+ {len(manifest_lines)} files in SHA-256 manifest):")
     print(f"  Broken internal links : {len(broken_links)}")
@@ -265,9 +276,9 @@ def verify_all(sri: dict[str, str], html_files: list[Path]) -> None:
     print(f"  Markdown italic leaks : {len(markdown_leaks)}")
     print(f"  Heading level skips   : {len(heading_skips)}")
     print(f"  CYBORG security issues: {len(security_issues)}")
-    print(f"  QR PNGs intact        : {len(qr_files)}/26")
+    print(f"  QR PNGs intact        : {len(qr_files)}/26 + {len(qr_ext_files)}/30 erweitert + {len(qr_spec_files)}/5 spezial")
     print(f"  Portrait JPGs intact  : {len(portrait_files)}/56")
-    print(f"  Jetztzeit JPGs intact : {len(jz_photos)}/27")
+    print(f"  Jetztzeit JPGs intact : {len(jz_photos)}/{expected_jz_photos}")
 
     if broken_links:
         raise RuntimeError(f"Broken links: {broken_links[:10]}")

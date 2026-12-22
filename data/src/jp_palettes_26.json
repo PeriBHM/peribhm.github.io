@@ -1,0 +1,262 @@
+{
+  "00": {
+    "jp_primary": "Enji-iro (Karminrot)",
+    "primary": "#8F2D36",
+    "jp_secondary": "Aiiro (Nachtindigo)",
+    "secondary": "#1F4A5C",
+    "jp_accent": "Yamabuki (Goldgelb)",
+    "accent": "#E5A93B",
+    "ink": "#1C2440",
+    "theme": "Bus-Boykott & Zivilcourage"
+  },
+  "01": {
+    "jp_primary": "Kogane-cha (Königsgold-Ocker)",
+    "primary": "#7A5210",
+    "jp_secondary": "Ruri-kon (Lapislazuli)",
+    "secondary": "#1E3A68",
+    "jp_accent": "Yamabuki (Mali-Gold)",
+    "accent": "#E8B238",
+    "ink": "#221B14",
+    "theme": "Mali-Reich, Gold & Timbuktu"
+  },
+  "02": {
+    "jp_primary": "Konjō (Haiti-Tiefblau)",
+    "primary": "#1D3564",
+    "jp_secondary": "Beni-kaba (Freiheitsrot)",
+    "secondary": "#96342D",
+    "jp_accent": "Kihada (Sonnenocker)",
+    "accent": "#E4BE54",
+    "ink": "#16203A",
+    "theme": "Haitianische Revolution"
+  },
+  "03": {
+    "jp_primary": "Tetsukon (Nachthimmelblau)",
+    "primary": "#1B3B4B",
+    "jp_secondary": "Kuri-iro (Waldpfad-Kastanie)",
+    "secondary": "#6D3E2E",
+    "jp_accent": "Kihada (Polarstern-Gold)",
+    "accent": "#E6C35C",
+    "ink": "#16242E",
+    "theme": "Underground Railroad & Polarstern"
+  },
+  "04": {
+    "jp_primary": "Ebicha (Akademisches Bordeaux)",
+    "primary": "#6B2D38",
+    "jp_secondary": "Aomidori (Daten-Tannengrün)",
+    "secondary": "#26534C",
+    "jp_accent": "Karashi (Ockergelb)",
+    "accent": "#E2A83B",
+    "ink": "#241C24",
+    "theme": "Soziologie, NAACP & Infografiken"
+  },
+  "05": {
+    "jp_primary": "Tokiwa-midori (Freiheits-Smaragd)",
+    "primary": "#1E563B",
+    "jp_secondary": "Kachi-iro (Würde-Indigo)",
+    "secondary": "#1E2E58",
+    "jp_accent": "Kuchinashi (Sonnengold)",
+    "accent": "#E8AE33",
+    "ink": "#172620",
+    "theme": "Anti-Apartheid & Demokratie"
+  },
+  "06": {
+    "jp_primary": "Matsuba-iro (Blue-Mountains-Grün)",
+    "primary": "#28543C",
+    "jp_secondary": "Bengara (Rote Erde)",
+    "secondary": "#8E3D2E",
+    "jp_accent": "Ukon-iro (Kurkuma-Gold)",
+    "accent": "#E6B83C",
+    "ink": "#192920",
+    "theme": "Blue Mountains & Maroon-Widerstand"
+  },
+  "07": {
+    "jp_primary": "Kodai-murasaki (Feministisches Violett)",
+    "primary": "#5B2C6F",
+    "jp_secondary": "Suō (Karibisches Karmin)",
+    "secondary": "#9A3248",
+    "jp_accent": "Nanohana (Karnevals-Gold)",
+    "accent": "#E9C046",
+    "ink": "#261830",
+    "theme": "Notting Hill Carnival & Feminismus"
+  },
+  "08": {
+    "jp_primary": "Sabiasagi (Labor-Heilpetrol)",
+    "primary": "#1E5C5E",
+    "jp_secondary": "Koke-iro (Heilpflanzen-Moos)",
+    "secondary": "#4A5D2A",
+    "jp_accent": "Wakana-gold (Chaulmoogra-Gold)",
+    "accent": "#DFB94E",
+    "ink": "#172B2D",
+    "theme": "Chemie & Lepra-Heiltherapie"
+  },
+  "09": {
+    "jp_primary": "Chitose-midori (Aufforstungs-Waldgrün)",
+    "primary": "#215B3E",
+    "jp_secondary": "Kurumi-iro (Fruchtbare Erde)",
+    "secondary": "#75492B",
+    "jp_accent": "Moegi-ki (Keimlings-Goldgrün)",
+    "accent": "#C4D15A",
+    "ink": "#16291F",
+    "theme": "Green Belt Movement & 50 Mio. Bäume"
+  },
+  "10": {
+    "jp_primary": "Shikon (Wiener Gelehrten-Violett)",
+    "primary": "#3A2E5C",
+    "jp_secondary": "Enji-cha (Wiener Samtrot)",
+    "secondary": "#7D3535",
+    "jp_accent": "Kogane (Aufklärungs-Messing)",
+    "accent": "#DFB04C",
+    "ink": "#201B2E",
+    "theme": "Wiener Aufklärung & Gelehrsamkeit"
+  },
+  "11": {
+    "jp_primary": "Nando-iro (Raumfahrt- & Wassertürkis)",
+    "primary": "#165773",
+    "jp_secondary": "Kaki-iro (Super-Soaker-Rostorange)",
+    "secondary": "#9E3E1F",
+    "jp_accent": "Tanpopo (Energie-Gold)",
+    "accent": "#EBB738",
+    "ink": "#152836",
+    "theme": "NASA, Batterien & Super Soaker"
+  },
+  "12": {
+    "jp_primary": "Ruri-iro (Arcade-Kobaltblau)",
+    "primary": "#234185",
+    "jp_secondary": "Akane (Joystick-Signalrot)",
+    "secondary": "#9B3438",
+    "jp_accent": "Kihada (Pixel-Gold)",
+    "accent": "#E7C048",
+    "ink": "#182038",
+    "theme": "Channel-F-Konsole & Spielmodule"
+  },
+  "13": {
+    "jp_primary": "Aikachi (Monitor-Stahlblau)",
+    "primary": "#1E3D59",
+    "jp_secondary": "Tetsu-midori (Schutz-Smaragd)",
+    "secondary": "#2B5B50",
+    "jp_accent": "Kohaku (Signal-Bernstein)",
+    "accent": "#E2A742",
+    "ink": "#172330",
+    "theme": "Erstes Video-Heimsicherheitssystem"
+  },
+  "14": {
+    "jp_primary": "Kikyō-iro (Schallwellen-Indigo)",
+    "primary": "#3F3D7A",
+    "jp_secondary": "Onando (Akustik-Petrol)",
+    "secondary": "#215661",
+    "jp_accent": "Kincha (Mikrofon-Messing)",
+    "accent": "#E3AD45",
+    "ink": "#1C1B33",
+    "theme": "Elektret-Mikrofon & Akustik"
+  },
+  "15": {
+    "jp_primary": "Hanada-fukai (Orbital-Saphirblau)",
+    "primary": "#194B7A",
+    "jp_secondary": "Tokiwa (Erdkugel-Ozeangrün)",
+    "secondary": "#225D52",
+    "jp_accent": "Kogane (Satelliten-Gold)",
+    "accent": "#E5B543",
+    "ink": "#142338",
+    "theme": "Satellitengeodäsie & GPS-Erdmodell"
+  },
+  "16": {
+    "jp_primary": "Tsuyukusa-fukai (Netzwerk-Azurtürkis)",
+    "primary": "#1C5675",
+    "jp_secondary": "Ayame-fukai (Datenpaket-Iris)",
+    "secondary": "#583673",
+    "jp_accent": "Kuchinashi (Verbindungs-Gold)",
+    "accent": "#E8B844",
+    "ink": "#162636",
+    "theme": "VoIP-Internettelefonie & Vernetzung"
+  },
+  "17": {
+    "jp_primary": "Asagi-fukai (Kältetechnik-Gletscherblau)",
+    "primary": "#19586E",
+    "jp_secondary": "Hiwada (Blutplasma-Terrakotta)",
+    "secondary": "#7E3B2B",
+    "jp_accent": "Sora-mizu (Eiskristall-Blau)",
+    "accent": "#95CBE0",
+    "ink": "#152933",
+    "theme": "Mobile Kühlung & Blutplasma"
+  },
+  "18": {
+    "jp_primary": "Shu-iro (Ampel-Signalrot)",
+    "primary": "#9C2F23",
+    "jp_secondary": "Tokiwa (Ampel-Grün)",
+    "secondary": "#215B44",
+    "jp_accent": "Yamabuki (Ampel-Gelb)",
+    "accent": "#EAB332",
+    "ink": "#241D1B",
+    "theme": "Dreiphasen-Ampel & Rauchschutzmaske"
+  },
+  "19": {
+    "jp_primary": "Shinbashi-fukai (Laser-Ophthalmologie-Teal)",
+    "primary": "#165E68",
+    "jp_secondary": "Sumire-fukai (Lichtspektrum-Violett)",
+    "secondary": "#483770",
+    "jp_accent": "Sango-gold (Augenlicht-Gold)",
+    "accent": "#E8AD4A",
+    "ink": "#15282E",
+    "theme": "Laserphaco-Sonde & Augenheilkunde"
+  },
+  "20": {
+    "jp_primary": "Suō-iro (Rock-’n’-Roll-Purpur)",
+    "primary": "#8C274C",
+    "jp_secondary": "Shitan (Gitarren-Mahagoni)",
+    "secondary": "#5A2D28",
+    "jp_accent": "Kogane (Bühnenlicht-Gold)",
+    "accent": "#E8B23B",
+    "ink": "#291620",
+    "theme": "E-Gitarre, Gospel & Rock ’n’ Roll"
+  },
+  "21": {
+    "jp_primary": "Aiiro (Solidaritäts-Indigo)",
+    "primary": "#1E466E",
+    "jp_secondary": "Bengara (Zivilcourage-Ockerrot)",
+    "secondary": "#8C4130",
+    "jp_accent": "Kihada (Hoffnungs-Gold)",
+    "accent": "#E5B742",
+    "ink": "#172236",
+    "theme": "March on Washington & Gewaltfreiheit"
+  },
+  "22": {
+    "jp_primary": "Nasu-kon (Blues-Aubergine)",
+    "primary": "#4A2B5B",
+    "jp_secondary": "Tetsu-ai (Blues-Tiefblau)",
+    "secondary": "#21475E",
+    "jp_accent": "Anzu-gold (Poesie-Aprikot)",
+    "accent": "#E5A952",
+    "ink": "#21172B",
+    "theme": "Afrodeutsche Poesie & blues in schwarz weiss"
+  },
+  "23": {
+    "jp_primary": "Kitsune-fukai (Glühfaden-Bernstein)",
+    "primary": "#7F4812",
+    "jp_secondary": "Konjō (Blaupausen-Blau)",
+    "secondary": "#1E355E",
+    "jp_accent": "Kogane-hikari (Glühlampen-Gold)",
+    "accent": "#F0C24B",
+    "ink": "#211D18",
+    "theme": "Kohlefaden-Glühlampe & Patentzeichnungen"
+  },
+  "24": {
+    "jp_primary": "Ume-zome (Selbstbestimmungs-Pflaume)",
+    "primary": "#7E354E",
+    "jp_secondary": "Miru-ai (Erfinderinnen-Teal)",
+    "secondary": "#285452",
+    "jp_accent": "Kohaku (Erfindungs-Gold)",
+    "accent": "#E4B254",
+    "ink": "#291922",
+    "theme": "Alltagserfindungen & Gesundheit"
+  },
+  "25": {
+    "jp_primary": "Gunjō-fukai (Halbleiter-Ultramarin)",
+    "primary": "#1A3E7A",
+    "jp_secondary": "Matsuba (Platinen-Grün)",
+    "secondary": "#23594A",
+    "jp_accent": "Kogane (Mikrochip-Gold)",
+    "accent": "#E4B33E",
+    "ink": "#152038",
+    "theme": "IBM PC, ISA-Bus & 1-GHz-Prozessor"
+  }
+}

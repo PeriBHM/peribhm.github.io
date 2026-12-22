@@ -15,7 +15,7 @@
   const CACHE_TTL_MS = 30 * 60 * 1000;
   const LOG_KEY = "cyborg_visit_log";
   const LOG_MAX_ENTRIES = 100;
-  const API_TIMEOUT_MS = 4500;
+  const API_TIMEOUT_MS = 2500;
 
   const VIENNA_AREA_FALLBACK_RE =
     /\b(wien|vienna|nieder[öo]sterreich|lower\s+austria|burgenland|m[öo]dling|schwechat|klosterneuburg|korneuburg|baden|tulln|g[äa]nserndorf|bruck|wiener\s+neustadt|st\.?\s*p[öo]lten|eisenstadt)\b/i;
@@ -220,7 +220,7 @@
 
   const privacyHref =
     (currentScript && currentScript.dataset && currentScript.dataset.privacyHref) ||
-    "/bhm-ausstellung/datenschutz/";
+    "/datenschutz/";
 
   function readSessionCache() {
     try {
@@ -470,36 +470,83 @@
     });
   }
 
-  async function fetchWithTimeout(url, timeoutMs) {
-    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  async function fetchEndpointWithAbort(api, controller, timeoutMs) {
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const resp = await fetch(url, {
+      const resp = await fetch(api.url, {
         method: "GET",
         mode: "cors",
         cache: "no-store",
         credentials: "omit",
         referrerPolicy: "no-referrer",
-        signal: controller ? controller.signal : undefined,
+        signal: controller.signal,
       });
-      if (!resp.ok) return null;
-      return await resp.json();
-    } catch {
-      return null;
+      if (!resp.ok) {
+        throw new Error("http_" + resp.status);
+      }
+      const raw = await resp.json();
+      const normalized = api.parse(raw);
+      if (!normalized || !normalized.country_code) {
+        throw new Error("invalid_payload");
+      }
+      return evaluateGeoAccess(normalized);
     } finally {
-      if (timer) clearTimeout(timer);
+      clearTimeout(timer);
     }
   }
 
-  async function resolveGeoFromApis() {
-    for (const api of GEO_ENDPOINTS) {
-      const raw = await fetchWithTimeout(api.url, API_TIMEOUT_MS);
-      const normalized = api.parse(raw);
-      if (normalized && normalized.country_code) {
-        return evaluateGeoAccess(normalized);
-      }
+  function raceAny(promises) {
+    if (typeof Promise.any === "function") {
+      return Promise.any(promises);
     }
-    return null;
+    return new Promise((resolve, reject) => {
+      let pending = promises.length;
+      if (!pending) {
+        reject(new Error("no_endpoints"));
+        return;
+      }
+      const errors = [];
+      promises.forEach((p, idx) => {
+        Promise.resolve(p).then(resolve, (err) => {
+          errors[idx] = err;
+          pending -= 1;
+          if (pending === 0) reject(errors);
+        });
+      });
+    });
+  }
+
+  async function resolveGeoFromApis() {
+    const controllers = GEO_ENDPOINTS.map(() =>
+      typeof AbortController !== "undefined" ? new AbortController() : { signal: undefined, abort() {} }
+    );
+    const tasks = GEO_ENDPOINTS.map((api, idx) =>
+      fetchEndpointWithAbort(api, controllers[idx], API_TIMEOUT_MS).then((res) => {
+        controllers.forEach((ctrl, j) => {
+          if (j !== idx) {
+            try {
+              ctrl.abort();
+            } catch {
+              // Abort ignorieren
+            }
+          }
+        });
+        return res;
+      })
+    );
+    try {
+      return await raceAny(tasks);
+    } catch {
+      return null;
+    } finally {
+      controllers.forEach((ctrl) => {
+        try {
+          ctrl.abort();
+        } catch {
+          // Abort ignorieren
+        }
+      });
+    }
   }
 
   // Datenschutzseite bleibt DSGVO-konform immer lesbar (ohne Geo-Sperre)
@@ -531,29 +578,37 @@
   // Anti-Flash Cloak sofort aktivieren bis Geo-Prüfung abgeschlossen ist
   document.documentElement.classList.add("cyborg-checking");
 
-  resolveGeoFromApis().then((result) => {
-    if (!result) {
-      // Fail-Closed: keine stille Umgehung bei Offline/Adblocker!
-      const failResult = {
-        allowed: false,
-        reason: "lookup_failed",
-        countryCode: "UNBEKANNT",
-        regionLabel: "Nicht ermittelbar",
-        distanceKm: null,
-      };
-      recordVisit("blocked", "LOOKUP-FEHLER");
-      renderBlockedGate(failResult, true);
-      return;
-    }
+  function handleGeoFailure() {
+    // Fail-Closed: keine stille Umgehung bei Offline/Adblocker!
+    const failResult = {
+      allowed: false,
+      reason: "lookup_failed",
+      countryCode: "UNBEKANNT",
+      regionLabel: "Nicht ermittelbar",
+      distanceKm: null,
+    };
+    recordVisit("blocked", "LOOKUP-FEHLER");
+    renderBlockedGate(failResult, true);
+  }
 
-    writeSessionCache(result);
-    if (result.allowed) {
-      recordVisit("allowed", result.regionLabel || result.countryCode);
-      document.documentElement.classList.remove("cyborg-checking");
-      return;
-    }
+  resolveGeoFromApis()
+    .then((result) => {
+      if (!result) {
+        handleGeoFailure();
+        return;
+      }
 
-    recordVisit("blocked", result.countryCode || "UNBEKANNT");
-    renderBlockedGate(result, false);
-  });
+      writeSessionCache(result);
+      if (result.allowed) {
+        recordVisit("allowed", result.regionLabel || result.countryCode);
+        document.documentElement.classList.remove("cyborg-checking");
+        return;
+      }
+
+      recordVisit("blocked", result.countryCode || "UNBEKANNT");
+      renderBlockedGate(result, false);
+    })
+    .catch(() => {
+      handleGeoFailure();
+    });
 })();

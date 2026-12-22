@@ -89,37 +89,44 @@
     if (toastEl) toastEl.hidden = true;
   }
 
+  function hardenSingleImage(img) {
+    if (!img || !img.matches || !img.matches(PHOTO_SELECTOR)) return;
+    img.setAttribute("draggable", "false");
+    img.classList.add("cyborg-protected-img");
+    // Zoombar-Kennzeichnung auf großen Ausstellungsfotos & Slideshows
+    if (
+      img.closest(".portrait-frame, .bhm-slideshow__slide") &&
+      !img.dataset.zoomBound
+    ) {
+      img.dataset.zoomBound = "1";
+      img.classList.add("cyborg-zoomable-img");
+      img.setAttribute("tabindex", "0");
+      img.setAttribute("role", "button");
+      const baseAlt = img.getAttribute("alt") || "Ausstellungsfoto";
+      img.setAttribute("aria-label", `${baseAlt} – anklicken für Vollbild & Zoom`);
+    }
+  }
+
   function hardenImages(root) {
-    const imgs = (root || document).querySelectorAll(PHOTO_SELECTOR);
-    imgs.forEach((img) => {
-      img.setAttribute("draggable", "false");
-      img.classList.add("cyborg-protected-img");
-      // Zoombar-Kennzeichnung auf großen Ausstellungsfotos & Slideshows
-      if (
-        img.closest(".portrait-frame, .bhm-slideshow__slide") &&
-        !img.dataset.zoomBound
-      ) {
-        img.dataset.zoomBound = "1";
-        img.classList.add("cyborg-zoomable-img");
-        img.setAttribute("tabindex", "0");
-        img.setAttribute("role", "button");
-        const baseAlt = img.getAttribute("alt") || "Ausstellungsfoto";
-        img.setAttribute("aria-label", `${baseAlt} – anklicken für Vollbild & Zoom`);
-      }
-    });
+    if (!root) return;
+    if (root instanceof Element && root.matches(PHOTO_SELECTOR)) {
+      hardenSingleImage(root);
+    }
+    if (typeof root.querySelectorAll === "function") {
+      root.querySelectorAll(PHOTO_SELECTOR).forEach(hardenSingleImage);
+    }
   }
 
   function initPhotoProtection() {
     hardenImages(document);
 
-    // Dynamisch nachgeladene Bilder (Quiz, Zeitstrahl-Pop-up, Marcel) automatisch härten
+    // Dynamisch nachgeladene Bilder (Quiz, Zeitstrahl-Pop-up, Karten-Sheet) nur im neuen Subtree härten
     if ("MutationObserver" in window && document.body) {
       const mo = new MutationObserver((mutations) => {
         for (const m of mutations) {
           m.addedNodes.forEach((n) => {
             if (n.nodeType === 1) {
-              if (n.matches && n.matches(PHOTO_SELECTOR)) hardenImages(n.parentElement || document);
-              else if (n.querySelectorAll) hardenImages(n);
+              hardenImages(n);
             }
           });
         }
@@ -127,13 +134,19 @@
       mo.observe(document.body, { childList: true, subtree: true });
     }
 
-    // Rechtsklick / Long-Press-Speichern auf geschützten Fotos & im Lightbox-Viewer blockieren
+    // Rechtsklick / Long-Press-Speichern auf geschützten Fotos & Canvas blockieren,
+    // aber echte externe CC-Quellenlinks innerhalb von Bildcontainern/Lightbox erlauben!
     document.addEventListener("contextmenu", (ev) => {
       const target = ev.target;
+      if (!(target instanceof Element)) return;
+      const isDirectMedia = target.matches("img, canvas") || target.matches(PHOTO_SELECTOR);
+      const sourceLink = target.closest('a[href^="http"], .photo-credit a[href], .cyborg-lb__source a[href]');
+      if (sourceLink && !isDirectMedia) {
+        return;
+      }
       if (
-        target instanceof Element &&
-        (target.closest(".cyborg-protected-img, .portrait-frame, .bhm-slideshow, #cyborg-lightbox") ||
-          target.matches(PHOTO_SELECTOR))
+        isDirectMedia ||
+        target.closest(".cyborg-protected-img, .portrait-frame, .bhm-slideshow, #cyborg-lightbox")
       ) {
         ev.preventDefault();
         engageScreenshotCloak("context", 1400);
@@ -143,40 +156,75 @@
     // Drag & Drop von Fotos unterbinden
     document.addEventListener("dragstart", (ev) => {
       const target = ev.target;
-      if (target instanceof Element && (target.matches("img") || target.closest("#cyborg-lightbox"))) {
+      if (target instanceof Element && (target.matches("img, canvas") || target.closest("#cyborg-lightbox"))) {
         ev.preventDefault();
       }
     });
 
-    // Screenshot-Tastenkombinationen abfangen (PrintScreen, macOS Cmd+Shift+3/4/5, Win+Shift+S, Ctrl+S)
+    // Screenshot-Tastenkombinationen abfangen (PrintScreen, macOS Cmd+Shift+3/4/5, Win+Shift+S)
     const handleShotKey = (ev) => {
       const key = (ev.key || "").toLowerCase();
-      const isPrintScreen = ev.key === "PrintScreen" || ev.code === "PrintScreen" || ev.keyCode === 44;
+      const isPrintScreen = ev.key === "PrintScreen" || ev.code === "PrintScreen";
       const isMacShot = ev.metaKey && ev.shiftKey && (key === "3" || key === "4" || key === "5" || key === "s");
       const isWinSnip = (ev.metaKey || ev.ctrlKey) && ev.shiftKey && key === "s";
       if (isPrintScreen || isMacShot || isWinSnip) {
         ev.preventDefault();
         engageScreenshotCloak("shortcut", 2600);
+      } else if (
+        ev.type === "keydown" &&
+        document.documentElement.classList.contains("cyborg-photo-cloaked") &&
+        document.hasFocus() &&
+        document.visibilityState === "visible"
+      ) {
+        releaseScreenshotCloak();
       }
     };
     window.addEventListener("keydown", handleShotKey, { capture: true });
     window.addEventListener("keyup", handleShotKey, { capture: true });
 
     // Fokus-/Sichtbarkeitsverlust (z. B. Snipping Tool / System-Screenshot-Overlay)
+    const releaseIfVisibleAndFocused = () => {
+      if (document.visibilityState === "visible" && document.hasFocus()) {
+        releaseScreenshotCloak();
+      }
+    };
+    let blurTimer = null;
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState !== "visible") {
         engageScreenshotCloak("blur", 0);
       } else {
+        if (blurTimer) {
+          clearTimeout(blurTimer);
+          blurTimer = null;
+        }
         releaseScreenshotCloak();
       }
     });
     window.addEventListener("blur", () => {
+      if (blurTimer) clearTimeout(blurTimer);
       // Nur verschleiern, wenn nicht lediglich ein internes Dialog-Fokus-Event vorliegt
-      setTimeout(() => {
-        if (!document.hasFocus()) engageScreenshotCloak("blur", 0);
-      }, 40);
+      blurTimer = setTimeout(() => {
+        blurTimer = null;
+        if (!document.hasFocus() || document.visibilityState !== "visible") {
+          engageScreenshotCloak("blur", 0);
+        }
+      }, 60);
     });
-    window.addEventListener("focus", releaseScreenshotCloak);
+    window.addEventListener("focus", () => {
+      if (blurTimer) {
+        clearTimeout(blurTimer);
+        blurTimer = null;
+      }
+      releaseScreenshotCloak();
+    });
+    window.addEventListener("pageshow", () => {
+      if (blurTimer) {
+        clearTimeout(blurTimer);
+        blurTimer = null;
+      }
+      releaseIfVisibleAndFocused();
+    });
+    document.addEventListener("pointerdown", releaseIfVisibleAndFocused, { passive: true });
     window.addEventListener("beforeprint", () => engageScreenshotCloak("print", 0));
     window.addEventListener("afterprint", releaseScreenshotCloak);
   }
@@ -199,6 +247,8 @@
   let lbItems = []; // [{ src, alt, caption, sourceUrl, sourceLabel }]
   let lbIndex = 0;
   let lbImgObj = null;
+  let lbLoadToken = 0;
+  const MAX_CANVAS_DIM = 2048;
 
   // Nahtloser 60/120fps GPU-Zoom-State (Current -> Target mit weicher Lerp-Interpolation)
   let curZoom = 1;
@@ -329,10 +379,12 @@
     baseDrawW = Math.max(120, Math.round(iw * fitScale));
     baseDrawH = Math.max(120, Math.round(ih * fitScale));
 
-    // Bis zu 2.5× Supersampling damit das Bild auch bei 300–450 % Zoom gestochen scharf bleibt
-    const dpr = Math.min((window.devicePixelRatio || 1) * 1.6, 3);
-    lbCanvas.width = Math.floor(baseDrawW * dpr);
-    lbCanvas.height = Math.floor(baseDrawH * dpr);
+    // Bis zu 2048px Kantenlänge cappen (verhindert VRAM-OOM auf mobilen Safari-Geräten)
+    const rawDpr = Math.min((window.devicePixelRatio || 1) * 1.6, 3);
+    const maxEdge = Math.max(baseDrawW, baseDrawH);
+    const dpr = maxEdge * rawDpr > MAX_CANVAS_DIM ? MAX_CANVAS_DIM / maxEdge : rawDpr;
+    lbCanvas.width = Math.max(1, Math.floor(baseDrawW * dpr));
+    lbCanvas.height = Math.max(1, Math.floor(baseDrawH * dpr));
     lbCanvas.style.width = `${baseDrawW}px`;
     lbCanvas.style.height = `${baseDrawH}px`;
 
@@ -358,8 +410,37 @@
     scheduleZoomTick(true);
   }
 
+  function renderCanvasLoadError() {
+    if (!lbCanvas || !lbStage) return;
+    const w = 360;
+    const h = 220;
+    baseDrawW = w;
+    baseDrawH = h;
+    lbCanvas.width = w;
+    lbCanvas.height = h;
+    lbCanvas.style.width = `${w}px`;
+    lbCanvas.style.height = `${h}px`;
+    const ctx = lbCanvas.getContext("2d");
+    if (!ctx) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#1C1F33";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#D99B26";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(10, 10, w - 20, h - 20);
+    ctx.fillStyle = "#FAF7F0";
+    ctx.font = "700 14px system-ui, -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Bild konnte nicht geladen werden.", w / 2, h / 2 - 4);
+    ctx.font = "500 12px system-ui, -apple-system, sans-serif";
+    ctx.fillStyle = "#DDD2BC";
+    ctx.fillText("Bitte versuche es erneut.", w / 2, h / 2 + 18);
+    scheduleZoomTick(true);
+  }
+
   function loadLightboxSlide(idx) {
     if (!lbItems.length) return;
+    const token = ++lbLoadToken;
     lbIndex = ((idx % lbItems.length) + lbItems.length) % lbItems.length;
     const item = lbItems[lbIndex];
     targetZoom = 1;
@@ -368,6 +449,7 @@
     curZoom = 1;
     curPanX = 0;
     curPanY = 0;
+    lbImgObj = null;
 
     if (lbCaption) lbCaption.textContent = item.caption || item.alt || "Ausstellungsfoto";
     if (lbSourceWrap) {
@@ -400,8 +482,13 @@
     const img = new Image();
     img.decoding = "async";
     img.onload = () => {
+      if (token !== lbLoadToken || !lightbox || !lightbox.open) return;
       lbImgObj = img;
       renderHighResCanvasBase();
+    };
+    img.onerror = () => {
+      if (token !== lbLoadToken || !lightbox || !lightbox.open) return;
+      renderCanvasLoadError();
     };
     img.src = item.src;
     if (lbCanvas) lbCanvas.setAttribute("aria-label", item.alt || item.caption || "Ausstellungsfoto");
@@ -489,7 +576,11 @@
     lbStage.addEventListener("pointerdown", (ev) => {
       if (ev.target instanceof Element && ev.target.closest("button, a")) return;
       activePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
-      lbStage.setPointerCapture?.(ev.pointerId);
+      try {
+        lbStage.setPointerCapture?.(ev.pointerId);
+      } catch {
+        // Synthetische oder bereits beendete Pointer ignorieren
+      }
 
       if (activePointers.size === 2) {
         isPanning = false;
@@ -518,7 +609,7 @@
       if (!activePointers.has(ev.pointerId)) return;
       activePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
 
-      if (activePointers.size === 2) {
+      if (activePointers.size === 2 && pinchStartDist > 0) {
         const pts = Array.from(activePointers.values());
         const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
         const midX = (pts[0].x + pts[1].x) / 2;
@@ -535,7 +626,14 @@
     const endPointer = (ev) => {
       activePointers.delete(ev.pointerId);
       if (activePointers.size < 2) pinchStartDist = 0;
-      if (activePointers.size === 0) isPanning = false;
+      if (activePointers.size === 1 && targetZoom > 1.03) {
+        const remaining = Array.from(activePointers.values())[0];
+        isPanning = true;
+        panStartX = remaining.x - targetPanX;
+        panStartY = remaining.y - targetPanY;
+      } else if (activePointers.size === 0) {
+        isPanning = false;
+      }
     };
     lbStage.addEventListener("pointerup", endPointer);
     lbStage.addEventListener("pointercancel", endPointer);
@@ -557,6 +655,7 @@
 
     lightbox.addEventListener("close", () => {
       lightbox.returnValue = "";
+      lbLoadToken++;
       isPanning = false;
       activePointers.clear();
       if (lbRafId) {
@@ -585,9 +684,18 @@
       }
     });
 
-    window.addEventListener("resize", () => {
-      if (lightbox && lightbox.open) renderHighResCanvasBase();
-    });
+    let resizeRaf = 0;
+    window.addEventListener(
+      "resize",
+      () => {
+        if (!lightbox || !lightbox.open || resizeRaf) return;
+        resizeRaf = window.requestAnimationFrame(() => {
+          resizeRaf = 0;
+          if (lightbox && lightbox.open) renderHighResCanvasBase();
+        });
+      },
+      { passive: true }
+    );
 
     document.body.appendChild(lightbox);
     return lightbox;
@@ -765,7 +873,18 @@
   /* =========================================================================
      4. SEITEN-ÜBERGÄNGE (Cross-Document View Transitions + Universal-Fallback)
      ========================================================================= */
-  const SECTION_ORDER = ["/", "/ereignisse/", "/gedenken/", "/entdecken/", "/weltkarte/", "/touren/", "/quiz/", "/datenschutz/"];
+  const SECTION_ORDER = [
+    "/",
+    "/ereignisse/",
+    "/gedenken/",
+    "/jetztzeit/",
+    "/podcasts/",
+    "/entdecken/",
+    "/weltkarte/",
+    "/touren/",
+    "/quiz/",
+    "/datenschutz/",
+  ];
   function sectionRank(pathname) {
     const p = String(pathname || "/");
     if (/\/p\//.test(p)) return 0.5;
@@ -776,10 +895,18 @@
   }
 
   let nativeVTUsed = false;
+  function clearFallbackEnterClasses() {
+    const mainEl = document.querySelector("main");
+    if (mainEl) {
+      mainEl.classList.remove("bhm-enter", "bhm-enter--forward", "bhm-enter--back", "bhm-enter--fade");
+    }
+  }
+
   if ("onpagereveal" in window) {
     window.addEventListener("pagereveal", (ev) => {
       if (!ev.viewTransition || prefersReducedMotion.matches) return;
       nativeVTUsed = true;
+      clearFallbackEnterClasses();
       try {
         const fromUrl = window.navigation?.activation?.from?.url;
         if (fromUrl) {
@@ -806,20 +933,26 @@
       document.body.appendChild(navBar);
     }
 
-    if (!nativeVTUsed) {
+    const maybeRunFallbackEnter = () => {
+      if (nativeVTUsed) return;
       const mainEl = document.querySelector("main");
-      if (mainEl) {
-        let dir = "fade";
-        try {
-          dir = window.sessionStorage.getItem("bhm_nav_dir") || "fade";
-          window.sessionStorage.removeItem("bhm_nav_dir");
-        } catch {
-          // ignorieren
-        }
-        mainEl.classList.add("bhm-enter", `bhm-enter--${dir}`);
-        mainEl.addEventListener("animationend", () => {
-          mainEl.classList.remove("bhm-enter", "bhm-enter--forward", "bhm-enter--back", "bhm-enter--fade");
-        }, { once: true });
+      if (!mainEl) return;
+      let dir = "fade";
+      try {
+        dir = window.sessionStorage.getItem("bhm_nav_dir") || "fade";
+        window.sessionStorage.removeItem("bhm_nav_dir");
+      } catch {
+        // ignorieren
+      }
+      mainEl.classList.add("bhm-enter", `bhm-enter--${dir}`);
+      mainEl.addEventListener("animationend", clearFallbackEnterClasses, { once: true });
+    };
+
+    if (!nativeVTUsed) {
+      if ("onpagereveal" in window) {
+        window.requestAnimationFrame(maybeRunFallbackEnter);
+      } else {
+        maybeRunFallbackEnter();
       }
     }
 

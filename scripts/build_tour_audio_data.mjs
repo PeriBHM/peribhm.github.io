@@ -1,11 +1,19 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const REPO = "C:\\Users\\tobia\\.gemini\\antigravity\\scratch\\peribhm.github.io";
-const VTT_DIR = "C:\\Users\\tobia\\.gemini\\antigravity\\scratch\\BHM_Flow_Exports\\7_Touren_1Min_Cartoon\\vtt";
-const AUDIO_META = JSON.parse(
-  fs.readFileSync("C:\\Users\\tobia\\.gemini\\antigravity\\scratch\\BHM_Flow_Exports\\7_Touren_1Min_Cartoon\\audio\\audio_meta_14.json", "utf8")
-);
+const REPO = path.resolve(import.meta.dirname, "..");
+const EXPORT_DIR = process.argv[2] || process.env.BHM_FLOW_EXPORT_DIR || "";
+if (!EXPORT_DIR) {
+  console.error("Usage: node scripts/build_tour_audio_data.mjs <FLOW_EXPORT_DIR> (or set BHM_FLOW_EXPORT_DIR)");
+  process.exit(1);
+}
+const VTT_DIR = path.join(EXPORT_DIR, "vtt");
+const AUDIO_META_PATH = path.join(EXPORT_DIR, "audio", "audio_meta_14.json");
+if (!fs.existsSync(VTT_DIR) || !fs.existsSync(AUDIO_META_PATH)) {
+  console.error(`Missing required export files in: ${EXPORT_DIR} (expected vtt/ and audio/audio_meta_14.json)`);
+  process.exit(1);
+}
+const AUDIO_META = JSON.parse(fs.readFileSync(AUDIO_META_PATH, "utf8"));
 
 function parseVttTime(ts) {
   const parts = ts.trim().split(":");
@@ -232,11 +240,11 @@ for (const [tourId, cfg] of Object.entries(TOURS)) {
 
 const tourDataPath = path.join(REPO, "assets", "tour-data.js");
 let tourData = fs.readFileSync(tourDataPath, "utf8");
-const marker = "\n/* === BHM_TOUR_AUDIO_DATA (Marcel + Audio Zeitstrahl) === */\n";
+const marker = "\n/* === BHM_TOUR_AUDIO_DATA (Audio Zeitstrahl) === */\n";
 const idx = tourData.indexOf(marker);
 if (idx !== -1) {
   tourData = tourData.slice(0, idx);
 }
 const payload = `${marker}window.BHM_TOUR_AUDIO_DATA = ${JSON.stringify(result)};\n`;
 fs.writeFileSync(tourDataPath, tourData.trimEnd() + payload, "utf8");
-console.log("Updated tour-data.js with 14 Marcel-free tracks:", Object.keys(result).length, "tours,", Buffer.byteLength(payload, "utf8"), "bytes.");
+console.log("Updated tour-data.js with 14 audio tracks:", Object.keys(result).length, "tours,", Buffer.byteLength(payload, "utf8"), "bytes.");

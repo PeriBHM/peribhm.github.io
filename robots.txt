@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /qr-uebersicht.html
+
+Sitemap: https://peribhm.github.io/sitemap.xml

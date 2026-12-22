@@ -56,7 +56,10 @@
         "license": "CC BY-SA 4.0",
         "credit": "Nicola Montfort",
         "fsk": "FSK 0"
-      }
+      },
+      "collective_slugs": [
+        "black-voices-austria"
+      ]
     },
     {
       "slug": "noomi-anyanwu",
@@ -92,7 +95,10 @@
         "source": "SOS Mitmensch / Black Voices",
         "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
         "fsk": "FSK 0"
-      }
+      },
+      "collective_slugs": [
+        "black-voices-austria"
+      ]
     },
     {
       "slug": "beverly-mtui",
@@ -127,7 +133,10 @@
         "source": "SOS Mitmensch / freshVibes",
         "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "freshvibes"
+      ]
     },
     {
       "slug": "beatrice-achaleke",
@@ -242,7 +251,10 @@
         "license": "CC BY-SA 4.0",
         "credit": "Kritzolina",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "tupodcast"
+      ]
     },
     {
       "slug": "alice-hasters",
@@ -281,7 +293,10 @@
         "license": "CC BY-SA 4.0",
         "credit": "Raimond Spekking",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "feuer-und-brot"
+      ]
     },
     {
       "slug": "emilia-roig",
@@ -432,7 +447,10 @@
         "license": "CC0",
         "credit": "MalcolmOhanweOffiziell",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "kanackische-welle"
+      ]
     },
     {
       "slug": "aminata-toure",
@@ -579,7 +597,10 @@
         "license": "CC BY-SA 4.0",
         "credit": "Amrei-Marie",
         "fsk": "FSK 0"
-      }
+      },
+      "collective_slugs": [
+        "isd"
+      ]
     },
     {
       "slug": "aminata-belli",
@@ -626,7 +647,7 @@
       "region": "DACH – Schweiz (Zürich)",
       "country": "CH",
       "born": "1989 (Khartum, Sudan)",
-      "role": "Politikerin (SP Zürich), Sozialarbeiterin, Menschenrechtsaktivistin & Podcast-Moderatorin",
+      "role": "Politikerin (SP Zürich, seit 2023), Sozialarbeiterin, Menschenrechtsaktivistin & Podcast-Moderatorin",
       "categories": [
         "Antirassismus",
         "Links & Politik",
@@ -656,7 +677,10 @@
         "license": "CC BY-SA 4.0",
         "credit": "Bannanis89",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "reden-wir"
+      ]
     },
     {
       "slug": "anja-nunyola-glover",
@@ -692,7 +716,12 @@
         "source": "nunyola.ch",
         "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "home-podcast",
+        "missing-chapters",
+        "reden-wir"
+      ]
     },
     {
       "slug": "jovita-dos-santos-pinto",
@@ -729,7 +758,13 @@
         "source": "Landesmuseum Zürich",
         "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "missing-chapters"
+      ],
+      "collective_slugs": [
+        "histnoire-ch"
+      ]
     },
     {
       "slug": "brandy-butler",
@@ -803,7 +838,10 @@
         "license": "CC BY-SA 4.0",
         "credit": "Mozamaniac",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "das-aurel-update"
+      ]
     },
     {
       "slug": "bruder-steve",
@@ -984,7 +1022,10 @@
         "license": "CC BY-SA 2.0",
         "credit": "Oregon State University",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "be-antiracist"
+      ]
     },
     {
       "slug": "blair-imani",
@@ -1096,7 +1137,10 @@
         "license": "CC BY 3.0",
         "credit": "Citizen University",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "lady-dont-take-no"
+      ]
     },
     {
       "slug": "brittany-packnett-cunningham",
@@ -1134,7 +1178,10 @@
         "license": "CC BY-SA 4.0",
         "credit": "Deaconn2",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "undistracted"
+      ]
     },
     {
       "slug": "kat-blaque",
@@ -1239,7 +1286,10 @@
         "license": "CC BY 3.0",
         "credit": "Occupy News Network",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "about-race"
+      ]
     },
     {
       "slug": "munroe-bergdorf",
@@ -1312,7 +1362,10 @@
         "source": "The Safina Center / mikaelaloach.com",
         "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "the-yikes-podcast"
+      ]
     },
     {
       "slug": "akala",
@@ -1423,7 +1476,10 @@
         "license": "CC BY 3.0",
         "credit": "British Library",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "good-ancestor-podcast"
+      ]
     },
     {
       "slug": "trevor-noah",
@@ -1460,7 +1516,10 @@
         "license": "CC BY 2.0",
         "credit": "Web Summit Qatar",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "what-now-trevor-noah"
+      ]
     },
     {
       "slug": "khaby-lame",
@@ -1481,7 +1540,7 @@
       ],
       "key_works": [
         "Meistgefolgter TikTok-Creator der Welt mit sprachübergreifender, absolut familienfreundlicher Comedy (FSK 0)",
-        "Seit Januar 2025 offizieller UNICEF Goodwill Ambassador für Kinder- und Jugendrechte in Afrika",
+        "Seit Jänner 2025 offizieller UNICEF Goodwill Ambassador für Kinder- und Jugendrechte in Afrika",
         "Lovie Award Gewinner & Vorbild für junge Menschen weltweit"
       ],
       "summary": "Beweist, wie ein junger Schwarzer Creator aus der italienischen Arbeiterklasse ohne ein einziges böses Wort die ganze Welt zum Lachen bringt und seine Reichweite für UNICEF einsetzt.",
@@ -1647,7 +1706,10 @@
         "license": "CC BY-SA 4.0",
         "credit": "Sara Komatsu",
         "fsk": "FSK 0"
-      }
+      },
+      "podcast_slugs": [
+        "baby-this-is-keke-palmer"
+      ]
     }
   ],
   "podcasts_und_formate": [
@@ -1656,119 +1718,187 @@
       "region": "DACH (DE)",
       "hosts": "Tupoka Ogette (mit Stephen Lawson)",
       "focus": "Safer Space & Gespräche mit Schwarzen Frauen in Deutschland über Leben, Rassismus & Empowerment",
-      "url": "https://www.tupoka.de/presse/"
+      "url": "https://www.tupoka.de/presse/",
+      "slug": "tupodcast",
+      "host_slugs": [
+        "tupoka-ogette"
+      ]
     },
     {
       "title": "Feuer & Brot",
       "region": "DACH (DE)",
       "hosts": "Alice Hasters & Maximiliane Häcke",
       "focus": "Feminismus, Politik, Rassismus & Popkultur (seit 2016)",
-      "url": "https://de.wikipedia.org/wiki/Alice_Hasters"
+      "url": "https://de.wikipedia.org/wiki/Alice_Hasters",
+      "slug": "feuer-und-brot",
+      "host_slugs": [
+        "alice-hasters"
+      ]
     },
     {
       "title": "freshVibes (Radio ORANGE 94.0)",
       "region": "DACH (AT – Wien)",
       "hosts": "Beverly Mtui u. a.",
       "focus": "Radiosendung & Audioformat der jungen Schwarzen Diaspora in Österreich",
-      "url": "https://www.sosmitmensch.at/mehr-als-ein-hype"
+      "url": "https://o94.at/de/sendereihe/232/freshvibes",
+      "slug": "freshvibes",
+      "host_slugs": [
+        "beverly-mtui"
+      ]
     },
     {
       "title": "Home Podcast",
       "region": "DACH (CH)",
       "hosts": "Anja Nunyola Glover",
       "focus": "Machtverhältnisse, Rassismus, Feminismus, Kolonialismus & Zugehörigkeit (DE/FR/EN)",
-      "url": "https://podcasts.apple.com/ch/podcast/home-podcast/id1508026344"
+      "url": "https://podcasts.apple.com/ch/podcast/home-podcast/id1508026344",
+      "slug": "home-podcast",
+      "host_slugs": [
+        "anja-nunyola-glover"
+      ]
     },
     {
       "title": "Missing Chapters",
       "region": "DACH (CH)",
       "hosts": "Anja Nunyola Glover & IZFG Universität Bern (u. a. mit Jovita dos Santos Pinto)",
       "focus": "Rassismus, Postkolonialität & Wissensproduktion an Hochschulen",
-      "url": "https://nunyola.ch/antirassismus-1"
+      "url": "https://nunyola.ch/antirassismus-1",
+      "slug": "missing-chapters",
+      "host_slugs": [
+        "anja-nunyola-glover",
+        "jovita-dos-santos-pinto"
+      ]
     },
     {
       "title": "Reden wir! 20 Stimmen zu Rassismus / Antirassismus: einfach komplex",
       "region": "DACH (CH)",
       "hosts": "u. a. Mandy Abou Shoak, Anja Glover (FRB Schweiz)",
       "focus": "Struktureller Rassismus & Antirassismus in der Schweiz",
-      "url": "https://www.frb.admin.ch/de/podcast"
+      "url": "https://www.frb.admin.ch/de/podcast",
+      "slug": "reden-wir",
+      "host_slugs": [
+        "mandy-abou-shoak",
+        "anja-nunyola-glover"
+      ]
     },
     {
       "title": "Kanackische Welle (Archiv 2018–2021)",
       "region": "DACH (DE)",
       "hosts": "Malcolm Ohanwe & Marcel Aburakia",
       "focus": "Identität, Rassismus & Mehrfachzugehörigkeit im Einwanderungsland Deutschland",
-      "url": "https://de.wikipedia.org/wiki/Kanackische_Welle"
+      "url": "https://de.wikipedia.org/wiki/Kanackische_Welle",
+      "slug": "kanackische-welle",
+      "host_slugs": [
+        "malcolm-ohanwe"
+      ]
     },
     {
       "title": "ManyPod (Rosa-Luxemburg-Stiftung)",
       "region": "DACH (DE – Links)",
       "hosts": "Rosa-Luxemburg-Stiftung (u. a. mit Schwarzen Aktivist:innen)",
       "focus": "Linke Klassen- und Antirassismus-Analysen",
-      "url": "https://www.rosalux.de/manypod"
+      "url": "https://www.rosalux.de/manypod",
+      "slug": "manypod",
+      "host_slugs": []
     },
     {
       "title": "About Race with Reni Eddo-Lodge",
       "region": "International (UK)",
       "hosts": "Reni Eddo-Lodge",
       "focus": "Struktureller Rassismus, Schwarze britische Geschichte & Aktivismus",
-      "url": "https://en.wikipedia.org/wiki/Reni_Eddo-Lodge"
+      "url": "https://en.wikipedia.org/wiki/Reni_Eddo-Lodge",
+      "slug": "about-race",
+      "host_slugs": [
+        "reni-eddo-lodge"
+      ]
     },
     {
       "title": "The YIKES Podcast",
       "region": "International (UK)",
       "hosts": "Mikaela Loach & Jo Becker",
       "focus": "Klimakrise, Rassismus, Menschenrechte & Aktivismus",
-      "url": "https://shows.acast.com/theyikespodcast"
+      "url": "https://shows.acast.com/theyikespodcast",
+      "slug": "the-yikes-podcast",
+      "host_slugs": [
+        "mikaela-loach"
+      ]
     },
     {
       "title": "Be Antiracist with Ibram X. Kendi",
       "region": "International (USA)",
       "hosts": "Dr. Ibram X. Kendi",
       "focus": "Wie eine antirassistische Gesellschaft konkret aussehen kann",
-      "url": "https://www.ibramxkendi.com/be-antiracist-podcast"
+      "url": "https://www.ibramxkendi.com/be-antiracist-podcast",
+      "slug": "be-antiracist",
+      "host_slugs": [
+        "ibram-x-kendi"
+      ]
     },
     {
       "title": "Lady Don't Take No",
       "region": "International (USA)",
       "hosts": "Alicia Garza",
       "focus": "Schwarzer linker Politik-Kommentar & Popkultur",
-      "url": "https://podcasts.apple.com/us/podcast/lady-dont-take-no/id1507469180"
+      "url": "https://podcasts.apple.com/us/podcast/lady-dont-take-no/id1507469180",
+      "slug": "lady-dont-take-no",
+      "host_slugs": [
+        "alicia-garza"
+      ]
     },
     {
       "title": "UNDISTRACTED",
       "region": "International (USA)",
       "hosts": "Brittany Packnett Cunningham",
       "focus": "Wöchentliche Nachrichten, Politik & Kultur aus intersektionaler Sicht",
-      "url": "https://wearethemeteor.com/work/undistracted/"
+      "url": "https://wearethemeteor.com/work/undistracted/",
+      "slug": "undistracted",
+      "host_slugs": [
+        "brittany-packnett-cunningham"
+      ]
     },
     {
       "title": "Good Ancestor Podcast",
       "region": "International (Global)",
       "hosts": "Layla F. Saad",
       "focus": "Interviews mit Changemakern über Antirassismus, Identität & sozialen Wandel",
-      "url": "https://www.migration-lab.net/en/media/good-ancestor-podcast-by-layla-f-saad/"
+      "url": "https://www.migration-lab.net/en/media/good-ancestor-podcast-by-layla-f-saad/",
+      "slug": "good-ancestor-podcast",
+      "host_slugs": [
+        "layla-f-saad"
+      ]
     },
     {
       "title": "Das Aurel Update",
       "region": "DACH (DE)",
       "hosts": "Aurel Mertz",
       "focus": "Satire, Gesellschaft, Popkultur & Alltagsrassismus für junge Hörer:innen (Spotify Original)",
-      "url": "https://de.wikipedia.org/wiki/Aurel_Mertz"
+      "url": "https://de.wikipedia.org/wiki/Aurel_Mertz",
+      "slug": "das-aurel-update",
+      "host_slugs": [
+        "aurel-mertz"
+      ]
     },
     {
       "title": "What Now? with Trevor Noah",
       "region": "International (ZA/US)",
       "hosts": "Trevor Noah",
       "focus": "Tiefgehende, humorvolle und respektvolle Gespräche über Weltpolitik, Kultur & Menschlichkeit",
-      "url": "https://www.trevornoah.com/about"
+      "url": "https://www.trevornoah.com/about",
+      "slug": "what-now-trevor-noah",
+      "host_slugs": [
+        "trevor-noah"
+      ]
     },
     {
       "title": "Baby, This Is Keke Palmer",
       "region": "International (USA)",
       "hosts": "Keke Palmer",
       "focus": "Popkultur, Identität, Mental Health & Empowerment für Gen Z & Millennials",
-      "url": "https://en.wikipedia.org/wiki/Keke_Palmer"
+      "url": "https://en.wikipedia.org/wiki/Keke_Palmer",
+      "slug": "baby-this-is-keke-palmer",
+      "host_slugs": [
+        "keke-palmer"
+      ]
     }
   ],
   "kollektive_und_netzwerke_dach": [
@@ -1776,43 +1906,64 @@
       "name": "Black Voices Austria",
       "region": "AT (Wien)",
       "focus": "Anti-Rassismus-Volksbegehren & Bewegung für strukturelle Reformen in Bildung, Arbeitsmarkt, Polizei & Gesundheit",
-      "url": "https://jbi.or.at/black-voices/"
+      "url": "https://blackvoices.at/",
+      "slug": "black-voices-austria",
+      "member_slugs": [
+        "noomi-anyanwu",
+        "mireille-ngosso"
+      ]
     },
     {
       "name": "PAMOJA – Bewegung der jungen afrikanischen Diaspora in Österreich",
       "region": "AT (Wien)",
       "focus": "Schwarze Selbstorganisation & Black History Month in Österreich",
-      "url": "https://bghra.org/pamoja-black-austrian-history/"
+      "url": "https://bghra.org/pamoja-black-austrian-history/",
+      "slug": "pamoja",
+      "member_slugs": []
     },
     {
       "name": "blackaustria.info & fresh Magazin",
       "region": "AT (Wien)",
       "focus": "Online-Plattform, News & BHM-Kick-Offs der Schwarzen Community in Österreich",
-      "url": "https://www.blackaustria.info/"
+      "url": "https://www.blackaustria.info/",
+      "slug": "blackaustria-info",
+      "member_slugs": []
     },
     {
       "name": "ISD – Initiative Schwarze Menschen in Deutschland e. V.",
       "region": "DE",
       "focus": "Älteste Schwarze Selbstorganisation Deutschlands (seit 1985), Vernetzung & politische Bildung",
-      "url": "https://isdonline.de/"
+      "url": "https://isdonline.de/",
+      "slug": "isd",
+      "member_slugs": [
+        "sharon-dodua-otoo"
+      ]
     },
     {
       "name": "Each One Teach One (EOTO) e. V.",
       "region": "DE (Berlin)",
       "focus": "Community-basiertes Bildungs- und Empowerment-Projekt & größte Schwarze Bibliothek Europas",
-      "url": "https://www.eoto-archiv.de/"
+      "url": "https://www.eoto-archiv.de/",
+      "slug": "eoto",
+      "member_slugs": []
     },
     {
       "name": "Bla*Sh – Netzwerk Schwarzer Frauen Schweiz",
       "region": "CH",
       "focus": "Vernetzung, Empowerment & Sichtbarkeit Schwarzer Frauen in der Schweiz",
-      "url": "https://histnoire.ch/"
+      "url": "https://histnoire.ch/material/blash/",
+      "slug": "blash",
+      "member_slugs": []
     },
     {
       "name": "histnoire.ch",
       "region": "CH",
       "focus": "Digitales Archiv Schwarzer Frauen in der Schweizer Geschichte und Gegenwart (gegründet von Jovita dos Santos Pinto)",
-      "url": "https://histnoire.ch/"
+      "url": "https://histnoire.ch/",
+      "slug": "histnoire-ch",
+      "member_slugs": [
+        "jovita-dos-santos-pinto"
+      ]
     }
   ],
   "updatedAt": "2026-12-22T15:25:51Z",

@@ -32,17 +32,24 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-DEFAULT_BASE_URL = "https://tobiasjana11-bot.github.io/bhm-ausstellung"
-DEFAULT_REPO_SLUG = "tobiasjana11-bot/bhm-ausstellung"
-ALLOWED_COLLABORATORS = {"tobiasjana11-bot"}
+DEFAULT_BASE_URL = "https://peribhm.github.io"
+DEFAULT_REPO_SLUG = "PeriBHM/peribhm.github.io"
+ALLOWED_COLLABORATORS = {"PeriBHM", "tobiasjana11-bot"}
 MIN_CERT_DAYS = 14
 
 LIVE_KEY_FILES = [
     ("index.html", "/index.html"),
+    ("404.html", "/404.html"),
     ("datenschutz/index.html", "/datenschutz/index.html"),
     ("assets/style.css", "/assets/style.css"),
     ("assets/app.js", "/assets/app.js"),
     ("assets/cyborg-guard.js", "/assets/cyborg-guard.js"),
+    ("assets/cyborg-media.js", "/assets/cyborg-media.js"),
+    ("assets/tourapp.js", "/assets/tourapp.js"),
+    ("assets/tour-data.js", "/assets/tour-data.js"),
+    ("assets/quizapp.js", "/assets/quizapp.js"),
+    ("assets/worldmap3d.js", "/assets/worldmap3d.js"),
+    ("assets/interactive.js", "/assets/interactive.js"),
 ]
 
 MALWARE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -230,14 +237,15 @@ def check_integrity(repo_dir: Path, base_url: str, skip_live: bool, live_retry_s
         if ".git" in html_path.parts:
             continue
         served_on_disk.add(html_path.relative_to(repo_dir).as_posix())
-    for folder_name in ("assets", "qr"):
+    for folder_name in ("assets", "qr", "data"):
         folder = repo_dir / folder_name
         if folder.exists():
             for p in folder.rglob("*"):
                 if p.is_file():
                     served_on_disk.add(p.relative_to(repo_dir).as_posix())
-    if (repo_dir / "manifest.json").exists():
-        served_on_disk.add("manifest.json")
+    for root_file in ("manifest.json", "site.webmanifest", "sitemap.xml", "robots.txt"):
+        if (repo_dir / root_file).exists():
+            served_on_disk.add(root_file)
 
     unlisted_files = sorted(served_on_disk - set(manifest.keys()))
 
@@ -312,6 +320,37 @@ def compute_sri_sha384(path: Path) -> str:
     return "sha384-" + base64.b64encode(digest).decode("ascii")
 
 
+def _parse_csp_directives(html_text: str) -> dict[str, list[str]] | None:
+    """Parst das content-Attribut des CSP-Meta-Tags in eine Direktiven-Token-Map."""
+    m = re.search(
+        r'<meta\b[^>]*http-equiv=["\']Content-Security-Policy["\'][^>]*\bcontent=(["\'])(.*?)\1',
+        html_text,
+        re.I | re.S,
+    )
+    if not m:
+        m = re.search(
+            r'<meta\b[^>]*\bcontent=(["\'])(.*?)\1[^>]*http-equiv=["\']Content-Security-Policy["\']',
+            html_text,
+            re.I | re.S,
+        )
+    if not m:
+        return None
+    directives: dict[str, list[str]] = {}
+    for raw_part in m.group(2).split(";"):
+        tokens = raw_part.strip().split()
+        if tokens:
+            directives[tokens[0].lower()] = [t.lower() for t in tokens[1:]]
+    return directives
+
+
+def _resolve_local_ref(repo_dir: Path, html_path: Path, ref: str) -> Path:
+    """Löst relative und root-relative (/...) Asset-Referenzen ohne Query/Hash sauber auf."""
+    clean = ref.split("?", 1)[0].split("#", 1)[0]
+    if clean.startswith("/"):
+        return (repo_dir / clean.lstrip("/")).resolve()
+    return (html_path.parent / clean).resolve()
+
+
 def check_malware_and_headers(repo_dir: Path) -> dict[str, Any]:
     alerts: list[str] = []
     malware_hits: list[dict[str, str]] = []
@@ -341,10 +380,23 @@ def check_malware_and_headers(repo_dir: Path) -> dict[str, Any]:
 
         if suffix == ".html":
             html_files_checked += 1
-            if 'http-equiv="Content-Security-Policy"' not in text:
+            directives = _parse_csp_directives(text)
+            if directives is None:
                 header_issues.append({"file": rel, "issue": "missing_csp"})
-            elif "script-src 'self'" not in text or "object-src 'none'" not in text:
-                header_issues.append({"file": rel, "issue": "weak_csp"})
+            else:
+                script_src = directives.get("script-src", [])
+                object_src = directives.get("object-src", [])
+                base_uri = directives.get("base-uri", [])
+                form_action = directives.get("form-action", [])
+                if (
+                    script_src != ["'self'"]
+                    or "'unsafe-inline'" in script_src
+                    or "'unsafe-eval'" in script_src
+                    or object_src != ["'none'"]
+                    or base_uri != ["'none'"]
+                    or form_action != ["'none'"]
+                ):
+                    header_issues.append({"file": rel, "issue": "weak_csp"})
 
             if '<meta name="referrer" content="no-referrer">' not in text:
                 header_issues.append({"file": rel, "issue": "missing_no_referrer"})
@@ -359,7 +411,7 @@ def check_malware_and_headers(repo_dir: Path) -> dict[str, Any]:
                 if not sri_m or 'crossorigin="anonymous"' not in tag:
                     header_issues.append({"file": rel, "issue": "stylesheet_missing_sri"})
                 elif href_m:
-                    target_asset = (path.parent / href_m.group(1)).resolve()
+                    target_asset = _resolve_local_ref(repo_dir, path, href_m.group(1))
                     if not target_asset.exists():
                         header_issues.append({"file": rel, "issue": f"missing_css_asset:{href_m.group(1)}"})
                     elif compute_sri_sha384(target_asset) != sri_m.group(1):
@@ -376,7 +428,7 @@ def check_malware_and_headers(repo_dir: Path) -> dict[str, Any]:
                 if not sri_m or 'crossorigin="anonymous"' not in tag:
                     header_issues.append({"file": rel, "issue": f"script_missing_sri:{src}"})
                 else:
-                    target_asset = (path.parent / src).resolve()
+                    target_asset = _resolve_local_ref(repo_dir, path, src)
                     if not target_asset.exists():
                         header_issues.append({"file": rel, "issue": f"missing_js_asset:{src}"})
                     elif compute_sri_sha384(target_asset) != sri_m.group(1):
@@ -461,7 +513,7 @@ def check_github_repo_audit(repo_slug: str, token: str | None) -> dict[str, Any]
     else:
         notes.append(f"Pages-API HTTP {st_pages}")
 
-    # 4d. Collaborators prüfen (nur tobiasjana11-bot erlaubt)
+    # 4d. Collaborators prüfen (nur PeriBHM und tobiasjana11-bot erlaubt)
     st_collab, collab_data = github_api_get(f"/repos/{repo_slug}/collaborators", token)
     if st_collab == 200 and isinstance(collab_data, list):
         logins = sorted({c.get("login", "") for c in collab_data if isinstance(c, dict)})

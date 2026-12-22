@@ -1,60 +1,116 @@
-# DESIGN.md — PeriBHM Black History Month Ausstellung (Google Stitch Washi Editorial Museum)
+# DESIGN.md — PeriBHM Black History Month Ausstellung (Elevated Canva-Poster Classic)
 
-> Synthesized via Google Stitch (`projects/8062522024313333410`, `GEMINI_3_8_FLASH`) + Günther Design Studio (`GUENTHER`, `SOPHIE`, `LUKAS`, `ELENA`, `MARCO`) under `/god`.
+> **Single Source of Truth** für das Design-System von **`https://peribhm.github.io`** (`PeriBHM/peribhm.github.io`, Fork `tobiasjana11-bot/peribhm.github.io`).  
+> Synthetisiert aus der **Canva-Ausstellungsposter-Serie** (16 live vermessene Plakate inkl. Rosa Parks 06/10, Dr. Charles R. Drew 09/10, Ida B. Wells 05/10, Angelo Soliman 10/25, Jerry Lawson 12/25, May Ayim 22/25, Mali-Reich, Haitianische Revolution, 100 Jahre BHM, Erinnern heißt Verantwortung) und dem japanischen **Wada-Sanzō-Washi-Farbkonzept** (`GUENTHER`, `ELENA`, `KAZUO`, `MARCO`).  
+> *Hinweis:* Dieser Stand ersetzt den früheren Stitch-`ROUND_FOUR`-Zwischenentwurf (Serif-Display / `1px`-Hairlines / `4px`-Ecken / Soft-Shadows) vollständig durch **Elevated Canva-Poster Classic**.
 
-## Preserved Invariants
-- **Japanese Wada-Sanzō Washi Palette:** Torinoko Paper `#FAF7F0`, Gallery White `#FFFFFF`, Warm Linen `#F4EFE4`, Kon-Iro Deep Indigo `#1C1F33`, Enji-Iro Crimson `#8E2B3A`, Tetsu-Nando Deep Teal `#1B4D4F`, Yamabuki Gold `#D99B26`, plus all 56 individual person accent palettes (`--p-primary`, `--p-secondary`, `--p-accent`).
-- **Exhibition Concept & Person Symbols:** All 56 person symbols, 56 personalities, 50 historical moments, 30 memorials, 44 contemporary voices (`/jetztzeit/`), 17 podcasts & 7 DACH collectives (`/podcasts/`), 7 themed tours, 3D relief world map, 100-question quiz app, and v5 3-stripe animated menu drawer.
-- **Hard Guardrails:** Zero overline kickers above H1, zero read-aloud/audio buttons, zero Marcel mascot, strictly FSK 0, strict CYBORG CSP (`default-src 'self'`), SHA-384 SRI, SHA-256 integrity manifest.
+---
 
-## Stitch Ground-Up Visual Architecture
-## Brand & Style
+## 1. Unantastbare Marken- & Gestaltungs-DNA
 
-This design system establishes a Japanese Washi Modern editorial museum aesthetic tailored for the **Black History Month Ausstellung (PeriBHM)** in German. The interface is designed for museum visitors, cultural researchers, and community members seeking an immersive, dignified, and contemplative digital exhibition experience.
+- **Ästhetik:** Würdevolle, fette, museumstaugliche **Canva-Poster-Ästhetik auf japanischem Washi-Papier** — lebendig, kontraststark, schul- und jugendtauglich (**FSK 0**), mit klaren Tuscherahmen und haptischen Offset-Schatten (*Ink-Press*).
+- **Sprache:** `de-AT` (z. B. *Jänner* statt *Januar*, korrekte Genus-Form *Mentorin* für Daisy Bates; wörtliche Buch- und Quellentitel bleiben unverändert).
+- **Live-Domain & QR-Architektur:**
+  - Kanonische Root-Domain: **`https://peribhm.github.io`** (ausschließlich Root-Pfade in `404.html`, `robots.txt` mit `Disallow: /qr-uebersicht.html` und `Sitemap: https://peribhm.github.io/sitemap.xml`, `site.webmanifest` mit `start_url: "/"` & `scope: "/"`).
+  - **61 QR-Codes gesamt:** 26 Originale in `qr/*.png` (unantastbar, `640×770` RGBA), 30 erweiterte Persönlichkeiten in `qr/erweitert/*.png` (`640×770` RGBA, Ziel-URL `https://peribhm.github.io/p/<slug>/`), 5 Spezial- & Orientierungsplakate in `qr/spezial/*.png`.
+  - `qr-uebersicht.html`: A4-Druckbogen mit allen **56 + 5 = 61 QR-Codes**, `<meta name="robots" content="noindex, nofollow">`, öffentlich **nicht** verlinkt.
 
-The emotional response is one of quiet reverence, intellectual curiosity, and tactile warmth. Rather than relying on heavy digital ornamentation, the aesthetic draws from physical gallery spaces and handmade *washi* paper:
+## 2. Kanonische Washi-Palette & WCAG-2.2-Kontraste (`:root` Single Source of Truth)
 
-- **Minimalism & Editorial Restraint:** Generous museum whitespace allows historical narratives, photography, and German editorial copy to breathe without visual clutter.
-- **Tactile Paper-Like Materiality:** Surfaces are layered like fine archival paper, using subtle tonal shifts and crisp architectural hairline borders to define space.
-- **Precision & Craft:** Ultra-crisp geometric line icons and structured typographic hierarchies balance the organic warmth of the paper palette with modern, museum-grade clarity.
+```css
+:root {
+  color-scheme: light;
 
-## Layout & Spacing
+  /* Flächen & Papier */
+  --washi: #FAF7F0;           /* Torinoko-Papier — Seiten-Canvas (15,18:1 mit --ink) */
+  --washi-bright: #FFFFFF;    /* Reine Galerie-Kartenfläche */
+  --torinoko: #F2ECE0;        /* Warmes Recessed-Papier (Badges, Callouts, Pill-Flächen) */
+  --torinoko-deep: #DDD2BC;   /* Papier-Trennlinie */
 
-The layout follows a **12-column fluid grid** constrained within a generous editorial container (`max-width: 1440px`) to preserve museum-like breathing room on wide displays.
+  /* Tusche & Text (alle AAA >= 7:1 auf #FAF7F0) */
+  --ink: #1C1F33;             /* Kon-Iro — Haupttext, 2px-Tuscherahmen, Ink-Press-Offset */
+  --ink-soft: #3B425E;        /* Sekundärtext (9,3:1 AAA auf #FAF7F0) */
+  --ink-muted: #4B526E;       /* Tertiärtext, Credits, Meta-Labels (7,2:1 AAA auf #FAF7F0) */
 
-- **Desktop (`>= 1024px`):** 12 columns with `24px` (`1.5rem`) gutters and `32px` (`2rem`) outer margins. Major exhibition sections are separated by `space-xl` (`64px`) or multiples thereof.
-- **Tablet (`768px` – `1023px`):** 8 columns with `24px` gutters. Multi-column editorial spreads reflow into 2-column or asymmetric 3/5 splits.
-- **Mobile (`< 768px`):** 4 columns with `16px` gutters and `20px` outer margins. Content stacks vertically with `space-lg` (`32px`) between distinct exhibition blocks.
+  /* Primär- & Bereichsakzente */
+  --enji: #8E2B3A;            /* Enji-Iro — Primärakzent & CTAs (7,68:1 AAA) */
+  --enji-dark: #74212E;       /* Hover-Zustand für Primär-Buttons */
+  --tetsu: #1B4D4F;           /* Tetsu-Nando — Sekundärakzent (8,84:1 AAA) */
+  --tetsu-dark: #13393B;
+  --yamabuki: #D99B26;        /* Yamabuki-Gold — Medaillon, Highlights (6,70:1 mit --ink) */
+  --yamabuki-soft: #F3DFAC;   /* Zarter Highlight-Wash (ausschließlich mit --ink-Text) */
+  --suo: #7A2444;             /* Suō-iro — Podcasts-Akzent (9,71:1 auf #FFFFFF) */
+}
+```
 
-## Elevation & Depth
+### Verbindliche Kontrastregeln
+- **Niemals** `--yamabuki` (`#D99B26`) oder `#E5A93B` als Textfarbe auf `#FAF7F0` oder `#FFFFFF` (nur ~`2,1–2,26:1`!) — immer `#1C1F33`-Text auf Goldflächen oder als umrandeter Akzent.
+- **Niemals** weißer Text auf Tour-6-Akzent `#F0936C` / `#EE7A4D` — immer `#1C1F33` (`>= 7,0:1` mit `#F0936C`).
+- **56 individuelle Personenpaletten** (`--person-primary`, `--person-secondary`, `--person-accent`, `--person-ink`) und **10 dezente Bereichs-Themes** (`body[data-section]`) steuern Header-Akzentlinie, Top-Akzentbalken (`border-top: 6px`), Icon-Siegel, aktive Filter-Pills und Medaillonfarben — sie überschreiben **niemals** den kanonischen `2px solid var(--ink)`-Rahmen oder den Ink-Press-Offset-Schatten.
+- **Gedenken (`/gedenken/`):** Ruhige, würdevolle Tonalität innerhalb der Washi-Ink-DNA (`var(--torinoko)`, `#2B3245`-Schieferakzent statt Lila `#F6F1FA`), gedämpfter Hover (`translateY(-2px)`).
+- Rückwärtskompatible Aliase (`--kachi`, `--kachi-soft`, `--bengara`, `--bengara-dark`, `--tokiwa`, `--tokiwa-dark`, `--karashi`, `--karashi-soft`, `--washi-soft`) verweisen auf die kanonischen Tokens.
 
-Depth is achieved through **tonal layering**, **architectural hairline borders**, and **subtle paper-like ambient shadows** rather than heavy drop shadows.
+## 3. Radien, Rahmen & Ink-Press-Elevation
 
-- **Tonal Layers:** Hierarchy begins with the Washi paper canvas (`#FAF7F0`), steps into Warm Linen (`#F4EFE4`) for recessed or grouped content, and rises to Gallery White (`#FFFFFF`) for primary cards and interactive surfaces.
-- **Architectural Hairlines:** `1px` solid borders in Kon-Iro (`#1C1F33` at `12%` opacity) define structural grids, table rows, and card edges with crisp precision.
-- **Paper-Like Shadows:** Elevated cards and floating elements use a diffused, low-opacity ambient shadow tinted with Kon-Iro (`0 4px 20px rgba(28, 31, 51, 0.05)`), evoking a sheet of heavy archival paper resting slightly above the surface.
+| Token | Wert | Einsatz |
+| :--- | :--- | :--- |
+| `--radius-badge` | `999px` | Pill-Badges, Chips, Filter-Pills, Buttons, Info-Pills (`.stat-chip`) |
+| `--radius-tile` | `12px` | Icon-Kacheln, Symbol-Plaketten, Eingabefelder, Sub-Thumbnails |
+| `--radius-card` | `16px` | Galerie-, Ereignis-, Gedenken-, Podcast-, Jetztzeit- & Journey-Karten |
+| `--radius-sheet` | `22px` | Hero-Panels, Poster-Sheets, Command-Filter-Docks, Dialoge |
 
-## Components
+- **Standardrahmen:** `--border-ink: 2px solid var(--ink)`, stärker `--border-ink-strong: 2.5px solid var(--ink)`, Doppelrahmen-Bühne `--border-ink-frame: 3px solid var(--ink)` (`4px` für Porträt- & Slideshow-Doppelrahmen).
+- **Ink-Press-Offset-Schatten:**
+  - `--shadow-press-xs: 2px 2px 0 var(--ink)` (Badges, aktive Filter-Pills, `.story-badge`)
+  - `--shadow-press-sm: 3px 3px 0 var(--ink)` (Karten, Story-Panels, `.stat-chip`/`.hero-stat`, Callouts)
+  - `--shadow-press-md: 4px 4px 0 var(--ink)` (Hero-Panels, Filter-Docks, `.tour-card`, `.privacy-hero`, `.journey-strip`)
+  - `--shadow-press-lg: 6px 6px 0 var(--ink)` (Hover-Lift)
+  - `--shadow-press-btn: 0 3px 0 var(--ink)` / Hover `0 5px 0 var(--ink)` / Active `0 1px 0 var(--ink)`
+- **Performanz:** `backdrop-filter` ausschließlich auf `.site-header` und geöffneten Modal-Dialogen (`.nav-drawer::backdrop`, `dialog.ta-popup::backdrop`). Below-the-fold-Karten nutzen `content-visibility: auto`.
 
-All components combine tactile modern interactivity with architectural restraint, paired with **ultra-crisp geometric line icons** (`1.5px` stroke weight, Kon-Iro `#1C1F33` or inherited text color).
+## 4. Typografie (100 % lokal, CSP- & DSGVO-konform)
 
-- **Buttons:** Tactile modern buttons with `0.25rem` radius and `label-lg` typography.
-  - *Primary:* Solid Enji-Iro (`#8E2B3A`) fill with Gallery White (`#FFFFFF`) text and a subtle press-down transition.
-  - *Secondary:* Transparent fill with a `1px` Kon-Iro (`#1C1F33`) hairline border, transitioning to Warm Linen (`#F4EFE4`) on hover.
-  - *Tertiary / Ghost:* Text-only in Tetsu-Nando (`#1B4D4F`) with a crisp underline on hover.
-- **Cards:** Gallery White (`#FFFFFF`) surfaces with `0.5rem` radius, `1px` Kon-Iro (`12%` opacity) hairline border, and subtle paper-like elevation.
-- **Chips & Tags:** Compact `0.25rem` radius pills in Warm Linen (`#F4EFE4`) with Kon-Iro text for categories, or Yamabuki (`#D99B26` at `15%` opacity) with dark Kon-Iro text for curatorial highlights and exhibition dates.
-- **Lists & Exhibition Timelines:** Clean vertical stacks separated by `1px` Kon-Iro hairline dividers, using generous `space-md` vertical padding and `Noto Serif` titles paired with `DM Sans` metadata.
-- **Input Fields:** Gallery White (`#FFFFFF`) backgrounds with `1px` Kon-Iro (`20%` opacity) borders, `0.25rem` radius, and a crisp Tetsu-Nando (`#1B4D4F`) focus ring.
-- **Checkboxes & Radio Buttons:** `1.5px` geometric outlines in Kon-Iro (`#1C1F33`), filling with Enji-Iro (`#8E2B3A`) when selected.
+- **Display / UI (geometrische Sans):** `ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` (0 externe Google-Fonts-Anfragen).
+- **Body:** `system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`.
+- **Serif (ausschließlich Blockquotes):** `Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif`.
+- **Mikro-Label-Untergrenze:** **Alle** lesbaren Labels, Credits, Badges, Jahre und Hinweise sind mindestens **`0.75rem` (`12px`)**.
+- **Lesbarkeits- & Zahlenregeln:** `text-wrap: balance` auf Überschriften/Kartentiteln, `text-wrap: pretty` auf Leads/Prosa, `font-variant-numeric: tabular-nums` auf KPIs, Jahreszahlen, Zählern, Timern und Quiz-Fortschritt. Zeilenlänge Fließtext `62ch–66ch`. Keine festen Höhen auf Textcontainern (`min-block-size` für WCAG 1.4.12).
 
-## Typography System (Zero-External-Font CSP-Safe Stack)
-- **Editorial Display / Headings:** `"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Noto Serif", serif` — crisp optical negative tracking (`-0.025em`) for monumental museum headings, portrait titles, and pull-quotes.
-- **UI / Body / Labels:** `"DM Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif` — clean geometric legibility, `tabular-nums` on all KPI counters and dates.
+## 5. Ikonische Canva-Poster-Komponenten
 
-## Geometry, Borders & Elevation (`ROUND_FOUR`)
-- **Buttons, Inputs, Chips:** `4px` (`0.25rem`) crisp architectural corners (replacing legacy full-pill borders).
-- **Gallery Cards, Hero Panels, Story Blocks:** `8px` (`0.5rem`) corners with `1px solid rgba(28, 31, 51, 0.12)` hairlines and subtle paper-like ambient shadow `0 4px 20px rgba(28, 31, 51, 0.05)`.
-- **KPI Bento Cards:** `8px` white cards with `3px` colored top accent rule, `36×36px` Warm Linen icon badge, delicate `→` affordance, and large serif tabular metric.
-- **Person Detail Story Cards:** Calm Gallery White architectural surfaces with `1px` Kon-Iro hairline, subtle tinted `36×36px` geometric icon tile (`LEBEN`, `AUSSERGEWÖHNLICHE LEISTUNG`, `WUSSTEST DU?`), and generous museum reading rhythm.
-- **Bespoke 1.5px Geometric SVG Icon System:** Unified inline SVG icons (`stroke-width: 1.5`, `stroke-linecap: round`, `stroke-linejoin: round`) for header crest, menu, share, globe, clock, routes, quiz, calendar, scales, life/book, award/star, lightbulb, expand/fullscreen, and chevron affordances.
+- **Doppelring-Medaillon (`.dates-medallion`):** Immer kreisrund (`aspect-ratio: 1 / 1; border-radius: 50%; flex-shrink: 0;`), `2.5px solid var(--ink)`, innerer Papier-Lichtring + `3px 3px 0 var(--ink)` — auch auf Mobile niemals zur Pille gequetscht.
+- **56 Persönlichkeits-Symbole + 15 Bereichs-Embleme:** `viewBox="0 0 48 48"`, `stroke="var(--sym-ink, #1C1F33)"`, `stroke-width >= 2`, mit deutschen Labels (`role="img"` + `<title>` bzw. sichtbarer Beschriftung `.person-poster-symbol__caption` auf `/p/*` und `.qr-card__sym-label` auf `qr-uebersicht.html`). Plus 4 Ereignis-, 4 Gedenken- und 7 Touren-Embleme.
+- **Randloses Poster-Signatur-Fußband (`.poster-footband`):** Sitzt direkt vor `</article>` im `.poster-sheet` (`padding-bottom: 0; overflow: clip;`) mit `★ <BEREICH> · BLACK HISTORY MONTH ★` in `var(--person-primary, var(--ink))`, `#FAF7F0`-Text und Sternen in `var(--person-accent, #E5A93B)`.
+- **Doppelrahmen-Porträt & Slideshow (`.person-portrait`, `.bhm-slideshow__img-frame`):** `4px solid var(--person-ink)` + `10px 10px 0 var(--person-accent)` (auf `body[data-section="memorials"]` ruhiger `3px` + `7px 7px 0`), runde `44×44px` Pfeil-Buttons und `>= 44×44px` Dot-Trefferflächen.
+- **4-Farben-Zeitstrahl (`.timeline-list` & `.timeline`):** Auf Desktop horizontal mit `column-gap: 0.65rem`, `hyphens: auto`, Highlight-Ring auf `.timeline-item--highlight .timeline-dot`, Primärfarbe auf jedem `4n+3`-Jahr und automatischem `3×2`-Poster-Raster ab 6 Einträgen unter `1180px`; auf Mobile vertikal.
+- **Startseite (`/`):** Framed Split-Hero mit 2×2-KPI-Bento-Matrix (`.hero-stat`), 4 Hero-CTAs auf Mobile (`<= 640px`) als kompaktes `2×2`-Raster + geklemmter Intro-Text, sodass die ersten Porträts sofort sichtbar sind.
+- **Command-Filter-Dock & Scroll-Fades:** `.filter-toolbar--surface` / `.worldmap-card--filter-only` mit Inline-Count, Suchbox + Clear-Button sowie rechten Scroll-Fade-Masken an `.filter-pills`, `.tl-years` und `.tl-audio__stops`.
+- **Navigation-Drawer (`#nav-drawer`):** `min(392px, 84dvw, 100dvw - 24px)`, `100svh`, Live-Seiten-Peek rechts, ruhige Zeilen mit Ink-Press bei Hover und `aria-current="page"`.
+- **4-Spalten-Poster-Footer (`.site-footer__grid`):** `Marke · Ausstellung · Gegenwart · Entdecken` + ruhiges `.site-footer__colophon` (ohne Link auf `qr-uebersicht.html`).
+- **3D-Weltkarte (`/weltkarte/`):** Washi-Ink-Press Floating Controls, starker `:focus-visible`-Doppelring auf `.map3d-pin`, `>= 44×44px` Touch-Halos (`pointer: coarse`), `.map3d-cluster`-Badges, kompakte Kurzmarke `BHM` im Header (`<= 640px`), einzeilige Mobile-Sheet-Pfeile (`‹`/`›` `44×44px`).
+- **Quiz (`/quiz/`):** `.qa-segments` Fortschrittsschiene (`tabular-nums`, aktives Segment mit Doppelring), Coursera-Optionen ohne `border-width`-Sprung, `2×2`-Perk-Pills, Themen-Filter-Chips (`.qa-topic-pills`), Ergebnis-Teilen-Button.
+- **Bewegung & Transitions:** Genau **ein** globales `@view-transition`-System, `.read-progress` (`scroll(root)`) und dezentes Scroll-Entry (`view()`) strikt innerhalb `@media (prefers-reduced-motion: no-preference)` und `@supports`. Kein destruktiver `0.01ms !important`-Global-Override.
+
+## 6. Audio-, Sicherheits- & Inhalts-Guardrails
+
+- **Audio-Guardrail (präzisiert):** **0 Vorlese-/TTS-Buttons auf normalen Text- und Biografieseiten.** Die **7 kuratierten DE/EN-Audio-Touren (14 MP3s)** in `/touren/<id>/` bleiben **100 % aktiv** und erhalten das veredelte, klebrige 3-Zonen-Washi-Ink-Press-Dock (`.tl-audio-dock`) am unteren Rand (`inset-block-end: max(0.65rem, env(safe-area-inset-bottom))`).
+- **Zero Overline-Kicker über `<h1>`:** Keine Eyebrows/Kicker über Hauptüberschriften (`<h1>`) auf sämtlichen Seiten (auch nicht auf `/jetztzeit/`, `/podcasts/` oder `qr-uebersicht.html`).
+- **Zero Marcel-Maskottchen:** Tote `.marcel-*`-Styles und Widget-Reste sind entfernt. Der reale Podcast-Host **Marcel Aburakia** (*Kanackische Welle*) bleibt vollständig geschützt.
+- **Strikte CYBORG-Sicherheit & CSP:**
+  - `script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';`
+  - **0 Inline-Skripte**, **0 JSON-LD**, **0 `.innerHTML`**, **0 Google Fonts / Drittanbieter-CDNs**, **0 verbotene Substrings** (auch nicht in Kommentaren!).
+  - SHA-384 SRI für alle Assets, SHA-256 `security/integrity-manifest.sha256` (rekursiv inkl. `qr/erweitert/`).
+  - `cyborg-guard.js` (AT/Wien-Geo-Schutz mit `sessionStorage` + `Promise.any`) und `cyborg-media.js` (Screenshot-/Rechtsklick-/Wasserzeichen-Schutz) bleiben **100 % aktiv**.
+- **A4-Druck (`@media print`):** `@page { size: A4 portrait; margin: 11mm; }`. Nav, Audio-Dock, Filter, Lightbox, Buttons und Fußlinks werden ausgeblendet; **Porträts** (inkl. Bildnachweis) und **alle 61 QR-Codes** (`3`-Spalten-Raster mit gestrichelter Schnittlinie) bleiben gestochen scharf **sichtbar** (`visibility: visible !important; filter: none !important; print-color-adjust: exact !important;`).
+
+## 7. Eingefrorene Schnittstellen-Verträge (DOM ↔ CSS)
+
+1. **Tour-Stationen (`.tl-node__card`):** `<article class="tl-node__card">` mit den Geschwister-Buttons `button.tl-node__open` (vollständiger Button-Reset) und optional `button.tl-node__listen` (`>= 44×44px`). Fokus-Ring auf `article.tl-node__card:has(.tl-node__open:focus-visible)`.
+2. **Subgrid-Kindanzahl (`4 / 4 / 3`):**
+   - `.event-card` -> exakt 4 Kinder: `__media`, `__head`, `__content`, `__foot` (`grid-row: span 4`)
+   - `.jz-card` -> exakt 4 Kinder: `__stage`, `__head`, `__content`, `__foot` (`grid-row: span 4`)
+   - `.pod-card` -> exakt 3 Kinder: `__head`, `__content`, `__foot` (`grid-row: span 3`)
+3. **Header-Teilen-Button (`.header-share-btn__label`):** SVG bleibt erhalten; auf `<= 480px` ist der Button `44×44px` mit visually-hidden `.header-share-btn__label`.
+4. **Hero-Stat vs. Info-Pill:** Pfeil `::after { content: "→"; }` **ausschließlich** auf `a.hero-stat::after`. Nicht-klickbare Info-Pills nutzen `.stat-chip` ohne Pfeil.
+5. **Plakat-Signatur (`.poster-footband`):** Direkt vor `</article>` in `.poster-sheet` (alle 56 Personen, 50 Momente, 30 Gedenken-Kapitel).
+6. **Symbol-Beschriftung & QR-Raster:** `.person-poster-symbol-wrap` + `.person-poster-symbol__caption` auf `/p/*`; `.qr-section-title`, `.qr-grid`, `.qr-card`, `.qr-card__meta`, `.qr-card__sym`, `.qr-card__title`, `.qr-card__sym-label`, `.qr-card__links` auf `qr-uebersicht.html`.
