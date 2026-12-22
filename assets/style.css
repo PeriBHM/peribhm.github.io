@@ -10495,195 +10495,36 @@ body.quizapp-page .qa-card {
 
 
 
-/* === GOOGLE STITCH WASHI EDITORIAL MUSEUM GROUND-UP REDESIGN (v6) === */
-/* Synthesized from Google Stitch (projects/8062522024313333410, GEMINI_3_8_FLASH) + DESIGN.md
-   Preserves Japanese Wada-Sanzō Washi color theory & all 56 person palettes + symbols. */
+/* === ELEVATED CANVA-POSTER CLASSIC POLISH (Stitch + 56 Personality Symbols) === */
+/* Synthesized from Canva Exhibition Posters (Rosa Parks 06/10, Dr. Charles R. Drew 09/10, Ida B. Wells 05/10)
+   + Google Stitch Elevated Washi Poster Classic (projects/5336255438328317161). */
 
-:root {
-  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Noto Serif", serif;
-  --font-body: "DM Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --washi-canvas: #FAF7F0;
-  --washi-linen: #F4EFE4;
-  --washi-white: #FFFFFF;
-  --kon-iro: #1C1F33;
-  --enji-iro: #8E2B3A;
-  --enji-hover: #73202D;
-  --tetsu-nando: #1B4D4F;
-  --yamabuki: #D99B26;
-  --hairline: rgba(28, 31, 51, 0.12);
-  --hairline-strong: rgba(28, 31, 51, 0.22);
-  --paper-shadow: 0 4px 20px rgba(28, 31, 51, 0.05);
-  --paper-shadow-hover: 0 12px 30px rgba(28, 31, 51, 0.09);
-  --radius-control: 4px;
-  --radius-card: 8px;
-}
-
-/* Modern Web Guidance: Cross-document View Transitions */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
 }
 
-/* Modern Web Guidance: Native CSS Scroll Progress Indicator */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2.5px;
-  background: linear-gradient(90deg, var(--enji-iro), var(--yamabuki), var(--tetsu-nando));
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  z-index: 1200;
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    @keyframes stitch-scroll-progress {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
-    .scroll-progress {
-      animation: stitch-scroll-progress auto linear;
-      animation-timeline: scroll(root block);
-    }
-  }
-}
-
-/* Global Washi Canvas & Typography */
-body {
-  background-color: var(--washi-canvas);
-  color: var(--kon-iro);
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
-}
-
-h1, h2, h3,
-.home-hero h1,
-.poster-title,
-.events-teaser__head h2,
-.poster-section-heading,
-.tour-card__header h3,
-.card h3,
-.event-card h3,
-.memorial-card h3,
-.hero-stat__num {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-.ui-icon {
-  width: 16px;
-  height: 16px;
+.poster-ui-icon {
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
   display: inline-block;
   vertical-align: middle;
 }
 
-/* 1. Architectural Sticky Header (Stitch Screen 1 + v5 3-Stripe Drawer) */
-.site-header {
-  background: rgba(250, 247, 240, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--hairline);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
-}
-
-.brand-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  text-decoration: none;
-  color: var(--kon-iro);
-}
-.brand-mark {
-  width: 30px;
-  height: 30px;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.brand-mark svg {
+.poster-sym {
   width: 28px;
   height: 28px;
   display: block;
+  flex-shrink: 0;
 }
-.brand-wordmark {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.08;
-}
-.brand-wordmark strong {
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  font-weight: 800;
-  letter-spacing: 0.01em;
-  color: var(--kon-iro);
-}
-.brand-wordmark small {
-  font-family: var(--font-body);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: rgba(28, 31, 51, 0.62);
-  text-transform: uppercase;
+.poster-sym--lg {
+  width: 48px;
+  height: 48px;
 }
 
-.header-section-pill {
-  border-radius: var(--radius-control);
-  border: 1px solid var(--hairline);
-  background: var(--washi-white);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.36rem 0.72rem;
-  box-shadow: 0 1px 2px rgba(28, 31, 51, 0.03);
-}
-
-.menu-trigger {
-  border-radius: var(--radius-control) !important;
-  border: 1px solid var(--hairline-strong) !important;
-  background: var(--washi-white) !important;
-  color: var(--kon-iro) !important;
-  box-shadow: 0 1px 3px rgba(28, 31, 51, 0.04) !important;
-  padding: 0.44rem 0.85rem !important;
-  font-weight: 600 !important;
-  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease !important;
-}
-.menu-trigger:hover {
-  background: var(--washi-linen) !important;
-  border-color: var(--kon-iro) !important;
-  transform: translateY(-1px);
-}
-.menu-trigger__bars span {
-  background: var(--kon-iro) !important;
-  height: 1.75px !important;
-}
-
-.header-share-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  border-radius: var(--radius-control) !important;
-  border: 1px solid var(--hairline-strong) !important;
-  background: var(--washi-white) !important;
-  color: var(--kon-iro) !important;
-  padding: 0.42rem 0.8rem !important;
-  font-size: 0.84rem !important;
-  font-weight: 600 !important;
-  box-shadow: none !important;
-}
-.header-share-btn:hover {
-  background: var(--washi-linen) !important;
-  border-color: var(--kon-iro) !important;
-}
-
-/* 2. Tactile New Button System (ROUND_FOUR: 4px architectural corners + bespoke icons) */
+/* Elevated Poster Ink-Press Tactile Pill Buttons (Stitch Classic Elevated) */
 .btn,
 a.btn,
 button.btn {
@@ -10691,317 +10532,86 @@ button.btn {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: var(--radius-control);
-  font-family: var(--font-body);
-  font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: 0.005em;
-  padding: 0.62rem 1.15rem;
-  border: 1px solid var(--hairline-strong);
-  background: var(--washi-white);
-  color: var(--kon-iro);
-  box-shadow: 0 1px 2px rgba(28, 31, 51, 0.04);
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+  border: 2px solid #1C1F33;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #1C1F33;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.16s ease;
 }
 .btn:hover,
 a.btn:hover,
 button.btn:hover {
-  background: var(--washi-linen);
-  border-color: var(--kon-iro);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(28, 31, 51, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #1C1F33;
 }
 .btn:active,
 a.btn:active,
 button.btn:active {
-  transform: translateY(0);
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #1C1F33;
 }
-
 .btn--primary,
 a.btn--primary,
 button.btn--primary {
-  background: var(--enji-iro);
-  border-color: var(--enji-iro);
-  color: var(--washi-white);
-  box-shadow: 0 2px 8px rgba(142, 43, 58, 0.18);
+  background: #8E2B3A;
+  color: #FFFFFF;
+  border-color: #1C1F33;
 }
 .btn--primary:hover,
 a.btn--primary:hover,
 button.btn--primary:hover {
-  background: var(--enji-hover);
-  border-color: var(--enji-hover);
-  color: var(--washi-white);
-  box-shadow: 0 6px 16px rgba(142, 43, 58, 0.24);
+  background: #772230;
+  color: #FFFFFF;
 }
 
-.btn--ghost,
-a.btn--ghost {
-  background: var(--washi-white);
-  border: 1px solid var(--hairline-strong);
-  color: var(--kon-iro);
+.header-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.9rem !important;
+  box-shadow: 0 2px 0 #1C1F33 !important;
 }
-.btn--ghost:hover,
-a.btn--ghost:hover {
-  background: var(--washi-linen);
-  border-color: var(--kon-iro);
-}
-
-.btn--tertiary,
-a.btn--tertiary {
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--tetsu-nando);
-  box-shadow: none;
-  padding-inline: 0.7rem;
-}
-.btn--tertiary:hover,
-a.btn--tertiary:hover {
-  background: rgba(27, 77, 79, 0.07);
-  border-color: rgba(27, 77, 79, 0.18);
-  color: var(--tetsu-nando);
-  box-shadow: none;
+.menu-trigger {
+  box-shadow: 0 2px 0 rgba(28, 31, 51, 0.35);
 }
 
-/* 3. Open Architectural Editorial Hero + 2x2 KPI Bento Grid (Stitch Screen 1 & 3) */
-.home-hero--split {
-  background: transparent;
-  border: none;
-  border-top: none;
-  box-shadow: none;
-  border-radius: 0;
-  padding: clamp(1.5rem, 3vw, 2.75rem) 0 clamp(1.25rem, 2.5vw, 2rem);
-  gap: clamp(1.75rem, 3.5vw, 3.25rem);
-  align-items: start;
-}
-
-.home-hero--split h1 {
-  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--kon-iro);
-  margin: 0 0 1.1rem;
-}
-
-.home-hero__lead {
-  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
-  line-height: 1.68;
-  color: rgba(28, 31, 51, 0.76);
-  max-width: 56ch;
-}
-
-.home-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: 1.5rem;
-}
-
-.home-hero__stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
+/* Elevated Ink-Press Depth on Hero, Filter Dock, Cards, Story Panels (Stitch Classic Screen 1 & 2) */
+.home-hero--split,
+.filter-toolbar--surface,
+.poster-sheet {
+  box-shadow: 4px 4px 0 #1C1F33, 0 10px 28px rgba(28, 31, 51, 0.06);
 }
 
 .hero-stat {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  min-height: 128px;
-  padding: 1.1rem 1.2rem 1.15rem;
-  background: var(--washi-white);
-  border: 1px solid var(--hairline);
-  border-top: 3px solid var(--enji-iro);
-  border-radius: var(--radius-card);
-  box-shadow: var(--paper-shadow);
-  text-decoration: none;
-  color: var(--kon-iro);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  box-shadow: 3px 3px 0 #1C1F33;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 .hero-stat:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--paper-shadow-hover);
-  border-color: var(--hairline-strong);
+  transform: translateY(-3px);
+  box-shadow: 5px 5px 0 #1C1F33;
 }
-.hero-stat::after {
-  content: "→";
-  position: absolute;
-  top: 1.1rem;
-  right: 1.15rem;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  color: rgba(28, 31, 51, 0.45);
-  transition: transform 0.18s ease, color 0.18s ease;
-}
-.hero-stat:hover::after {
-  transform: translateX(3px);
-  color: var(--kon-iro);
-}
-.hero-stat--people { border-top-color: var(--enji-iro); }
-.hero-stat--events { border-top-color: var(--tetsu-nando); }
-.hero-stat--memorials { border-top-color: var(--yamabuki); }
-.hero-stat--quiz { border-top-color: var(--kon-iro); }
-
-.hero-stat__icon {
+.hero-stat__poster-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: var(--radius-control);
-  background: var(--washi-linen);
-  color: var(--kon-iro);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 0.85rem;
+  border-radius: 10px;
+  background: #FAF7F0;
+  border: 1.8px solid #1C1F33;
+  margin-bottom: 0.4rem;
 }
-.hero-stat--people .hero-stat__icon { color: var(--enji-iro); background: rgba(142, 43, 58, 0.08); }
-.hero-stat--events .hero-stat__icon { color: var(--tetsu-nando); background: rgba(27, 77, 79, 0.08); }
-.hero-stat--memorials .hero-stat__icon { color: #9A6B11; background: rgba(217, 155, 38, 0.14); }
-.hero-stat--quiz .hero-stat__icon { color: var(--kon-iro); background: rgba(28, 31, 51, 0.07); }
-
-.hero-stat__num {
-  font-family: var(--font-display);
-  font-size: clamp(1.85rem, 2.5vw, 2.25rem);
-  font-weight: 700;
-  line-height: 1.05;
-  color: var(--kon-iro);
-  font-variant-numeric: tabular-nums;
-}
-.hero-stat__label {
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: rgba(28, 31, 51, 0.68);
-  margin-top: 0.25rem;
+.hero-stat__poster-icon .poster-ui-icon {
+  width: 24px;
+  height: 24px;
 }
 
-/* 4. Floating Command & Filter Dock (Stitch Screen 1) */
-.filter-toolbar--surface {
-  background: var(--washi-white);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-card);
-  box-shadow: var(--paper-shadow);
-  padding: 0.95rem 1.1rem;
-  margin-bottom: 1.75rem;
-}
-
-.search-box {
-  border-radius: var(--radius-control);
-  border: 1px solid var(--hairline-strong);
-  background: var(--washi-canvas);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
-}
-.search-box:focus-within {
-  background: var(--washi-white);
-  border-color: var(--tetsu-nando);
-  box-shadow: 0 0 0 3px rgba(27, 77, 79, 0.14);
-}
-.search-box__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(28, 31, 51, 0.55);
-}
-.search-box input[type="search"] {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-}
-.search-clear-btn {
-  border-radius: var(--radius-control);
-}
-
-.results-status {
-  background: var(--washi-linen);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-control);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: rgba(28, 31, 51, 0.78);
-  padding: 0.42rem 0.78rem;
-}
-
-.filter-pill {
-  border-radius: var(--radius-control);
-  border: 1px solid var(--hairline);
-  background: var(--washi-linen);
-  color: var(--kon-iro);
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 0.44rem 0.85rem;
-  box-shadow: none;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
-}
-.filter-pill:hover {
-  background: #EAE2D2;
-  border-color: var(--hairline-strong);
-  transform: translateY(-1px);
-}
-.filter-pill[aria-pressed="true"] {
-  background: var(--enji-iro);
-  border-color: var(--enji-iro);
-  color: var(--washi-white);
-  box-shadow: 0 2px 6px rgba(142, 43, 58, 0.22);
-}
-
-/* 5. Curated Portrait Gallery Cards (Stitch Screen 1 & 4 + Preserved Person Colors & Symbols) */
-.card-grid {
-  gap: 1.35rem;
-}
-
+/* Portrait Gallery Cards + Unique Canva-Poster Personality Symbol Badge */
 .card {
-  position: relative;
-  background: var(--washi-white);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-card);
-  box-shadow: var(--paper-shadow);
-  overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 3px 3px 0 #1C1F33;
 }
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--paper-shadow-hover);
-  border-color: var(--hairline-strong);
-}
-.card > img {
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center top;
-  width: 100%;
-  display: block;
-  border-bottom: 3px solid var(--card-primary, var(--enji-iro));
-}
-.card__body {
-  padding: 1rem 1.05rem 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-.card__meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.15rem;
-}
-.card__dates {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  background: rgba(217, 155, 38, 0.16);
-  color: #5C3D00;
-  border: 1px solid rgba(217, 155, 38, 0.28);
-  border-radius: var(--radius-control);
-  padding: 0.18rem 0.5rem;
-  font-variant-numeric: tabular-nums;
-}
-.card__cat {
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: rgba(28, 31, 51, 0.56);
-  text-align: right;
+  box-shadow: 6px 6px 0 #1C1F33;
 }
 .card__title-row {
   display: flex;
@@ -11011,360 +10621,76 @@ a.btn--tertiary:hover {
 }
 .card__title-row h3 {
   margin: 0;
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.24;
-  color: var(--kon-iro);
 }
-.card__symbol-wrap {
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-control);
-  background: var(--washi-linen);
-  color: var(--card-primary, var(--enji-iro));
+.card__poster-sym {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #FAF7F0;
+  border: 1.8px solid #1C1F33;
+  box-shadow: 2px 2px 0 var(--sym-a, #D99B26);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 2px;
-}
-.card__symbol {
-  width: 15px;
-  height: 15px;
-  display: block;
-}
-.card__sub {
-  margin: 0.1rem 0 0;
-  font-size: 0.84rem;
-  line-height: 1.48;
-  color: rgba(28, 31, 51, 0.72);
+  flex-shrink: 0;
 }
 
-/* 6. Event & Memorial Cards (Stitch Architectural Hairline Language) */
-.event-card,
-.memorial-card {
-  background: var(--washi-white);
-  border: 1px solid var(--hairline);
-  border-top: 3px solid var(--card-primary, var(--tetsu-nando));
-  border-radius: var(--radius-card);
-  box-shadow: var(--paper-shadow);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-.event-card:hover,
-.memorial-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--paper-shadow-hover);
-  border-color: var(--hairline-strong);
-}
-.event-card__period,
-.memorial-card__period {
-  border-radius: var(--radius-control);
-  font-size: 0.74rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-/* 7. Person Detail Page — Museum Placard Architecture (Stitch Screen 2) */
-.poster-sheet {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 0;
-}
-
-.poster-header {
-  background: var(--washi-white);
-  border: 1px solid var(--hairline);
-  border-top: 4px solid var(--person-primary, var(--enji-iro));
-  border-radius: var(--radius-card);
-  box-shadow: var(--paper-shadow);
-  padding: clamp(1.35rem, 2.8vw, 2.2rem);
-  margin-bottom: 1.6rem;
-  border-bottom: 1px solid var(--hairline);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.25rem;
-}
-.poster-title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4.2vw, 3rem);
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: var(--kon-iro);
-  margin: 0 0 0.35rem;
-}
-.person-subtitle {
-  font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
-  font-weight: 500;
-  color: var(--person-primary, var(--enji-iro));
-  margin: 0 0 1rem;
-}
-
-.meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.meta-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--hairline);
-  background: var(--washi-linen);
-  color: var(--kon-iro);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.36rem 0.7rem;
-}
-.meta-chip--highlight {
-  background: rgba(217, 155, 38, 0.16);
-  border-color: rgba(217, 155, 38, 0.32);
-  color: #4D3300;
-}
-
+/* Person Detail Page: Double-Ring Yamabuki Medallion + Bespoke Canva-Poster Personality Symbol + Elevated Story Blocks */
 .poster-header__emblems {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.9rem;
   flex-shrink: 0;
 }
-.dates-medallion {
-  width: auto !important;
-  min-width: 96px;
-  height: auto !important;
-  min-height: 82px;
-  border-radius: var(--radius-card) !important;
-  background: var(--person-accent, var(--yamabuki)) !important;
-  color: var(--kon-iro) !important;
-  border: 1px solid rgba(28, 31, 51, 0.2) !important;
-  box-shadow: 0 3px 10px rgba(28, 31, 51, 0.08) !important;
-  padding: 0.7rem 1rem !important;
-  font-family: var(--font-display) !important;
-  font-variant-numeric: tabular-nums;
-}
-.person-symbol-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-control);
-  background: var(--washi-linen);
-  border: 1px solid var(--hairline);
-  color: var(--person-primary, var(--enji-iro));
+.person-poster-symbol {
+  width: 74px;
+  height: 74px;
+  border-radius: 18px;
+  background: #FAF7F0;
+  border: 2.5px solid #1C1F33;
+  box-shadow: 4px 4px 0 var(--sym-a, #D99B26);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
-.person-symbol-badge .card__symbol {
-  width: 22px;
-  height: 22px;
+.dates-medallion {
+  border: 2.5px solid #1C1F33 !important;
+  box-shadow: inset 0 0 0 3px rgba(250, 247, 240, 0.45), 3px 3px 0 #1C1F33 !important;
 }
-
-/* Museum-Matted Portrait Stage */
-.person-portrait.portrait-frame {
-  background: var(--washi-white);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-card);
-  box-shadow: var(--paper-shadow);
-  padding: 0.85rem 0.85rem 0;
-  overflow: hidden;
-}
-.person-portrait__stage {
-  border-radius: var(--radius-control);
-  overflow: hidden;
-  border: 1px solid var(--hairline);
-  background: var(--washi-linen);
+.story-panel {
+  border: 2px solid #1C1F33;
+  box-shadow: 3px 3px 0 #1C1F33;
 }
 .portrait-zoom-btn {
   display: inline-flex !important;
   align-items: center;
   gap: 0.4rem;
-  border-radius: var(--radius-control) !important;
-  background: rgba(255, 255, 255, 0.94) !important;
-  color: var(--kon-iro) !important;
-  border: 1px solid var(--hairline-strong) !important;
-  box-shadow: 0 4px 12px rgba(28, 31, 51, 0.14) !important;
-  font-family: var(--font-body);
-  font-size: 0.8rem !important;
-  font-weight: 600 !important;
-  padding: 0.38rem 0.72rem !important;
+  border: 2px solid #1C1F33 !important;
+  box-shadow: 0 2px 0 #1C1F33 !important;
 }
-.portrait-zoom-btn:hover {
-  background: var(--washi-white) !important;
-  border-color: var(--kon-iro) !important;
+.portrait-zoom-btn .poster-ui-icon {
+  width: 18px;
+  height: 18px;
 }
-.person-portrait .photo-credit {
-  margin: 0 -0.85rem;
-  padding: 0.7rem 0.95rem;
-  background: var(--washi-canvas);
-  border-top: 1px solid var(--hairline);
-  font-size: 0.76rem;
-}
-
-/* Calm Editorial Gallery White Story Cards (Stitch Screen 2) */
-.story-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-}
-.story-panel,
-.story-panel--primary,
-.story-panel--secondary,
-.story-panel--accent {
-  background: var(--washi-white) !important;
-  color: var(--kon-iro) !important;
-  border: 1px solid var(--hairline) !important;
-  border-left: 3px solid var(--person-primary, var(--enji-iro)) !important;
-  border-radius: var(--radius-card) !important;
-  box-shadow: var(--paper-shadow) !important;
-  padding: 1.35rem 1.5rem !important;
-}
-.story-panel--secondary {
-  border-left-color: var(--person-secondary, var(--tetsu-nando)) !important;
-}
-.story-panel--accent {
-  border-left-color: var(--person-accent, var(--yamabuki)) !important;
-}
-
-.story-panel__head {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.85rem;
-}
-.story-panel__icon {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-control);
+.search-box__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
 }
-.story-panel__icon--primary {
-  background: rgba(142, 43, 58, 0.1);
-  color: var(--person-primary, var(--enji-iro));
-}
-.story-panel__icon--secondary {
-  background: rgba(27, 77, 79, 0.1);
-  color: var(--person-secondary, var(--tetsu-nando));
-}
-.story-panel__icon--accent {
-  background: rgba(217, 155, 38, 0.18);
-  color: #6B4800;
+.search-box__icon .poster-ui-icon {
+  width: 18px;
+  height: 18px;
 }
 
-.story-panel .story-badge {
-  position: static !important;
-  display: inline-block !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  font-family: var(--font-display) !important;
-  font-size: 1.08rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.04em !important;
-  text-transform: uppercase;
-  color: var(--kon-iro) !important;
-}
-.story-panel p {
-  color: rgba(28, 31, 51, 0.84) !important;
-  font-size: 0.96rem;
-  line-height: 1.72;
-  margin: 0;
-}
-
-/* Editorial Pull-Quote Card */
-.quote-card,
-.poster-quote {
-  background: var(--washi-white);
-  border: 1px solid var(--hairline);
-  border-left: 3px solid var(--person-primary, var(--enji-iro));
-  border-radius: var(--radius-card);
-  box-shadow: var(--paper-shadow);
-  padding: 1.25rem 1.35rem;
-}
-.quote-card blockquote,
-.poster-quote blockquote {
-  font-family: var(--font-display);
-  font-style: italic;
-  color: var(--kon-iro);
-}
-
-/* Timeline, Bio, Facts, Disclosures */
-.timeline-section,
-.bio-section,
-.facts-box,
-.related-section,
-.info-disclosure {
-  background: var(--washi-white);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-card);
-  box-shadow: var(--paper-shadow);
-}
-
-/* 8. Themed Tours Cards (Stitch Screen 3) */
-.tour-card {
-  border-radius: var(--radius-card) !important;
-  border: 1px solid var(--hairline) !important;
-  box-shadow: var(--paper-shadow) !important;
-  overflow: hidden;
-}
-.tour-card__badge,
-.tour-card__count {
-  border-radius: var(--radius-control) !important;
-  font-size: 0.72rem !important;
-  letter-spacing: 0.06em;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
-  background: rgba(255, 255, 255, 0.12) !important;
-  color: #FFFFFF !important;
-}
-.tour-card__start.btn--primary {
-  background: var(--yamabuki) !important;
-  border-color: var(--yamabuki) !important;
-  color: var(--kon-iro) !important;
-  border-radius: var(--radius-control) !important;
-  font-weight: 700 !important;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18) !important;
-}
-.tour-card__start.btn--primary:hover {
-  background: #E5A935 !important;
-  border-color: #E5A935 !important;
-  color: var(--kon-iro) !important;
-}
-.tour-card__summary {
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 0.84rem;
-  font-weight: 600;
-}
-
-/* 9. Mobile Polish (Stitch Screen 4 — 390px single-hand museum ergonomics) */
 @media (max-width: 640px) {
-  .home-hero--split {
-    padding: 1.15rem 0 1.25rem;
-    gap: 1.25rem;
+  .person-poster-symbol {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
   }
-  .home-hero__actions .btn--primary {
-    width: 100%;
-  }
-  .hero-stat {
-    min-height: 104px;
-    padding: 0.9rem 0.95rem;
-  }
-  .hero-stat__icon {
-    width: 28px;
-    height: 28px;
-    margin-bottom: 0.55rem;
-  }
-  .poster-header {
-    padding: 1.15rem;
-  }
-  .poster-header__emblems {
-    width: 100%;
-    justify-content: flex-start;
+  .poster-sym--lg {
+    width: 38px;
+    height: 38px;
   }
 }
