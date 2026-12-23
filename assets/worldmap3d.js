@@ -82,6 +82,103 @@
   const sheetPrevBtn = document.getElementById("map3d-sheet-prev");
   const sheetNextBtn = document.getElementById("map3d-sheet-next");
 
+  // SVG-Helfer (ausschließlich createElementNS, 0 HTML-Strings)
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  function makePosterIcon(kind, cls) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "16");
+    svg.setAttribute("height", "16");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    svg.setAttribute("class", cls || "map3d-icon");
+
+    const add = (tag, attrs) => {
+      const n = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+      svg.appendChild(n);
+    };
+
+    if (kind === "memorial") {
+      add("path", { d: "M5 19h14M7 19V11a5 5 0 0 1 10 0v8" });
+      add("path", { d: "M12 8.5c1.5 1.8 2 3 2 4a2 2 0 0 1-4 0c0-1 .5-2.2 2-4Z", fill: "currentColor", stroke: "none" });
+    } else if (kind === "event") {
+      add("path", { d: "M12 3l2.7 5.8 6.3.7-4.7 4.4 1.3 6.2L12 17l-5.6 3.1 1.3-6.2L3 9.5l6.3-.7L12 3Z", fill: "currentColor" });
+    } else {
+      add("circle", { cx: 12, cy: 8.5, r: 3.5, fill: "currentColor" });
+      add("path", { d: "M5.5 20a6.5 6.5 0 0 1 13 0" });
+    }
+    return svg;
+  }
+
+  // Cluster-Definitionen für zoom < 1.8 (keine Überlappungen auf Mobile 390px & Desktop 1440px!)
+  const MACRO_CLUSTERS = [
+    {
+      id: "amerika",
+      label: "Amerika",
+      color: "#8E2B3A",
+      target: { cx: 322, cy: 292, zoom: 1.95 },
+      match: (r) => r.x < 480,
+    },
+    {
+      id: "europa",
+      label: "Europa",
+      color: "#1B4D4F",
+      target: { cx: 695, cy: 204, zoom: 2.55 },
+      match: (r) => r.x >= 480 && r.y < 305,
+    },
+    {
+      id: "afrika",
+      label: "Afrika",
+      color: "#D99B26",
+      target: { cx: 718, cy: 474, zoom: 2.05 },
+      match: (r) => r.x >= 480 && r.y >= 305,
+    },
+  ];
+
+  const REGIONAL_CLUSTERS = [
+    {
+      id: "nordamerika",
+      label: "Nordamerika",
+      color: "#8E2B3A",
+      target: { cx: 298, cy: 256, zoom: 2.25 },
+      match: (r) => r.x < 480 && r.y < 340,
+    },
+    {
+      id: "karibik",
+      label: "Karibik",
+      color: "#1B4D4F",
+      target: { cx: 356, cy: 372, zoom: 2.8 },
+      match: (r) => r.x < 480 && r.y >= 340,
+    },
+    {
+      id: "europa",
+      label: "Europa & DACH",
+      color: "#7A2444",
+      target: { cx: 695, cy: 204, zoom: 2.85 },
+      match: (r) => r.x >= 480 && r.y < 305,
+    },
+    {
+      id: "west-zentralafrika",
+      label: "West-/Zentralafrika",
+      color: "#1E5650",
+      target: { cx: 660, cy: 422, zoom: 2.4 },
+      match: (r) => r.x >= 480 && r.y >= 305 && !(r.x >= 735 || r.y >= 475),
+    },
+    {
+      id: "ost-suedafrika",
+      label: "Ost-/Südafrika",
+      color: "#D99B26",
+      target: { cx: 778, cy: 520, zoom: 2.4 },
+      match: (r) => r.x >= 480 && r.y >= 305 && (r.x >= 735 || r.y >= 475),
+    },
+  ];
+
   // Pin-Daten vorparsen
   const pinRecords = pins.map((node) => ({
     el: node,
@@ -103,8 +200,18 @@
     search: (node.dataset.search || "").toLowerCase(),
     x: Number(node.dataset.x) || 640,
     y: Number(node.dataset.y) || 365,
+    renderX: Number(node.dataset.x) || 640,
+    renderY: Number(node.dataset.y) || 365,
     visible: true,
+    clustered: false,
   }));
+
+  // Cluster-Layer einmalig erzeugen
+  const clusterLayer = document.createElement("div");
+  clusterLayer.className = "map3d-clusters";
+  clusterLayer.setAttribute("aria-label", "Regionen-Gruppen auf der Weltkarte");
+  world.appendChild(clusterLayer);
+  const clusterNodes = new Map();
 
   // State
   const TYPE_CYCLE = [
@@ -119,6 +226,17 @@
   let activeQuery = "";
   let selectedRecord = null;
   let tiltIndex = 0;
+  let cachedVisCount = pinRecords.length;
+  let cachedVisRecords = pinRecords.slice();
+
+  // Gecachtes stageRect (0 getBoundingClientRect() in rAF / pointermove!)
+  let stageRect = { width: 1024, height: 640, left: 0, top: 0 };
+  function updateStageRect() {
+    const r = stage.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      stageRect = { width: r.width, height: r.height, left: r.left, top: r.top };
+    }
+  }
 
   // Kamera-Zustand: (camX, camY) = Weltkoordinate in der Mitte des Viewports, zoom = Relativfaktor über Fit-Scale
   let baseFitScale = 1;
@@ -129,20 +247,24 @@
   let targetCamY = camY;
   let targetZoom = zoom;
   let rafId = null;
+  let settleRafId = null;
   let isDragging = false;
+  let isClusteredNow = false;
+  let lastClusterMode = "";
 
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isCoarsePointer = () =>
+    window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
 
   function clamp(val, min, max) {
     return Math.max(min, Math.min(max, val));
   }
 
   function computeFitScale() {
-    const rect = stage.getBoundingClientRect();
-    const w = Math.max(rect.width, 320);
-    const h = Math.max(rect.height, 360);
-    // Auf schmalen Smartphones etwas näher starten, damit Kontinente & Fotos sofort groß & plastisch wirken
+    const w = Math.max(stageRect.width, 320);
+    const h = Math.max(stageRect.height, 360);
+    // Auf schmalen Smartphones etwas näher starten, damit Kontinente & Cluster sofort groß & plastisch wirken
     const coverFactor = w < 640 ? 1.18 : 0.94;
     baseFitScale = Math.min(w / WORLD_W, h / WORLD_H) * coverFactor;
   }
@@ -158,10 +280,221 @@
     };
   }
 
-  function applyTransformNow() {
-    const rect = stage.getBoundingClientRect();
-    const cxView = rect.width / 2;
-    const cyView = rect.height / 2;
+  function syncUrlState() {
+    if (!window.history || typeof window.history.replaceState !== "function") return;
+    try {
+      const url = new URL(window.location.href);
+      const activeType = TYPE_CYCLE[typeIndex].id;
+      if (activeRegion !== "alle") url.searchParams.set("region", activeRegion);
+      else url.searchParams.delete("region");
+      if (activeEpoch !== "alle") url.searchParams.set("epoche", activeEpoch);
+      else url.searchParams.delete("epoche");
+      if (activeType !== "alle") url.searchParams.set("typ", activeType);
+      else url.searchParams.delete("typ");
+      const trimmedQ = activeQuery.trim();
+      if (trimmedQ) url.searchParams.set("q", trimmedQ);
+      else url.searchParams.delete("q");
+      const next = url.pathname + url.search + url.hash;
+      const current = window.location.pathname + window.location.search + window.location.hash;
+      if (next !== current) {
+        window.history.replaceState(null, "", next);
+      }
+    } catch {
+      // URL-Sync optional
+    }
+  }
+
+  function clearAllClusters() {
+    isClusteredNow = false;
+    lastClusterMode = "";
+    stage.classList.remove("is-clustered");
+    clusterLayer.hidden = true;
+    clusterNodes.forEach((node) => {
+      node.hidden = true;
+    });
+    for (const r of pinRecords) {
+      if (r.clustered) {
+        r.clustered = false;
+        r.el.classList.remove("is-in-cluster");
+        r.el.removeAttribute("tabindex");
+        r.el.removeAttribute("aria-hidden");
+      }
+    }
+  }
+
+  function updateClusters(forceRebuild) {
+    const shouldCluster =
+      zoom < 1.8 &&
+      !selectedRecord &&
+      activeRegion === "alle" &&
+      !activeQuery.trim() &&
+      cachedVisCount > 18;
+
+    if (!shouldCluster) {
+      if (isClusteredNow || forceRebuild) {
+        clearAllClusters();
+      }
+      return;
+    }
+
+    const effScale = baseFitScale * zoom;
+    const useMacro = zoom < 1.45 || stageRect.width < 700 || effScale < 0.72;
+    const modeKey = useMacro ? "macro" : "regional";
+    const defs = useMacro ? MACRO_CLUSTERS : REGIONAL_CLUSTERS;
+
+    if (!forceRebuild && isClusteredNow && modeKey === lastClusterMode) {
+      return;
+    }
+
+    isClusteredNow = true;
+    lastClusterMode = modeKey;
+    stage.classList.add("is-clustered");
+    clusterLayer.hidden = false;
+
+    const buckets = new Map();
+    defs.forEach((d) => buckets.set(d.id, { def: d, items: [] }));
+
+    for (const r of cachedVisRecords) {
+      const def = defs.find((d) => d.match(r)) || defs[0];
+      buckets.get(def.id).items.push(r);
+    }
+
+    const activeIds = new Set();
+    for (const { def, items } of buckets.values()) {
+      if (items.length < 4) {
+        items.forEach((r) => {
+          r.clustered = false;
+          r.el.classList.remove("is-in-cluster");
+          r.el.removeAttribute("tabindex");
+          r.el.removeAttribute("aria-hidden");
+        });
+        continue;
+      }
+
+      activeIds.add(def.id);
+      let sumX = 0;
+      let sumY = 0;
+      items.forEach((r) => {
+        sumX += r.x;
+        sumY += r.y;
+        r.clustered = true;
+        r.el.classList.add("is-in-cluster");
+        r.el.setAttribute("tabindex", "-1");
+        r.el.setAttribute("aria-hidden", "true");
+      });
+      const cx = sumX / items.length;
+      const cy = sumY / items.length;
+
+      let btn = clusterNodes.get(def.id);
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "map3d-cluster";
+        const countSpan = document.createElement("span");
+        countSpan.className = "map3d-cluster__count";
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "map3d-cluster__label";
+        btn.appendChild(countSpan);
+        btn.appendChild(labelSpan);
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const t = btn._targetView;
+          if (t) {
+            flyTo(t.cx, t.cy, t.zoom, false);
+          }
+        });
+        clusterNodes.set(def.id, btn);
+        clusterLayer.appendChild(btn);
+      }
+
+      btn._targetView = { cx: def.target.cx, cy: def.target.cy, zoom: def.target.zoom };
+      btn.style.setProperty("--px", cx.toFixed(1));
+      btn.style.setProperty("--py", cy.toFixed(1));
+      btn.style.setProperty("--cluster-color", def.color);
+      btn.querySelector(".map3d-cluster__count").textContent = String(items.length);
+      btn.querySelector(".map3d-cluster__label").textContent = def.label;
+      btn.setAttribute("aria-label", `${def.label}: ${items.length} Stationen – hineinzoomen`);
+      btn.hidden = false;
+    }
+
+    clusterNodes.forEach((node, id) => {
+      if (!activeIds.has(id)) {
+        node.hidden = true;
+      }
+    });
+  }
+
+  function updateLabelDeclutter() {
+    const showAllLabels = zoom > 2.55;
+    if (showAllLabels || isClusteredNow) {
+      for (const r of cachedVisRecords) {
+        r.el.classList.remove("is-label-hidden");
+      }
+      return;
+    }
+
+    const effScale = baseFitScale * zoom;
+    const tiltRad = (TILT_PRESETS[tiltIndex].deg * Math.PI) / 180;
+    const yFactor = Math.max(0.55, Math.cos(tiltRad));
+    const cxView = stageRect.width / 2;
+    const cyView = stageRect.height / 2;
+    const boxW = stageRect.width < 640 ? 96 : 114;
+    const boxH = stageRect.width < 640 ? 28 : 30;
+    const activeEl = document.activeElement;
+
+    const candidates = cachedVisRecords.filter((r) => !r.clustered);
+    candidates.sort((a, b) => {
+      const pa = a === selectedRecord ? 0 : a.el === activeEl ? 1 : a.type !== "person" ? 2 : 3;
+      const pb = b === selectedRecord ? 0 : b.el === activeEl ? 1 : b.type !== "person" ? 2 : 3;
+      return pa - pb;
+    });
+
+    const placed = [];
+    for (const r of candidates) {
+      const sx = cxView + (r.renderX - camX) * effScale;
+      const sy = cyView + (r.renderY - camY) * effScale * yFactor;
+      const isPinned = r === selectedRecord || r.el === activeEl;
+
+      if (!isPinned && (sx < -40 || sx > stageRect.width + 40 || sy < -40 || sy > stageRect.height + 40)) {
+        r.el.classList.add("is-label-hidden");
+        continue;
+      }
+
+      const halfW = boxW / 2;
+      const halfH = boxH / 2;
+      let overlaps = false;
+      if (!isPinned) {
+        for (let i = 0; i < placed.length; i++) {
+          const p = placed[i];
+          if (Math.abs(sx - p.x) < halfW + p.hw && Math.abs(sy - p.y) < halfH + p.hh) {
+            overlaps = true;
+            break;
+          }
+        }
+      }
+
+      if (overlaps) {
+        r.el.classList.add("is-label-hidden");
+      } else {
+        r.el.classList.remove("is-label-hidden");
+        placed.push({ x: sx, y: sy, hw: halfW, hh: halfH });
+      }
+    }
+  }
+
+  function scheduleLayoutRefine(forceSpread) {
+    if (settleRafId) return;
+    settleRafId = window.requestAnimationFrame(() => {
+      settleRafId = null;
+      spreadVisiblePins(Boolean(forceSpread));
+      updateClusters(false);
+      updateLabelDeclutter();
+    });
+  }
+
+  function applyTransformNow(deferHeavy) {
+    const cxView = stageRect.width / 2;
+    const cyView = stageRect.height / 2;
     const effScale = baseFitScale * zoom;
     const tx = cxView - camX * effScale;
     const ty = cyView - camY * effScale;
@@ -177,15 +510,18 @@
       `scale(${effScale.toFixed(4)}) ` +
       `rotateX(${tiltDeg}deg)`;
 
-    // Zoom-Klasse für Detail-Labels (im dichten Gesamtüberblick >18 Pins kompakte Foto-Medaillons;
-    // ab leichtem Zoom ODER bei aktivem Filter erscheinen automatisch alle Namen!)
-    const visCount = pinRecords.reduce((acc, r) => acc + (r.visible ? 1 : 0), 0);
     stage.classList.toggle("is-zoomed", zoom > 1.35 || !!selectedRecord);
     stage.classList.toggle("is-close", zoom > 2.15);
-    stage.classList.toggle("is-dense-overview", zoom < 1.5 && visCount > 18 && !selectedRecord);
+    stage.classList.toggle("is-dense-overview", zoom < 1.5 && cachedVisCount > 18 && !selectedRecord);
 
-    // Zoom-abhängige Anti-Overlap-Verteilung für dichte Regionen (US-Ostküste / Europa)
-    spreadVisiblePins(false);
+    updateClusters(false);
+
+    if (!deferHeavy && !isDragging) {
+      spreadVisiblePins(false);
+      updateLabelDeclutter();
+    } else if (!settleRafId && !isDragging) {
+      scheduleLayoutRefine(false);
+    }
 
     if (backOverviewBtn) {
       const showBack = zoom > 1.28 || !!selectedRecord || activeRegion !== "alle";
@@ -198,7 +534,7 @@
     if (!force && Math.abs(zoom - lastSpreadZoom) < 0.22) return;
     lastSpreadZoom = zoom;
 
-    const vis = pinRecords.filter((r) => r.visible);
+    const vis = cachedVisRecords;
     const n = vis.length;
     if (!n) return;
 
@@ -257,7 +593,7 @@
       camX = targetCamX;
       camY = targetCamY;
       zoom = targetZoom;
-      applyTransformNow();
+      applyTransformNow(false);
       rafId = null;
       return;
     }
@@ -265,7 +601,7 @@
     camX += (targetCamX - camX) * ease;
     camY += (targetCamY - camY) * ease;
     zoom += (targetZoom - zoom) * ease;
-    applyTransformNow();
+    applyTransformNow(true);
 
     const done =
       Math.abs(targetCamX - camX) < 0.35 &&
@@ -275,7 +611,7 @@
       camX = targetCamX;
       camY = targetCamY;
       zoom = targetZoom;
-      applyTransformNow();
+      applyTransformNow(false);
       rafId = null;
     } else {
       rafId = window.requestAnimationFrame(animateToTarget);
@@ -291,7 +627,7 @@
       camX = c.x;
       camY = c.y;
       zoom = c.z;
-      applyTransformNow();
+      applyTransformNow(false);
       return;
     }
     if (!rafId) {
@@ -300,13 +636,12 @@
   }
 
   function getVisibleRecords() {
-    return pinRecords.filter((r) => r.visible);
+    return cachedVisRecords;
   }
 
   function updateRegionHighlights() {
     const countsByRegion = {};
-    pinRecords.forEach((r) => {
-      if (!r.visible) return;
+    cachedVisRecords.forEach((r) => {
       r.regions.forEach((rid) => {
         countsByRegion[rid] = (countsByRegion[rid] || 0) + 1;
       });
@@ -321,7 +656,7 @@
     });
   }
 
-  function applyFilters(autoFocusRegion) {
+  function applyFilters(autoFocusRegion, skipUrlSync) {
     const activeType = TYPE_CYCLE[typeIndex].id;
     const tokens = activeQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
 
@@ -329,6 +664,7 @@
     let visPeople = 0;
     let visEvents = 0;
     let visMemorials = 0;
+    const visList = [];
 
     for (const rec of pinRecords) {
       const matchEpoch = activeEpoch === "alle" || rec.epoch === activeEpoch;
@@ -341,12 +677,16 @@
       rec.el.classList.toggle("is-filtered-out", !rec.visible);
 
       if (rec.visible) {
+        visList.push(rec);
         visTotal++;
         if (rec.type === "person") visPeople++;
         else if (rec.type === "memorial") visMemorials++;
         else visEvents++;
       }
     }
+
+    cachedVisRecords = visList;
+    cachedVisCount = visTotal;
 
     // Falls ausgewählter Marker weggefiltert wurde -> Sheet schließen
     if (selectedRecord && !selectedRecord.visible) {
@@ -355,7 +695,8 @@
 
     updateRegionHighlights();
     spreadVisiblePins(true);
-    applyTransformNow();
+    updateClusters(true);
+    applyTransformNow(false);
 
     // HUD aktualisieren
     if (hudCountEl) {
@@ -391,6 +732,10 @@
       renderSearchResults();
     }
 
+    if (!skipUrlSync) {
+      syncUrlState();
+    }
+
     // Bei Regions-Wechsel automatisch weich hinfliegen
     if (autoFocusRegion) {
       const view = REGION_VIEWS[activeRegion] || REGION_VIEWS.alle;
@@ -409,12 +754,12 @@
     rec.el.classList.add("is-selected");
     rec.el.setAttribute("aria-pressed", "true");
     stage.classList.add("has-selection");
+    clearAllClusters();
 
     // Ziel-Zoom: nah genug, damit Foto, Nachbar-Pins & Relief glänzen; leicht nach oben versetzt fürs Bottom-Sheet
-    const rect = stage.getBoundingClientRect();
-    const isMobile = rect.width < 700;
+    const isMobile = stageRect.width < 700;
     const focusZoom = isMobile ? 3.25 : 3.05;
-    const sheetOffsetWorldY = (rect.height * (isMobile ? 0.16 : 0.12)) / (baseFitScale * focusZoom);
+    const sheetOffsetWorldY = (stageRect.height * (isMobile ? 0.16 : 0.12)) / (baseFitScale * focusZoom);
     flyTo(rec.x, rec.y + sheetOffsetWorldY, focusZoom, false);
 
     // Bottom Sheet befüllen
@@ -422,15 +767,24 @@
       sheet.style.setProperty("--sheet-primary", rec.primary);
       sheet.style.setProperty("--sheet-accent", rec.accent);
       if (rec.type === "person" && rec.portrait) {
-        sheetImg.src = rec.portrait;
+        if (sheetImg.getAttribute("src") !== rec.portrait) {
+          sheetImg.removeAttribute("src");
+          sheetImg.src = rec.portrait;
+        }
         sheetImg.alt = `Porträt von ${rec.title}`;
         sheetImg.hidden = false;
         if (sheetEmblem) sheetEmblem.hidden = true;
       } else {
+        sheetImg.removeAttribute("src");
         sheetImg.hidden = true;
         if (sheetEmblem) {
           sheetEmblem.hidden = false;
-          sheetEmblem.textContent = rec.dates.match(/\d{4}/)?.[0] || "★";
+          const yrMatch = rec.dates.match(/\d{4}/);
+          if (yrMatch) {
+            sheetEmblem.textContent = yrMatch[0];
+          } else {
+            sheetEmblem.replaceChildren(makePosterIcon(rec.type, "map3d-icon--lg"));
+          }
         }
       }
       if (sheetType) {
@@ -473,6 +827,7 @@
       sheet.hidden = false;
       window.requestAnimationFrame(() => sheet.classList.add("is-open"));
     }
+    updateLabelDeclutter();
   }
 
   function deselectPin(zoomOutToContext) {
@@ -491,6 +846,9 @@
     if (zoomOutToContext) {
       const view = REGION_VIEWS[activeRegion] || REGION_VIEWS.alle;
       flyTo(view.cx, view.cy, view.zoom, false);
+    } else {
+      updateClusters(false);
+      updateLabelDeclutter();
     }
   }
 
@@ -577,7 +935,7 @@
         const badge = document.createElement("span");
         badge.className = "map3d-search__emblem";
         badge.style.background = rec.primary;
-        badge.textContent = "★";
+        badge.appendChild(makePosterIcon(rec.type, "map3d-icon--sm"));
         btn.appendChild(badge);
       }
 
@@ -603,11 +961,15 @@
   pinRecords.forEach((rec) => {
     rec.el.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (rec.clustered) return;
       if (selectedRecord && selectedRecord.id === rec.id) {
         deselectPin(true);
       } else {
         selectPin(rec);
       }
+    });
+    rec.el.addEventListener("focus", () => {
+      rec.el.classList.remove("is-label-hidden");
     });
   });
 
@@ -717,7 +1079,7 @@
         "aria-label",
         `3D-Neigung umschalten (aktuell: ${TILT_PRESETS[tiltIndex].label})`
       );
-      applyTransformNow();
+      applyTransformNow(false);
     });
   }
   if (randomBtn) {
@@ -764,7 +1126,7 @@
   if (resetFilterBtn) resetFilterBtn.addEventListener("click", resetAllFilters);
   if (emptyResetBtn) emptyResetBtn.addEventListener("click", resetAllFilters);
 
-  // Pointer Events: 1-Finger-Drag/Pan + 2-Finger-Pinch-Zoom
+  // Pointer Events: 1-Finger-Drag/Pan + 2-Finger-Pinch-Zoom mit Mittelpunkt-Anker & sauberem Finger-Lift!
   const activePointers = new Map();
   let dragStartX = 0;
   let dragStartY = 0;
@@ -773,24 +1135,61 @@
   let didDragMove = false;
   let pinchStartDist = 0;
   let pinchStartZoom = 1;
+  let pinchPrevMidX = 0;
+  let pinchPrevMidY = 0;
 
-  function getPinchDistance() {
+  function getPinchGeometry() {
     const pts = Array.from(activePointers.values());
-    if (pts.length < 2) return 0;
-    return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    if (pts.length < 2) return null;
+    return {
+      dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1,
+      midX: (pts[0].x + pts[1].x) / 2,
+      midY: (pts[0].y + pts[1].y) / 2,
+    };
+  }
+
+  function findNearestPinAtClient(clientX, clientY, maxRadiusPx) {
+    if (isClusteredNow) return null;
+    const effScale = baseFitScale * zoom;
+    const tiltRad = (TILT_PRESETS[tiltIndex].deg * Math.PI) / 180;
+    const yFactor = Math.max(0.55, Math.cos(tiltRad));
+    const cxView = stageRect.left + stageRect.width / 2;
+    const cyView = stageRect.top + stageRect.height / 2;
+
+    let best = null;
+    let bestDist = maxRadiusPx;
+    for (const r of cachedVisRecords) {
+      if (r.clustered) continue;
+      const sx = cxView + (r.renderX - camX) * effScale;
+      const sy = cyView + (r.renderY - camY) * effScale * yFactor;
+      const d = Math.hypot(clientX - sx, clientY - sy);
+      if (d <= bestDist) {
+        bestDist = d;
+        best = r;
+      }
+    }
+    return best;
   }
 
   stage.addEventListener("pointerdown", (e) => {
-    // Keine Drag-Geste starten, wenn auf UI-Controls, Sheet oder Pin geklickt wird
+    // Keine Drag-Geste starten, wenn auf UI-Controls, Sheet, Cluster oder Pin geklickt wird
     if (
-      e.target.closest(".map3d-dock, .map3d-hud, .map3d-rail, .map3d-sheet, .map3d-search-panel, .map3d-pin")
+      e.target.closest(".map3d-dock, .map3d-hud, .map3d-rail, .map3d-sheet, .map3d-search-panel, .map3d-pin, .map3d-cluster")
     ) {
       return;
     }
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    stage.setPointerCapture(e.pointerId);
+    try {
+      stage.setPointerCapture(e.pointerId);
+    } catch {
+      // Synthetische oder bereits freigegebene Pointer ignorieren
+    }
 
     if (activePointers.size === 1) {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
       isDragging = true;
       didDragMove = false;
       dragStartX = e.clientX;
@@ -799,8 +1198,13 @@
       dragCamStartY = camY;
       stage.classList.add("is-dragging");
     } else if (activePointers.size === 2) {
-      pinchStartDist = getPinchDistance();
-      pinchStartZoom = zoom;
+      const geo = getPinchGeometry();
+      if (geo) {
+        pinchStartDist = geo.dist;
+        pinchStartZoom = zoom;
+        pinchPrevMidX = geo.midX;
+        pinchPrevMidY = geo.midY;
+      }
     }
   });
 
@@ -809,14 +1213,35 @@
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
     if (activePointers.size === 2 && pinchStartDist > 10) {
-      const dist = getPinchDistance();
-      const nextZ = clamp(pinchStartZoom * (dist / pinchStartDist), 0.85, 5.2);
-      const c = clampCamera(camX, camY, nextZ);
+      const geo = getPinchGeometry();
+      if (!geo) return;
+      const prevZ = zoom;
+      const nextZ = clamp(pinchStartZoom * (geo.dist / pinchStartDist), 0.85, 5.2);
+      const prevEff = baseFitScale * prevZ;
+      const nextEff = baseFitScale * nextZ;
+      const tiltRad = (TILT_PRESETS[tiltIndex].deg * Math.PI) / 180;
+      const yFactor = Math.max(0.55, Math.cos(tiltRad));
+
+      const prevOx = pinchPrevMidX - (stageRect.left + stageRect.width / 2);
+      const prevOy = pinchPrevMidY - (stageRect.top + stageRect.height / 2);
+      const curOx = geo.midX - (stageRect.left + stageRect.width / 2);
+      const curOy = geo.midY - (stageRect.top + stageRect.height / 2);
+
+      const anchorWorldX = camX + prevOx / prevEff;
+      const anchorWorldY = camY + prevOy / (prevEff * yFactor);
+      const c = clampCamera(
+        anchorWorldX - curOx / nextEff,
+        anchorWorldY - curOy / (nextEff * yFactor),
+        nextZ
+      );
+
       camX = targetCamX = c.x;
       camY = targetCamY = c.y;
       zoom = targetZoom = c.z;
+      pinchPrevMidX = geo.midX;
+      pinchPrevMidY = geo.midY;
       didDragMove = true;
-      applyTransformNow();
+      applyTransformNow(true);
       return;
     }
 
@@ -834,24 +1259,47 @@
       );
       camX = targetCamX = c.x;
       camY = targetCamY = c.y;
-      applyTransformNow();
+      applyTransformNow(true);
     }
   });
 
   function endPointer(e) {
-    if (activePointers.has(e.pointerId)) {
+    const wasTracked = activePointers.has(e.pointerId);
+    if (wasTracked) {
       activePointers.delete(e.pointerId);
+    }
+    if (activePointers.size === 1) {
+      // Sanfte 2->1-Finger-Stabilisierung: Drag-Anker sofort neu setzen (kein Sprung!)
+      const rem = Array.from(activePointers.values())[0];
+      pinchStartDist = 0;
+      isDragging = true;
+      dragStartX = rem.x;
+      dragStartY = rem.y;
+      dragCamStartX = camX;
+      dragCamStartY = camY;
+      return;
     }
     if (activePointers.size < 2) {
       pinchStartDist = 0;
     }
     if (activePointers.size === 0) {
-      if (isDragging && !didDragMove && selectedRecord) {
-        // Tippen auf freien Ozean -> sanft rauszoomen
-        deselectPin(true);
-      }
+      const wasClick = wasTracked && isDragging && !didDragMove;
       isDragging = false;
       stage.classList.remove("is-dragging");
+      if (wasClick) {
+        if (isCoarsePointer() || e.pointerType === "touch") {
+          const hit = findNearestPinAtClient(e.clientX, e.clientY, 26);
+          if (hit) {
+            selectPin(hit);
+            return;
+          }
+        }
+        if (selectedRecord) {
+          // Tippen auf freien Ozean -> sanft rauszoomen
+          deselectPin(true);
+        }
+      }
+      scheduleLayoutRefine(false);
     }
   }
 
@@ -870,8 +1318,14 @@
     { passive: false }
   );
 
-  // Tastatur: ESC schließt Suche oder zoomt sanft zurück
+  // Tastatur: ESC schließt Suche oder zoomt sanft zurück (Guard gegen Inputs & offene Modale!)
   document.addEventListener("keydown", (e) => {
+    if (document.querySelector("dialog[open]")) return;
+    const tgt = e.target;
+    const tag = (tgt && tgt.tagName ? tgt.tagName : "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select" || (tgt && tgt.isContentEditable)) {
+      return;
+    }
     if (e.key === "Escape") {
       if (searchPanel && !searchPanel.hidden && searchPanel.classList.contains("is-open")) {
         closeSearch(true);
@@ -887,11 +1341,13 @@
     }
   });
 
-  // URL-Parameter optional übernehmen (?region=...&epoche=...)
+  // URL-Parameter optional übernehmen (?region=...&epoche=...&typ=...&q=...)
   try {
     const params = new URLSearchParams(window.location.search);
     const qRegion = params.get("region");
     const qEpoch = params.get("epoche");
+    const qType = params.get("typ");
+    const qText = (params.get("q") || "").trim().slice(0, 120);
     if (qRegion && Object.hasOwn(REGION_VIEWS, qRegion)) {
       activeRegion = qRegion;
       if (regionSelect) regionSelect.value = qRegion;
@@ -900,17 +1356,54 @@
       activeEpoch = qEpoch;
       if (epochSelect) epochSelect.value = qEpoch;
     }
+    if (qType) {
+      const foundIdx = TYPE_CYCLE.findIndex((t) => t.id === qType);
+      if (foundIdx >= 0) {
+        typeIndex = foundIdx;
+        if (typeToggleBtn) {
+          typeToggleBtn.textContent = TYPE_CYCLE[typeIndex].label;
+          typeToggleBtn.setAttribute("aria-pressed", String(typeIndex !== 0));
+        }
+      }
+    }
+    if (qText) {
+      activeQuery = qText;
+      if (searchInput) searchInput.value = qText;
+      if (searchClearBtn) searchClearBtn.hidden = false;
+      if (searchToggleBtn) searchToggleBtn.classList.add("has-query");
+    }
   } catch {
     // Standardwerte
   }
 
-  window.addEventListener("resize", () => {
-    computeFitScale();
-    applyTransformNow();
-  });
+  // ResizeObserver & rAF-gedrosselte Viewport-Updates (0 Layout-Thrashing!)
+  let resizeRaf = 0;
+  const handleViewportChange = () => {
+    if (resizeRaf) return;
+    resizeRaf = window.requestAnimationFrame(() => {
+      resizeRaf = 0;
+      updateStageRect();
+      computeFitScale();
+      applyTransformNow(false);
+    });
+  };
 
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(handleViewportChange);
+    ro.observe(stage);
+  }
+  window.addEventListener("resize", handleViewportChange, { passive: true });
+  window.addEventListener("scroll", () => {
+    if (resizeRaf) return;
+    resizeRaf = window.requestAnimationFrame(() => {
+      resizeRaf = 0;
+      updateStageRect();
+    });
+  }, { passive: true });
+
+  updateStageRect();
   computeFitScale();
-  applyFilters(false);
+  applyFilters(false, true);
   const startView = REGION_VIEWS[activeRegion] || REGION_VIEWS.alle;
   flyTo(startView.cx, startView.cy, startView.zoom, true);
 })();

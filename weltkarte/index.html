@@ -3,25 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <title>Interaktive 3D-Relief-Weltkarte (136 Stationen) – Black History Month</title>
   <meta name="description" content="Spielerische interaktive 3D-Relief-Weltkarte mit allen 56 Persönlichkeiten, 50 historischen Momenten und 30 Gedenk-Kapiteln: gemeinsam nach Epoche &amp; Ort filtern, anklicken und heranzoomen.">
-  <meta name="theme-color" content="#FDF7E7">
+  <meta name="theme-color" content="#FAF7F0">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="canonical" href="https://tobiasjana11-bot.github.io/bhm-ausstellung/weltkarte/">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="canonical" href="https://peribhm.github.io/weltkarte/">
+  <link rel="expect" href="#main-content" blocking="render">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_AT">
   <meta property="og:site_name" content="Black History Month – Digitale Ausstellung">
   <meta property="og:title" content="Interaktive 3D-Relief-Weltkarte (136 Stationen) – Black History Month">
   <meta property="og:description" content="Spielerische interaktive 3D-Relief-Weltkarte mit allen 56 Persönlichkeiten, 50 historischen Momenten und 30 Gedenk-Kapiteln: gemeinsam nach Epoche &amp; Ort filtern, anklicken und heranzoomen.">
-  <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/weltkarte/">
-  <meta property="og:image" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/rosa-parks.jpg">
-  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-RThfSm8OaYvAv0E8MkCFkF2mtNRCcZe/7TUs1dmvmeyecyUTjLD7M9RRB5t/HOI7" crossorigin="anonymous">
-  <script src="../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../datenschutz/"></script>
-  <script defer src="../assets/app.js" integrity="sha384-AT/fpblTTO1GdfQxm1EpZ9w+LvZv5C0VHnWQMEP/c2a97feSvG4Ja/TOWDG3hdVO" crossorigin="anonymous"></script>
-  <script defer src="../assets/cyborg-media.js" integrity="sha384-dabed/m0E6C6qaWj5L5J2RCv2GYjO1xVDNLPGAyetyR8BAuBazknl7AL1m4I9sJ/" crossorigin="anonymous"></script>
-  <script defer src="../assets/worldmap3d.js" integrity="sha384-jyPWv90Rn6xoHKncUdTZ41SIoKmEklE8Gej7T4fDgXWuku0VndvBXi7I3BZmqaGG" crossorigin="anonymous"></script>
+  <meta property="og:url" content="https://peribhm.github.io/weltkarte/">
+  <meta property="og:image" content="https://peribhm.github.io/assets/portraits/rosa-parks.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://peribhm.github.io/assets/portraits/rosa-parks.jpg">
+  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-3Tt7RUqE+sJKkDcUGi+SWCLssB8h5cp5IBQoAFO2xJaFIxpHn3hi1++VGEt9njnV" crossorigin="anonymous">
+  <script src="../assets/cyborg-guard.js" integrity="sha384-6u9Lhz6+3p78qU++HosPuSgG7CAMADuzUneZJYvrk07n+tVaFhh5Dm0MmDdhrTXK" crossorigin="anonymous" data-privacy-href="../datenschutz/"></script>
+  <script defer src="../assets/app.js" integrity="sha384-UVvoukydPtNjiSQfMeQbMthWCz/sx8jOn8hSyOREgD2fxK3LHktjiFqZvorlzy8W" crossorigin="anonymous"></script>
+  <script defer src="../assets/cyborg-media.js" integrity="sha384-bzmN4R34sYvxGApTpEnfsm9uzQYUI7tu5XAGsJLzBj863I76r2WhUMgQqRxT8M1t" crossorigin="anonymous"></script>
+  <script defer src="../assets/worldmap3d.js" integrity="sha384-+9ZeNvNyieB2Ezoup0wZoZCOkmKwUQZE1YTjMaYcJMGPGe+SBwuLZvIWMiMnd+gJ" crossorigin="anonymous"></script>
 </head>
 <body class="worldmap3d-page" data-section="worldmap3d">
   <a href="#main-content" class="skip-link">Zur interaktiven 3D-Weltkarte springen</a>
@@ -49,7 +53,7 @@
       </div>
     </div>
   </header>
-  <dialog class="nav-drawer" id="nav-drawer" aria-label="Bereiche der Ausstellung">
+  <dialog class="nav-drawer" id="nav-drawer" closedby="any" aria-label="Bereiche der Ausstellung">
     <div class="nav-drawer__scroller">
       <nav class="nav-drawer__sheet" aria-label="Hauptnavigation">
         <div class="nav-drawer__head">
@@ -176,7 +180,7 @@
   </dialog>
 
   <main id="main-content" class="map3d-main" tabindex="-1">
-    <h1 class="visually-hidden">Interaktive 3D-Relief-Weltkarte – 56 Persönlichkeiten und 50 historische Momente</h1>
+    <h1 class="visually-hidden">Interaktive 3D-Relief-Weltkarte – 56 Persönlichkeiten, 50 historische Momente und 30 Gedenk-Kapitel</h1>
 
     <section id="map3d-stage" class="map3d-stage" aria-label="Interaktive 3D-Relief-Weltkarte">
       <!-- Minimalistisches Top-HUD -->
@@ -369,7 +373,7 @@
             data-search="Rosa Parks Mutter der modernen Bürgerrechtsbewegung Bürgerrechte &amp; Widerstand ✶ 1913 † 2005 Montgomery / Alabama (USA) Nordamerika 1900–1969 Persönlichkeit"
             aria-label="Rosa Parks (Montgomery / Alabama (USA)) – auf der 3D-Karte heranzoomen">
             <span class="map3d-pin__badge">
-              <img class="map3d-pin__photo" src="../assets/portraits/rosa-parks.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <img class="map3d-pin__photo" src="../assets/portraits/rosa-parks.jpg" alt="" width="44" height="44" fetchpriority="high" decoding="async">
             </span>
             <span class="map3d-pin__label">Rosa Parks</span>
             <span class="map3d-pin__stem" aria-hidden="true"></span>
@@ -388,7 +392,7 @@
             data-search="Mansa Musa Herrscher des Malireiches &amp; Förderer von Timbuktu Globale Geschichte ✶ ~1280 † ~1337 Mali-Reich &amp; Timbuktu West- &amp; Zentralafrika 13.–18. Jh. Persönlichkeit"
             aria-label="Mansa Musa (Mali-Reich &amp; Timbuktu) – auf der 3D-Karte heranzoomen">
             <span class="map3d-pin__badge">
-              <img class="map3d-pin__photo" src="../assets/portraits/01-mansa-musa.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <img class="map3d-pin__photo" src="../assets/portraits/01-mansa-musa.jpg" alt="" width="44" height="44" fetchpriority="high" decoding="async">
             </span>
             <span class="map3d-pin__label">Mansa Musa</span>
             <span class="map3d-pin__stem" aria-hidden="true"></span>
@@ -407,7 +411,7 @@
             data-search="Toussaint Louverture Anführer der Haitianischen Revolution Globale Geschichte ✶ ~1743 † 1803 Saint-Domingue / Haiti Karibik Großbritannien &amp; Westeuropa 13.–18. Jh. Persönlichkeit"
             aria-label="Toussaint Louverture (Saint-Domingue / Haiti) – auf der 3D-Karte heranzoomen">
             <span class="map3d-pin__badge">
-              <img class="map3d-pin__photo" src="../assets/portraits/02-toussaint-louverture.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <img class="map3d-pin__photo" src="../assets/portraits/02-toussaint-louverture.jpg" alt="" width="44" height="44" loading="eager" decoding="async">
             </span>
             <span class="map3d-pin__label">Toussaint Louverture</span>
             <span class="map3d-pin__stem" aria-hidden="true"></span>
@@ -426,7 +430,7 @@
             data-search="Harriet Tubman Befreierin, Kundschafterin &amp; Aktivistin Bürgerrechte &amp; Widerstand ✶ ~1822 † 1913 Maryland &amp; New York (USA) Nordamerika 19. Jh. Persönlichkeit"
             aria-label="Harriet Tubman (Maryland &amp; New York (USA)) – auf der 3D-Karte heranzoomen">
             <span class="map3d-pin__badge">
-              <img class="map3d-pin__photo" src="../assets/portraits/03-harriet-tubman.jpg" alt="" width="44" height="44" loading="lazy" decoding="async">
+              <img class="map3d-pin__photo" src="../assets/portraits/03-harriet-tubman.jpg" alt="" width="44" height="44" loading="eager" decoding="async">
             </span>
             <span class="map3d-pin__label">Harriet Tubman</span>
             <span class="map3d-pin__stem" aria-hidden="true"></span>
@@ -2951,7 +2955,7 @@
 
       <!-- Rechte Daumen-Steuerung (Zoom, 3D-Neigung, Zufalls-Sprung) -->
       <div class="map3d-rail" role="group" aria-label="Karten-Steuerung">
-        <button type="button" id="map3d-random-btn" class="map3d-rail__btn" aria-label="Zufällige Persönlichkeit oder Moment anfliegen" title="Zufällige Station entdecken">🎲</button>
+        <button type="button" id="map3d-random-btn" class="map3d-rail__btn" aria-label="Zufällige Persönlichkeit oder Moment anfliegen" title="Zufällige Station entdecken"><svg class="poster-ui-icon" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="7" fill="#FAF7F0"/><circle cx="17.5" cy="17.5" r="2.6" fill="#8E2B3A" stroke="none"/><circle cx="30.5" cy="17.5" r="2.6" fill="#1C1F33" stroke="none"/><circle cx="24" cy="24" r="2.6" fill="#D99B26" stroke="none"/><circle cx="17.5" cy="30.5" r="2.6" fill="#1C1F33" stroke="none"/><circle cx="30.5" cy="30.5" r="2.6" fill="#1B4D4F" stroke="none"/></svg></button>
         <button type="button" id="map3d-tilt-btn" class="map3d-rail__btn map3d-rail__btn--text" aria-label="3D-Neigung umschalten (aktuell: 3D)" title="3D-Neigung umschalten">3D</button>
         <button type="button" id="map3d-zoom-in" class="map3d-rail__btn" aria-label="Hineinzoomen" title="Hineinzoomen">+</button>
         <button type="button" id="map3d-zoom-out" class="map3d-rail__btn" aria-label="Herauszoomen" title="Herauszoomen">−</button>
@@ -2994,7 +2998,7 @@
       <!-- Einhändiges Bottom Control Dock: Lupen-Icon + Epoche Dropdown + Ort Dropdown + Typ -->
       <div class="map3d-dock" role="toolbar" aria-label="Kartenfilter und Suche">
         <button type="button" id="map3d-search-btn" class="icon-search-btn" aria-label="Suche öffnen" aria-expanded="false" aria-controls="map3d-search-panel" title="Suchen">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+          <svg class="poster-ui-icon" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="21" r="11" fill="#FAF7F0"/><path d="m38 38-9-9" stroke-width="3"/></svg>
         </button>
 
         <div class="map3d-dock__select-wrap">

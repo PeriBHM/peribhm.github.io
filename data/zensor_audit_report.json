@@ -1,6 +1,6 @@
 {
   "algorithm": "ZENSOR-3V",
-  "audited_at": "2026-12-22T15:27:20Z",
+  "audited_at": "2026-12-22T23:35:32Z",
   "reference_year": 2026,
   "jetztzeit": {
     "total_profiles": 44,
@@ -117,7 +117,7 @@
         "section": "jetztzeit",
         "slug": "mandy-abou-shoak",
         "name": "Mandy Abou Shoak",
-        "role": "Politikerin (SP Zürich), Sozialarbeiterin, Menschenrechtsaktivistin & Podcast-Moderatorin",
+        "role": "Politikerin (SP Zürich, seit 2023), Sozialarbeiterin, Menschenrechtsaktivistin & Podcast-Moderatorin",
         "risk_score": 35,
         "flags": [
           {
@@ -232,20 +232,8 @@
   },
   "historical_html": {
     "scanned_pages": 136,
-    "anomalies_count": 14,
+    "anomalies_count": 7,
     "anomalies": [
-      {
-        "file": "p/04-web-du-bois/index.html",
-        "agent": "CHRONOS",
-        "code": "FUTURE_YEAR",
-        "detail": "Zukunftsjahr > 2026: [2034]"
-      },
-      {
-        "file": "p/05-nelson-mandela/index.html",
-        "agent": "CHRONOS",
-        "code": "FUTURE_YEAR",
-        "detail": "Zukunftsjahr > 2026: [2034]"
-      },
       {
         "file": "p/06-nanny-of-the-maroons/index.html",
         "agent": "CHRONOS",
@@ -253,28 +241,10 @@
         "detail": "Vage Gegenwarts-Marker: ['heute noch']"
       },
       {
-        "file": "p/10-angelo-soliman/index.html",
-        "agent": "CHRONOS",
-        "code": "FUTURE_YEAR",
-        "detail": "Zukunftsjahr > 2026: [2034]"
-      },
-      {
-        "file": "p/22-may-ayim/index.html",
-        "agent": "CHRONOS",
-        "code": "FUTURE_YEAR",
-        "detail": "Zukunftsjahr > 2026: [2034]"
-      },
-      {
         "file": "p/carter-g-woodson/index.html",
         "agent": "CHRONOS",
         "code": "FUTURE_YEAR",
         "detail": "Zukunftsjahr > 2026: [2027]"
-      },
-      {
-        "file": "p/malcolm-x/index.html",
-        "agent": "CHRONOS",
-        "code": "VAGUE_PRESENT_HTML",
-        "detail": "Vage Gegenwarts-Marker: ['aktuell']"
       },
       {
         "file": "ereignisse/black-history-month-oesterreich-pamo/index.html",
@@ -286,19 +256,13 @@
         "file": "ereignisse/black-lives-matter-und-schwarze-geschichte-dach/index.html",
         "agent": "CHRONOS",
         "code": "FUTURE_YEAR",
-        "detail": "Zukunftsjahr > 2026: [2034, 2027, 2027, 2034, 2027, 2034, 2027, 2034]"
+        "detail": "Zukunftsjahr > 2026: [2027, 2027]"
       },
       {
         "file": "ereignisse/entstehung-black-history-month/index.html",
         "agent": "CHRONOS",
         "code": "FUTURE_YEAR",
         "detail": "Zukunftsjahr > 2026: [2027, 2027, 2027, 2027, 2027, 2027, 2027]"
-      },
-      {
-        "file": "ereignisse/eroeffnung-nmaahc-smithsonian-2016/index.html",
-        "agent": "CHRONOS",
-        "code": "FUTURE_YEAR",
-        "detail": "Zukunftsjahr > 2026: [2034]"
       },
       {
         "file": "ereignisse/juneteenth-und-abschaffung-sklaverei/index.html",
@@ -310,13 +274,7 @@
         "file": "ereignisse/un-dekade-menschen-afrikanischer-herkunft/index.html",
         "agent": "CHRONOS",
         "code": "FUTURE_YEAR",
-        "detail": "Zukunftsjahr > 2026: [2034, 2034, 2034, 2034, 2034, 2034, 2034, 2034, 2034]"
-      },
-      {
-        "file": "gedenken/maji-maji-krieg-ostafrika-1905/index.html",
-        "agent": "CHRONOS",
-        "code": "VAGUE_PRESENT_HTML",
-        "detail": "Vage Gegenwarts-Marker: ['derzeit']"
+        "detail": "Zukunftsjahr > 2026: [2034]"
       }
     ]
   }

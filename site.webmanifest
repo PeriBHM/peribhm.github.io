@@ -1,0 +1,19 @@
+{
+  "name": "Black History Month – Digitale Ausstellung",
+  "short_name": "BHM Ausstellung",
+  "description": "Digitale Black-History-Month-Ausstellung (FSK 0): 56 Persönlichkeiten, 50 historische Momente, 30 Mahnmale & Gedenken, 44 Stimmen der Jetztzeit, 17 Podcasts & 7 DACH-Kollektive, 7 DE/EN Audio-Touren, 3D-Weltkarte & 100-Fragen-Quiz.",
+  "lang": "de-AT",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F0",
+  "theme_color": "#FAF7F0",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

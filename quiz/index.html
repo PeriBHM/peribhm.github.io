@@ -3,25 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <title>Quiz-App – Black History Month</title>
   <meta name="description" content="Die Quiz-App zur digitalen Black-History-Month-Ausstellung: 100-Fragen-Katalog mit Zufallsgenerator (Schnellrunde, Klassik oder Marathon) – mit XP, Serien, Abzeichen, Tipps, 2. Chance und 50:50-Joker.">
-  <meta name="theme-color" content="#FDF7E7">
+  <meta name="theme-color" content="#FAF7F0">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="canonical" href="https://tobiasjana11-bot.github.io/bhm-ausstellung/quiz/">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="canonical" href="https://peribhm.github.io/quiz/">
+  <link rel="expect" href="#main-content" blocking="render">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_AT">
   <meta property="og:site_name" content="Black History Month – Digitale Ausstellung">
   <meta property="og:title" content="Quiz-App – Black History Month">
   <meta property="og:description" content="Die Quiz-App zur digitalen Black-History-Month-Ausstellung: 100-Fragen-Katalog mit Zufallsgenerator (Schnellrunde, Klassik oder Marathon) – mit XP, Serien, Abzeichen, Tipps, 2. Chance und 50:50-Joker.">
-  <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/quiz/">
-  <meta property="og:image" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/rosa-parks.jpg">
-  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-RThfSm8OaYvAv0E8MkCFkF2mtNRCcZe/7TUs1dmvmeyecyUTjLD7M9RRB5t/HOI7" crossorigin="anonymous">
-  <script src="../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../datenschutz/"></script>
-  <script defer src="../assets/app.js" integrity="sha384-AT/fpblTTO1GdfQxm1EpZ9w+LvZv5C0VHnWQMEP/c2a97feSvG4Ja/TOWDG3hdVO" crossorigin="anonymous"></script>
-  <script defer src="../assets/cyborg-media.js" integrity="sha384-dabed/m0E6C6qaWj5L5J2RCv2GYjO1xVDNLPGAyetyR8BAuBazknl7AL1m4I9sJ/" crossorigin="anonymous"></script>
-  <script defer src="../assets/quizapp.js" integrity="sha384-hoGqJts11DkJHFyGL4oB0UVsKANnB3uFO4b8oI0N+ZUrwY9Vg5fJghmfm0gTvG0H" crossorigin="anonymous"></script>
+  <meta property="og:url" content="https://peribhm.github.io/quiz/">
+  <meta property="og:image" content="https://peribhm.github.io/assets/portraits/rosa-parks.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://peribhm.github.io/assets/portraits/rosa-parks.jpg">
+  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-3Tt7RUqE+sJKkDcUGi+SWCLssB8h5cp5IBQoAFO2xJaFIxpHn3hi1++VGEt9njnV" crossorigin="anonymous">
+  <script src="../assets/cyborg-guard.js" integrity="sha384-6u9Lhz6+3p78qU++HosPuSgG7CAMADuzUneZJYvrk07n+tVaFhh5Dm0MmDdhrTXK" crossorigin="anonymous" data-privacy-href="../datenschutz/"></script>
+  <script defer src="../assets/app.js" integrity="sha384-UVvoukydPtNjiSQfMeQbMthWCz/sx8jOn8hSyOREgD2fxK3LHktjiFqZvorlzy8W" crossorigin="anonymous"></script>
+  <script defer src="../assets/cyborg-media.js" integrity="sha384-bzmN4R34sYvxGApTpEnfsm9uzQYUI7tu5XAGsJLzBj863I76r2WhUMgQqRxT8M1t" crossorigin="anonymous"></script>
+  <script defer src="../assets/quizapp.js" integrity="sha384-jDbjcOm4t0gcY3ZI5j0BNDNj/pp2nK1ubp5JGu9msc7RGCbYMn8c1MUXQDXuagyw" crossorigin="anonymous"></script>
 </head>
 <body class="quizapp-page" data-section="quiz">
   <a href="#qa-screen" class="skip-link">Direkt zum Quiz springen</a>
@@ -30,18 +34,58 @@
     <a href="../" class="qa-appbar__back"><span aria-hidden="true">←</span> Ausstellung</a>
     <p class="qa-appbar__brand"><span class="brand-mark" aria-hidden="true"></span> BHM Quiz</p>
     <button type="button" id="qa-sound" class="qa-appbar__sound" aria-pressed="false" aria-label="Soundeffekte">
-      <span class="qa-appbar__sound-icon" aria-hidden="true">🔇</span>
+      <span class="qa-appbar__sound-icon" aria-hidden="true"><svg class="poster-ui-icon" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 19h8l9-8v26l-9-8h-8V19Z" fill="#FAF7F0"/><path d="M32 19l9 10M41 19l-9 10" stroke="#8E2B3A" stroke-width="2.8"/></svg></span>
     </button>
   </header>
 
   <main id="qa-shell" class="qa-shell">
-    <h1 class="visually-hidden">Ausstellungs-Quiz zu 56 Persönlichkeiten und 50 historischen Momenten</h1>
+    <h1 class="visually-hidden">Ausstellungs-Quiz zu 56 Persönlichkeiten, 50 historischen Momenten, 30 Gedenk-Kapiteln und BHM-Geschichte</h1>
     <div id="qa-screen" class="qa-screen" tabindex="-1">
       <section class="qa-card qa-start">
         <h2>Ausstellungs-Quiz</h2>
         <p>Die Quiz-App benötigt JavaScript. Entdecke die Ausstellung alternativ über die <a href="../touren/">Themen-Touren</a>.</p>
       </section>
     </div>
+    <nav class="journey-strip" aria-label="Weiter durch die Ausstellung">
+      <div class="journey-strip__head">
+        <h2 class="journey-strip__title">Weiter durch die Ausstellung</h2>
+        <span class="journey-strip__fsk">FSK 0 · Für alle Altersgruppen</span>
+      </div>
+      <div class="journey-strip__grid">
+        <a href="../" class="journey-card">
+          <span class="journey-card__top"><span>Persönlichkeiten (56)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Porträts, Biografien, Zeitstrahlen & Quellen</span>
+        </a>
+        <a href="../ereignisse/" class="journey-card">
+          <span class="journey-card__top"><span>Momente (50)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Meilensteine von 1235 bis heute</span>
+        </a>
+        <a href="../gedenken/" class="journey-card">
+          <span class="journey-card__top"><span>Mahnmale & Gedenken (30)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Schwere Kapitel · würdevoll & FSK 0</span>
+        </a>
+        <a href="../jetztzeit/" class="journey-card">
+          <span class="journey-card__top"><span>Jetztzeit (44)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">44 Stimmen · DACH & International · 31 CC-Porträts</span>
+        </a>
+        <a href="../podcasts/" class="journey-card">
+          <span class="journey-card__top"><span>Podcasts & Vereine (24)</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">17 Podcasts & 7 DACH-Kollektive zum Weiterhören</span>
+        </a>
+        <a href="../weltkarte/" class="journey-card">
+          <span class="journey-card__top"><span>3D-Weltkarte</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">136 Stationen interaktiv anfliegen</span>
+        </a>
+        <a href="../touren/" class="journey-card">
+          <span class="journey-card__top"><span>7 Touren</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">Klickbare Zeitstrahl-Entdeckungsreisen</span>
+        </a>
+        <a href="../quiz/" class="journey-card" aria-current="page">
+          <span class="journey-card__top"><span>Quiz-App</span><span aria-hidden="true">→</span></span>
+          <span class="journey-card__sub">100 Fragen · Zufallsmodus & Rekorde</span>
+        </a>
+      </div>
+    </nav>
   </main>
 </body>
 </html>

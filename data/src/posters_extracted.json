@@ -1,0 +1,782 @@
+{
+  "00": {
+    "num": "00",
+    "doc_title": "Rosa Parks – Plakat 06/10",
+    "name_1": "ROSA",
+    "name_2": "PARKS",
+    "subtitle": "Mutter der modernen Bürgerrechtsbewegung",
+    "dates": "✶ 1913 † 2005",
+    "leben": "Entgegen dem Mythos der „einfach müden Schneiderin“ war Rosa Parks seit 1943 geschulte Sekretärin und Ermittlerin der Bürgerrechtsorganisation NAACP in Montgomery (Alabama).",
+    "leistung": "Ihre mutige Weigerung am 1. Dezember 1955 im Bus löste den 381-tägigen Bus-Boykott von Montgomery aus, der vor dem Obersten US-Gericht das Verbot der Bus-Rassentrennung erkämpfte.",
+    "wusstest": "Neun Monate vor Rosa Parks blieb bereits die 15-jährige Schülerin Claudette Colvin im selben Bussystem sitzen – beide zusammen stehen für unvergessene Zivilcourage!",
+    "tl_heading": "MEILENSTEINE IHRES LEBENS",
+    "timeline": [
+      [
+        "1913",
+        "Geburt in Tuskegee, Alabama"
+      ],
+      [
+        "1943",
+        "Sekretärin der NAACP Montgomery"
+      ],
+      [
+        "1955",
+        "Bus-Boykott (1. Dez. 1955)"
+      ],
+      [
+        "1999",
+        "Congressional Gold Medal"
+      ]
+    ]
+  },
+  "01": {
+    "num": "01",
+    "doc_title": "Plakat 01/25 – Mansa Musa",
+    "name_1": "MANSA",
+    "name_2": "MUSA",
+    "subtitle": "Herrscher des Malireiches & Förderer von Timbuktu",
+    "dates": "✶ ~1280 † ~1337",
+    "leben": "Regierte ab ca. 1312 das westafrikanische Malireich und baute Handelsrouten über die Sahara sowie die Metropole Timbuktu zu einem bedeutenden Wissenszentrum aus.",
+    "leistung": "Seine Pilgerreise 1324 über Kairo nach Mekka machte Mali weltweit bekannt; er holte Gelehrte und Architekt:innen nach Timbuktu, darunter den Baumeister al-Sahili.",
+    "wusstest": "Der Katalanische Weltatlas (1375) zeigt Mansa Musa thronend mit Krone und Goldklumpen – als Sinnbild dafür, dass Westafrika im Mittelalter ein Zentrum für Wissen war!",
+    "tl_heading": "MEILENSTEINE SEINES LEBENS",
+    "timeline": [
+      [
+        "~1280",
+        "Geburt im Mali-Reich"
+      ],
+      [
+        "~1312",
+        "Herrscher des Mali-Reichs"
+      ],
+      [
+        "1324",
+        "Pilgerreise über Kairo"
+      ],
+      [
+        "~1337",
+        "Ausbau von Timbuktu"
+      ]
+    ]
+  },
+  "02": {
+    "num": "02",
+    "doc_title": "Plakat 02/25 – Toussaint Louverture",
+    "name_1": "TOUSSAINT",
+    "name_2": "LOUVERTURE",
+    "subtitle": "Anführer der Haitianischen Revolution",
+    "dates": "✶ ~1743 † 1803",
+    "leben": "Selbst in die Sklaverei geboren, stieg Toussaint Louverture auf Saint-Domingue (heute Haiti) zum militärischen und politischen Kopf jener Revolution auf.",
+    "leistung": "Er führte versklavte und ehemals versklavte Menschen im Befreiungskampf gegen europäische Kolonialmächte und bereitete Haitis Unabhängigkeit (1804) vor.",
+    "wusstest": "Louverture starb 1803 in französischer Haft – kurz vor der Gründung Haitis als erste unabhängige Schwarze Republik (1804), beschrieben in „The Black Jacobins“.",
+    "tl_heading": "MEILENSTEINE SEINES LEBENS",
+    "timeline": [
+      [
+        "~1743",
+        "Geburt auf Saint-Domingue"
+      ],
+      [
+        "1791",
+        "Anführer der Revolution"
+      ],
+      [
+        "1801",
+        "Verfassung für Saint-Domingue"
+      ],
+      [
+        "1803",
+        "Tod in franz. Haft"
+      ]
+    ]
+  },
+  "03": {
+    "num": "03",
+    "doc_title": "Plakat 03/25 – Harriet Tubman",
+    "name_1": "HARRIET",
+    "name_2": "TUBMAN",
+    "subtitle": "Befreierin, Kundschafterin & Aktivistin",
+    "dates": "✶ ~1822 † 1913",
+    "leben": "Nach ihrer eigenen Flucht aus der Sklaverei (1849) wurde Harriet Tubman zur prägenden Fluchthelferin der Underground Railroad und später Frauenrechtlerin.",
+    "leistung": "Sie kehrte rund 13-mal in den US-Süden zurück, führte ca. 70 Menschen in die Freiheit und leitete 1863 beim Combahee River Raid eine Befreiung von >700 Menschen.",
+    "wusstest": "Sie sagte 1896: „Ich war acht Jahre Schaffnerin der Underground Railroad – mein Zug ist nie entgleist und ich habe nie einen einzigen Passagier verloren.“",
+    "tl_heading": "MEILENSTEINE IHRES LEBENS",
+    "timeline": [
+      [
+        "~1822",
+        "Geburt in Maryland (USA)"
+      ],
+      [
+        "1849",
+        "Flucht aus Sklaverei"
+      ],
+      [
+        "1850er",
+        "Underground Railroad"
+      ],
+      [
+        "1863",
+        "Combahee River Raid"
+      ]
+    ]
+  },
+  "04": {
+    "num": "04",
+    "doc_title": "Plakat 04/25 – W. E. B. Du Bois",
+    "name_1": "W. E. B.",
+    "name_2": "DU BOIS",
+    "subtitle": "Soziologe, Historiker & Bürgerrechtsaktivist",
+    "dates": "✶ 1868 † 1963",
+    "leben": "Als erster Afroamerikaner mit Harvard-Doktorat (1895) begründete Du Bois die empirische US-Soziologie mit und prägte Wissenschaft sowie internationale Linke.",
+    "leistung": "1909 war er Mitbegründer der Bürgerrechtsorganisation NAACP; in „The Souls of Black Folk“ und „Black Reconstruction“ verband er Rassismus, Arbeit & Demokratie.",
+    "wusstest": "Als Schlüsselautor der Black Radical Tradition verknüpfte W. E. B. Du Bois konsequent empirische Forschung, Journalismus und Antikolonialismus bis heute.",
+    "tl_heading": "MEILENSTEINE SEINES LEBENS",
+    "timeline": [
+      [
+        "1868",
+        "Geburt in Massachusetts"
+      ],
+      [
+        "1895",
+        "Harvard-Doktorat"
+      ],
+      [
+        "1909",
+        "Mitgründer der NAACP"
+      ],
+      [
+        "1963",
+        "Tod in Accra (Ghana)"
+      ]
+    ]
+  },
+  "05": {
+    "num": "05",
+    "doc_title": "Plakat 05/25 – Nelson Mandela",
+    "name_1": "NELSON",
+    "name_2": "MANDELA",
+    "subtitle": "Anti-Apartheid-Kämpfer & erster Schwarzer Präsident",
+    "dates": "✶ 1918 † 2013",
+    "leben": "Als führende Figur des African National Congress (ANC) kämpfte Mandela gegen das rassistische Apartheid-Regime in Südafrika und war rund 27 Jahre in Haft.",
+    "leistung": "Nach seiner Freilassung 1990 verhandelte er den Übergang zu freien Wahlen, erhielt 1993 den Friedensnobelpreis und wurde 1994 erster Schwarzer Präsident.",
+    "wusstest": "Dem politischen Ende der Apartheid folgte bislang keine gleichwertige soziale und wirtschaftliche Umverteilung – eine zentrale Lehre der Erinnerungskultur.",
+    "tl_heading": "MEILENSTEINE SEINES LEBENS",
+    "timeline": [
+      [
+        "1918",
+        "Geburt in Mvezo (Südafrika)"
+      ],
+      [
+        "1964",
+        "Haft auf Robben Island"
+      ],
+      [
+        "1990",
+        "Freilassung nach 27 Jahren"
+      ],
+      [
+        "1994",
+        "Erster Schwarzer Präsident"
+      ]
+    ]
+  },
+  "06": {
+    "num": "06",
+    "doc_title": "Plakat 06/25 – Nanny of the Maroons",
+    "name_1": "NANNY OF",
+    "name_2": "THE MAROONS",
+    "subtitle": "Freiheitskämpferin & Strategin auf Jamaika",
+    "dates": "✶ ~1686 † ~1755",
+    "leben": "Führte im 18. Jahrhundert die Windward Maroons an – Gemeinschaften ehemals versklavter Menschen, die sich in den Blue Mountains selbstbestimmt organisierten.",
+    "leistung": "Als kluge Strategin kämpfte sie gegen britische Kolonialtruppen und trug maßgeblich zu Friedensverträgen bei, die Land und Selbstverwaltung sicherten.",
+    "wusstest": "Ihre Lebensdaten sind teils nur mündlich überliefert; heute wird sie als einzige weibliche Nationalheldin Jamaikas geehrt und bleibt Symbol freier Gemeinschaft.",
+    "tl_heading": "MEILENSTEINE IHRES LEBENS",
+    "timeline": [
+      [
+        "~1686",
+        "Geburt in Westafrika"
+      ],
+      [
+        "1720er",
+        "Gründung Nanny Town"
+      ],
+      [
+        "1739",
+        "Friedensvertrag mit Briten"
+      ],
+      [
+        "1975",
+        "Nationalheldin Jamaikas"
+      ]
+    ]
+  },
+  "07": {
+    "num": "07",
+    "doc_title": "Plakat 07/25 – Claudia Jones",
+    "name_1": "CLAUDIA",
+    "name_2": "JONES",
+    "subtitle": "Kommunistin, Feministin & Kulturaktivistin",
+    "dates": "✶ 1915 † 1964",
+    "leben": "Auf Trinidad geboren und in Harlem aufgewachsen, prägte die Journalistin und US-Kommunistin Claudia Jones die internationale Linke sowie Medien im Exil.",
+    "leistung": "Analysierte ab Ende der 1940er die „dreifache Unterdrückung“ Schwarzer Arbeiterinnen (Klasse, Geschlecht, Rassismus) – ein Vorläufer von Intersektionalität.",
+    "wusstest": "1955 nach Großbritannien deportiert, gründete sie 1958 in London die „West Indian Gazette“ und initiierte 1959 einen Vorläufer des Notting Hill Carnival.",
+    "tl_heading": "MEILENSTEINE IHRES LEBENS",
+    "timeline": [
+      [
+        "1915",
+        "Geburt in Trinidad"
+      ],
+      [
+        "1940er",
+        "Aktivismus in den USA"
+      ],
+      [
+        "1958",
+        "West Indian Gazette"
+      ],
+      [
+        "1959",
+        "Notting Hill Carnival"
+      ]
+    ]
+  },
+  "08": {
+    "num": "08",
+    "doc_title": "Plakat 08/25 – Alice Ball",
+    "name_1": "ALICE",
+    "name_2": "BALL",
+    "subtitle": "Chemikerin & Pionierin der Lepra-Therapie",
+    "dates": "✶ 1892 † 1916",
+    "leben": "Alice Ball war die erste Frau und erste Afroamerikanerin mit einem Masterabschluss in Chemie am College of Hawaii (heute University of Hawaii).",
+    "leistung": "Mit nur 23 Jahren entwickelte sie die „Ball-Methode“ (injizierbares Chaulmoograöl) – jahrzehntelang die wirksamste Behandlung gegen Lepra weltweit.",
+    "wusstest": "Nach ihrem frühen Tod mit 24 Jahren veröffentlichte ein Institutsleiter ihr Verfahren ohne ihren Namen; erst später stellte ein Kollege die Urheberschaft richtig.",
+    "tl_heading": "MEILENSTEINE IHRES LEBENS",
+    "timeline": [
+      [
+        "1892",
+        "Geburt in Seattle (USA)"
+      ],
+      [
+        "1915",
+        "Master College of Hawaii"
+      ],
+      [
+        "1915",
+        "Ball-Methode gegen Lepra"
+      ],
+      [
+        "1916",
+        "Früher Tod mit 24 Jahren"
+      ]
+    ]
+  },
+  "09": {
+    "num": "09",
+    "doc_title": "Plakat 09/25 – Wangari Maathai",
+    "name_1": "WANGARI",
+    "name_2": "MAATHAI",
+    "subtitle": "Biologin, Umweltaktivistin & Friedensnobelpreisträgerin",
+    "dates": "✶ 1940 † 2011",
+    "leben": "Erwarb 1971 als erste Frau Ost- und Zentralafrikas einen Doktortitel und gründete 1977 in Kenia das Green Belt Movement gegen Umweltzerstörung und Armut.",
+    "leistung": "Überwiegend von Frauen getragen, pflanzte ihre Bewegung laut Organisation über 50 Millionen Bäume und stellte sich mutig gegen Korruption und Autokratie.",
+    "wusstest": "2004 erhielt Wangari Maathai als erste afrikanische Frau den Friedensnobelpreis – sie verband Wissenschaft, Klimaschutz und Basisdemokratie.",
+    "tl_heading": "MEILENSTEINE IHRES LEBENS",
+    "timeline": [
+      [
+        "1940",
+        "Geburt in Nyeri (Kenia)"
+      ],
+      [
+        "1977",
+        "Green Belt Movement"
+      ],
+      [
+        "2004",
+        "Friedensnobelpreis"
+      ],
+      [
+        "2011",
+        "Tod in Nairobi (Kenia)"
+      ]
+    ]
+  },
+  "10": {
+    "num": "10",
+    "doc_title": "Plakat 10/25 – Angelo Soliman",
+    "name_1": "ANGELO",
+    "name_2": "SOLIMAN",
+    "subtitle": "Gelehrter & Symbolfigur Schwarzer Wiener Geschichte",
+    "dates": "✶ ~1721 † 1796",
+    "leben": "Vermutlich aus der Region Borno als Kind versklavt nach Europa verschleppt, stieg Angelo Soliman in Wien zum mehrsprachigen Gelehrten und Erzieher auf.",
+    "leistung": "Er war angesehenes Mitglied der Wiener Freimaurerloge „Zur wahren Eintracht“ und prägte das intellektuelle Wien der Aufklärung entscheidend mit.",
+    "wusstest": "Nach seinem Tod 1796 wurde er gegen den Willen seiner Tochter Josefine präpariert und ausgestellt – ihre Bittgesuche sind frühe Stimmen Schwarzen Widerstands.",
+    "tl_heading": "MEILENSTEINE SEINES LEBENS",
+    "timeline": [
+      [
+        "~1721",
+        "Geburt in Afrika (Borno)"
+      ],
+      [
+        "1753",
+        "Im Dienst in Wien"
+      ],
+      [
+        "1768",
+        "Heirat in Wien"
+      ],
+      [
+        "1796",
+        "Tod in Wien"
+      ]
+    ]
+  },
+  "11": {
+    "num": "11",
+    "doc_title": "Plakat 11/25 – Lonnie Johnson",
+    "name_1": "LONNIE",
+    "name_2": "JOHNSON",
+    "subtitle": "Erfinder des „Super Soaker“ & NASA-Ingenieur",
+    "dates": "✶ 1949 USA",
+    "leben": "Bevor der „Super Soaker“ weltweit bekannt wurde, arbeitete Lonnie Johnson als Raumfahrtingenieur bei der NASA – unter anderem an der Raumsonde Galileo.",
+    "leistung": "Bei einem privaten Wärmepumpen-Test schoss ein starker Wasserstrahl durch sein Bad – 1986 meldete er das Patent für die Hochdruck-Wasserpistole an.",
+    "wusstest": "Ab ca. 1990 verkauft, wurde der Super Soaker zu einem der meistverkauften Spielzeuge der Welt – echte NASA-Raumfahrttechnik im Sommeralltag!",
+    "tl_heading": "MEILENSTEINE SEINES LEBENS",
+    "timeline": [
+      [
+        "1949",
+        "Geburt in Mobile, Alabama"
+      ],
+      [
+        "1980er",
+        "NASA-Ingenieur (Galileo)"
+      ],
+      [
+        "1986",
+        "Patent „Super Soaker“"
+      ],
+      [
+        "1990",
+        "Weltweiter Marktstart"
+      ]
+    ]
+  },
+  "12": {
+    "num": "12",
+    "doc_title": "Plakat 12/25 – Jerry Lawson",
+    "name_1": "JERRY",
+    "name_2": "LAWSON",
+    "subtitle": "Pionier wechselbarer Videospiel-Module (Cartridges)",
+    "dates": "✶ 1940 † 2011",
+    "leben": "Bis Mitte der 1970er waren Spiele fest in Konsolen verbaut. Als Chef-Hardwareentwickler bei Fairchild Semiconductor leitete Lawson den großen Umbruch.",
+    "leistung": "Sein Team entwickelte 1976 die Heimkonsole „Fairchild Channel F“ mit austauschbaren ROM-Steckmodulen – Spiele wurden erstmals einzeln sammel- & wechselbar.",
+    "wusstest": "Ohne Jerry Lawsons Cartridge-Prinzip hätten Klassiker wie Atari, Nintendo und der Game Boy nicht funktioniert – wer ein Spielmodul einsteckt, nutzt seine Idee!",
+    "tl_heading": "MEILENSTEINE SEINES LEBENS",
+    "timeline": [
+      [
+        "1940",
+        "Geburt in New York"
+      ],
+      [
+        "1970",
+        "Wechsel zu Fairchild"
+      ],
+      [
+        "1976",
+        "Channel F & Steckmodule"
+      ],
+      [
+        "2011",
+        "Ehrung als Gaming-Pionier"
+      ]
+    ]
+  },
+  "13": {
+    "num": "13",
+    "doc_title": "Plakat 13/25 – Marie Van Brittan Brown & Albert Brown",
+    "name_1": "MARIE & ALBERT",
+    "name_2": "BROWN",
+    "subtitle": "Erstes Video-Heimsicherheitssystem (Klingelkamera-Vorläufer)",
+    "dates": "Patent 1969",
+    "leben": "Die Krankenschwester Marie Van Brittan Brown arbeitete oft bis spät nachts. Mit ihrem Mann Albert Brown (Elektroniker) erfand sie das Heim-Videosystem.",
+    "leistung": "Eine motorisierte Kamera glitt über vier Türspione auf einen Monitor; dazu kamen Zwei-Wege-Mikrofon, Fernentriegelung und ein Alarmknopf zur Polizei.",
+    "wusstest": "Ihr gemeinsames US-Patent von 1969 legte die direkte Grundlage heutiger Video-Türklingeln – ein Doppelporträt beider Pionier:innen der Alltagssicherheit!",
+    "tl_heading": "IHRE MEILENSTEINE",
+    "timeline": [
+      [
+        "1922",
+        "Geburt in Queens, NY"
+      ],
+      [
+        "1966",
+        "Entwicklung Heim-Sicherheit"
+      ],
+      [
+        "1969",
+        "Patent für Videosystem"
+      ],
+      [
+        "1999",
+        "Tod in New York"
+      ]
+    ]
+  },
+  "14": {
+    "num": "14",
+    "doc_title": "Plakat 14/25 – James E. West",
+    "name_1": "JAMES E.",
+    "name_2": "WEST",
+    "subtitle": "Mit-Erfinder des Folien-Elektret-Mikrofons",
+    "dates": "✶ 1931 USA",
+    "leben": "Gemeinsam mit dem deutschen Physiker Gerhard Sessler entwickelte der Akustiker James E. West 1962 in den Bell Labs das kompakte Folien-Elektret-Mikrofon.",
+    "leistung": "Ältere Kondensatormikrofone waren groß und teuer; West und Sessler ersetzten sie durch eine winzige, dauerhaft geladene Kunststofffolie – robust & klein.",
+    "wusstest": "Die große Mehrheit heutiger Miniaturmikrofone in Smartphones, Laptops, Webcams, Hörgeräten und Headsets basiert auf dieser Erfindung aus dem Jahr 1962!",
+    "tl_heading": "MEILENSTEINE SEINES LEBENS",
+    "timeline": [
+      [
+        "1931",
+        "Geburt in Virginia (USA)"
+      ],
+      [
+        "1957",
+        "Beginn bei Bell Labs"
+      ],
+      [
+        "1962",
+        "Elektretmikrofon (Patent)"
+      ],
+      [
+        "2006",
+        "National Medal of Technology"
+      ]
+    ]
+  },
+  "15": {
+    "num": "15",
+    "doc_title": "Plakat 15/25 – Dr. Gladys West",
+    "name_1": "DR. GLADYS",
+    "name_2": "WEST",
+    "subtitle": "Mathematische Erdmodelle als Grundlage für GPS",
+    "dates": "✶ 1930 † 2026",
+    "leben": "Wuchs auf einer Farm in Virginia auf, studierte Mathematik und wertete von den 1960ern bis 1980ern bei der US-Marine riesige Satelliten-Radardaten aus.",
+    "leistung": "Ihre Berechnungen berücksichtigten Schwerkraft, Gezeiten und die unregelmäßige Erdform (Geoid) – ein unverzichtbarer mathematischer Baustein für GPS.",
+    "wusstest": "Jedes Mal, wenn du eine Navi-App nutzt, stecken Dr. Gladys Wests Erdmodelle dahinter – eine späte, wichtige Korrektur gegen das Vergessen in der IT-Geschichte!",
+    "tl_heading": "MEILENSTEINE IHRES LEBENS",
+    "timeline": [
+      [
+        "1930",
+        "Geburt in Virginia (USA)"
+      ],
+      [
+        "1956",
+        "Mathematikerin US-Marine"
+      ],
+      [
+        "1970er",
+        "Geoid-Modell für GPS"
+      ],
+      [
+        "2018",
+        "Air Force Hall of Fame"
+      ]
+    ]
+  },
+  "16": {
+    "num": "16",
+    "doc_title": "Plakat 16/25 – Dr. Marian Croak",
+    "name_1": "DR. MARIAN",
+    "name_2": "CROAK",
+    "subtitle": "Schlüsselfunktionen für VoIP & Spenden per SMS",
+    "dates": "✶ 1955 USA",
+    "leben": "Dr. Marian Croak hält über 200 Patente, forschte bei AT&T und leitet Teams bei Google. Ab den 1990ern trieb sie Sprache über das Internet voran.",
+    "leistung": "Sie war maßgeblich an Voice over IP (VoIP) beteiligt – Sprache als digitale Datenpakete – und entwickelte die Technik hinter „Text-to-Donate“ per SMS.",
+    "wusstest": "Hinter Anrufen über WhatsApp, Zoom oder Teams steckt ihre VoIP-Forschung; nach Hurrikan Katrina (2005) & Haiti (2010) half Text-to-Donate Millionen sammeln!",
+    "tl_heading": "MEILENSTEINE IHRES LEBENS",
+    "timeline": [
+      [
+        "1955",
+        "Geburt in New York"
+      ],
+      [
+        "1982",
+        "Beginn bei AT&T Bell Labs"
+      ],
+      [
+        "1990er",
+        "VoIP-Grundlagen (200+ Pat.)"
+      ],
+      [
+        "2014",
+        "VP Engineering bei Google"
+      ]
+    ]
+  },
+  "17": {
+    "num": "17",
+    "doc_title": "Plakat 17/25 – Frederick McKinley Jones",
+    "name_1": "FREDERICK",
+    "name_2": "M. JONES",
+    "subtitle": "Mobile Kühlanlagen für Lkw (Basis der Kühlketten)",
+    "dates": "✶ 1893 † 1961",
+    "leben": "Bis in die späten 1930er verdarben frische Lebensmittel auf langen Transporten. Der autodidaktische Ingenieur Frederick M. Jones fand die mobile Lösung.",
+    "leistung": "Er entwickelte eine automatische, stoßfeste Kühlanlage für Lkw-Anhänger (Patent 1940) und baute die technischen Grundlagen von Thermo King mit auf.",
+    "wusstest": "Im Zweiten Weltkrieg rettete seine Kühltechnik Leben durch den Transport von Blutplasma und Medikamenten – heute Basis jeder Supermarkt-Kühlkette!",
+    "tl_heading": "MEILENSTEINE SEINES LEBENS",
+    "timeline": [
+      [
+        "1893",
+        "Geburt in Cincinnati (USA)"
+      ],
+      [
+        "1938",
+        "Mobiles Kühlsystem"
+      ],
+      [
+        "1940",
+        "Patent für Kühltransport"
+      ],
+      [
+        "1991",
+        "National Medal of Technology"
+      ]
+    ]
+  },
+  "18": {
+    "num": "18",
+    "doc_title": "Plakat 18/25 – Garrett Morgan",
+    "name_1": "GARRETT",
+    "name_2": "MORGAN",
+    "subtitle": "Warn-Zustand bei Ampeln & frühe Atemschutzhaube",
+    "dates": "✶ 1877 † 1963",
+    "leben": "Nach einem schweren Kreuzungsunfall entwickelte Garrett Morgan in Cleveland ein verbessertes Verkehrssignal – und zuvor eine Rauchschutzhaube.",
+    "leistung": "1923 ließ er ein T-förmiges Verkehrssignal mit eigener Warn-/Halt-für-alle-Stellung patentieren (Gelbphase-Vorläufer) sowie 1914 eine frühe Gasmaske.",
+    "wusstest": "1916 rettete Garrett Morgan mit seiner Atemschutzhaube persönlich Arbeiter nach einer Explosion aus einem Tunnel unter dem Lake Erie – gelebte Sicherheit!",
+    "tl_heading": "MEILENSTEINE SEINES LEBENS",
+    "timeline": [
+      [
+        "1877",
+        "Geburt in Kentucky (USA)"
+      ],
+      [
+        "1914",
+        "Patent Rauchschutzhaube"
+      ],
+      [
+        "1916",
+        "Rettung Tunnel-Unglück"
+      ],
+      [
+        "1923",
+        "3-Phasen-Verkehrsampel"
+      ]
+    ]
+  },
+  "19": {
+    "num": "19",
+    "doc_title": "Plakat 19/25 – Dr. Patricia Bath",
+    "name_1": "DR. PATRICIA",
+    "name_2": "BATH",
+    "subtitle": "Laser-Behandlung des Grauen Stars (Laserphaco-Sonde)",
+    "dates": "✶ 1942 † 2019",
+    "leben": "Die US-Augenärztin Dr. Patricia Bath entwickelte Anfang der 1980er-Jahre die Laserphaco-Sonde und veränderte die Katarakt-Operation grundlegend.",
+    "leistung": "Ihre Sonde löst die eingetrübte Augenlinse schonend per Laser statt rein mechanisch auf – deutlich präziser, schmerzärmer und erfolgreicher.",
+    "wusstest": "1988 erhielt Dr. Patricia Bath als erste Schwarze Ärztin in den USA ein medizinisches Patent für diese Erfindung – Millionen retteten ihr Augenlicht!",
+    "tl_heading": "MEILENSTEINE IHRES LEBENS",
+    "timeline": [
+      [
+        "1942",
+        "Geburt in Harlem, NY"
+      ],
+      [
+        "1976",
+        "Mitgründerin AiPB (Blinde)"
+      ],
+      [
+        "1986",
+        "Laserphaco-Sonde (Katarakt)"
+      ],
+      [
+        "1988",
+        "Erstes Medizin-Laserpatent"
+      ]
+    ]
+  },
+  "20": {
+    "num": "20",
+    "doc_title": "Plakat 20/25 – Sister Rosetta Tharpe",
+    "name_1": "SISTER ROSETTA",
+    "name_2": "THARPE",
+    "subtitle": "Pionierin & Wegbereiterin des Rock ’n’ Roll",
+    "dates": "✶ 1915 † 1973",
+    "leben": "Gospel-Sängerin und Gitarristin, die schon ab den späten 1930ern und 1940ern Gospel mit Blues, Swing und verzerrter E-Gitarre virtuos verband.",
+    "leistung": "Mit „Strange Things Happening Every Day“ (1944) schuf sie einen Meilenstein des frühen Rock ’n’ Roll – lange vor Elvis Presley und vielen 50er-Stars.",
+    "wusstest": "Sie prägte Größen wie Chuck Berry, Little Richard, Jerry Lee Lewis & Johnny Cash – moderne Rockgeschichte ist ohne Schwarze Musiker:innen undenkbar!",
+    "tl_heading": "MEILENSTEINE IHRES LEBENS",
+    "timeline": [
+      [
+        "1915",
+        "Geburt in Arkansas (USA)"
+      ],
+      [
+        "1938",
+        "Durchbruch mit E-Gitarre"
+      ],
+      [
+        "1944",
+        "Hit „Strange Things“"
+      ],
+      [
+        "2018",
+        "Rock & Roll Hall of Fame"
+      ]
+    ]
+  },
+  "21": {
+    "num": "21",
+    "doc_title": "Plakat 21/25 – Bayard Rustin",
+    "name_1": "BAYARD",
+    "name_2": "RUSTIN",
+    "subtitle": "Stratege der Bürgerrechtsbewegung & Marsch-Organisator",
+    "dates": "✶ 1912 † 1987",
+    "leben": "Als schwuler Bürgerrechtsorganisator und Quäker beriet Bayard Rustin Martin Luther King Jr. schon ab dem Busboykott in Montgomery in Gewaltfreiheit.",
+    "leistung": "Er war 1963 der Hauptorganisator des historischen „March on Washington for Jobs and Freedom“ mit rund 250.000 Teilnehmenden – ein Meisterwerk der Logistik.",
+    "wusstest": "Wegen seiner offenen Homosexualität wurde Bayard Rustin oft in die zweite Reihe gedrängt – heute wird er als Schlüsselfigur von Bewegung & Queer-History geehrt!",
+    "tl_heading": "MEILENSTEINE SEINES LEBENS",
+    "timeline": [
+      [
+        "1912",
+        "Geburt in Pennsylvania"
+      ],
+      [
+        "1947",
+        "Journey of Reconciliation"
+      ],
+      [
+        "1963",
+        "Marsch auf Washington"
+      ],
+      [
+        "2013",
+        "Presidential Medal (postum)"
+      ]
+    ]
+  },
+  "22": {
+    "num": "22",
+    "doc_title": "Plakat 22/25 – May Ayim",
+    "name_1": "MAY",
+    "name_2": "AYIM",
+    "subtitle": "Dichterin, Pädagogin & Aktivistin der Schwarzen Bewegung",
+    "dates": "✶ 1960 † 1996",
+    "leben": "May Ayim (geb. Opitz) war Dichterin, Logopädin und Pädagogin – und eine prägende Stimme der afrodeutschen Bewegung in Berlin und im deutschsprachigen Raum.",
+    "leistung": "1986 war sie Mitherausgeberin des bahnbrechenden Buchs „Farbe bekennen“ und Mitbegründerin der Initiative Schwarze Menschen in Deutschland (ISD).",
+    "wusstest": "In Berlin-Kreuzberg trägt heute das May-Ayim-Ufer ihren Namen – es erinnert an ihr Werk zu Antirassismus, Poesie und Schwarzer Geschichte in Europa!",
+    "tl_heading": "MEILENSTEINE IHRES LEBENS",
+    "timeline": [
+      [
+        "1960",
+        "Geburt in Hamburg"
+      ],
+      [
+        "1986",
+        "„Farbe bekennen“ (Buch)"
+      ],
+      [
+        "1990",
+        "Mitgründerin ISD-Bewegung"
+      ],
+      [
+        "1996",
+        "Tod in Berlin"
+      ]
+    ]
+  },
+  "23": {
+    "num": "23",
+    "doc_title": "Plakat 23/25 – Lewis Latimer",
+    "name_1": "LEWIS",
+    "name_2": "LATIMER",
+    "subtitle": "Erfinder langlebiger Kohlefäden für Glühbirnen",
+    "dates": "✶ 1848 † 1928",
+    "leben": "Sohn ehemals versklavter Eltern, lernte Lewis Latimer technisches Zeichnen im Selbststudium und fertigte u. a. die Patentzeichnungen für Alexander G. Bells Telefon.",
+    "leistung": "1881/1882 entwickelte er ein deutlich besseres Verfahren für Kohlefäden – dadurch brannten Glühbirnen viel länger und wurden erstmals alltagstauglich.",
+    "wusstest": "Latimer leitete später den Ausbau der elektrischen Straßenbeleuchtung in Städten wie New York und London und gehörte zum engen Kreis der „Edison Pioneers“!",
+    "tl_heading": "MEILENSTEINE SEINES LEBENS",
+    "timeline": [
+      [
+        "1848",
+        "Geburt in Massachusetts"
+      ],
+      [
+        "1876",
+        "Zeichnungen für Bell (Telefon)"
+      ],
+      [
+        "1882",
+        "Patent Kohlefaden-Glühlampe"
+      ],
+      [
+        "1890",
+        "Buch „Incandescent Lighting“"
+      ]
+    ]
+  },
+  "24": {
+    "num": "24",
+    "doc_title": "Plakat 24/25 – Mary Beatrice Davidson Kenner",
+    "name_1": "MARY B. D.",
+    "name_2": "KENNER",
+    "subtitle": "Erfinderin des modernen Periodengürtels & vieler Alltagspatente",
+    "dates": "✶ 1912 † 2006",
+    "leben": "Mary Beatrice Davidson Kenner hielt insgesamt fünf US-Patente – mehr als jede andere Schwarze Frau in der US-Geschichte ihrer Zeit – trotz fehlender Fördermittel.",
+    "leistung": "1957 patentierte sie einen verstellbaren Hygienegürtel mit feuchtigkeitsundurchlässiger Tasche – ein wichtiger Vorläufer moderner Periodenprodukte.",
+    "wusstest": "Eine Firma lehnte ihr Patent 1957 ab, nachdem sie erfuhr, dass Kenner Schwarz war – heute wird ihre Erfindungsleistung für Millionen Menschen gewürdigt!",
+    "tl_heading": "MEILENSTEINE IHRES LEBENS",
+    "timeline": [
+      [
+        "1912",
+        "Geburt in North Carolina"
+      ],
+      [
+        "1957",
+        "Patent Hygienegürtel"
+      ],
+      [
+        "1976",
+        "Patent Rollator-Tablett"
+      ],
+      [
+        "1987",
+        "Patent Rückenwäscher (5 Pat.)"
+      ]
+    ]
+  },
+  "25": {
+    "num": "25",
+    "doc_title": "Plakat 25/25 – Mark Dean",
+    "name_1": "MARK",
+    "name_2": "DEAN",
+    "subtitle": "IBM-Computerpionier, Farb-PC-Monitor & 1-GHz-Prozessor",
+    "dates": "✶ 1957 USA",
+    "leben": "Der US-Elektroingenieur Dr. Mark Dean wurde 1995 der erste Afroamerikaner mit dem Titel „IBM Fellow“ und lehrte später an der University of Tennessee.",
+    "leistung": "Er hält drei der neun Originalpatente des ersten IBM-PCs (1981), entwickelte den ISA-Systembus sowie den Farb-PC-Monitor und leitete das 1-GHz-Chip-Team.",
+    "wusstest": "Wann immer du einen Drucker, Monitor oder ein Gerät per Steckplatz an einen PC anschließt, steckt Mark Deans ISA-Bus-Architektur dahinter!",
+    "tl_heading": "MEILENSTEINE SEINES LEBENS",
+    "timeline": [
+      [
+        "1957",
+        "Geburt in Tennessee (USA)"
+      ],
+      [
+        "1980",
+        "Beginn bei IBM"
+      ],
+      [
+        "1981",
+        "Mitentwickler IBM-PC / ISA"
+      ],
+      [
+        "1999",
+        "Erster 1-GHz-Prozessor"
+      ]
+    ]
+  }
+}

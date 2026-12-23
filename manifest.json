@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-12-22T16:45:37Z",
-  "base_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung",
+  "generated_at": "2026-12-22T23:37:17Z",
+  "base_url": "https://peribhm.github.io",
   "pages": {
-    "explore_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/entdecken/",
-    "worldmap3d_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/weltkarte/",
-    "tours_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/touren/",
-    "quiz_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/quiz/",
-    "events_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/",
-    "gedenken_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/gedenken/",
-    "jetztzeit_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/jetztzeit/",
-    "podcasts_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/podcasts/",
-    "privacy_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/datenschutz/"
+    "explore_url": "https://peribhm.github.io/entdecken/",
+    "worldmap3d_url": "https://peribhm.github.io/weltkarte/",
+    "tours_url": "https://peribhm.github.io/touren/",
+    "quiz_url": "https://peribhm.github.io/quiz/",
+    "events_url": "https://peribhm.github.io/ereignisse/",
+    "gedenken_url": "https://peribhm.github.io/gedenken/",
+    "jetztzeit_url": "https://peribhm.github.io/jetztzeit/",
+    "podcasts_url": "https://peribhm.github.io/podcasts/",
+    "privacy_url": "https://peribhm.github.io/datenschutz/"
   },
   "security": {
-    "privacy_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/datenschutz/",
+    "privacy_url": "https://peribhm.github.io/datenschutz/",
     "integrity_manifest": "security/integrity-manifest.sha256",
     "sri_sha384": {
-      "style": "sha384-RThfSm8OaYvAv0E8MkCFkF2mtNRCcZe/7TUs1dmvmeyecyUTjLD7M9RRB5t/HOI7",
-      "guard": "sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2",
-      "app": "sha384-AT/fpblTTO1GdfQxm1EpZ9w+LvZv5C0VHnWQMEP/c2a97feSvG4Ja/TOWDG3hdVO",
-      "interactive": "sha384-dCXiMPTTRm2hXG3FC2QwP4Nx+0Hv7Csw7bhXMar8gVz+rZ/ghhp2H2ZGmBoPUnBY",
-      "worldmap3d": "sha384-jyPWv90Rn6xoHKncUdTZ41SIoKmEklE8Gej7T4fDgXWuku0VndvBXi7I3BZmqaGG",
-      "quizapp": "sha384-hoGqJts11DkJHFyGL4oB0UVsKANnB3uFO4b8oI0N+ZUrwY9Vg5fJghmfm0gTvG0H",
-      "tourdata": "sha384-/Mh7Ndoln7rEd9XQj9NkIT68DqPC4ZEPwcr1cxLHpmA1ZDY9fl+77FdOgXB6vPcV",
-      "tourapp": "sha384-RRmYl7lm+rS31TS8JjTZ1q2YJsE+Q223EdamVWXFh24zCz0062QTl34ZcYBQXQ24",
-      "cyborg_media": "sha384-dabed/m0E6C6qaWj5L5J2RCv2GYjO1xVDNLPGAyetyR8BAuBazknl7AL1m4I9sJ/"
+      "style": "sha384-3Tt7RUqE+sJKkDcUGi+SWCLssB8h5cp5IBQoAFO2xJaFIxpHn3hi1++VGEt9njnV",
+      "guard": "sha384-6u9Lhz6+3p78qU++HosPuSgG7CAMADuzUneZJYvrk07n+tVaFhh5Dm0MmDdhrTXK",
+      "app": "sha384-UVvoukydPtNjiSQfMeQbMthWCz/sx8jOn8hSyOREgD2fxK3LHktjiFqZvorlzy8W",
+      "interactive": "sha384-JSB+Sd6vwSoYrE5qYMxtALvia3Nb1LulmAymshAjxjNjVzbIPIEWQ5OIdCb9JCDR",
+      "worldmap3d": "sha384-+9ZeNvNyieB2Ezoup0wZoZCOkmKwUQZE1YTjMaYcJMGPGe+SBwuLZvIWMiMnd+gJ",
+      "quizapp": "sha384-jDbjcOm4t0gcY3ZI5j0BNDNj/pp2nK1ubp5JGu9msc7RGCbYMn8c1MUXQDXuagyw",
+      "tourdata": "sha384-stjd/c6K13/zcEOqZ0tI2qv6ymvGETq6UtvAvoOjc+XgSHciweAWqff8uQUEBAXC",
+      "tourapp": "sha384-Gqp0xDeUaNwu/UKcLe6sqsXpYfyUD73NRrtN3kd/dnMYQafopBxECJuQSBN34nJD",
+      "cyborg_media": "sha384-bzmN4R34sYvxGApTpEnfsm9uzQYUI7tu5XAGsJLzBj863I76r2WhUMgQqRxT8M1t"
     }
   },
   "counts": {
@@ -33,11 +33,14 @@
     "web_only_people": 30,
     "events": 50,
     "memorials": 30,
+    "historical_stations": 136,
     "jetztzeit_profiles": 44,
+    "verified_jz_photos": 31,
     "podcasts": 17,
     "dach_collectives": 7,
     "combined_stations": 136,
-    "tours": 7
+    "tours": 7,
+    "tour_stations": 68
   },
   "regions": [
     {
@@ -83,9 +86,12 @@
       "subtitle": "Mutter der modernen Bürgerrechtsbewegung",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/rosa-parks/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/rosa-parks.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/rosa-parks.png",
+      "url": "https://peribhm.github.io/p/rosa-parks/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/rosa-parks.jpg",
+      "qr_url": "https://peribhm.github.io/qr/rosa-parks.png",
+      "tours": [
+        "tour-starke-frauen"
+      ],
       "related_events": [
         "gruendung-der-naacp",
         "tuskegee-airmen-und-double-v",
@@ -112,9 +118,12 @@
       "subtitle": "Herrscher des Malireiches & Förderer von Timbuktu",
       "category": "Globale Geschichte",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/01-mansa-musa/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/01-mansa-musa.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/01-mansa-musa.png",
+      "url": "https://peribhm.github.io/p/01-mansa-musa/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/01-mansa-musa.jpg",
+      "qr_url": "https://peribhm.github.io/qr/01-mansa-musa.png",
+      "tours": [
+        "tour-globale-freiheit"
+      ],
       "related_events": [
         "mali-reich-und-timbuktu",
         "great-zimbabwe-steinmetropole",
@@ -136,9 +145,12 @@
       "subtitle": "Anführer der Haitianischen Revolution",
       "category": "Globale Geschichte",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/02-toussaint-louverture/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/02-toussaint-louverture.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/02-toussaint-louverture.png",
+      "url": "https://peribhm.github.io/p/02-toussaint-louverture/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/02-toussaint-louverture.jpg",
+      "qr_url": "https://peribhm.github.io/qr/02-toussaint-louverture.png",
+      "tours": [
+        "tour-globale-freiheit"
+      ],
       "related_events": [
         "quilombo-dos-palmares",
         "widerstand-der-maroons",
@@ -157,9 +169,12 @@
       "subtitle": "Befreierin, Kundschafterin & Aktivistin",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/03-harriet-tubman/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/03-harriet-tubman.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/03-harriet-tubman.png",
+      "url": "https://peribhm.github.io/p/03-harriet-tubman/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/03-harriet-tubman.jpg",
+      "qr_url": "https://peribhm.github.io/qr/03-harriet-tubman.png",
+      "tours": [
+        "tour-starke-frauen"
+      ],
       "related_events": [
         "sierra-leone-freetown-gruendung",
         "underground-railroad",
@@ -181,9 +196,12 @@
       "subtitle": "Soziologe, Historiker & Bürgerrechtsaktivist",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/04-web-du-bois/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/04-web-du-bois.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/04-web-du-bois.png",
+      "url": "https://peribhm.github.io/p/04-web-du-bois/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/04-web-du-bois.jpg",
+      "qr_url": "https://peribhm.github.io/qr/04-web-du-bois.png",
+      "tours": [
+        "tour-weg-zur-gleichberechtigung"
+      ],
       "related_events": [
         "freedom-s-journal-erste-schwarze-zeitung",
         "gruendung-hbcu-universitaeten",
@@ -214,9 +232,12 @@
       "subtitle": "Anti-Apartheid-Kämpfer & erster Schwarzer Präsident",
       "category": "Globale Geschichte",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/05-nelson-mandela/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/05-nelson-mandela.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/05-nelson-mandela.png",
+      "url": "https://peribhm.github.io/p/05-nelson-mandela/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/05-nelson-mandela.jpg",
+      "qr_url": "https://peribhm.github.io/qr/05-nelson-mandela.png",
+      "tours": [
+        "tour-globale-freiheit"
+      ],
       "related_events": [
         "great-zimbabwe-steinmetropole",
         "schlacht-von-adwa-1896",
@@ -237,9 +258,12 @@
       "subtitle": "Freiheitskämpferin & Strategin auf Jamaika",
       "category": "Globale Geschichte",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/06-nanny-of-the-maroons/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/06-nanny-of-the-maroons.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/06-nanny-of-the-maroons.png",
+      "url": "https://peribhm.github.io/p/06-nanny-of-the-maroons/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/06-nanny-of-the-maroons.jpg",
+      "qr_url": "https://peribhm.github.io/qr/06-nanny-of-the-maroons.png",
+      "tours": [
+        "tour-starke-frauen"
+      ],
       "related_events": [
         "quilombo-dos-palmares",
         "widerstand-der-maroons",
@@ -262,9 +286,12 @@
       "subtitle": "Kommunistin, Feministin & Kulturaktivistin",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/07-claudia-jones/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/07-claudia-jones.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/07-claudia-jones.png",
+      "url": "https://peribhm.github.io/p/07-claudia-jones/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/07-claudia-jones.jpg",
+      "qr_url": "https://peribhm.github.io/qr/07-claudia-jones.png",
+      "tours": [
+        "tour-starke-frauen"
+      ],
       "related_events": [
         "britische-sklaverei-abschaffung-1833",
         "erster-panafrikanischer-kongress-1900",
@@ -286,9 +313,12 @@
       "subtitle": "Chemikerin & Pionierin der Lepra-Therapie",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/08-alice-ball/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/08-alice-ball.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/08-alice-ball.png",
+      "url": "https://peribhm.github.io/p/08-alice-ball/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/08-alice-ball.jpg",
+      "qr_url": "https://peribhm.github.io/qr/08-alice-ball.png",
+      "tours": [
+        "tour-forschen-heilen-erfinden"
+      ],
       "related_events": [
         "gruendung-der-naacp",
         "entstehung-black-history-month"
@@ -306,9 +336,12 @@
       "subtitle": "Biologin, Umweltaktivistin & Friedensnobelpreisträgerin",
       "category": "Globale Geschichte",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/09-wangari-maathai/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/09-wangari-maathai.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/09-wangari-maathai.png",
+      "url": "https://peribhm.github.io/p/09-wangari-maathai/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/09-wangari-maathai.jpg",
+      "qr_url": "https://peribhm.github.io/qr/09-wangari-maathai.png",
+      "tours": [
+        "tour-starke-frauen"
+      ],
       "related_events": [
         "swahili-kuestenstaedte-kilwa",
         "entstehung-black-history-month",
@@ -329,9 +362,12 @@
       "subtitle": "Gelehrter & Symbolfigur Schwarzer Wiener Geschichte",
       "category": "Globale Geschichte",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/10-angelo-soliman/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/10-angelo-soliman.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/10-angelo-soliman.png",
+      "url": "https://peribhm.github.io/p/10-angelo-soliman/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/10-angelo-soliman.jpg",
+      "qr_url": "https://peribhm.github.io/qr/10-angelo-soliman.png",
+      "tours": [
+        "tour-dach-geschichte"
+      ],
       "related_events": [
         "afrodeutsche-bewegung-isd-farbe-bekennen",
         "black-history-month-oesterreich-pamo",
@@ -352,9 +388,12 @@
       "subtitle": "Erfinder des „Super Soaker“ & NASA-Ingenieur",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/11-lonnie-johnson/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/11-lonnie-johnson.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/11-lonnie-johnson.png",
+      "url": "https://peribhm.github.io/p/11-lonnie-johnson/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/11-lonnie-johnson.jpg",
+      "qr_url": "https://peribhm.github.io/qr/11-lonnie-johnson.png",
+      "tours": [
+        "tour-forschen-heilen-erfinden"
+      ],
       "related_events": [
         "entstehung-black-history-month",
         "civil-rights-und-voting-rights-act"
@@ -372,9 +411,12 @@
       "subtitle": "Pionier wechselbarer Videospiel-Module (Cartridges)",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/12-jerry-lawson/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/12-jerry-lawson.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/12-jerry-lawson.png",
+      "url": "https://peribhm.github.io/p/12-jerry-lawson/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/12-jerry-lawson.jpg",
+      "qr_url": "https://peribhm.github.io/qr/12-jerry-lawson.png",
+      "tours": [
+        "tour-alltagserfindungen"
+      ],
       "related_events": [
         "entstehung-black-history-month",
         "civil-rights-und-voting-rights-act"
@@ -392,9 +434,12 @@
       "subtitle": "Erstes Video-Heimsicherheitssystem (Klingelkamera-Vorläufer)",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/13-marie-und-albert-brown/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/13-marie-und-albert-brown.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/13-marie-und-albert-brown.png",
+      "url": "https://peribhm.github.io/p/13-marie-und-albert-brown/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/13-marie-und-albert-brown.jpg",
+      "qr_url": "https://peribhm.github.io/qr/13-marie-und-albert-brown.png",
+      "tours": [
+        "tour-forschen-heilen-erfinden"
+      ],
       "related_events": [
         "entstehung-black-history-month",
         "civil-rights-und-voting-rights-act"
@@ -412,9 +457,12 @@
       "subtitle": "Mit-Erfinder des Folien-Elektret-Mikrofons",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/14-james-e-west/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/14-james-e-west.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/14-james-e-west.png",
+      "url": "https://peribhm.github.io/p/14-james-e-west/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/14-james-e-west.jpg",
+      "qr_url": "https://peribhm.github.io/qr/14-james-e-west.png",
+      "tours": [
+        "tour-alltagserfindungen"
+      ],
       "related_events": [
         "sit-ins-und-freedom-rides",
         "civil-rights-und-voting-rights-act"
@@ -432,9 +480,12 @@
       "subtitle": "Mathematische Erdmodelle als Grundlage für GPS",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/15-gladys-west/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/15-gladys-west.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/15-gladys-west.png",
+      "url": "https://peribhm.github.io/p/15-gladys-west/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/15-gladys-west.jpg",
+      "qr_url": "https://peribhm.github.io/qr/15-gladys-west.png",
+      "tours": [
+        "tour-alltagserfindungen"
+      ],
       "related_events": [
         "little-rock-nine",
         "civil-rights-und-voting-rights-act"
@@ -452,9 +503,12 @@
       "subtitle": "Schlüsselfunktionen für VoIP & Spenden per SMS",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/16-marian-croak/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/16-marian-croak.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/16-marian-croak.png",
+      "url": "https://peribhm.github.io/p/16-marian-croak/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/16-marian-croak.jpg",
+      "qr_url": "https://peribhm.github.io/qr/16-marian-croak.png",
+      "tours": [
+        "tour-alltagserfindungen"
+      ],
       "related_events": [
         "entstehung-black-history-month",
         "civil-rights-und-voting-rights-act"
@@ -472,9 +526,12 @@
       "subtitle": "Mobile Kühlanlagen für Lkw (Basis der Kühlketten)",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/17-frederick-mckinley-jones/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/17-frederick-mckinley-jones.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/17-frederick-mckinley-jones.png",
+      "url": "https://peribhm.github.io/p/17-frederick-mckinley-jones/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/17-frederick-mckinley-jones.jpg",
+      "qr_url": "https://peribhm.github.io/qr/17-frederick-mckinley-jones.png",
+      "tours": [
+        "tour-alltagserfindungen"
+      ],
       "related_events": [
         "harlem-renaissance",
         "entstehung-black-history-month"
@@ -492,9 +549,12 @@
       "subtitle": "Warn-Zustand bei Ampeln & frühe Atemschutzhaube",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/18-garrett-morgan/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/18-garrett-morgan.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/18-garrett-morgan.png",
+      "url": "https://peribhm.github.io/p/18-garrett-morgan/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/18-garrett-morgan.jpg",
+      "qr_url": "https://peribhm.github.io/qr/18-garrett-morgan.png",
+      "tours": [
+        "tour-alltagserfindungen"
+      ],
       "related_events": [
         "gruendung-der-naacp",
         "harlem-renaissance"
@@ -513,9 +573,12 @@
       "subtitle": "Laser-Behandlung des Grauen Stars (Laserphaco-Sonde)",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/19-patricia-bath/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/19-patricia-bath.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/19-patricia-bath.png",
+      "url": "https://peribhm.github.io/p/19-patricia-bath/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/19-patricia-bath.jpg",
+      "qr_url": "https://peribhm.github.io/qr/19-patricia-bath.png",
+      "tours": [
+        "tour-forschen-heilen-erfinden"
+      ],
       "related_events": [
         "harlem-renaissance",
         "civil-rights-und-voting-rights-act"
@@ -533,9 +596,12 @@
       "subtitle": "Pionierin & Wegbereiterin des Rock ’n’ Roll",
       "category": "Literatur & Kultur",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/20-sister-rosetta-tharpe/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/20-sister-rosetta-tharpe.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/20-sister-rosetta-tharpe.png",
+      "url": "https://peribhm.github.io/p/20-sister-rosetta-tharpe/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/20-sister-rosetta-tharpe.jpg",
+      "qr_url": "https://peribhm.github.io/qr/20-sister-rosetta-tharpe.png",
+      "tours": [
+        "tour-stimmen-klaenge-worte"
+      ],
       "related_events": [
         "harlem-renaissance",
         "entstehung-black-history-month",
@@ -554,9 +620,12 @@
       "subtitle": "Stratege der Bürgerrechtsbewegung & Marsch-Organisator",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/21-bayard-rustin/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/21-bayard-rustin.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/21-bayard-rustin.png",
+      "url": "https://peribhm.github.io/p/21-bayard-rustin/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/21-bayard-rustin.jpg",
+      "qr_url": "https://peribhm.github.io/qr/21-bayard-rustin.png",
+      "tours": [
+        "tour-weg-zur-gleichberechtigung"
+      ],
       "related_events": [
         "tuskegee-airmen-und-double-v",
         "montgomery-bus-boycott",
@@ -578,9 +647,12 @@
       "subtitle": "Dichterin, Pädagogin & Aktivistin der Schwarzen Bewegung",
       "category": "Literatur & Kultur",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/22-may-ayim/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/22-may-ayim.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/22-may-ayim.png",
+      "url": "https://peribhm.github.io/p/22-may-ayim/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/22-may-ayim.jpg",
+      "qr_url": "https://peribhm.github.io/qr/22-may-ayim.png",
+      "tours": [
+        "tour-dach-geschichte"
+      ],
       "related_events": [
         "entstehung-black-history-month",
         "jesse-owens-olympia-1936",
@@ -603,9 +675,12 @@
       "subtitle": "Erfinder langlebiger Kohlefäden für Glühbirnen",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/23-lewis-latimer/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/23-lewis-latimer.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/23-lewis-latimer.png",
+      "url": "https://peribhm.github.io/p/23-lewis-latimer/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/23-lewis-latimer.jpg",
+      "qr_url": "https://peribhm.github.io/qr/23-lewis-latimer.png",
+      "tours": [
+        "tour-alltagserfindungen"
+      ],
       "related_events": [
         "juneteenth-und-abschaffung-sklaverei",
         "reconstruction-und-schwarze-demokratie"
@@ -623,9 +698,12 @@
       "subtitle": "Erfinderin des modernen Periodengürtels & vieler Alltagspatente",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/24-mary-beatrice-davidson-kenner/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/24-mary-beatrice-davidson-kenner.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/24-mary-beatrice-davidson-kenner.png",
+      "url": "https://peribhm.github.io/p/24-mary-beatrice-davidson-kenner/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/24-mary-beatrice-davidson-kenner.jpg",
+      "qr_url": "https://peribhm.github.io/qr/24-mary-beatrice-davidson-kenner.png",
+      "tours": [
+        "tour-forschen-heilen-erfinden"
+      ],
       "related_events": [
         "montgomery-bus-boycott",
         "civil-rights-und-voting-rights-act"
@@ -643,9 +721,12 @@
       "subtitle": "IBM-Computerpionier, Farb-PC-Monitor & 1-GHz-Prozessor",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": true,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/25-mark-dean/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/25-mark-dean.jpg",
-      "qr_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/qr/25-mark-dean.png",
+      "url": "https://peribhm.github.io/p/25-mark-dean/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/25-mark-dean.jpg",
+      "qr_url": "https://peribhm.github.io/qr/25-mark-dean.png",
+      "tours": [
+        "tour-alltagserfindungen"
+      ],
       "related_events": [
         "entstehung-black-history-month",
         "civil-rights-und-voting-rights-act"
@@ -663,8 +744,12 @@
       "subtitle": "Historiker & Begründer des Black History Month",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/carter-g-woodson/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/carter-g-woodson.jpg",
+      "url": "https://peribhm.github.io/p/carter-g-woodson/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/carter-g-woodson.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/carter-g-woodson.png",
+      "tours": [
+        "tour-weg-zur-gleichberechtigung"
+      ],
       "related_events": [
         "gruendung-hbcu-universitaeten",
         "reconstruction-und-schwarze-demokratie",
@@ -686,8 +771,12 @@
       "subtitle": "Bürgerrechtler, Friedensnobelpreisträger & Sozialreformer",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/martin-luther-king-jr/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/martin-luther-king-jr.jpg",
+      "url": "https://peribhm.github.io/p/martin-luther-king-jr/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/martin-luther-king-jr.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/martin-luther-king-jr.png",
+      "tours": [
+        "tour-weg-zur-gleichberechtigung"
+      ],
       "related_events": [
         "gruendung-hbcu-universitaeten",
         "brown-v-board-of-education",
@@ -716,8 +805,12 @@
       "subtitle": "Menschenrechtsaktivist, Redner & Vordenker von Black Power",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/malcolm-x/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/malcolm-x.jpg",
+      "url": "https://peribhm.github.io/p/malcolm-x/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/malcolm-x.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/malcolm-x.png",
+      "tours": [
+        "tour-weg-zur-gleichberechtigung"
+      ],
       "related_events": [
         "march-on-washington",
         "civil-rights-und-voting-rights-act",
@@ -738,8 +831,12 @@
       "subtitle": "Philosophin, Feministin & Vordenkerin des Gefängnis-Abolitionismus",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/angela-davis/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/angela-davis.jpg",
+      "url": "https://peribhm.github.io/p/angela-davis/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/angela-davis.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/angela-davis.png",
+      "tours": [
+        "tour-starke-frauen"
+      ],
       "related_events": [
         "civil-rights-und-voting-rights-act",
         "black-power-salute-mexiko-1968",
@@ -760,8 +857,12 @@
       "subtitle": "Dichterin, Theoretikerin & Wegbereiterin afrodeutscher Bewegung",
       "category": "Literatur & Kultur",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/audre-lorde/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/audre-lorde.jpg",
+      "url": "https://peribhm.github.io/p/audre-lorde/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/audre-lorde.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/audre-lorde.png",
+      "tours": [
+        "tour-starke-frauen"
+      ],
       "related_events": [
         "negritude-bewegung-paris",
         "stonewall-und-schwarze-queer-befreiung",
@@ -784,8 +885,12 @@
       "subtitle": "Schriftsteller, Essayist & scharfsichtiger Chronist des Rassismus",
       "category": "Literatur & Kultur",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/james-baldwin/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/james-baldwin.jpg",
+      "url": "https://peribhm.github.io/p/james-baldwin/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/james-baldwin.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/james-baldwin.png",
+      "tours": [
+        "tour-stimmen-klaenge-worte"
+      ],
       "related_events": [
         "negritude-bewegung-paris",
         "march-on-washington",
@@ -808,8 +913,12 @@
       "subtitle": "Erste Schwarze Literaturnobelpreisträgerin & Lektorin",
       "category": "Literatur & Kultur",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/toni-morrison/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/toni-morrison.jpg",
+      "url": "https://peribhm.github.io/p/toni-morrison/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/toni-morrison.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/toni-morrison.png",
+      "tours": [
+        "tour-stimmen-klaenge-worte"
+      ],
       "related_events": [
         "underground-railroad",
         "juneteenth-und-abschaffung-sklaverei",
@@ -830,8 +939,12 @@
       "subtitle": "Dichterin, Autobiografin & internationale Bürgerrechtsaktivistin",
       "category": "Literatur & Kultur",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/maya-angelou/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/maya-angelou.jpg",
+      "url": "https://peribhm.github.io/p/maya-angelou/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/maya-angelou.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/maya-angelou.png",
+      "tours": [
+        "tour-stimmen-klaenge-worte"
+      ],
       "related_events": [
         "unabhaengigkeit-ghanas-1957",
         "march-on-washington",
@@ -853,8 +966,12 @@
       "subtitle": "Abolitionist, Publizist & Vorkämpfer für Freiheit und Frauenrechte",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/frederick-douglass/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/frederick-douglass.jpg",
+      "url": "https://peribhm.github.io/p/frederick-douglass/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/frederick-douglass.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/frederick-douglass.png",
+      "tours": [
+        "tour-weg-zur-gleichberechtigung"
+      ],
       "related_events": [
         "underground-railroad",
         "freedom-s-journal-erste-schwarze-zeitung",
@@ -876,8 +993,12 @@
       "subtitle": "Abolitionistin, Frauenrechtlerin & Pionierin der Intersektionalität",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/sojourner-truth/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/sojourner-truth.jpg",
+      "url": "https://peribhm.github.io/p/sojourner-truth/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/sojourner-truth.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/sojourner-truth.png",
+      "tours": [
+        "tour-weg-zur-gleichberechtigung"
+      ],
       "related_events": [
         "underground-railroad",
         "freedom-s-journal-erste-schwarze-zeitung",
@@ -898,8 +1019,12 @@
       "subtitle": "Investigativjournalistin, Anti-Lynching-Pionierin & Suffragette",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/ida-b-wells/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/ida-b-wells.jpg",
+      "url": "https://peribhm.github.io/p/ida-b-wells/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/ida-b-wells.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/ida-b-wells.png",
+      "tours": [
+        "tour-starke-frauen"
+      ],
       "related_events": [
         "freedom-s-journal-erste-schwarze-zeitung",
         "reconstruction-und-schwarze-demokratie",
@@ -918,8 +1043,12 @@
       "subtitle": "Graswurzel-Organisatorin für Wahlrecht & wirtschaftliche Befreiung",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/fannie-lou-hamer/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/fannie-lou-hamer.jpg",
+      "url": "https://peribhm.github.io/p/fannie-lou-hamer/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/fannie-lou-hamer.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/fannie-lou-hamer.png",
+      "tours": [
+        "tour-weg-zur-gleichberechtigung"
+      ],
       "related_events": [
         "sit-ins-und-freedom-rides",
         "civil-rights-und-voting-rights-act",
@@ -939,8 +1068,12 @@
       "subtitle": "Erste Schwarze US-Kongressabgeordnete & Präsidentschaftskandidatin",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/shirley-chisholm/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/shirley-chisholm.jpg",
+      "url": "https://peribhm.github.io/p/shirley-chisholm/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/shirley-chisholm.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/shirley-chisholm.png",
+      "tours": [
+        "tour-weg-zur-gleichberechtigung"
+      ],
       "related_events": [
         "civil-rights-und-voting-rights-act",
         "wahl-barack-obama-2008",
@@ -959,8 +1092,12 @@
       "subtitle": "SNCC-Vorsitzender, Freedom Rider & „Gewissen des US-Kongresses“",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/john-lewis/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/john-lewis.jpg",
+      "url": "https://peribhm.github.io/p/john-lewis/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/john-lewis.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/john-lewis.png",
+      "tours": [
+        "tour-weg-zur-gleichberechtigung"
+      ],
       "related_events": [
         "brown-v-board-of-education",
         "sit-ins-und-freedom-rides",
@@ -984,8 +1121,12 @@
       "subtitle": "Schwarze trans Aktivistin, Stonewall-Ikone & STAR-Mitgründerin",
       "category": "Bürgerrechte & Widerstand",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/marsha-p-johnson/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/marsha-p-johnson.jpg",
+      "url": "https://peribhm.github.io/p/marsha-p-johnson/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/marsha-p-johnson.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/marsha-p-johnson.png",
+      "tours": [
+        "tour-starke-frauen"
+      ],
       "related_events": [
         "stonewall-und-schwarze-queer-befreiung",
         "black-lives-matter-und-schwarze-geschichte-dach"
@@ -1003,8 +1144,12 @@
       "subtitle": "NASA-Mathematikerin für Orbitalbahnen & Mondlandung",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/katherine-johnson/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/katherine-johnson.jpg",
+      "url": "https://peribhm.github.io/p/katherine-johnson/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/katherine-johnson.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/katherine-johnson.png",
+      "tours": [
+        "tour-starke-frauen"
+      ],
       "related_events": [
         "gruendung-hbcu-universitaeten",
         "entstehung-black-history-month",
@@ -1023,8 +1168,12 @@
       "subtitle": "Ärztin, Ingenieurin & erste Schwarze Frau im Weltraum",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/mae-jemison/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/mae-jemison.jpg",
+      "url": "https://peribhm.github.io/p/mae-jemison/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/mae-jemison.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/mae-jemison.png",
+      "tours": [
+        "tour-forschen-heilen-erfinden"
+      ],
       "related_events": [
         "civil-rights-und-voting-rights-act",
         "black-lives-matter-und-schwarze-geschichte-dach"
@@ -1042,8 +1191,12 @@
       "subtitle": "Agrarwissenschaftler & Pionier nachhaltiger Bodenökologie",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/george-washington-carver/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/george-washington-carver.jpg",
+      "url": "https://peribhm.github.io/p/george-washington-carver/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/george-washington-carver.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/george-washington-carver.png",
+      "tours": [
+        "tour-forschen-heilen-erfinden"
+      ],
       "related_events": [
         "gruendung-hbcu-universitaeten",
         "juneteenth-und-abschaffung-sklaverei",
@@ -1063,8 +1216,12 @@
       "subtitle": "Chirurg & Pionier moderner Blutbanken und Blutplasma-Lagerung",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/charles-r-drew/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/charles-r-drew.jpg",
+      "url": "https://peribhm.github.io/p/charles-r-drew/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/charles-r-drew.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/charles-r-drew.png",
+      "tours": [
+        "tour-forschen-heilen-erfinden"
+      ],
       "related_events": [
         "gruendung-der-naacp",
         "tuskegee-airmen-und-double-v",
@@ -1084,8 +1241,12 @@
       "subtitle": "Chemiker mit Promotion in Wien & Pionier der Steroid-Synthese",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/percy-lavon-julian/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/percy-lavon-julian.jpg",
+      "url": "https://peribhm.github.io/p/percy-lavon-julian/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/percy-lavon-julian.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/percy-lavon-julian.png",
+      "tours": [
+        "tour-dach-geschichte"
+      ],
       "related_events": [
         "civil-rights-und-voting-rights-act",
         "black-lives-matter-und-schwarze-geschichte-dach"
@@ -1104,8 +1265,12 @@
       "subtitle": "Psychiater, Philosoph & Theoretiker der Dekolonisierung",
       "category": "Globale Geschichte",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/frantz-fanon/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/frantz-fanon.jpg",
+      "url": "https://peribhm.github.io/p/frantz-fanon/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/frantz-fanon.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/frantz-fanon.png",
+      "tours": [
+        "tour-globale-freiheit"
+      ],
       "related_events": [
         "haitianische-revolution",
         "negritude-bewegung-paris",
@@ -1127,8 +1292,12 @@
       "subtitle": "Revolutionärer Präsident von Burkina Faso & Panafrikanist",
       "category": "Globale Geschichte",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/thomas-sankara/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/thomas-sankara.jpg",
+      "url": "https://peribhm.github.io/p/thomas-sankara/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/thomas-sankara.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/thomas-sankara.png",
+      "tours": [
+        "tour-globale-freiheit"
+      ],
       "related_events": [
         "haitianische-revolution",
         "erster-panafrikanischer-kongress-1900",
@@ -1148,8 +1317,12 @@
       "subtitle": "Erster gewählter Premierminister des Kongo & Antikolonialist",
       "category": "Globale Geschichte",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/patrice-lumumba/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/patrice-lumumba.jpg",
+      "url": "https://peribhm.github.io/p/patrice-lumumba/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/patrice-lumumba.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/patrice-lumumba.png",
+      "tours": [
+        "tour-globale-freiheit"
+      ],
       "related_events": [
         "haitianische-revolution",
         "erster-panafrikanischer-kongress-1900",
@@ -1170,8 +1343,12 @@
       "subtitle": "Strategin, Diplomatin & Herrscherin im Widerstand gegen Portugal",
       "category": "Globale Geschichte",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/queen-nzinga/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/queen-nzinga.jpg",
+      "url": "https://peribhm.github.io/p/queen-nzinga/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/queen-nzinga.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/queen-nzinga.png",
+      "tours": [
+        "tour-starke-frauen"
+      ],
       "related_events": [
         "mali-reich-und-timbuktu",
         "koenigreich-benin-und-bronzekunst",
@@ -1192,8 +1369,12 @@
       "subtitle": "Königinmutter von Ejisu & Anführerin des Aschanti-Widerstands 1900",
       "category": "Globale Geschichte",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/yaa-asantewaa/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/yaa-asantewaa.jpg",
+      "url": "https://peribhm.github.io/p/yaa-asantewaa/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/yaa-asantewaa.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/yaa-asantewaa.png",
+      "tours": [
+        "tour-globale-freiheit"
+      ],
       "related_events": [
         "mali-reich-und-timbuktu",
         "koenigreich-benin-und-bronzekunst",
@@ -1215,8 +1396,12 @@
       "subtitle": "Jamaikanische Heilkundige & Pionierin der Krankenpflege",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/mary-seacole/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/mary-seacole.jpg",
+      "url": "https://peribhm.github.io/p/mary-seacole/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/mary-seacole.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/mary-seacole.png",
+      "tours": [
+        "tour-forschen-heilen-erfinden"
+      ],
       "related_events": [
         "widerstand-der-maroons",
         "britische-sklaverei-abschaffung-1833",
@@ -1239,8 +1424,12 @@
       "subtitle": "Pianistin, Sängerin & kompromisslose Stimme der Bürgerrechte",
       "category": "Literatur & Kultur",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/nina-simone/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/nina-simone.jpg",
+      "url": "https://peribhm.github.io/p/nina-simone/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/nina-simone.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/nina-simone.png",
+      "tours": [
+        "tour-stimmen-klaenge-worte"
+      ],
       "related_events": [
         "march-on-washington",
         "civil-rights-und-voting-rights-act",
@@ -1263,8 +1452,12 @@
       "subtitle": "„Mama Africa“, Grammy-Gewinnerin & Stimme gegen die Apartheid",
       "category": "Literatur & Kultur",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/miriam-makeba/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/miriam-makeba.jpg",
+      "url": "https://peribhm.github.io/p/miriam-makeba/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/miriam-makeba.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/miriam-makeba.png",
+      "tours": [
+        "tour-stimmen-klaenge-worte"
+      ],
       "related_events": [
         "afrikanisches-jahr-1960",
         "soweto-aufstand",
@@ -1285,8 +1478,12 @@
       "subtitle": "Erster afrikanischer Aufklärungsphilosoph an deutschen Unis",
       "category": "Wissenschaft & Erfindungen",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/anton-wilhelm-amo/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/anton-wilhelm-amo.jpg",
+      "url": "https://peribhm.github.io/p/anton-wilhelm-amo/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/anton-wilhelm-amo.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/anton-wilhelm-amo.png",
+      "tours": [
+        "tour-dach-geschichte"
+      ],
       "related_events": [
         "sierra-leone-freetown-gruendung",
         "afrodeutsche-bewegung-isd-farbe-bekennen",
@@ -1305,8 +1502,12 @@
       "subtitle": "Afrodeutsche Liedermacherin, NS-Überlebende & Friedensaktivistin",
       "category": "Literatur & Kultur",
       "is_poster": false,
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/p/fasia-jansen/",
-      "portrait_url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/assets/portraits/fasia-jansen.jpg",
+      "url": "https://peribhm.github.io/p/fasia-jansen/",
+      "portrait_url": "https://peribhm.github.io/assets/portraits/fasia-jansen.jpg",
+      "qr_url": "https://peribhm.github.io/qr/erweitert/fasia-jansen.png",
+      "tours": [
+        "tour-dach-geschichte"
+      ],
       "related_events": [
         "jesse-owens-olympia-1936",
         "afrodeutsche-bewegung-isd-farbe-bekennen",
@@ -1326,7 +1527,10 @@
       ],
       "location": "Westafrika (heutiges Mali & Sahelzone)",
       "category": "Kultur, Wissen & Identität",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/mali-reich-und-timbuktu/",
+      "url": "https://peribhm.github.io/ereignisse/mali-reich-und-timbuktu/",
+      "tours": [
+        "tour-globale-freiheit"
+      ],
       "related_people": [
         "01-mansa-musa"
       ],
@@ -1342,7 +1546,8 @@
       ],
       "location": "Südliches Afrika (Hochland nahe Masvingo, heutiges Simbabwe)",
       "category": "Kultur, Wissen & Identität",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/great-zimbabwe-steinmetropole/",
+      "url": "https://peribhm.github.io/ereignisse/great-zimbabwe-steinmetropole/",
+      "tours": [],
       "related_people": [
         "01-mansa-musa",
         "05-nelson-mandela"
@@ -1359,7 +1564,8 @@
       ],
       "location": "Ostafrikanische Küste am Indischen Ozean (u. a. Kilwa Kisiwani & Mombasa, heutiges Tansania & Kenia)",
       "category": "Kultur, Wissen & Identität",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/swahili-kuestenstaedte-kilwa/",
+      "url": "https://peribhm.github.io/ereignisse/swahili-kuestenstaedte-kilwa/",
+      "tours": [],
       "related_people": [
         "01-mansa-musa",
         "09-wangari-maathai"
@@ -1376,7 +1582,8 @@
       ],
       "location": "Benin City (Edo-Königreich, heutiges Süd-Nigeria)",
       "category": "Kultur, Wissen & Identität",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/koenigreich-benin-und-bronzekunst/",
+      "url": "https://peribhm.github.io/ereignisse/koenigreich-benin-und-bronzekunst/",
+      "tours": [],
       "related_people": [
         "01-mansa-musa",
         "queen-nzinga",
@@ -1394,7 +1601,8 @@
       ],
       "location": "Serra da Barriga (heutiger Bundesstaat Alagoas, Nordost-Brasilien)",
       "category": "Widerstand & Befreiung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/quilombo-dos-palmares/",
+      "url": "https://peribhm.github.io/ereignisse/quilombo-dos-palmares/",
+      "tours": [],
       "related_people": [
         "queen-nzinga",
         "06-nanny-of-the-maroons",
@@ -1412,7 +1620,8 @@
       ],
       "location": "Jamaika, Karibik & Amerikas",
       "category": "Widerstand & Befreiung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/widerstand-der-maroons/",
+      "url": "https://peribhm.github.io/ereignisse/widerstand-der-maroons/",
+      "tours": [],
       "related_people": [
         "06-nanny-of-the-maroons"
       ],
@@ -1428,7 +1637,10 @@
       ],
       "location": "Saint-Domingue (heute Haiti)",
       "category": "Widerstand & Befreiung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/haitianische-revolution/",
+      "url": "https://peribhm.github.io/ereignisse/haitianische-revolution/",
+      "tours": [
+        "tour-globale-freiheit"
+      ],
       "related_people": [
         "02-toussaint-louverture"
       ],
@@ -1445,7 +1657,8 @@
       ],
       "location": "Freetown (Halbinsel Sierra Leone, Westafrika)",
       "category": "Widerstand & Befreiung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/sierra-leone-freetown-gruendung/",
+      "url": "https://peribhm.github.io/ereignisse/sierra-leone-freetown-gruendung/",
+      "tours": [],
       "related_people": [
         "06-nanny-of-the-maroons",
         "anton-wilhelm-amo",
@@ -1464,7 +1677,10 @@
       ],
       "location": "Süd- und Nordstaaten der USA, Kanada, Mexiko & Karibik",
       "category": "Widerstand & Befreiung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/underground-railroad/",
+      "url": "https://peribhm.github.io/ereignisse/underground-railroad/",
+      "tours": [
+        "tour-weg-zur-gleichberechtigung"
+      ],
       "related_people": [
         "03-harriet-tubman",
         "frederick-douglass",
@@ -1482,7 +1698,8 @@
       ],
       "location": "New York City, USA",
       "category": "Kultur, Wissen & Identität",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/freedom-s-journal-erste-schwarze-zeitung/",
+      "url": "https://peribhm.github.io/ereignisse/freedom-s-journal-erste-schwarze-zeitung/",
+      "tours": [],
       "related_people": [
         "frederick-douglass",
         "ida-b-wells",
@@ -1502,7 +1719,8 @@
       ],
       "location": "Karibik (u. a. Jamaika, Barbados, Antigua) & London, Vereinigtes Königreich",
       "category": "Bürgerrechte & Gesetzgebung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/britische-sklaverei-abschaffung-1833/",
+      "url": "https://peribhm.github.io/ereignisse/britische-sklaverei-abschaffung-1833/",
+      "tours": [],
       "related_people": [
         "mary-seacole",
         "06-nanny-of-the-maroons",
@@ -1520,7 +1738,8 @@
       ],
       "location": "Vereinigte Staaten (u. a. Pennsylvania, Ohio, Nashville, Washington, D.C., Atlanta & Tuskegee)",
       "category": "Kultur, Wissen & Identität",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/gruendung-hbcu-universitaeten/",
+      "url": "https://peribhm.github.io/ereignisse/gruendung-hbcu-universitaeten/",
+      "tours": [],
       "related_people": [
         "04-web-du-bois",
         "george-washington-carver",
@@ -1541,7 +1760,8 @@
       ],
       "location": "Atlantik, Kuba, Connecticut & Washington, D.C. (Rückkehr nach Sierra Leone)",
       "category": "Widerstand & Befreiung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/amstad-rechtsstreit-freiheit/",
+      "url": "https://peribhm.github.io/ereignisse/amstad-rechtsstreit-freiheit/",
+      "tours": [],
       "related_people": [
         "frederick-douglass",
         "sojourner-truth",
@@ -1559,7 +1779,8 @@
       ],
       "location": "Galveston, Texas & Vereinigte Staaten",
       "category": "Widerstand & Befreiung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/juneteenth-und-abschaffung-sklaverei/",
+      "url": "https://peribhm.github.io/ereignisse/juneteenth-und-abschaffung-sklaverei/",
+      "tours": [],
       "related_people": [
         "03-harriet-tubman",
         "frederick-douglass",
@@ -1577,7 +1798,8 @@
       ],
       "location": "Südstaaten & Kongress der Vereinigten Staaten",
       "category": "Bürgerrechte & Gesetzgebung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/reconstruction-und-schwarze-demokratie/",
+      "url": "https://peribhm.github.io/ereignisse/reconstruction-und-schwarze-demokratie/",
+      "tours": [],
       "related_people": [
         "04-web-du-bois",
         "frederick-douglass",
@@ -1595,7 +1817,8 @@
       ],
       "location": "Adwa (Region Tigray, Nordäthiopien)",
       "category": "Widerstand & Befreiung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/schlacht-von-adwa-1896/",
+      "url": "https://peribhm.github.io/ereignisse/schlacht-von-adwa-1896/",
+      "tours": [],
       "related_people": [
         "yaa-asantewaa",
         "04-web-du-bois",
@@ -1615,7 +1838,8 @@
       ],
       "location": "London (1900), Paris (1919) & Manchester (1945), Vereinigtes Königreich / Frankreich",
       "category": "Globale Solidarität & Dekolonisierung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/erster-panafrikanischer-kongress-1900/",
+      "url": "https://peribhm.github.io/ereignisse/erster-panafrikanischer-kongress-1900/",
+      "tours": [],
       "related_people": [
         "04-web-du-bois",
         "07-claudia-jones",
@@ -1634,7 +1858,8 @@
       ],
       "location": "New York City (USA)",
       "category": "Bürgerrechte & Gesetzgebung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/gruendung-der-naacp/",
+      "url": "https://peribhm.github.io/ereignisse/gruendung-der-naacp/",
+      "tours": [],
       "related_people": [
         "04-web-du-bois",
         "ida-b-wells",
@@ -1652,7 +1877,10 @@
       ],
       "location": "Harlem, New York City (USA)",
       "category": "Kultur, Wissen & Identität",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/harlem-renaissance/",
+      "url": "https://peribhm.github.io/ereignisse/harlem-renaissance/",
+      "tours": [
+        "tour-stimmen-klaenge-worte"
+      ],
       "related_people": [
         "04-web-du-bois",
         "07-claudia-jones",
@@ -1672,7 +1900,10 @@
       ],
       "location": "USA (später weltweit, u. a. Deutschland & Österreich)",
       "category": "Kultur, Wissen & Identität",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/entstehung-black-history-month/",
+      "url": "https://peribhm.github.io/ereignisse/entstehung-black-history-month/",
+      "tours": [
+        "tour-weg-zur-gleichberechtigung"
+      ],
       "related_people": [
         "04-web-du-bois",
         "22-may-ayim",
@@ -1693,7 +1924,8 @@
       ],
       "location": "Paris & Clamart, Frankreich (vernetzt mit Martinique, Französisch-Guayana & Senegal)",
       "category": "Kultur, Wissen & Identität",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/negritude-bewegung-paris/",
+      "url": "https://peribhm.github.io/ereignisse/negritude-bewegung-paris/",
+      "tours": [],
       "related_people": [
         "frantz-fanon",
         "04-web-du-bois",
@@ -1713,7 +1945,8 @@
       ],
       "location": "Olympiastadion Berlin, Deutsches Reich (und Rückkehr in die USA)",
       "category": "Widerstand & Befreiung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/jesse-owens-olympia-1936/",
+      "url": "https://peribhm.github.io/ereignisse/jesse-owens-olympia-1936/",
+      "tours": [],
       "related_people": [
         "04-web-du-bois",
         "22-may-ayim",
@@ -1732,7 +1965,8 @@
       ],
       "location": "Tuskegee (Alabama), Europa / Nordafrika & Washington, D.C.",
       "category": "Bürgerrechte & Gesetzgebung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/tuskegee-airmen-und-double-v/",
+      "url": "https://peribhm.github.io/ereignisse/tuskegee-airmen-und-double-v/",
+      "tours": [],
       "related_people": [
         "21-bayard-rustin",
         "charles-r-drew",
@@ -1752,7 +1986,8 @@
       ],
       "location": "Tilbury Docks / London & Vereinigtes Königreich",
       "category": "Globale Solidarität & Dekolonisierung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/windrush-generation/",
+      "url": "https://peribhm.github.io/ereignisse/windrush-generation/",
+      "tours": [],
       "related_people": [
         "07-claudia-jones"
       ],
@@ -1768,7 +2003,8 @@
       ],
       "location": "Topeka (Kansas), Farmville (Virginia), Clarendon County (South Carolina), Delaware & Washington, D.C.",
       "category": "Bürgerrechte & Gesetzgebung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/brown-v-board-of-education/",
+      "url": "https://peribhm.github.io/ereignisse/brown-v-board-of-education/",
+      "tours": [],
       "related_people": [
         "04-web-du-bois",
         "rosa-parks",
@@ -1787,7 +2023,10 @@
       ],
       "location": "Montgomery, Alabama (USA)",
       "category": "Bürgerrechte & Gesetzgebung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/montgomery-bus-boycott/",
+      "url": "https://peribhm.github.io/ereignisse/montgomery-bus-boycott/",
+      "tours": [
+        "tour-weg-zur-gleichberechtigung"
+      ],
       "related_people": [
         "rosa-parks",
         "martin-luther-king-jr",
@@ -1805,7 +2044,8 @@
       ],
       "location": "Little Rock, Arkansas (USA)",
       "category": "Bürgerrechte & Gesetzgebung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/little-rock-nine/",
+      "url": "https://peribhm.github.io/ereignisse/little-rock-nine/",
+      "tours": [],
       "related_people": [
         "martin-luther-king-jr",
         "rosa-parks"
@@ -1822,7 +2062,8 @@
       ],
       "location": "Accra, Ghana (Westafrika)",
       "category": "Globale Solidarität & Dekolonisierung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/unabhaengigkeit-ghanas-1957/",
+      "url": "https://peribhm.github.io/ereignisse/unabhaengigkeit-ghanas-1957/",
+      "tours": [],
       "related_people": [
         "04-web-du-bois",
         "maya-angelou",
@@ -1843,7 +2084,8 @@
       ],
       "location": "West-, Zentral- und Ostafrika & UNO New York",
       "category": "Globale Solidarität & Dekolonisierung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/afrikanisches-jahr-1960/",
+      "url": "https://peribhm.github.io/ereignisse/afrikanisches-jahr-1960/",
+      "tours": [],
       "related_people": [
         "patrice-lumumba",
         "frantz-fanon",
@@ -1862,7 +2104,8 @@
       ],
       "location": "Greensboro (NC) & US-Südstaaten",
       "category": "Widerstand & Befreiung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/sit-ins-und-freedom-rides/",
+      "url": "https://peribhm.github.io/ereignisse/sit-ins-und-freedom-rides/",
+      "tours": [],
       "related_people": [
         "john-lewis",
         "21-bayard-rustin",
@@ -1881,7 +2124,8 @@
       ],
       "location": "Bristol, Vereinigtes Königreich",
       "category": "Bürgerrechte & Gesetzgebung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/bristol-bus-boycott-1963/",
+      "url": "https://peribhm.github.io/ereignisse/bristol-bus-boycott-1963/",
+      "tours": [],
       "related_people": [
         "07-claudia-jones",
         "rosa-parks",
@@ -1899,7 +2143,10 @@
       ],
       "location": "Washington, D.C. (USA)",
       "category": "Bürgerrechte & Gesetzgebung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/march-on-washington/",
+      "url": "https://peribhm.github.io/ereignisse/march-on-washington/",
+      "tours": [
+        "tour-weg-zur-gleichberechtigung"
+      ],
       "related_people": [
         "martin-luther-king-jr",
         "21-bayard-rustin",
@@ -1919,7 +2166,10 @@
       ],
       "location": "Selma (Alabama) & Washington, D.C. (USA)",
       "category": "Bürgerrechte & Gesetzgebung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/civil-rights-und-voting-rights-act/",
+      "url": "https://peribhm.github.io/ereignisse/civil-rights-und-voting-rights-act/",
+      "tours": [
+        "tour-weg-zur-gleichberechtigung"
+      ],
       "related_people": [
         "martin-luther-king-jr",
         "john-lewis",
@@ -1938,7 +2188,8 @@
       ],
       "location": "Selma bis Montgomery, Alabama (USA)",
       "category": "Bürgerrechte & Gesetzgebung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/selma-nach-montgomery-maersche/",
+      "url": "https://peribhm.github.io/ereignisse/selma-nach-montgomery-maersche/",
+      "tours": [],
       "related_people": [
         "john-lewis",
         "martin-luther-king-jr",
@@ -1959,7 +2210,8 @@
       ],
       "location": "London (St Pancras & Notting Hill), Vereinigtes Königreich",
       "category": "Kultur, Wissen & Identität",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/notting-hill-carnival-kulturbewegung/",
+      "url": "https://peribhm.github.io/ereignisse/notting-hill-carnival-kulturbewegung/",
+      "tours": [],
       "related_people": [
         "07-claudia-jones",
         "mary-seacole"
@@ -1976,7 +2228,8 @@
       ],
       "location": "Virginia & Washington, D.C. (USA)",
       "category": "Bürgerrechte & Gesetzgebung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/loving-v-virginia-1967/",
+      "url": "https://peribhm.github.io/ereignisse/loving-v-virginia-1967/",
+      "tours": [],
       "related_people": [
         "martin-luther-king-jr",
         "john-lewis",
@@ -1994,7 +2247,8 @@
       ],
       "location": "Mexiko-Stadt, Mexiko",
       "category": "Widerstand & Befreiung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/black-power-salute-mexiko-1968/",
+      "url": "https://peribhm.github.io/ereignisse/black-power-salute-mexiko-1968/",
+      "tours": [],
       "related_people": [
         "martin-luther-king-jr",
         "malcolm-x",
@@ -2013,7 +2267,8 @@
       ],
       "location": "Greenwich Village, New York City (USA)",
       "category": "Widerstand & Befreiung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/stonewall-und-schwarze-queer-befreiung/",
+      "url": "https://peribhm.github.io/ereignisse/stonewall-und-schwarze-queer-befreiung/",
+      "tours": [],
       "related_people": [
         "marsha-p-johnson",
         "21-bayard-rustin",
@@ -2033,7 +2288,8 @@
       ],
       "location": "Bronx, New York City (USA)",
       "category": "Kultur, Wissen & Identität",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/entstehung-von-hip-hop-bronx/",
+      "url": "https://peribhm.github.io/ereignisse/entstehung-von-hip-hop-bronx/",
+      "tours": [],
       "related_people": [
         "20-sister-rosetta-tharpe",
         "nina-simone",
@@ -2052,7 +2308,10 @@
       ],
       "location": "Soweto (Johannesburg) & Südafrika",
       "category": "Globale Solidarität & Dekolonisierung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/soweto-aufstand/",
+      "url": "https://peribhm.github.io/ereignisse/soweto-aufstand/",
+      "tours": [
+        "tour-globale-freiheit"
+      ],
       "related_people": [
         "05-nelson-mandela",
         "miriam-makeba"
@@ -2071,7 +2330,8 @@
       ],
       "location": "Lagos & Kaduna, Nigeria",
       "category": "Kultur, Wissen & Identität",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/festac-77-lagos-kulturfestival/",
+      "url": "https://peribhm.github.io/ereignisse/festac-77-lagos-kulturfestival/",
+      "tours": [],
       "related_people": [
         "miriam-makeba",
         "audre-lorde",
@@ -2089,7 +2349,8 @@
       ],
       "location": "Nairobi & ländliche Regionen Kenias (Ostafrika)",
       "category": "Globale Solidarität & Dekolonisierung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/green-belt-movement-kenia-1977/",
+      "url": "https://peribhm.github.io/ereignisse/green-belt-movement-kenia-1977/",
+      "tours": [],
       "related_people": [
         "09-wangari-maathai",
         "thomas-sankara"
@@ -2106,7 +2367,10 @@
       ],
       "location": "West-Berlin & Bundesrepublik Deutschland",
       "category": "Kultur, Wissen & Identität",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/afrodeutsche-bewegung-isd-farbe-bekennen/",
+      "url": "https://peribhm.github.io/ereignisse/afrodeutsche-bewegung-isd-farbe-bekennen/",
+      "tours": [
+        "tour-dach-geschichte"
+      ],
       "related_people": [
         "22-may-ayim",
         "audre-lorde",
@@ -2125,7 +2389,10 @@
       ],
       "location": "Südafrika",
       "category": "Globale Solidarität & Dekolonisierung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/ende-der-apartheid-suedafrika/",
+      "url": "https://peribhm.github.io/ereignisse/ende-der-apartheid-suedafrika/",
+      "tours": [
+        "tour-globale-freiheit"
+      ],
       "related_people": [
         "05-nelson-mandela",
         "miriam-makeba"
@@ -2142,7 +2409,8 @@
       ],
       "location": "Wien & bundesweit in Österreich",
       "category": "Kultur, Wissen & Identität",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/black-history-month-oesterreich-pamo/",
+      "url": "https://peribhm.github.io/ereignisse/black-history-month-oesterreich-pamo/",
+      "tours": [],
       "related_people": [
         "10-angelo-soliman",
         "22-may-ayim",
@@ -2161,7 +2429,8 @@
       ],
       "location": "Chicago, Illinois & Washington, D.C. (USA)",
       "category": "Bürgerrechte & Gesetzgebung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/wahl-barack-obama-2008/",
+      "url": "https://peribhm.github.io/ereignisse/wahl-barack-obama-2008/",
+      "tours": [],
       "related_people": [
         "shirley-chisholm",
         "john-lewis",
@@ -2183,7 +2452,10 @@
       ],
       "location": "USA, weltweit, Deutschland & Österreich",
       "category": "Globale Solidarität & Dekolonisierung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/black-lives-matter-und-schwarze-geschichte-dach/",
+      "url": "https://peribhm.github.io/ereignisse/black-lives-matter-und-schwarze-geschichte-dach/",
+      "tours": [
+        "tour-dach-geschichte"
+      ],
       "related_people": [
         "10-angelo-soliman",
         "22-may-ayim",
@@ -2206,7 +2478,8 @@
       ],
       "location": "Vereinte Nationen (Genf & New York) & weltweit",
       "category": "Globale Solidarität & Dekolonisierung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/un-dekade-menschen-afrikanischer-herkunft/",
+      "url": "https://peribhm.github.io/ereignisse/un-dekade-menschen-afrikanischer-herkunft/",
+      "tours": [],
       "related_people": [
         "04-web-du-bois",
         "05-nelson-mandela",
@@ -2225,7 +2498,8 @@
       ],
       "location": "National Mall, Washington, D.C. (USA)",
       "category": "Kultur, Wissen & Identität",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/eroeffnung-nmaahc-smithsonian-2016/",
+      "url": "https://peribhm.github.io/ereignisse/eroeffnung-nmaahc-smithsonian-2016/",
+      "tours": [],
       "related_people": [
         "john-lewis",
         "carter-g-woodson",
@@ -2247,13 +2521,1344 @@
       ],
       "location": "Benin City (Nigeria), Cotonou (Benin), Berlin, Wien & London",
       "category": "Globale Solidarität & Dekolonisierung",
-      "url": "https://tobiasjana11-bot.github.io/bhm-ausstellung/ereignisse/restitution-benin-bronzen-kulturgueter/",
+      "url": "https://peribhm.github.io/ereignisse/restitution-benin-bronzen-kulturgueter/",
+      "tours": [],
       "related_people": [
         "yaa-asantewaa",
         "queen-nzinga",
         "10-angelo-soliman"
       ],
       "sources_count": 3
+    }
+  ],
+  "memorials": [
+    {
+      "slug": "gedenkort-goree-und-elmina",
+      "title": "Gedenkorte Gorée, Elmina & Cape Coast",
+      "period": "ab 1482 / 16.–19. Jh.",
+      "sort_year": 1482,
+      "regions": [
+        "west-zentralafrika"
+      ],
+      "location": "Insel Gorée (Senegal) & Küste Ghanas (Elmina, Cape Coast)",
+      "category": "Erinnerung, Aufarbeitung & Mahnmale",
+      "url": "https://peribhm.github.io/gedenken/gedenkort-goree-und-elmina/",
+      "related_people": [
+        "anton-wilhelm-amo",
+        "04-web-du-bois",
+        "05-nelson-mandela"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "transatlantischer-versklavungshandel",
+      "title": "Der transatlantische Versklavungshandel",
+      "period": "16.–19. Jahrhundert",
+      "sort_year": 1526,
+      "regions": [
+        "west-zentralafrika",
+        "karibik",
+        "nordamerika",
+        "europa-uk"
+      ],
+      "location": "Atlantischer Raum (West- & Zentralafrika, Karibik, Amerika & Europa)",
+      "category": "Versklavung & Entrechtung",
+      "url": "https://peribhm.github.io/gedenken/transatlantischer-versklavungshandel/",
+      "related_people": [
+        "queen-nzinga",
+        "06-nanny-of-the-maroons",
+        "anton-wilhelm-amo"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "code-noir-kolonialgesetze-1685",
+      "title": "Der „Code Noir“ & koloniale Entrechtungsgesetze",
+      "period": "1685–1848",
+      "sort_year": 1685,
+      "regions": [
+        "karibik",
+        "europa-uk"
+      ],
+      "location": "Französisches Kolonialreich in der Karibik & Frankreich",
+      "category": "Versklavung & Entrechtung",
+      "url": "https://peribhm.github.io/gedenken/code-noir-kolonialgesetze-1685/",
+      "related_people": [
+        "02-toussaint-louverture",
+        "frantz-fanon"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "zong-rechtsfall-1781",
+      "title": "Das Schiff „Zong“ & der Londoner Prozess (1781–1783)",
+      "period": "1781–1783",
+      "sort_year": 1781,
+      "regions": [
+        "europa-uk",
+        "karibik"
+      ],
+      "location": "Karibisches Meer (vor Jamaika) & London (Großbritannien)",
+      "category": "Versklavung & Entrechtung",
+      "url": "https://peribhm.github.io/gedenken/zong-rechtsfall-1781/",
+      "related_people": [
+        "06-nanny-of-the-maroons"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "haitis-unabhaengigkeitsschuld-1825",
+      "title": "Haitis erzwungene „Unabhängigkeitsschuld“ von 1825",
+      "period": "1825–1947",
+      "sort_year": 1825,
+      "regions": [
+        "karibik",
+        "europa-uk"
+      ],
+      "location": "Port-au-Prince (Haiti) & Paris (Frankreich)",
+      "category": "Kolonialismus & Ausbeutung",
+      "url": "https://peribhm.github.io/gedenken/haitis-unabhaengigkeitsschuld-1825/",
+      "related_people": [
+        "02-toussaint-louverture",
+        "04-web-du-bois"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "fugitive-slave-act-und-dred-scott",
+      "title": "„Fugitive Slave Act“ (1850) & Dred-Scott-Urteil (1857)",
+      "period": "1850–1857",
+      "sort_year": 1850,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Vereinigte Staaten von Amerika & Kanada",
+      "category": "Versklavung & Entrechtung",
+      "url": "https://peribhm.github.io/gedenken/fugitive-slave-act-und-dred-scott/",
+      "related_people": [
+        "03-harriet-tubman",
+        "frederick-douglass",
+        "sojourner-truth",
+        "23-lewis-latimer"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "africatown-und-schiff-clotilda",
+      "title": "Africatown & das Schiff „Clotilda“: Vom Unrecht zur freien Gemeinde",
+      "period": "1860 / Fund 2019",
+      "sort_year": 1860,
+      "regions": [
+        "nordamerika",
+        "west-zentralafrika"
+      ],
+      "location": "Westafrika (heutiges Benin) & Africatown, Mobile, Alabama (USA)",
+      "category": "Erinnerung, Aufarbeitung & Mahnmale",
+      "url": "https://peribhm.github.io/gedenken/africatown-und-schiff-clotilda/",
+      "related_people": [
+        "carter-g-woodson",
+        "03-harriet-tubman",
+        "frederick-douglass"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "ende-der-reconstruction-und-jim-crow",
+      "title": "Ende der Reconstruction & das „Jim-Crow“-System",
+      "period": "1877–1965",
+      "sort_year": 1877,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Südstaaten der Vereinigten Staaten von Amerika",
+      "category": "Rassistische Gewalt & Ausschluss",
+      "url": "https://peribhm.github.io/gedenken/ende-der-reconstruction-und-jim-crow/",
+      "related_people": [
+        "ida-b-wells",
+        "04-web-du-bois",
+        "rosa-parks",
+        "fannie-lou-hamer",
+        "john-lewis"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "berliner-afrikakonferenz-1884",
+      "title": "Die Berliner Afrikakonferenz (1884–1885)",
+      "period": "1884–1885",
+      "sort_year": 1884,
+      "regions": [
+        "dach",
+        "europa-uk",
+        "west-zentralafrika",
+        "ost-suedafrika"
+      ],
+      "location": "Berlin (Deutsches Kaiserreich) & afrikanischer Kontinent",
+      "category": "Kolonialismus & Ausbeutung",
+      "url": "https://peribhm.github.io/gedenken/berliner-afrikakonferenz-1884/",
+      "related_people": [
+        "yaa-asantewaa",
+        "04-web-du-bois",
+        "patrice-lumumba",
+        "22-may-ayim"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "kongo-freistaat-kolonialausbeutung",
+      "title": "Zwangsarbeit im „Kongo-Freistaat“ & erste Menschenrechtskampagne",
+      "period": "1885–1908",
+      "sort_year": 1885,
+      "regions": [
+        "west-zentralafrika",
+        "europa-uk"
+      ],
+      "location": "Kongobecken (heutige Demokratische Republik Kongo) & Belgien",
+      "category": "Kolonialismus & Ausbeutung",
+      "url": "https://peribhm.github.io/gedenken/kongo-freistaat-kolonialausbeutung/",
+      "related_people": [
+        "patrice-lumumba",
+        "04-web-du-bois"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "koloniale-voelkerschauen-und-entwuerdigung-wien",
+      "title": "Koloniale „Völkerschauen“ im Wiener Prater & Entwürdigung Angelo Solimans",
+      "period": "spätes 19.–frühes 20. Jh.",
+      "sort_year": 1896,
+      "regions": [
+        "dach"
+      ],
+      "location": "Wien (Österreich) & Städte im deutschsprachigen Raum (DACH)",
+      "category": "Erinnerung, Aufarbeitung & Mahnmale",
+      "url": "https://peribhm.github.io/gedenken/koloniale-voelkerschauen-und-entwuerdigung-wien/",
+      "related_people": [
+        "10-angelo-soliman",
+        "22-may-ayim",
+        "yaa-asantewaa"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "plessy-v-ferguson-1896",
+      "title": "„Plessy v. Ferguson“ & der Zug-Protest von New Orleans (1896)",
+      "period": "18. Mai 1896",
+      "sort_year": 1896,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "New Orleans (Louisiana) & Washington, D.C. (USA)",
+      "category": "Rassistische Gewalt & Ausschluss",
+      "url": "https://peribhm.github.io/gedenken/plessy-v-ferguson-1896/",
+      "related_people": [
+        "ida-b-wells",
+        "04-web-du-bois",
+        "rosa-parks"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "entwendung-der-benin-bronzen-1897",
+      "title": "Kolonialeroberung von Benin City & Raub der Benin-Bronzen (1897)",
+      "period": "Februar 1897",
+      "sort_year": 1897,
+      "regions": [
+        "west-zentralafrika",
+        "europa-uk",
+        "dach"
+      ],
+      "location": "Königreich Benin (heutiges Nigeria), Großbritannien & DACH-Museen",
+      "category": "Kolonialismus & Ausbeutung",
+      "url": "https://peribhm.github.io/gedenken/entwendung-der-benin-bronzen-1897/",
+      "related_people": [
+        "04-web-du-bois",
+        "yaa-asantewaa"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "wilmington-umsturz-1898",
+      "title": "Der Umsturz von Wilmington & die Zeitung „Daily Record“ (1898)",
+      "period": "November 1898",
+      "sort_year": 1898,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Wilmington, North Carolina (USA)",
+      "category": "Rassistische Gewalt & Ausschluss",
+      "url": "https://peribhm.github.io/gedenken/wilmington-umsturz-1898/",
+      "related_people": [
+        "ida-b-wells",
+        "04-web-du-bois",
+        "carter-g-woodson"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "voelkermord-herero-und-nama-1904",
+      "title": "Kolonialkrieg & Völkermord an den Ovaherero und Nama (1904–1908)",
+      "period": "1904–1908",
+      "sort_year": 1904,
+      "regions": [
+        "ost-suedafrika",
+        "dach"
+      ],
+      "location": "Heutiges Namibia (damals „Deutsch-Südwestafrika“) & DACH-Raum",
+      "category": "Kolonialismus & Ausbeutung",
+      "url": "https://peribhm.github.io/gedenken/voelkermord-herero-und-nama-1904/",
+      "related_people": [
+        "22-may-ayim",
+        "audre-lorde",
+        "04-web-du-bois"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "maji-maji-krieg-ostafrika-1905",
+      "title": "Der Maji-Maji-Widerstand in Ostafrika (1905–1907)",
+      "period": "1905–1907",
+      "sort_year": 1905,
+      "regions": [
+        "ost-suedafrika",
+        "dach"
+      ],
+      "location": "Südliches Tansania (damals „Deutsch-Ostafrika“) & DACH-Raum",
+      "category": "Kolonialismus & Ausbeutung",
+      "url": "https://peribhm.github.io/gedenken/maji-maji-krieg-ostafrika-1905/",
+      "related_people": [
+        "09-wangari-maathai",
+        "22-may-ayim"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "red-summer-1919",
+      "title": "Der „Red Summer“ 1919 & dokumentarischer Widerstand",
+      "period": "Sommer 1919",
+      "sort_year": 1919,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Über 25 Städte & Gemeinden in den USA (u. a. Chicago, Washington, D.C., Elaine/Arkansas)",
+      "category": "Rassistische Gewalt & Ausschluss",
+      "url": "https://peribhm.github.io/gedenken/red-summer-1919/",
+      "related_people": [
+        "ida-b-wells",
+        "04-web-du-bois"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "tulsa-greenwood-1921",
+      "title": "Zerstörung von Greenwood („Black Wall Street“) in Tulsa",
+      "period": "31. Mai–1. Juni 1921",
+      "sort_year": 1921,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Greenwood District, Tulsa, Oklahoma (USA)",
+      "category": "Rassistische Gewalt & Ausschluss",
+      "url": "https://peribhm.github.io/gedenken/tulsa-greenwood-1921/",
+      "related_people": [
+        "04-web-du-bois",
+        "ida-b-wells",
+        "james-baldwin"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "rosewood-florida-1923",
+      "title": "Vertreibung von Rosewood (Florida) & Entschädigungsgesetz 1994",
+      "period": "Jänner 1923",
+      "sort_year": 1923,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Rosewood, Levy County, Florida (USA)",
+      "category": "Rassistische Gewalt & Ausschluss",
+      "url": "https://peribhm.github.io/gedenken/rosewood-florida-1923/",
+      "related_people": [
+        "ida-b-wells",
+        "04-web-du-bois",
+        "carter-g-woodson"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "tuskegee-medizin-unrecht-1932",
+      "title": "Die Tuskegee-Studie & moderne Regeln der Medizinethik",
+      "period": "1932–1972",
+      "sort_year": 1932,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Macon County (Tuskegee), Alabama (USA)",
+      "category": "Rassistische Gewalt & Ausschluss",
+      "url": "https://peribhm.github.io/gedenken/tuskegee-medizin-unrecht-1932/",
+      "related_people": [
+        "george-washington-carver",
+        "charles-r-drew",
+        "19-patricia-bath"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "verfolgung-schwarzer-menschen-ns-zeit",
+      "title": "Entrechtung & Verfolgung Schwarzer Menschen in der NS-Zeit",
+      "period": "1933–1945",
+      "sort_year": 1933,
+      "regions": [
+        "dach",
+        "europa-uk"
+      ],
+      "location": "Deutschland & Österreich (ab 1938), u. a. Hamburg, Berlin, Wien, Rheinland",
+      "category": "Rassistische Gewalt & Ausschluss",
+      "url": "https://peribhm.github.io/gedenken/verfolgung-schwarzer-menschen-ns-zeit/",
+      "related_people": [
+        "fasia-jansen",
+        "22-may-ayim",
+        "10-angelo-soliman"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "redlining-wohnungsdiskriminierung-usa",
+      "title": "„Redlining“: Staatlich gestützte Wohnungsdiskriminierung",
+      "period": "1934–1968",
+      "sort_year": 1934,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Über 200 Großstädte in den USA (u. a. Chicago, Detroit, New York, Baltimore)",
+      "category": "Rassistische Gewalt & Ausschluss",
+      "url": "https://peribhm.github.io/gedenken/redlining-wohnungsdiskriminierung-usa/",
+      "related_people": [
+        "martin-luther-king-jr",
+        "rosa-parks",
+        "shirley-chisholm"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "apartheid-gesetze-und-zwangsumsiedlungen",
+      "title": "Apartheid-Gesetze & Zwangsumsiedlungen (Sophiatown & District Six)",
+      "period": "1948–1991",
+      "sort_year": 1948,
+      "regions": [
+        "ost-suedafrika"
+      ],
+      "location": "Südafrika (insbesondere Sophiatown/Johannesburg & District Six/Kapstadt)",
+      "category": "Kolonialismus & Ausbeutung",
+      "url": "https://peribhm.github.io/gedenken/apartheid-gesetze-und-zwangsumsiedlungen/",
+      "related_people": [
+        "05-nelson-mandela",
+        "miriam-makeba"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "emmett-till-und-aufbruch-buergerrechte-1955",
+      "title": "Emmett Till, Mamie Till-Mobleys Mut & Aufbruch für Bürgerrechte",
+      "period": "August–September 1955",
+      "sort_year": 1955,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Money / Sumner, Mississippi & Chicago, Illinois (USA)",
+      "category": "Erinnerung, Aufarbeitung & Mahnmale",
+      "url": "https://peribhm.github.io/gedenken/emmett-till-und-aufbruch-buergerrechte-1955/",
+      "related_people": [
+        "rosa-parks",
+        "martin-luther-king-jr",
+        "john-lewis"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "cointelpro-ueberwachung-buergerrechtsbewegung",
+      "title": "COINTELPRO: Geheime Überwachung der Bürgerrechtsbewegung",
+      "period": "1956–1971",
+      "sort_year": 1956,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "Vereinigte Staaten (Zentrale Washington, D.C. & landesweite FBI-Büros)",
+      "category": "Rassistische Gewalt & Ausschluss",
+      "url": "https://peribhm.github.io/gedenken/cointelpro-ueberwachung-buergerrechtsbewegung/",
+      "related_people": [
+        "martin-luther-king-jr",
+        "malcolm-x",
+        "angela-davis",
+        "21-bayard-rustin",
+        "james-baldwin"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "sharpeville-1960-und-un-tag-gegen-rassismus",
+      "title": "Sharpeville 1960 & der Internationale UN-Tag gegen Rassismus",
+      "period": "21. März 1960",
+      "sort_year": 1960,
+      "regions": [
+        "ost-suedafrika"
+      ],
+      "location": "Sharpeville (Vereeniging, südlich von Johannesburg), Südafrika",
+      "category": "Erinnerung, Aufarbeitung & Mahnmale",
+      "url": "https://peribhm.github.io/gedenken/sharpeville-1960-und-un-tag-gegen-rassismus/",
+      "related_people": [
+        "05-nelson-mandela",
+        "miriam-makeba"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "birmingham-16th-street-baptist-church-1963",
+      "title": "Gedenken an die vier Mädchen von Birmingham (1963)",
+      "period": "15. September 1963",
+      "sort_year": 1963,
+      "regions": [
+        "nordamerika"
+      ],
+      "location": "16th Street Baptist Church, Birmingham, Alabama (USA)",
+      "category": "Erinnerung, Aufarbeitung & Mahnmale",
+      "url": "https://peribhm.github.io/gedenken/birmingham-16th-street-baptist-church-1963/",
+      "related_people": [
+        "martin-luther-king-jr",
+        "nina-simone",
+        "angela-davis",
+        "john-lewis"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "rassistische-anschlaege-und-gedenken-dach",
+      "title": "Gedenken an Opfer rassistischer Gewalt & Initiativen im DACH-Raum",
+      "period": "1990er–2020",
+      "sort_year": 1992,
+      "regions": [
+        "dach"
+      ],
+      "location": "Österreich & Deutschland (u. a. Wien, Eberswalde, Dessau, Mölln, Solingen, Hanau)",
+      "category": "Erinnerung, Aufarbeitung & Mahnmale",
+      "url": "https://peribhm.github.io/gedenken/rassistische-anschlaege-und-gedenken-dach/",
+      "related_people": [
+        "22-may-ayim",
+        "audre-lorde",
+        "fasia-jansen"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "un-gedenktag-und-ark-of-return-mahnmal",
+      "title": "UN-Gedenktag (25. März), „The Ark of Return“ & moderne Mahnmale",
+      "period": "seit 2007 / 2015",
+      "sort_year": 2015,
+      "regions": [
+        "nordamerika",
+        "europa-uk",
+        "west-zentralafrika",
+        "karibik"
+      ],
+      "location": "UN-Hauptquartier New York, Montgomery (Alabama) & weltweite Gedenkorte",
+      "category": "Erinnerung, Aufarbeitung & Mahnmale",
+      "url": "https://peribhm.github.io/gedenken/un-gedenktag-und-ark-of-return-mahnmal/",
+      "related_people": [
+        "02-toussaint-louverture",
+        "06-nanny-of-the-maroons",
+        "toni-morrison"
+      ],
+      "sources_count": 3
+    },
+    {
+      "slug": "windrush-skandal-grossbritannien-2018",
+      "title": "Der Windrush-Skandal in Großbritannien & späte Aufarbeitung",
+      "period": "2010er / Aufdeckung 2018",
+      "sort_year": 2018,
+      "regions": [
+        "europa-uk",
+        "karibik"
+      ],
+      "location": "Vereinigtes Königreich (u. a. London, Birmingham, Manchester) & Karibik",
+      "category": "Rassistische Gewalt & Ausschluss",
+      "url": "https://peribhm.github.io/gedenken/windrush-skandal-grossbritannien-2018/",
+      "related_people": [
+        "07-claudia-jones",
+        "mary-seacole"
+      ],
+      "sources_count": 3
+    }
+  ],
+  "jetztzeit": [
+    {
+      "slug": "mireille-ngosso",
+      "name": "Dr. Mireille Ngosso",
+      "region": "DACH – Österreich (Wien)",
+      "country": "AT",
+      "role": "Ärztin, ehem. Wiener Landtagsabgeordnete (2020–2025), Aktivistin & Co-Initiatorin Black Voices",
+      "podcast_slugs": [],
+      "collective_slugs": [
+        "black-voices-austria"
+      ],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-mireille-ngosso"
+    },
+    {
+      "slug": "noomi-anyanwu",
+      "name": "Noomi Anyanwu",
+      "region": "DACH – Österreich (Wien)",
+      "country": "AT",
+      "role": "Aktivistin, Online-Educator (@thisisnoomi), Antirassismus-Trainerin & Sprecherin Black Voices",
+      "podcast_slugs": [],
+      "collective_slugs": [
+        "black-voices-austria"
+      ],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-noomi-anyanwu"
+    },
+    {
+      "slug": "beverly-mtui",
+      "name": "Beverly Mtui",
+      "region": "DACH – Österreich (Wien)",
+      "country": "AT",
+      "role": "Journalistin, Radiomacherin, Podcasterin & Aktivistin",
+      "podcast_slugs": [
+        "freshvibes"
+      ],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-beverly-mtui"
+    },
+    {
+      "slug": "beatrice-achaleke",
+      "name": "Béatrice Achaleke",
+      "region": "DACH – Österreich (Wien)",
+      "country": "AT",
+      "role": "Soziologin, Antirassismus-Pionierin, Gründerin AFRA & Diversity-Strategin",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-beatrice-achaleke"
+    },
+    {
+      "slug": "mwita-mataro",
+      "name": "Mwita Mataro",
+      "region": "DACH – Österreich (Wien)",
+      "country": "AT",
+      "role": "Musiker (At Pavillon / Solo), Filmemacher, Kulturaktivist",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-mwita-mataro"
+    },
+    {
+      "slug": "tupoka-ogette",
+      "name": "Tupoka Ogette",
+      "region": "DACH – Deutschland (Berlin)",
+      "country": "DE",
+      "role": "Antirassismus-Trainerin, Bestsellerautorin, Podcasterin & Speakerin",
+      "podcast_slugs": [
+        "tupodcast"
+      ],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-tupoka-ogette"
+    },
+    {
+      "slug": "alice-hasters",
+      "name": "Alice Hasters",
+      "region": "DACH – Deutschland (Berlin)",
+      "country": "DE",
+      "role": "Journalistin, Bestsellerautorin & Podcasterin",
+      "podcast_slugs": [
+        "feuer-und-brot"
+      ],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-alice-hasters"
+    },
+    {
+      "slug": "emilia-roig",
+      "name": "Dr. Emilia Roig",
+      "region": "DACH – Deutschland (Berlin)",
+      "country": "DE",
+      "role": "Politikwissenschaftlerin, Bestsellerautorin, Aktivistin & Speakerin",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-emilia-roig"
+    },
+    {
+      "slug": "natasha-a-kelly",
+      "name": "Prof. Dr. Natasha A. Kelly",
+      "region": "DACH – Deutschland (Berlin / Bayreuth)",
+      "country": "DE",
+      "role": "Professorin für Global African Arts, Kommunikationswissenschaftlerin, Autorin & Kuratorin",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-natasha-a-kelly"
+    },
+    {
+      "slug": "tarik-tesfu",
+      "name": "Tarik Tesfu",
+      "region": "DACH – Deutschland (Berlin; Studienzeit in Wien)",
+      "country": "DE",
+      "role": "Moderator, Content Creator, YouTuber & queer-feministischer Aktivist",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-tarik-tesfu"
+    },
+    {
+      "slug": "malcolm-ohanwe",
+      "name": "Malcolm Ohanwe",
+      "region": "DACH – Deutschland (München / Berlin)",
+      "country": "DE",
+      "role": "Journalist, Podcaster & Kulturkritiker",
+      "podcast_slugs": [
+        "kanackische-welle"
+      ],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-malcolm-ohanwe"
+    },
+    {
+      "slug": "aminata-toure",
+      "name": "Aminata Touré",
+      "region": "DACH – Deutschland (Schleswig-Holstein)",
+      "country": "DE",
+      "role": "Politikerin (Bündnis 90/Die Grünen), Autorin & Antirassismus-Stimme",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-aminata-toure"
+    },
+    {
+      "slug": "jasmina-kuhnke",
+      "name": "Jasmina Kuhnke",
+      "region": "DACH – Deutschland",
+      "country": "DE",
+      "role": "Schriftstellerin, Aktivistin, Comedienne & Social-Media-Stimme (vormals Quattromilf)",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-jasmina-kuhnke"
+    },
+    {
+      "slug": "hadija-haruna-oelker",
+      "name": "Hadija Haruna-Oelker",
+      "region": "DACH – Deutschland (Frankfurt am Main)",
+      "country": "DE",
+      "role": "Journalistin, Politikwissenschaftlerin, Moderatorin, Podcasterin & Autorin",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-hadija-haruna-oelker"
+    },
+    {
+      "slug": "sharon-dodua-otoo",
+      "name": "Sharon Dodua Otoo",
+      "region": "DACH – Deutschland (Berlin)",
+      "country": "DE",
+      "role": "Schriftstellerin, Publizistin & Aktivistin (u. a. ISD)",
+      "podcast_slugs": [],
+      "collective_slugs": [
+        "isd"
+      ],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-sharon-dodua-otoo"
+    },
+    {
+      "slug": "aminata-belli",
+      "name": "Aminata Belli",
+      "region": "DACH – Deutschland (Hamburg / Berlin)",
+      "country": "DE",
+      "role": "Journalistin, TV-Moderatorin & Social-Media-Creator",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-aminata-belli"
+    },
+    {
+      "slug": "mandy-abou-shoak",
+      "name": "Mandy Abou Shoak",
+      "region": "DACH – Schweiz (Zürich)",
+      "country": "CH",
+      "role": "Politikerin (SP Zürich, seit 2023), Sozialarbeiterin, Menschenrechtsaktivistin & Podcast-Moderatorin",
+      "podcast_slugs": [
+        "reden-wir"
+      ],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-mandy-abou-shoak"
+    },
+    {
+      "slug": "anja-nunyola-glover",
+      "name": "Anja Nunyola Glover",
+      "region": "DACH – Schweiz",
+      "country": "CH",
+      "role": "Soziologin, Bestsellerautorin, Podcasterin & Antirassismus-Expertin",
+      "podcast_slugs": [
+        "home-podcast",
+        "missing-chapters",
+        "reden-wir"
+      ],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-anja-nunyola-glover"
+    },
+    {
+      "slug": "jovita-dos-santos-pinto",
+      "name": "Jovita dos Santos Pinto",
+      "region": "DACH – Schweiz (Bern / Zürich)",
+      "country": "CH",
+      "role": "Historikerin, Kulturwissenschaftlerin, Aktivistin & Plattformgründerin",
+      "podcast_slugs": [
+        "missing-chapters"
+      ],
+      "collective_slugs": [
+        "histnoire-ch"
+      ],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-jovita-dos-santos-pinto"
+    },
+    {
+      "slug": "brandy-butler",
+      "name": "Brandy Butler",
+      "region": "DACH – Schweiz (Zürich)",
+      "country": "CH",
+      "role": "Performancekünstlerin, Musikerin, Pädagogin & queer-feministische Aktivistin",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-brandy-butler"
+    },
+    {
+      "slug": "aurel-mertz",
+      "name": "Aurel Mertz",
+      "region": "DACH – Deutschland (Berlin / Stuttgart)",
+      "country": "DE",
+      "role": "Podcaster, Satiriker, Moderator & Comedy-Creator",
+      "podcast_slugs": [
+        "das-aurel-update"
+      ],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-aurel-mertz"
+    },
+    {
+      "slug": "bruder-steve",
+      "name": "Bruder Stève",
+      "region": "DACH – Deutschland",
+      "country": "DE",
+      "role": "TikTok-Creator & Antirassismus-Educator",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-bruder-steve"
+    },
+    {
+      "slug": "mo-asumang",
+      "name": "Mo Asumang",
+      "region": "DACH – Deutschland (Berlin)",
+      "country": "DE",
+      "role": "Filmemacherin, Autorin, Moderatorin & Dialog-Pionierin",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-mo-asumang"
+    },
+    {
+      "slug": "mirrianne-mahn",
+      "name": "Mirrianne Mahn",
+      "region": "DACH – Deutschland (Frankfurt am Main)",
+      "country": "DE",
+      "role": "Autorin, Theatermacherin, ehem. Frankfurter Stadtverordnete (2021–2026) & Diversitäts-Referentin",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-mirrianne-mahn"
+    },
+    {
+      "slug": "teddy-teclebrhan",
+      "name": "Tedros „Teddy“ Teclebrhan",
+      "region": "DACH – Deutschland (Stuttgart / Berlin)",
+      "country": "DE",
+      "role": "Comedian, Schauspieler, Musiker & YouTube-Pionier",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-teddy-teclebrhan"
+    },
+    {
+      "slug": "ibram-x-kendi",
+      "name": "Dr. Ibram X. Kendi",
+      "region": "International – USA",
+      "country": "US",
+      "role": "Historiker, Bestsellerautor, Antirassismus-Forscher & Podcaster",
+      "podcast_slugs": [
+        "be-antiracist"
+      ],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-ibram-x-kendi"
+    },
+    {
+      "slug": "blair-imani",
+      "name": "Blair Imani",
+      "region": "International – USA",
+      "country": "US",
+      "role": "Content Creator, Historikerin, Autorin & intersektionale Educator",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-blair-imani"
+    },
+    {
+      "slug": "rachel-cargle",
+      "name": "Rachel Elizabeth Cargle",
+      "region": "International – USA",
+      "country": "US",
+      "role": "Aktivistin, Autorin, Bildungs-Unternehmerin & Stiftungsgründerin",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-rachel-cargle"
+    },
+    {
+      "slug": "alicia-garza",
+      "name": "Alicia Garza",
+      "region": "International – USA",
+      "country": "US",
+      "role": "Mitbegründerin Black Lives Matter, Strategin, Autorin & Podcasterin",
+      "podcast_slugs": [
+        "lady-dont-take-no"
+      ],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-alicia-garza"
+    },
+    {
+      "slug": "brittany-packnett-cunningham",
+      "name": "Brittany Packnett Cunningham",
+      "region": "International – USA",
+      "country": "US",
+      "role": "Aktivistin, Strategin, Moderatorin & Podcasterin",
+      "podcast_slugs": [
+        "undistracted"
+      ],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-brittany-packnett-cunningham"
+    },
+    {
+      "slug": "kat-blaque",
+      "name": "Kat Blaque",
+      "region": "International – USA",
+      "country": "US",
+      "role": "YouTuberin, Illustratorin, Schwarze Trans-Feministin & Aktivistin",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-kat-blaque"
+    },
+    {
+      "slug": "fd-signifier",
+      "name": "F.D Signifier",
+      "region": "International – USA",
+      "country": "US",
+      "role": "Linker Video-Essayist, Kultursoziologe & YouTuber",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-fd-signifier"
+    },
+    {
+      "slug": "reni-eddo-lodge",
+      "name": "Reni Eddo-Lodge",
+      "region": "International – Großbritannien (London)",
+      "country": "UK",
+      "role": "Journalistin, Bestsellerautorin, Verlegerin & Podcasterin",
+      "podcast_slugs": [
+        "about-race"
+      ],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-reni-eddo-lodge"
+    },
+    {
+      "slug": "munroe-bergdorf",
+      "name": "Munroe Bergdorf",
+      "region": "International – Großbritannien (London)",
+      "country": "UK",
+      "role": "Aktivistin, Autorin, Model & Trans-Feministin",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-munroe-bergdorf"
+    },
+    {
+      "slug": "mikaela-loach",
+      "name": "Mikaela Loach",
+      "region": "International – Großbritannien (Edinburgh / Jamaika)",
+      "country": "UK",
+      "role": "Klimagerechtigkeits- & Antirassismus-Aktivistin, Autorin & Podcasterin",
+      "podcast_slugs": [
+        "the-yikes-podcast"
+      ],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-mikaela-loach"
+    },
+    {
+      "slug": "akala",
+      "name": "Akala (Kingslee James McLean Daley)",
+      "region": "International – Großbritannien (London)",
+      "country": "UK",
+      "role": "Autor, Rapper, Historiker-Pädagoge & linker Gesellschaftskritiker",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-akala"
+    },
+    {
+      "slug": "vanessa-nakate",
+      "name": "Vanessa Nakate",
+      "region": "International – Uganda / Global",
+      "country": "UG",
+      "role": "Klimagerechtigkeits- & Antirassismus-Aktivistin, UNICEF-Botschafterin & Autorin",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-vanessa-nakate"
+    },
+    {
+      "slug": "layla-f-saad",
+      "name": "Layla F. Saad",
+      "region": "International – Britisch-Ostafrikanisch / Global",
+      "country": "GB/QA",
+      "role": "Autorin, Antirassismus-Educator & Podcasterin",
+      "podcast_slugs": [
+        "good-ancestor-podcast"
+      ],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-layla-f-saad"
+    },
+    {
+      "slug": "trevor-noah",
+      "name": "Trevor Noah",
+      "region": "International – Südafrika / USA",
+      "country": "ZA/US",
+      "role": "Top-Podcaster, Autor, Moderator & Comedian",
+      "podcast_slugs": [
+        "what-now-trevor-noah"
+      ],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-trevor-noah"
+    },
+    {
+      "slug": "khaby-lame",
+      "name": "Khaby Lame",
+      "region": "International – Senegal / Italien (Europa)",
+      "country": "SN/IT",
+      "role": "Weltweit größter TikTok-Creator & UNICEF-Botschafter",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-khaby-lame"
+    },
+    {
+      "slug": "amanda-gorman",
+      "name": "Amanda Gorman",
+      "region": "International – USA",
+      "country": "US",
+      "role": "Lyrikerin, Autorin & Jugend-Aktivistin",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-amanda-gorman"
+    },
+    {
+      "slug": "marley-dias",
+      "name": "Marley Dias",
+      "region": "International – USA",
+      "country": "US",
+      "role": "Jugend-Aktivistin, Autorin, Netflix-Host & Bildungs-Pionierin",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-marley-dias"
+    },
+    {
+      "slug": "yara-shahidi",
+      "name": "Yara Shahidi",
+      "region": "International – USA",
+      "country": "US",
+      "role": "Schauspielerin, Produzentin & Jugend-Aktivistin",
+      "podcast_slugs": [],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-yara-shahidi"
+    },
+    {
+      "slug": "keke-palmer",
+      "name": "Keke Palmer",
+      "region": "International – USA",
+      "country": "US",
+      "role": "Podcasterin, 3× Emmy-Gewinnerin, Schauspielerin & Moderatorin",
+      "podcast_slugs": [
+        "baby-this-is-keke-palmer"
+      ],
+      "collective_slugs": [],
+      "url": "https://peribhm.github.io/jetztzeit/#jz-keke-palmer"
+    }
+  ],
+  "podcasts": [
+    {
+      "slug": "tupodcast",
+      "title": "TUPODCAST – Gespräche unter Schwestern",
+      "region": "DACH (DE)",
+      "hosts": "Tupoka Ogette (mit Stephen Lawson)",
+      "host_slugs": [
+        "tupoka-ogette"
+      ],
+      "url": "https://www.tupoka.de/presse/"
+    },
+    {
+      "slug": "feuer-und-brot",
+      "title": "Feuer & Brot",
+      "region": "DACH (DE)",
+      "hosts": "Alice Hasters & Maximiliane Häcke",
+      "host_slugs": [
+        "alice-hasters"
+      ],
+      "url": "https://de.wikipedia.org/wiki/Alice_Hasters"
+    },
+    {
+      "slug": "freshvibes",
+      "title": "freshVibes (Radio ORANGE 94.0)",
+      "region": "DACH (AT – Wien)",
+      "hosts": "Beverly Mtui u. a.",
+      "host_slugs": [
+        "beverly-mtui"
+      ],
+      "url": "https://o94.at/de/sendereihe/232/freshvibes"
+    },
+    {
+      "slug": "home-podcast",
+      "title": "Home Podcast",
+      "region": "DACH (CH)",
+      "hosts": "Anja Nunyola Glover",
+      "host_slugs": [
+        "anja-nunyola-glover"
+      ],
+      "url": "https://podcasts.apple.com/ch/podcast/home-podcast/id1508026344"
+    },
+    {
+      "slug": "missing-chapters",
+      "title": "Missing Chapters",
+      "region": "DACH (CH)",
+      "hosts": "Anja Nunyola Glover & IZFG Universität Bern (u. a. mit Jovita dos Santos Pinto)",
+      "host_slugs": [
+        "anja-nunyola-glover",
+        "jovita-dos-santos-pinto"
+      ],
+      "url": "https://nunyola.ch/antirassismus-1"
+    },
+    {
+      "slug": "reden-wir",
+      "title": "Reden wir! 20 Stimmen zu Rassismus / Antirassismus: einfach komplex",
+      "region": "DACH (CH)",
+      "hosts": "u. a. Mandy Abou Shoak, Anja Glover (FRB Schweiz)",
+      "host_slugs": [
+        "mandy-abou-shoak",
+        "anja-nunyola-glover"
+      ],
+      "url": "https://www.frb.admin.ch/de/podcast"
+    },
+    {
+      "slug": "kanackische-welle",
+      "title": "Kanackische Welle (Archiv 2018–2021)",
+      "region": "DACH (DE)",
+      "hosts": "Malcolm Ohanwe & Marcel Aburakia",
+      "host_slugs": [
+        "malcolm-ohanwe"
+      ],
+      "url": "https://de.wikipedia.org/wiki/Kanackische_Welle"
+    },
+    {
+      "slug": "manypod",
+      "title": "ManyPod (Rosa-Luxemburg-Stiftung)",
+      "region": "DACH (DE – Links)",
+      "hosts": "Rosa-Luxemburg-Stiftung (u. a. mit Schwarzen Aktivist:innen)",
+      "host_slugs": [],
+      "url": "https://www.rosalux.de/manypod"
+    },
+    {
+      "slug": "about-race",
+      "title": "About Race with Reni Eddo-Lodge",
+      "region": "International (UK)",
+      "hosts": "Reni Eddo-Lodge",
+      "host_slugs": [
+        "reni-eddo-lodge"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Reni_Eddo-Lodge"
+    },
+    {
+      "slug": "the-yikes-podcast",
+      "title": "The YIKES Podcast",
+      "region": "International (UK)",
+      "hosts": "Mikaela Loach & Jo Becker",
+      "host_slugs": [
+        "mikaela-loach"
+      ],
+      "url": "https://shows.acast.com/theyikespodcast"
+    },
+    {
+      "slug": "be-antiracist",
+      "title": "Be Antiracist with Ibram X. Kendi",
+      "region": "International (USA)",
+      "hosts": "Dr. Ibram X. Kendi",
+      "host_slugs": [
+        "ibram-x-kendi"
+      ],
+      "url": "https://www.ibramxkendi.com/be-antiracist-podcast"
+    },
+    {
+      "slug": "lady-dont-take-no",
+      "title": "Lady Don't Take No",
+      "region": "International (USA)",
+      "hosts": "Alicia Garza",
+      "host_slugs": [
+        "alicia-garza"
+      ],
+      "url": "https://podcasts.apple.com/us/podcast/lady-dont-take-no/id1507469180"
+    },
+    {
+      "slug": "undistracted",
+      "title": "UNDISTRACTED",
+      "region": "International (USA)",
+      "hosts": "Brittany Packnett Cunningham",
+      "host_slugs": [
+        "brittany-packnett-cunningham"
+      ],
+      "url": "https://wearethemeteor.com/work/undistracted/"
+    },
+    {
+      "slug": "good-ancestor-podcast",
+      "title": "Good Ancestor Podcast",
+      "region": "International (Global)",
+      "hosts": "Layla F. Saad",
+      "host_slugs": [
+        "layla-f-saad"
+      ],
+      "url": "https://www.migration-lab.net/en/media/good-ancestor-podcast-by-layla-f-saad/"
+    },
+    {
+      "slug": "das-aurel-update",
+      "title": "Das Aurel Update",
+      "region": "DACH (DE)",
+      "hosts": "Aurel Mertz",
+      "host_slugs": [
+        "aurel-mertz"
+      ],
+      "url": "https://de.wikipedia.org/wiki/Aurel_Mertz"
+    },
+    {
+      "slug": "what-now-trevor-noah",
+      "title": "What Now? with Trevor Noah",
+      "region": "International (ZA/US)",
+      "hosts": "Trevor Noah",
+      "host_slugs": [
+        "trevor-noah"
+      ],
+      "url": "https://www.trevornoah.com/about"
+    },
+    {
+      "slug": "baby-this-is-keke-palmer",
+      "title": "Baby, This Is Keke Palmer",
+      "region": "International (USA)",
+      "hosts": "Keke Palmer",
+      "host_slugs": [
+        "keke-palmer"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Keke_Palmer"
+    }
+  ],
+  "dach_collectives": [
+    {
+      "slug": "black-voices-austria",
+      "name": "Black Voices Austria",
+      "region": "AT (Wien)",
+      "member_slugs": [
+        "noomi-anyanwu",
+        "mireille-ngosso"
+      ],
+      "url": "https://blackvoices.at/"
+    },
+    {
+      "slug": "pamoja",
+      "name": "PAMOJA – Bewegung der jungen afrikanischen Diaspora in Österreich",
+      "region": "AT (Wien)",
+      "member_slugs": [],
+      "url": "https://bghra.org/pamoja-black-austrian-history/"
+    },
+    {
+      "slug": "blackaustria-info",
+      "name": "blackaustria.info & fresh Magazin",
+      "region": "AT (Wien)",
+      "member_slugs": [],
+      "url": "https://www.blackaustria.info/"
+    },
+    {
+      "slug": "isd",
+      "name": "ISD – Initiative Schwarze Menschen in Deutschland e. V.",
+      "region": "DE",
+      "member_slugs": [
+        "sharon-dodua-otoo"
+      ],
+      "url": "https://isdonline.de/"
+    },
+    {
+      "slug": "eoto",
+      "name": "Each One Teach One (EOTO) e. V.",
+      "region": "DE (Berlin)",
+      "member_slugs": [],
+      "url": "https://www.eoto-archiv.de/"
+    },
+    {
+      "slug": "blash",
+      "name": "Bla*Sh – Netzwerk Schwarzer Frauen Schweiz",
+      "region": "CH",
+      "member_slugs": [],
+      "url": "https://histnoire.ch/material/blash/"
+    },
+    {
+      "slug": "histnoire-ch",
+      "name": "histnoire.ch",
+      "region": "CH",
+      "member_slugs": [
+        "jovita-dos-santos-pinto"
+      ],
+      "url": "https://histnoire.ch/"
+    }
+  ],
+  "tours": [
+    {
+      "id": "tour-alltagserfindungen",
+      "num": "Tour 1",
+      "title": "Erfindungen in deinem Alltag",
+      "display_span": "1848–heute",
+      "stations_count": 8,
+      "url": "https://peribhm.github.io/touren/tour-alltagserfindungen/"
+    },
+    {
+      "id": "tour-starke-frauen",
+      "num": "Tour 2",
+      "title": "Starke Frauen des Widerstands & der Wissenschaft",
+      "display_span": "1583–heute",
+      "stations_count": 11,
+      "url": "https://peribhm.github.io/touren/tour-starke-frauen/"
+    },
+    {
+      "id": "tour-dach-geschichte",
+      "num": "Tour 3",
+      "title": "Schwarze Geschichte in Wien, Österreich & Deutschland",
+      "display_span": "1703–heute",
+      "stations_count": 7,
+      "url": "https://peribhm.github.io/touren/tour-dach-geschichte/"
+    },
+    {
+      "id": "tour-globale-freiheit",
+      "num": "Tour 4",
+      "title": "Globale Freiheit, Wissen & Dekolonisierung",
+      "display_span": "1235–1994",
+      "stations_count": 11,
+      "url": "https://peribhm.github.io/touren/tour-globale-freiheit/"
+    },
+    {
+      "id": "tour-weg-zur-gleichberechtigung",
+      "num": "Tour 5",
+      "title": "Der lange Weg zur Gleichberechtigung in den USA",
+      "display_span": "1797–1976",
+      "stations_count": 15,
+      "url": "https://peribhm.github.io/touren/tour-weg-zur-gleichberechtigung/"
+    },
+    {
+      "id": "tour-stimmen-klaenge-worte",
+      "num": "Tour 6",
+      "title": "Stimmen, Klänge & Worte: Musik und Literatur",
+      "display_span": "1915–2019",
+      "stations_count": 7,
+      "url": "https://peribhm.github.io/touren/tour-stimmen-klaenge-worte/"
+    },
+    {
+      "id": "tour-forschen-heilen-erfinden",
+      "num": "Tour 7",
+      "title": "Forschen, heilen, erfinden – bis ins All",
+      "display_span": "1805–1992",
+      "stations_count": 9,
+      "url": "https://peribhm.github.io/touren/tour-forschen-heilen-erfinden/"
     }
   ]
 }

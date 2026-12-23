@@ -3,23 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <title>Podcasts, Kollektive &amp; Vereine – Black History Month</title>
   <meta name="description" content="17 empfehlenswerte Podcasts (DACH &amp; International) und 7 zentrale Schwarze Vereine, Initiativen und Kollektive im deutschsprachigen Raum.">
-  <meta name="theme-color" content="#FDF7E7">
+  <meta name="theme-color" content="#FAF7F0">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="canonical" href="https://tobiasjana11-bot.github.io/bhm-ausstellung/podcasts/">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="canonical" href="https://peribhm.github.io/podcasts/">
+  <link rel="expect" href="#main-content" blocking="render">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_AT">
   <meta property="og:site_name" content="Black History Month – Digitale Ausstellung">
   <meta property="og:title" content="Podcasts, Kollektive &amp; Vereine – Black History Month">
   <meta property="og:description" content="17 empfehlenswerte Podcasts (DACH &amp; International) und 7 zentrale Schwarze Vereine, Initiativen und Kollektive im deutschsprachigen Raum.">
-  <meta property="og:url" content="https://tobiasjana11-bot.github.io/bhm-ausstellung/podcasts/">
-  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-RThfSm8OaYvAv0E8MkCFkF2mtNRCcZe/7TUs1dmvmeyecyUTjLD7M9RRB5t/HOI7" crossorigin="anonymous">
-  <script src="../assets/cyborg-guard.js" integrity="sha384-Kqj0WAF3BkKuiD9XOutrtJfTAEYsjJH49eslce2atP2azGLl1JrxI28xKs7AULu2" crossorigin="anonymous" data-privacy-href="../datenschutz/"></script>
-  <script defer src="../assets/app.js" integrity="sha384-AT/fpblTTO1GdfQxm1EpZ9w+LvZv5C0VHnWQMEP/c2a97feSvG4Ja/TOWDG3hdVO" crossorigin="anonymous"></script>
-  <script defer src="../assets/cyborg-media.js" integrity="sha384-dabed/m0E6C6qaWj5L5J2RCv2GYjO1xVDNLPGAyetyR8BAuBazknl7AL1m4I9sJ/" crossorigin="anonymous"></script>
+  <meta property="og:url" content="https://peribhm.github.io/podcasts/">
+  <meta property="og:image" content="https://peribhm.github.io/assets/portraits/rosa-parks.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://peribhm.github.io/assets/portraits/rosa-parks.jpg">
+  <link rel="stylesheet" href="../assets/style.css" integrity="sha384-3Tt7RUqE+sJKkDcUGi+SWCLssB8h5cp5IBQoAFO2xJaFIxpHn3hi1++VGEt9njnV" crossorigin="anonymous">
+  <script src="../assets/cyborg-guard.js" integrity="sha384-6u9Lhz6+3p78qU++HosPuSgG7CAMADuzUneZJYvrk07n+tVaFhh5Dm0MmDdhrTXK" crossorigin="anonymous" data-privacy-href="../datenschutz/"></script>
+  <script defer src="../assets/app.js" integrity="sha384-UVvoukydPtNjiSQfMeQbMthWCz/sx8jOn8hSyOREgD2fxK3LHktjiFqZvorlzy8W" crossorigin="anonymous"></script>
+  <script defer src="../assets/cyborg-media.js" integrity="sha384-bzmN4R34sYvxGApTpEnfsm9uzQYUI7tu5XAGsJLzBj863I76r2WhUMgQqRxT8M1t" crossorigin="anonymous"></script>
 </head>
 <body data-section="podcasts">
   <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
@@ -46,7 +51,7 @@
       </div>
     </div>
   </header>
-  <dialog class="nav-drawer" id="nav-drawer" aria-label="Bereiche der Ausstellung">
+  <dialog class="nav-drawer" id="nav-drawer" closedby="any" aria-label="Bereiche der Ausstellung">
     <div class="nav-drawer__scroller">
       <nav class="nav-drawer__sheet" aria-label="Hauptnavigation">
         <div class="nav-drawer__head">
@@ -174,26 +179,33 @@
 
   <main id="main-content" class="overview-main">
     <section class="overview-hero">
-      <div class="overview-hero__eyebrow">Audio, Community &amp; Engagement · FSK 0</div>
       <h1 class="overview-hero__title">
         Podcasts, Kollektive &amp; Vereine
-        <span class="pod-wave-decor" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="pod-wave-decor" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
       </h1>
       <p class="overview-hero__lead">
         Zum Weiterhören, Vernetzen und Vertiefen: <strong>17 geprüfte Podcasts</strong> aus dem DACH-Raum (9) und international (8) sowie <strong>7 zentrale Schwarze Vereine, Netzwerke und Initiativen</strong> in Österreich, Deutschland und der Schweiz.
       </p>
       <div class="overview-hero__stats">
-        <span class="hero-stat"><strong>17</strong> Podcasts</span>
-        <span class="hero-stat"><strong>7</strong> Vereine &amp; Kollektive</span>
-        <span class="hero-stat"><strong>24</strong> Einträge</span>
-        <a href="../jetztzeit/" class="hero-stat hero-stat--link">44 Stimmen der Jetztzeit →</a>
+        <span class="stat-chip">Audio, Community &amp; Engagement · FSK 0</span>
+        <span class="stat-chip"><strong>17</strong> Podcasts</span>
+        <span class="stat-chip"><strong>7</strong> Vereine &amp; Kollektive</span>
+        <span class="stat-chip"><strong>24</strong> Einträge</span>
+        <a href="../jetztzeit/" class="hero-stat hero-stat--link">44 Stimmen der Jetztzeit</a>
       </div>
     </section>
 
-    <section class="filter-bar" aria-label="Suche und Kategoriefilter">
-      <div class="filter-bar__search">
-        <label for="search-input" class="sr-only">Podcasts und Vereine durchsuchen</label>
-        <input type="search" id="search-input" class="search-input" placeholder="Podcast, Verein, Host oder Thema suchen…" autocomplete="off">
+    <section class="filter-toolbar filter-toolbar--surface" aria-label="Suche und Kategoriefilter">
+      <div class="filter-toolbar__top">
+        <search class="filter-toolbar__search">
+          <label for="search-input" class="visually-hidden">Podcasts und Vereine durchsuchen</label>
+          <div class="search-box">
+            <span class="search-box__icon" aria-hidden="true"><svg class="poster-ui-icon" viewBox="0 0 48 48" fill="none" stroke="var(--sym-ink, #1C1F33)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="21" r="11" fill="#FAF7F0"/><path d="m38 38-9-9" stroke-width="3"/></svg></span>
+            <input type="search" id="search-input" placeholder="Podcast, Verein, Host oder Thema suchen …" autocomplete="off">
+            <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Suchfeld leeren" hidden>✕</button>
+          </div>
+        </search>
+        <p id="results-status" class="results-status" aria-live="polite">Alle 24 Podcasts &amp; Vereine im Überblick</p>
       </div>
       <div class="filter-pills" role="group" aria-label="Nach Kategorie filtern">
         <button type="button" class="filter-pill" data-filter="alle" aria-pressed="true">Alle (24)</button>
@@ -201,292 +213,406 @@
         <button type="button" class="filter-pill" data-filter="podcast-intl" aria-pressed="false">Internationale Podcasts (8)</button>
         <button type="button" class="filter-pill" data-filter="vereine" aria-pressed="false">Vereine &amp; Kollektive (7)</button>
       </div>
-      <p id="results-status" class="results-status" aria-live="polite">Alle 24 Podcasts &amp; Vereine im Überblick</p>
     </section>
 
     <section aria-labelledby="pod-grid-heading">
-      <h2 id="pod-grid-heading" class="sr-only">Podcasts, Kollektive und Vereine</h2>
+      <h2 id="pod-grid-heading" class="visually-hidden">Podcasts, Kollektive und Vereine</h2>
       <div class="pod-grid" data-filter-grid data-item-plural="Podcasts &amp; Vereine" data-item-of="Einträgen">
-        <article class="pod-card" data-filter-item data-category="podcast-dach" data-search="TUPODCAST – Gespräche unter Schwestern DACH (DE) Tupoka Ogette (mit Stephen Lawson) Safer Space &amp; Gespräche mit Schwarzen Frauen in Deutschland über Leben, Rassismus &amp; Empowerment podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · DACH</span>
-            <span class="pod-card__region">DACH (DE)</span>
+        <article id="pod-tupodcast" class="pod-card" data-filter-item data-category="podcast-dach" data-search="TUPODCAST – Gespräche unter Schwestern DACH (DE) Tupoka Ogette (mit Stephen Lawson) Safer Space &amp; Gespräche mit Schwarzen Frauen in Deutschland über Leben, Rassismus &amp; Empowerment podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · DACH</span>
+              <span class="pod-card__region">DACH (DE)</span>
+            </div>
+            <h3 class="pod-card__title">TUPODCAST – Gespräche unter Schwestern</h3>
+            <p class="pod-card__hosts">Hosts: Tupoka Ogette (mit Stephen Lawson)</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Safer Space &amp; Gespräche mit Schwarzen Frauen in Deutschland über Leben, Rassismus &amp; Empowerment</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-tupoka-ogette" class="pod-jz-link">→ Profil in Jetztzeit: Tupoka Ogette</a></div>
           </div>
-          <h3 class="pod-card__title">TUPODCAST – Gespräche unter Schwestern</h3>
-          <p class="pod-card__hosts">Hosts: Tupoka Ogette (mit Stephen Lawson)</p>
-          <p class="pod-card__focus">Safer Space &amp; Gespräche mit Schwarzen Frauen in Deutschland über Leben, Rassismus &amp; Empowerment</p>
-          <div class="pod-card__foot">
-            <a href="https://www.tupoka.de/presse/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Tupoka) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://www.tupoka.de/presse/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Infos &amp; Presse ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-dach" data-search="Feuer &amp; Brot DACH (DE) Alice Hasters &amp; Maximiliane Häcke Feminismus, Politik, Rassismus &amp; Popkultur (seit 2016) podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · DACH</span>
-            <span class="pod-card__region">DACH (DE)</span>
+        <article id="pod-feuer-und-brot" class="pod-card" data-filter-item data-category="podcast-dach" data-search="Feuer &amp; Brot DACH (DE) Alice Hasters &amp; Maximiliane Häcke Feminismus, Politik, Rassismus &amp; Popkultur (seit 2016) podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · DACH</span>
+              <span class="pod-card__region">DACH (DE)</span>
+            </div>
+            <h3 class="pod-card__title">Feuer &amp; Brot</h3>
+            <p class="pod-card__hosts">Hosts: Alice Hasters &amp; Maximiliane Häcke</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Feminismus, Politik, Rassismus &amp; Popkultur (seit 2016)</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-alice-hasters" class="pod-jz-link">→ Profil in Jetztzeit: Alice Hasters</a></div>
           </div>
-          <h3 class="pod-card__title">Feuer &amp; Brot</h3>
-          <p class="pod-card__hosts">Hosts: Alice Hasters &amp; Maximiliane Häcke</p>
-          <p class="pod-card__focus">Feminismus, Politik, Rassismus &amp; Popkultur (seit 2016)</p>
-          <div class="pod-card__foot">
-            <a href="https://de.wikipedia.org/wiki/Alice_Hasters" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Wikipedia) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://de.wikipedia.org/wiki/Alice_Hasters" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Infos auf Wikipedia ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-dach" data-search="freshVibes (Radio ORANGE 94.0) DACH (AT – Wien) Beverly Mtui u. a. Radiosendung &amp; Audioformat der jungen Schwarzen Diaspora in Österreich podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · DACH</span>
-            <span class="pod-card__region">DACH (AT – Wien)</span>
+        <article id="pod-freshvibes" class="pod-card" data-filter-item data-category="podcast-dach" data-search="freshVibes (Radio ORANGE 94.0) DACH (AT – Wien) Beverly Mtui u. a. Radiosendung &amp; Audioformat der jungen Schwarzen Diaspora in Österreich podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · DACH</span>
+              <span class="pod-card__region">DACH (AT – Wien)</span>
+            </div>
+            <h3 class="pod-card__title">freshVibes (Radio ORANGE 94.0)</h3>
+            <p class="pod-card__hosts">Hosts: Beverly Mtui u. a.</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Radiosendung &amp; Audioformat der jungen Schwarzen Diaspora in Österreich</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-beverly-mtui" class="pod-jz-link">→ Profil in Jetztzeit: Beverly Mtui</a></div>
           </div>
-          <h3 class="pod-card__title">freshVibes (Radio ORANGE 94.0)</h3>
-          <p class="pod-card__hosts">Hosts: Beverly Mtui u. a.</p>
-          <p class="pod-card__focus">Radiosendung &amp; Audioformat der jungen Schwarzen Diaspora in Österreich</p>
-          <div class="pod-card__foot">
-            <a href="https://www.sosmitmensch.at/mehr-als-ein-hype" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Sosmitmensch) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://o94.at/de/sendereihe/232/freshvibes" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Sendereihe auf o94.at ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-dach" data-search="Home Podcast DACH (CH) Anja Nunyola Glover Machtverhältnisse, Rassismus, Feminismus, Kolonialismus &amp; Zugehörigkeit (DE/FR/EN) podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · DACH</span>
-            <span class="pod-card__region">DACH (CH)</span>
+        <article id="pod-home-podcast" class="pod-card" data-filter-item data-category="podcast-dach" data-search="Home Podcast DACH (CH) Anja Nunyola Glover Machtverhältnisse, Rassismus, Feminismus, Kolonialismus &amp; Zugehörigkeit (DE/FR/EN) podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · DACH</span>
+              <span class="pod-card__region">DACH (CH)</span>
+            </div>
+            <h3 class="pod-card__title">Home Podcast</h3>
+            <p class="pod-card__hosts">Hosts: Anja Nunyola Glover</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Machtverhältnisse, Rassismus, Feminismus, Kolonialismus &amp; Zugehörigkeit (DE/FR/EN)</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-anja-nunyola-glover" class="pod-jz-link">→ Profil in Jetztzeit: Anja Nunyola Glover</a></div>
           </div>
-          <h3 class="pod-card__title">Home Podcast</h3>
-          <p class="pod-card__hosts">Hosts: Anja Nunyola Glover</p>
-          <p class="pod-card__focus">Machtverhältnisse, Rassismus, Feminismus, Kolonialismus &amp; Zugehörigkeit (DE/FR/EN)</p>
-          <div class="pod-card__foot">
-            <a href="https://podcasts.apple.com/ch/podcast/home-podcast/id1508026344" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Apple Podcasts) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://podcasts.apple.com/ch/podcast/home-podcast/id1508026344" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Podcast anhören ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-dach" data-search="Missing Chapters DACH (CH) Anja Nunyola Glover &amp; IZFG Universität Bern (u. a. mit Jovita dos Santos Pinto) Rassismus, Postkolonialität &amp; Wissensproduktion an Hochschulen podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · DACH</span>
-            <span class="pod-card__region">DACH (CH)</span>
+        <article id="pod-missing-chapters" class="pod-card" data-filter-item data-category="podcast-dach" data-search="Missing Chapters DACH (CH) Anja Nunyola Glover &amp; IZFG Universität Bern (u. a. mit Jovita dos Santos Pinto) Rassismus, Postkolonialität &amp; Wissensproduktion an Hochschulen podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · DACH</span>
+              <span class="pod-card__region">DACH (CH)</span>
+            </div>
+            <h3 class="pod-card__title">Missing Chapters</h3>
+            <p class="pod-card__hosts">Hosts: Anja Nunyola Glover &amp; IZFG Universität Bern (u. a. mit Jovita dos Santos Pinto)</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Rassismus, Postkolonialität &amp; Wissensproduktion an Hochschulen</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-anja-nunyola-glover" class="pod-jz-link">→ Profil in Jetztzeit: Anja Nunyola Glover</a><a href="../jetztzeit/#jz-jovita-dos-santos-pinto" class="pod-jz-link">→ Profil in Jetztzeit: Jovita dos Santos Pinto</a></div>
           </div>
-          <h3 class="pod-card__title">Missing Chapters</h3>
-          <p class="pod-card__hosts">Hosts: Anja Nunyola Glover &amp; IZFG Universität Bern (u. a. mit Jovita dos Santos Pinto)</p>
-          <p class="pod-card__focus">Rassismus, Postkolonialität &amp; Wissensproduktion an Hochschulen</p>
-          <div class="pod-card__foot">
-            <a href="https://nunyola.ch/antirassismus-1" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Nunyola) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://nunyola.ch/antirassismus-1" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Podcast anhören ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-dach" data-search="Reden wir! 20 Stimmen zu Rassismus / Antirassismus: einfach komplex DACH (CH) u. a. Mandy Abou Shoak, Anja Glover (FRB Schweiz) Struktureller Rassismus &amp; Antirassismus in der Schweiz podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · DACH</span>
-            <span class="pod-card__region">DACH (CH)</span>
+        <article id="pod-reden-wir" class="pod-card" data-filter-item data-category="podcast-dach" data-search="Reden wir! 20 Stimmen zu Rassismus / Antirassismus: einfach komplex DACH (CH) u. a. Mandy Abou Shoak, Anja Glover (FRB Schweiz) Struktureller Rassismus &amp; Antirassismus in der Schweiz podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · DACH</span>
+              <span class="pod-card__region">DACH (CH)</span>
+            </div>
+            <h3 class="pod-card__title">Reden wir! 20 Stimmen zu Rassismus / Antirassismus: einfach komplex</h3>
+            <p class="pod-card__hosts">Hosts: u. a. Mandy Abou Shoak, Anja Glover (FRB Schweiz)</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Struktureller Rassismus &amp; Antirassismus in der Schweiz</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-mandy-abou-shoak" class="pod-jz-link">→ Profil in Jetztzeit: Mandy Abou Shoak</a><a href="../jetztzeit/#jz-anja-nunyola-glover" class="pod-jz-link">→ Profil in Jetztzeit: Anja Nunyola Glover</a></div>
           </div>
-          <h3 class="pod-card__title">Reden wir! 20 Stimmen zu Rassismus / Antirassismus: einfach komplex</h3>
-          <p class="pod-card__hosts">Hosts: u. a. Mandy Abou Shoak, Anja Glover (FRB Schweiz)</p>
-          <p class="pod-card__focus">Struktureller Rassismus &amp; Antirassismus in der Schweiz</p>
-          <div class="pod-card__foot">
-            <a href="https://www.frb.admin.ch/de/podcast" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Frb) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://www.frb.admin.ch/de/podcast" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Podcast anhören ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-dach" data-search="Kanackische Welle (Archiv 2018–2021) DACH (DE) Malcolm Ohanwe &amp; Marcel Aburakia Identität, Rassismus &amp; Mehrfachzugehörigkeit im Einwanderungsland Deutschland podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · DACH</span>
-            <span class="pod-card__region">DACH (DE)</span>
+        <article id="pod-kanackische-welle" class="pod-card" data-filter-item data-category="podcast-dach" data-search="Kanackische Welle (Archiv 2018–2021) DACH (DE) Malcolm Ohanwe &amp; Marcel Aburakia Identität, Rassismus &amp; Mehrfachzugehörigkeit im Einwanderungsland Deutschland podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · DACH</span>
+              <span class="pod-card__region">DACH (DE)</span>
+            </div>
+            <h3 class="pod-card__title">Kanackische Welle (Archiv 2018–2021)</h3>
+            <p class="pod-card__hosts">Hosts: Malcolm Ohanwe &amp; Marcel Aburakia</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Identität, Rassismus &amp; Mehrfachzugehörigkeit im Einwanderungsland Deutschland</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-malcolm-ohanwe" class="pod-jz-link">→ Profil in Jetztzeit: Malcolm Ohanwe</a></div>
           </div>
-          <h3 class="pod-card__title">Kanackische Welle (Archiv 2018–2021)</h3>
-          <p class="pod-card__hosts">Hosts: Malcolm Ohanwe &amp; Marcel Aburakia</p>
-          <p class="pod-card__focus">Identität, Rassismus &amp; Mehrfachzugehörigkeit im Einwanderungsland Deutschland</p>
-          <div class="pod-card__foot">
-            <a href="https://de.wikipedia.org/wiki/Kanackische_Welle" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Wikipedia) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://de.wikipedia.org/wiki/Kanackische_Welle" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Infos auf Wikipedia ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-dach" data-search="ManyPod (Rosa-Luxemburg-Stiftung) DACH (DE – Links) Rosa-Luxemburg-Stiftung (u. a. mit Schwarzen Aktivist:innen) Linke Klassen- und Antirassismus-Analysen podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · DACH</span>
-            <span class="pod-card__region">DACH (DE – Links)</span>
+        <article id="pod-manypod" class="pod-card" data-filter-item data-category="podcast-dach" data-search="ManyPod (Rosa-Luxemburg-Stiftung) DACH (DE – Links) Rosa-Luxemburg-Stiftung (u. a. mit Schwarzen Aktivist:innen) Linke Klassen- und Antirassismus-Analysen podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · DACH</span>
+              <span class="pod-card__region">DACH (DE – Links)</span>
+            </div>
+            <h3 class="pod-card__title">ManyPod (Rosa-Luxemburg-Stiftung)</h3>
+            <p class="pod-card__hosts">Hosts: Rosa-Luxemburg-Stiftung (u. a. mit Schwarzen Aktivist:innen)</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Linke Klassen- und Antirassismus-Analysen</p>
           </div>
-          <h3 class="pod-card__title">ManyPod (Rosa-Luxemburg-Stiftung)</h3>
-          <p class="pod-card__hosts">Hosts: Rosa-Luxemburg-Stiftung (u. a. mit Schwarzen Aktivist:innen)</p>
-          <p class="pod-card__focus">Linke Klassen- und Antirassismus-Analysen</p>
-          <div class="pod-card__foot">
-            <a href="https://www.rosalux.de/manypod" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Rosalux) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://www.rosalux.de/manypod" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Podcast anhören ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-intl" data-search="About Race with Reni Eddo-Lodge International (UK) Reni Eddo-Lodge Struktureller Rassismus, Schwarze britische Geschichte &amp; Aktivismus podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · International</span>
-            <span class="pod-card__region">International (UK)</span>
+        <article id="pod-about-race" class="pod-card" data-filter-item data-category="podcast-intl" data-search="About Race with Reni Eddo-Lodge International (UK) Reni Eddo-Lodge Struktureller Rassismus, Schwarze britische Geschichte &amp; Aktivismus podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · International</span>
+              <span class="pod-card__region">International (UK)</span>
+            </div>
+            <h3 class="pod-card__title">About Race with Reni Eddo-Lodge</h3>
+            <p class="pod-card__hosts">Hosts: Reni Eddo-Lodge</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Struktureller Rassismus, Schwarze britische Geschichte &amp; Aktivismus</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-reni-eddo-lodge" class="pod-jz-link">→ Profil in Jetztzeit: Reni Eddo-Lodge</a></div>
           </div>
-          <h3 class="pod-card__title">About Race with Reni Eddo-Lodge</h3>
-          <p class="pod-card__hosts">Hosts: Reni Eddo-Lodge</p>
-          <p class="pod-card__focus">Struktureller Rassismus, Schwarze britische Geschichte &amp; Aktivismus</p>
-          <div class="pod-card__foot">
-            <a href="https://en.wikipedia.org/wiki/Reni_Eddo-Lodge" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Wikipedia) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://en.wikipedia.org/wiki/Reni_Eddo-Lodge" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Infos auf Wikipedia ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-intl" data-search="The YIKES Podcast International (UK) Mikaela Loach &amp; Jo Becker Klimakrise, Rassismus, Menschenrechte &amp; Aktivismus podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · International</span>
-            <span class="pod-card__region">International (UK)</span>
+        <article id="pod-the-yikes-podcast" class="pod-card" data-filter-item data-category="podcast-intl" data-search="The YIKES Podcast International (UK) Mikaela Loach &amp; Jo Becker Klimakrise, Rassismus, Menschenrechte &amp; Aktivismus podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · International</span>
+              <span class="pod-card__region">International (UK)</span>
+            </div>
+            <h3 class="pod-card__title">The YIKES Podcast</h3>
+            <p class="pod-card__hosts">Hosts: Mikaela Loach &amp; Jo Becker</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Klimakrise, Rassismus, Menschenrechte &amp; Aktivismus</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-mikaela-loach" class="pod-jz-link">→ Profil in Jetztzeit: Mikaela Loach</a></div>
           </div>
-          <h3 class="pod-card__title">The YIKES Podcast</h3>
-          <p class="pod-card__hosts">Hosts: Mikaela Loach &amp; Jo Becker</p>
-          <p class="pod-card__focus">Klimakrise, Rassismus, Menschenrechte &amp; Aktivismus</p>
-          <div class="pod-card__foot">
-            <a href="https://shows.acast.com/theyikespodcast" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Shows) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://shows.acast.com/theyikespodcast" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Podcast anhören ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-intl" data-search="Be Antiracist with Ibram X. Kendi International (USA) Dr. Ibram X. Kendi Wie eine antirassistische Gesellschaft konkret aussehen kann podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · International</span>
-            <span class="pod-card__region">International (USA)</span>
+        <article id="pod-be-antiracist" class="pod-card" data-filter-item data-category="podcast-intl" data-search="Be Antiracist with Ibram X. Kendi International (USA) Dr. Ibram X. Kendi Wie eine antirassistische Gesellschaft konkret aussehen kann podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · International</span>
+              <span class="pod-card__region">International (USA)</span>
+            </div>
+            <h3 class="pod-card__title">Be Antiracist with Ibram X. Kendi</h3>
+            <p class="pod-card__hosts">Hosts: Dr. Ibram X. Kendi</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Wie eine antirassistische Gesellschaft konkret aussehen kann</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-ibram-x-kendi" class="pod-jz-link">→ Profil in Jetztzeit: Dr. Ibram X. Kendi</a></div>
           </div>
-          <h3 class="pod-card__title">Be Antiracist with Ibram X. Kendi</h3>
-          <p class="pod-card__hosts">Hosts: Dr. Ibram X. Kendi</p>
-          <p class="pod-card__focus">Wie eine antirassistische Gesellschaft konkret aussehen kann</p>
-          <div class="pod-card__foot">
-            <a href="https://www.ibramxkendi.com/be-antiracist-podcast" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Ibramxkendi) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://www.ibramxkendi.com/be-antiracist-podcast" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Podcast anhören ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-intl" data-search="Lady Don&#x27;t Take No International (USA) Alicia Garza Schwarzer linker Politik-Kommentar &amp; Popkultur podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · International</span>
-            <span class="pod-card__region">International (USA)</span>
+        <article id="pod-lady-dont-take-no" class="pod-card" data-filter-item data-category="podcast-intl" data-search="Lady Don&#x27;t Take No International (USA) Alicia Garza Schwarzer linker Politik-Kommentar &amp; Popkultur podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · International</span>
+              <span class="pod-card__region">International (USA)</span>
+            </div>
+            <h3 class="pod-card__title">Lady Don&#x27;t Take No</h3>
+            <p class="pod-card__hosts">Hosts: Alicia Garza</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Schwarzer linker Politik-Kommentar &amp; Popkultur</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-alicia-garza" class="pod-jz-link">→ Profil in Jetztzeit: Alicia Garza</a></div>
           </div>
-          <h3 class="pod-card__title">Lady Don&#x27;t Take No</h3>
-          <p class="pod-card__hosts">Hosts: Alicia Garza</p>
-          <p class="pod-card__focus">Schwarzer linker Politik-Kommentar &amp; Popkultur</p>
-          <div class="pod-card__foot">
-            <a href="https://podcasts.apple.com/us/podcast/lady-dont-take-no/id1507469180" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Apple Podcasts) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://podcasts.apple.com/us/podcast/lady-dont-take-no/id1507469180" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Podcast anhören ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-intl" data-search="UNDISTRACTED International (USA) Brittany Packnett Cunningham Wöchentliche Nachrichten, Politik &amp; Kultur aus intersektionaler Sicht podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · International</span>
-            <span class="pod-card__region">International (USA)</span>
+        <article id="pod-undistracted" class="pod-card" data-filter-item data-category="podcast-intl" data-search="UNDISTRACTED International (USA) Brittany Packnett Cunningham Wöchentliche Nachrichten, Politik &amp; Kultur aus intersektionaler Sicht podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · International</span>
+              <span class="pod-card__region">International (USA)</span>
+            </div>
+            <h3 class="pod-card__title">UNDISTRACTED</h3>
+            <p class="pod-card__hosts">Hosts: Brittany Packnett Cunningham</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Wöchentliche Nachrichten, Politik &amp; Kultur aus intersektionaler Sicht</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-brittany-packnett-cunningham" class="pod-jz-link">→ Profil in Jetztzeit: Brittany Packnett Cunningham</a></div>
           </div>
-          <h3 class="pod-card__title">UNDISTRACTED</h3>
-          <p class="pod-card__hosts">Hosts: Brittany Packnett Cunningham</p>
-          <p class="pod-card__focus">Wöchentliche Nachrichten, Politik &amp; Kultur aus intersektionaler Sicht</p>
-          <div class="pod-card__foot">
-            <a href="https://wearethemeteor.com/work/undistracted/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Wearethemeteor) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://wearethemeteor.com/work/undistracted/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Podcast anhören ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-intl" data-search="Good Ancestor Podcast International (Global) Layla F. Saad Interviews mit Changemakern über Antirassismus, Identität &amp; sozialen Wandel podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · International</span>
-            <span class="pod-card__region">International (Global)</span>
+        <article id="pod-good-ancestor-podcast" class="pod-card" data-filter-item data-category="podcast-intl" data-search="Good Ancestor Podcast International (Global) Layla F. Saad Interviews mit Changemakern über Antirassismus, Identität &amp; sozialen Wandel podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · International</span>
+              <span class="pod-card__region">International (Global)</span>
+            </div>
+            <h3 class="pod-card__title">Good Ancestor Podcast</h3>
+            <p class="pod-card__hosts">Hosts: Layla F. Saad</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Interviews mit Changemakern über Antirassismus, Identität &amp; sozialen Wandel</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-layla-f-saad" class="pod-jz-link">→ Profil in Jetztzeit: Layla F. Saad</a></div>
           </div>
-          <h3 class="pod-card__title">Good Ancestor Podcast</h3>
-          <p class="pod-card__hosts">Hosts: Layla F. Saad</p>
-          <p class="pod-card__focus">Interviews mit Changemakern über Antirassismus, Identität &amp; sozialen Wandel</p>
-          <div class="pod-card__foot">
-            <a href="https://www.migration-lab.net/en/media/good-ancestor-podcast-by-layla-f-saad/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Migration-lab) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://www.migration-lab.net/en/media/good-ancestor-podcast-by-layla-f-saad/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Podcast anhören ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-dach" data-search="Das Aurel Update DACH (DE) Aurel Mertz Satire, Gesellschaft, Popkultur &amp; Alltagsrassismus für junge Hörer:innen (Spotify Original) podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · DACH</span>
-            <span class="pod-card__region">DACH (DE)</span>
+        <article id="pod-das-aurel-update" class="pod-card" data-filter-item data-category="podcast-dach" data-search="Das Aurel Update DACH (DE) Aurel Mertz Satire, Gesellschaft, Popkultur &amp; Alltagsrassismus für junge Hörer:innen (Spotify Original) podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · DACH</span>
+              <span class="pod-card__region">DACH (DE)</span>
+            </div>
+            <h3 class="pod-card__title">Das Aurel Update</h3>
+            <p class="pod-card__hosts">Hosts: Aurel Mertz</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Satire, Gesellschaft, Popkultur &amp; Alltagsrassismus für junge Hörer:innen (Spotify Original)</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-aurel-mertz" class="pod-jz-link">→ Profil in Jetztzeit: Aurel Mertz</a></div>
           </div>
-          <h3 class="pod-card__title">Das Aurel Update</h3>
-          <p class="pod-card__hosts">Hosts: Aurel Mertz</p>
-          <p class="pod-card__focus">Satire, Gesellschaft, Popkultur &amp; Alltagsrassismus für junge Hörer:innen (Spotify Original)</p>
-          <div class="pod-card__foot">
-            <a href="https://de.wikipedia.org/wiki/Aurel_Mertz" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Wikipedia) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://de.wikipedia.org/wiki/Aurel_Mertz" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Infos auf Wikipedia ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-intl" data-search="What Now? with Trevor Noah International (ZA/US) Trevor Noah Tiefgehende, humorvolle und respektvolle Gespräche über Weltpolitik, Kultur &amp; Menschlichkeit podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · International</span>
-            <span class="pod-card__region">International (ZA/US)</span>
+        <article id="pod-what-now-trevor-noah" class="pod-card" data-filter-item data-category="podcast-intl" data-search="What Now? with Trevor Noah International (ZA/US) Trevor Noah Tiefgehende, humorvolle und respektvolle Gespräche über Weltpolitik, Kultur &amp; Menschlichkeit podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · International</span>
+              <span class="pod-card__region">International (ZA/US)</span>
+            </div>
+            <h3 class="pod-card__title">What Now? with Trevor Noah</h3>
+            <p class="pod-card__hosts">Hosts: Trevor Noah</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Tiefgehende, humorvolle und respektvolle Gespräche über Weltpolitik, Kultur &amp; Menschlichkeit</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-trevor-noah" class="pod-jz-link">→ Profil in Jetztzeit: Trevor Noah</a></div>
           </div>
-          <h3 class="pod-card__title">What Now? with Trevor Noah</h3>
-          <p class="pod-card__hosts">Hosts: Trevor Noah</p>
-          <p class="pod-card__focus">Tiefgehende, humorvolle und respektvolle Gespräche über Weltpolitik, Kultur &amp; Menschlichkeit</p>
-          <div class="pod-card__foot">
-            <a href="https://www.trevornoah.com/about" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Trevornoah) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://www.trevornoah.com/about" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Infos &amp; Show ↗</a>
+          </footer>
         </article>
-        <article class="pod-card" data-filter-item data-category="podcast-intl" data-search="Baby, This Is Keke Palmer International (USA) Keke Palmer Popkultur, Identität, Mental Health &amp; Empowerment für Gen Z &amp; Millennials podcast audio hören">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Podcast · International</span>
-            <span class="pod-card__region">International (USA)</span>
+        <article id="pod-baby-this-is-keke-palmer" class="pod-card" data-filter-item data-category="podcast-intl" data-search="Baby, This Is Keke Palmer International (USA) Keke Palmer Popkultur, Identität, Mental Health &amp; Empowerment für Gen Z &amp; Millennials podcast audio hören">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Podcast · International</span>
+              <span class="pod-card__region">International (USA)</span>
+            </div>
+            <h3 class="pod-card__title">Baby, This Is Keke Palmer</h3>
+            <p class="pod-card__hosts">Hosts: Keke Palmer</p>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Popkultur, Identität, Mental Health &amp; Empowerment für Gen Z &amp; Millennials</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-keke-palmer" class="pod-jz-link">→ Profil in Jetztzeit: Keke Palmer</a></div>
           </div>
-          <h3 class="pod-card__title">Baby, This Is Keke Palmer</h3>
-          <p class="pod-card__hosts">Hosts: Keke Palmer</p>
-          <p class="pod-card__focus">Popkultur, Identität, Mental Health &amp; Empowerment für Gen Z &amp; Millennials</p>
-          <div class="pod-card__foot">
-            <a href="https://en.wikipedia.org/wiki/Keke_Palmer" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zum Podcast (Wikipedia) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://en.wikipedia.org/wiki/Keke_Palmer" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Infos auf Wikipedia ↗</a>
+          </footer>
         </article>
-        <article class="pod-card pod-card--collective" data-filter-item data-category="vereine" data-search="Black Voices Austria AT (Wien) Anti-Rassismus-Volksbegehren &amp; Bewegung für strukturelle Reformen in Bildung, Arbeitsmarkt, Polizei &amp; Gesundheit verein kollektiv netzwerk organisation initiative dach">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Verein &amp; Kollektiv</span>
-            <span class="pod-card__region">AT (Wien)</span>
+        <article id="col-black-voices-austria" class="pod-card pod-card--collective" data-filter-item data-category="vereine" data-search="Black Voices Austria AT (Wien) Anti-Rassismus-Volksbegehren &amp; Bewegung für strukturelle Reformen in Bildung, Arbeitsmarkt, Polizei &amp; Gesundheit verein kollektiv netzwerk organisation initiative dach">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Verein &amp; Kollektiv</span>
+              <span class="pod-card__region">AT (Wien)</span>
+            </div>
+            <h3 class="pod-card__title">Black Voices Austria</h3>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Anti-Rassismus-Volksbegehren &amp; Bewegung für strukturelle Reformen in Bildung, Arbeitsmarkt, Polizei &amp; Gesundheit</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-noomi-anyanwu" class="pod-jz-link">→ Profil in Jetztzeit: Noomi Anyanwu</a><a href="../jetztzeit/#jz-mireille-ngosso" class="pod-jz-link">→ Profil in Jetztzeit: Dr. Mireille Ngosso</a></div>
           </div>
-          <h3 class="pod-card__title">Black Voices Austria</h3>
-          <p class="pod-card__focus">Anti-Rassismus-Volksbegehren &amp; Bewegung für strukturelle Reformen in Bildung, Arbeitsmarkt, Polizei &amp; Gesundheit</p>
-          <div class="pod-card__foot">
-            <a href="https://jbi.or.at/black-voices/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zur Organisation (Jbi) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://blackvoices.at/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zur Organisation (Black Voices Austria) ↗</a>
+          </footer>
         </article>
-        <article class="pod-card pod-card--collective" data-filter-item data-category="vereine" data-search="PAMOJA – Bewegung der jungen afrikanischen Diaspora in Österreich AT (Wien) Schwarze Selbstorganisation &amp; Black History Month in Österreich verein kollektiv netzwerk organisation initiative dach">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Verein &amp; Kollektiv</span>
-            <span class="pod-card__region">AT (Wien)</span>
+        <article id="col-pamoja" class="pod-card pod-card--collective" data-filter-item data-category="vereine" data-search="PAMOJA – Bewegung der jungen afrikanischen Diaspora in Österreich AT (Wien) Schwarze Selbstorganisation &amp; Black History Month in Österreich verein kollektiv netzwerk organisation initiative dach">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Verein &amp; Kollektiv</span>
+              <span class="pod-card__region">AT (Wien)</span>
+            </div>
+            <h3 class="pod-card__title">PAMOJA – Bewegung der jungen afrikanischen Diaspora in Österreich</h3>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Schwarze Selbstorganisation &amp; Black History Month in Österreich</p>
           </div>
-          <h3 class="pod-card__title">PAMOJA – Bewegung der jungen afrikanischen Diaspora in Österreich</h3>
-          <p class="pod-card__focus">Schwarze Selbstorganisation &amp; Black History Month in Österreich</p>
-          <div class="pod-card__foot">
-            <a href="https://bghra.org/pamoja-black-austrian-history/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zur Organisation (Bghra) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://bghra.org/pamoja-black-austrian-history/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zur Organisation (BGHRA) ↗</a>
+          </footer>
         </article>
-        <article class="pod-card pod-card--collective" data-filter-item data-category="vereine" data-search="blackaustria.info &amp; fresh Magazin AT (Wien) Online-Plattform, News &amp; BHM-Kick-Offs der Schwarzen Community in Österreich verein kollektiv netzwerk organisation initiative dach">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Verein &amp; Kollektiv</span>
-            <span class="pod-card__region">AT (Wien)</span>
+        <article id="col-blackaustria-info" class="pod-card pod-card--collective" data-filter-item data-category="vereine" data-search="blackaustria.info &amp; fresh Magazin AT (Wien) Online-Plattform, News &amp; BHM-Kick-Offs der Schwarzen Community in Österreich verein kollektiv netzwerk organisation initiative dach">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Verein &amp; Kollektiv</span>
+              <span class="pod-card__region">AT (Wien)</span>
+            </div>
+            <h3 class="pod-card__title">blackaustria.info &amp; fresh Magazin</h3>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Online-Plattform, News &amp; BHM-Kick-Offs der Schwarzen Community in Österreich</p>
           </div>
-          <h3 class="pod-card__title">blackaustria.info &amp; fresh Magazin</h3>
-          <p class="pod-card__focus">Online-Plattform, News &amp; BHM-Kick-Offs der Schwarzen Community in Österreich</p>
-          <div class="pod-card__foot">
-            <a href="https://www.blackaustria.info/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zur Organisation (Blackaustria) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://www.blackaustria.info/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zur Organisation (blackaustria.info) ↗</a>
+          </footer>
         </article>
-        <article class="pod-card pod-card--collective" data-filter-item data-category="vereine" data-search="ISD – Initiative Schwarze Menschen in Deutschland e. V. DE Älteste Schwarze Selbstorganisation Deutschlands (seit 1985), Vernetzung &amp; politische Bildung verein kollektiv netzwerk organisation initiative dach">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Verein &amp; Kollektiv</span>
-            <span class="pod-card__region">DE</span>
+        <article id="col-isd" class="pod-card pod-card--collective" data-filter-item data-category="vereine" data-search="ISD – Initiative Schwarze Menschen in Deutschland e. V. DE Älteste Schwarze Selbstorganisation Deutschlands (seit 1985), Vernetzung &amp; politische Bildung verein kollektiv netzwerk organisation initiative dach">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Verein &amp; Kollektiv</span>
+              <span class="pod-card__region">DE</span>
+            </div>
+            <h3 class="pod-card__title">ISD – Initiative Schwarze Menschen in Deutschland e. V.</h3>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Älteste Schwarze Selbstorganisation Deutschlands (seit 1985), Vernetzung &amp; politische Bildung</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-sharon-dodua-otoo" class="pod-jz-link">→ Profil in Jetztzeit: Sharon Dodua Otoo</a></div>
           </div>
-          <h3 class="pod-card__title">ISD – Initiative Schwarze Menschen in Deutschland e. V.</h3>
-          <p class="pod-card__focus">Älteste Schwarze Selbstorganisation Deutschlands (seit 1985), Vernetzung &amp; politische Bildung</p>
-          <div class="pod-card__foot">
-            <a href="https://isdonline.de/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zur Organisation (Isdonline) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://isdonline.de/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zur Organisation (ISD) ↗</a>
+          </footer>
         </article>
-        <article class="pod-card pod-card--collective" data-filter-item data-category="vereine" data-search="Each One Teach One (EOTO) e. V. DE (Berlin) Community-basiertes Bildungs- und Empowerment-Projekt &amp; größte Schwarze Bibliothek Europas verein kollektiv netzwerk organisation initiative dach">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Verein &amp; Kollektiv</span>
-            <span class="pod-card__region">DE (Berlin)</span>
+        <article id="col-eoto" class="pod-card pod-card--collective" data-filter-item data-category="vereine" data-search="Each One Teach One (EOTO) e. V. DE (Berlin) Community-basiertes Bildungs- und Empowerment-Projekt &amp; größte Schwarze Bibliothek Europas verein kollektiv netzwerk organisation initiative dach">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Verein &amp; Kollektiv</span>
+              <span class="pod-card__region">DE (Berlin)</span>
+            </div>
+            <h3 class="pod-card__title">Each One Teach One (EOTO) e. V.</h3>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Community-basiertes Bildungs- und Empowerment-Projekt &amp; größte Schwarze Bibliothek Europas</p>
           </div>
-          <h3 class="pod-card__title">Each One Teach One (EOTO) e. V.</h3>
-          <p class="pod-card__focus">Community-basiertes Bildungs- und Empowerment-Projekt &amp; größte Schwarze Bibliothek Europas</p>
-          <div class="pod-card__foot">
-            <a href="https://www.eoto-archiv.de/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zur Organisation (Eoto-archiv) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://www.eoto-archiv.de/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zur Organisation (EOTO) ↗</a>
+          </footer>
         </article>
-        <article class="pod-card pod-card--collective" data-filter-item data-category="vereine" data-search="Bla*Sh – Netzwerk Schwarzer Frauen Schweiz CH Vernetzung, Empowerment &amp; Sichtbarkeit Schwarzer Frauen in der Schweiz verein kollektiv netzwerk organisation initiative dach">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Verein &amp; Kollektiv</span>
-            <span class="pod-card__region">CH</span>
+        <article id="col-blash" class="pod-card pod-card--collective" data-filter-item data-category="vereine" data-search="Bla*Sh – Netzwerk Schwarzer Frauen Schweiz CH Vernetzung, Empowerment &amp; Sichtbarkeit Schwarzer Frauen in der Schweiz verein kollektiv netzwerk organisation initiative dach">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Verein &amp; Kollektiv</span>
+              <span class="pod-card__region">CH</span>
+            </div>
+            <h3 class="pod-card__title">Bla*Sh – Netzwerk Schwarzer Frauen Schweiz</h3>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Vernetzung, Empowerment &amp; Sichtbarkeit Schwarzer Frauen in der Schweiz</p>
           </div>
-          <h3 class="pod-card__title">Bla*Sh – Netzwerk Schwarzer Frauen Schweiz</h3>
-          <p class="pod-card__focus">Vernetzung, Empowerment &amp; Sichtbarkeit Schwarzer Frauen in der Schweiz</p>
-          <div class="pod-card__foot">
-            <a href="https://histnoire.ch/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zur Organisation (Histnoire) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://histnoire.ch/material/blash/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zur Organisation (histnoire.ch) ↗</a>
+          </footer>
         </article>
-        <article class="pod-card pod-card--collective" data-filter-item data-category="vereine" data-search="histnoire.ch CH Digitales Archiv Schwarzer Frauen in der Schweizer Geschichte und Gegenwart (gegründet von Jovita dos Santos Pinto) verein kollektiv netzwerk organisation initiative dach">
-          <div class="pod-card__top">
-            <span class="pod-card__type">Verein &amp; Kollektiv</span>
-            <span class="pod-card__region">CH</span>
+        <article id="col-histnoire-ch" class="pod-card pod-card--collective" data-filter-item data-category="vereine" data-search="histnoire.ch CH Digitales Archiv Schwarzer Frauen in der Schweizer Geschichte und Gegenwart (gegründet von Jovita dos Santos Pinto) verein kollektiv netzwerk organisation initiative dach">
+          <header class="pod-card__head">
+            <div class="pod-card__top">
+              <span class="pod-card__type">Verein &amp; Kollektiv</span>
+              <span class="pod-card__region">CH</span>
+            </div>
+            <h3 class="pod-card__title">histnoire.ch</h3>
+          </header>
+          <div class="pod-card__content">
+            <p class="pod-card__focus">Digitales Archiv Schwarzer Frauen in der Schweizer Geschichte und Gegenwart (gegründet von Jovita dos Santos Pinto)</p>
+            <div class="pod-cross-links"><a href="../jetztzeit/#jz-jovita-dos-santos-pinto" class="pod-jz-link">→ Profil in Jetztzeit: Jovita dos Santos Pinto</a></div>
           </div>
-          <h3 class="pod-card__title">histnoire.ch</h3>
-          <p class="pod-card__focus">Digitales Archiv Schwarzer Frauen in der Schweizer Geschichte und Gegenwart (gegründet von Jovita dos Santos Pinto)</p>
-          <div class="pod-card__foot">
-            <a href="https://histnoire.ch/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zur Organisation (Histnoire) ↗</a>
-          </div>
+          <footer class="pod-card__foot">
+            <a href="https://histnoire.ch/" class="pod-card__cta" target="_blank" rel="noopener noreferrer">Zur Organisation (histnoire.ch) ↗</a>
+          </footer>
         </article>
       </div>
       <div id="empty-state" class="empty-state" hidden>
@@ -515,7 +641,7 @@
         </a>
         <a href="../jetztzeit/" class="journey-card">
           <span class="journey-card__top"><span>Jetztzeit (44)</span><span aria-hidden="true">→</span></span>
-          <span class="journey-card__sub">44 Stimmen · DACH & International · 27 CC-Porträts</span>
+          <span class="journey-card__sub">44 Stimmen · DACH & International · 31 CC-Porträts</span>
         </a>
         <a href="../podcasts/" class="journey-card" aria-current="page">
           <span class="journey-card__top"><span>Podcasts & Vereine (24)</span><span aria-hidden="true">→</span></span>
@@ -539,19 +665,38 @@
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <span class="site-footer__brand">★ BLACK HISTORY MONTH · DIGITALE AUSSTELLUNG ★</span>
-      <span class="site-footer__links">
-        <a href="../">Persönlichkeiten (56)</a>
-        <a href="../ereignisse/">Momente (50)</a>
-        <a href="../gedenken/">Gedenken (30)</a>
-        <a href="../jetztzeit/">Jetztzeit (44)</a>
-        <a href="../podcasts/">Podcasts &amp; Vereine (24)</a>
-        <a href="../entdecken/">Zeitreise</a>
-        <a href="../weltkarte/">3D-Weltkarte</a>
-        <a href="../touren/">Touren</a>
-        <a href="../quiz/">Quiz-App</a>
-        <a href="../datenschutz/">Datenschutz &amp; Sicherheit</a>
-      </span>
+      <div class="site-footer__grid">
+        <div class="site-footer__col site-footer__col--brand">
+          <span class="site-footer__brand">★ BLACK HISTORY MONTH ★</span>
+          <p class="site-footer__tagline">Digitale Ausstellung zum Black History Month · FSK 0 · Österreich, Deutschland &amp; Schweiz</p>
+        </div>
+        <nav class="site-footer__col" aria-label="Ausstellung">
+          <p class="site-footer__heading">Ausstellung</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="../">Persönlichkeiten (56)</a></li>
+            <li><a href="../ereignisse/">Momente (50)</a></li>
+            <li><a href="../gedenken/">Gedenken (30)</a></li>
+          </ul>
+        </nav>
+        <nav class="site-footer__col" aria-label="Gegenwart">
+          <p class="site-footer__heading">Gegenwart</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="../jetztzeit/">Jetztzeit (44)</a></li>
+            <li><a href="../podcasts/">Podcasts &amp; Vereine (24)</a></li>
+            <li><a href="../datenschutz/">Datenschutz &amp; Sicherheit</a></li>
+          </ul>
+        </nav>
+        <nav class="site-footer__col" aria-label="Entdecken">
+          <p class="site-footer__heading">Entdecken</p>
+          <ul class="site-footer__links" role="list">
+            <li><a href="../entdecken/">Zeitreise</a></li>
+            <li><a href="../weltkarte/">3D-Weltkarte</a></li>
+            <li><a href="../touren/">7 Touren</a></li>
+            <li><a href="../quiz/">Quiz-App (100)</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="site-footer__colophon">0 Tracking-Cookies · 0 Drittanbieter-Schriftarten · HTTPS, CSP &amp; SHA-384-SRI · peribhm.github.io</p>
     </div>
   </footer>
 </body>
