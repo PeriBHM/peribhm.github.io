@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T23:37:17Z",
+  "generated_at": "2026-12-23T14:32:18Z",
   "base_url": "https://peribhm.github.io",
   "pages": {
     "explore_url": "https://peribhm.github.io/entdecken/",
@@ -16,7 +16,7 @@
     "privacy_url": "https://peribhm.github.io/datenschutz/",
     "integrity_manifest": "security/integrity-manifest.sha256",
     "sri_sha384": {
-      "style": "sha384-3Tt7RUqE+sJKkDcUGi+SWCLssB8h5cp5IBQoAFO2xJaFIxpHn3hi1++VGEt9njnV",
+      "style": "sha384-yJImFCrAhLH45qhVYnmA0hhKD3mhlIUN/nwWo7gNmwP8nnrH0CEBTGUTdyezdTct",
       "guard": "sha384-6u9Lhz6+3p78qU++HosPuSgG7CAMADuzUneZJYvrk07n+tVaFhh5Dm0MmDdhrTXK",
       "app": "sha384-UVvoukydPtNjiSQfMeQbMthWCz/sx8jOn8hSyOREgD2fxK3LHktjiFqZvorlzy8W",
       "interactive": "sha384-JSB+Sd6vwSoYrE5qYMxtALvia3Nb1LulmAymshAjxjNjVzbIPIEWQ5OIdCb9JCDR",
@@ -35,7 +35,7 @@
     "memorials": 30,
     "historical_stations": 136,
     "jetztzeit_profiles": 44,
-    "verified_jz_photos": 31,
+    "verified_jz_photos": 32,
     "podcasts": 17,
     "dach_collectives": 7,
     "combined_stations": 136,

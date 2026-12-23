@@ -129,11 +129,11 @@
     "code-noir-kolonialgesetze-1685": {
       "photo_rel": "assets/photos/code-noir-kolonialgesetze-1685.jpg",
       "width": 900,
-      "height": 507,
-      "label": "Wikimedia Commons (Guadeloupe in France 2016) · TUBS · CC BY-SA 3.0 de",
-      "license": "CC BY-SA 3.0 de",
-      "url": "https://commons.wikimedia.org/wiki/File:Guadeloupe_in_France_2016.svg",
-      "caption": "Guadeloupe in France 2016"
+      "height": 764,
+      "label": "Wikimedia Commons (Code Noir (Paris, 1743) (Historic New Orleans Collection 80-654-RL)) · Crawdad Blues · CC0",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Code_Noir_(Paris,_1743)_(Historic_New_Orleans_Collection_80-654-RL).jpg",
+      "caption": "Historische Ausgabe des Code Noir (Paris, 1743, Historic New Orleans Collection)"
     },
     "cointelpro-ueberwachung-buergerrechtsbewegung": {
       "photo_rel": "assets/photos/cointelpro-ueberwachung-buergerrechtsbewegung.jpg",
@@ -578,12 +578,12 @@
     },
     "tulsa-greenwood-1921": {
       "photo_rel": "assets/photos/tulsa-greenwood-1921.jpg",
-      "width": 720,
-      "height": 720,
-      "label": "Wikimedia Commons (Africa (orthographic projection)) · Martin23230 · CC BY-SA 3.0",
-      "license": "CC BY-SA 3.0",
-      "url": "https://commons.wikimedia.org/wiki/File:Africa_(orthographic_projection).svg",
-      "caption": "Africa (orthographic projection)"
+      "width": 900,
+      "height": 600,
+      "label": "Wikimedia Commons (Greenwood Cultural Center) · Marc Carlson from Tulsa, Oklahoma, USA · CC BY 2.0",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Greenwood_Cultural_Center.jpg",
+      "caption": "Greenwood Cultural Center im historischen Greenwood-Viertel, Tulsa (Oklahoma)"
     },
     "tuskegee-airmen-und-double-v": {
       "photo_rel": "assets/photos/tuskegee-airmen-und-double-v.jpg",
@@ -597,11 +597,11 @@
     "tuskegee-medizin-unrecht-1932": {
       "photo_rel": "assets/photos/tuskegee-medizin-unrecht-1932.jpg",
       "width": 900,
-      "height": 600,
-      "label": "Wikimedia Commons (Flag of Alabama) · Steve Hall · Public domain",
+      "height": 720,
+      "label": "Wikimedia Commons (Carnegie Library, Tuskegee Institute, Ala. 1906 retouched) · Detroit Publishing Company · Public domain",
       "license": "Public domain",
-      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Alabama.svg",
-      "caption": "Flag of Alabama"
+      "url": "https://commons.wikimedia.org/wiki/File:Carnegie_Library,_Tuskegee_Institute,_Ala._1906_retouched.jpg",
+      "caption": "Historisches Tuskegee Institute (Carnegie Library, Alabama)"
     },
     "un-dekade-menschen-afrikanischer-herkunft": {
       "photo_rel": "assets/photos/un-dekade-menschen-afrikanischer-herkunft.jpg",
@@ -615,11 +615,11 @@
     "un-gedenktag-und-ark-of-return-mahnmal": {
       "photo_rel": "assets/photos/un-gedenktag-und-ark-of-return-mahnmal.jpg",
       "width": 900,
-      "height": 600,
-      "label": "Wikimedia Commons (Flag of the United Nations) · See File history below for details. Denelson83, Zscout3 · Public domain",
-      "license": "Public domain",
-      "url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Nations.svg",
-      "caption": "Flag of the United Nations"
+      "height": 652,
+      "label": "Wikimedia Commons (United Nations slavery memorial) · DinoSoupCanada · CC BY-SA 4.0",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:United_Nations_slavery_memorial.png",
+      "caption": "The Ark of Return – Ständiges Mahnmal am Hauptsitz der Vereinten Nationen in New York"
     },
     "unabhaengigkeit-ghanas-1957": {
       "photo_rel": "assets/photos/unabhaengigkeit-ghanas-1957.jpg",
@@ -710,6 +710,15 @@
       "license": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Guildhall,_Londres,_Inglaterra,_2014-08-11,_DD_139.JPG",
       "caption": "Guildhall, Londres, Inglaterra, 2014-08-11, DD 139"
+    },
+    "red-summer-1919": {
+      "photo_rel": "assets/photos/red-summer-1919.jpg",
+      "width": 900,
+      "height": 683,
+      "label": "Wikimedia Commons (Silent Parade, 28 July 28, 1917, New York City) · Unknown authorUnknown author · Public domain",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Silent_Parade,_28_July_28,_1917,_New_York_City.jpg",
+      "caption": "Silent Protest Parade (NAACP, New York 1917 – gewaltfreier Protest gegen rassistische Gewalt)"
     }
   }
 }

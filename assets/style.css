@@ -10967,3 +10967,105 @@ button.tl-node__listen.is-playing-here {
     justify-self: start;
   }
 }
+
+/* --- 18. Foto-Anzeige & Museums-Galerie-Upgrade (Porträts, Hochformat-Matting, Slideshows) --- */
+.card > img {
+  object-position: center 15%;
+  transition: transform 340ms var(--ease-poster);
+}
+@media (hover: hover) {
+  .card:hover > img {
+    transform: scale(1.03);
+  }
+}
+
+.jz-card__portrait {
+  object-position: center 14%;
+}
+
+.event-card__media {
+  overflow: hidden;
+  position: relative;
+}
+.event-card__photo {
+  object-position: center 22%;
+  transition: transform 360ms var(--ease-poster);
+}
+@media (hover: hover) {
+  .event-card:hover .event-card__photo:not(.event-card__photo--tall) {
+    transform: scale(1.035);
+  }
+}
+/* Hochformat-Denkmäler & Dokumente niemals hart im 16:9-Format abschneiden */
+.event-card__photo--tall {
+  object-fit: contain;
+  object-position: center;
+  padding: 0.45rem;
+  background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, var(--torinoko) 78%);
+}
+
+/* Detail-Slideshows: Großzügiges Museums-Passepartout ohne Beschneidung + schwebender Vollbild-Button */
+.bhm-slideshow__slide {
+  grid-template-columns: minmax(250px, 390px) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.bhm-slideshow__img-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem;
+  background: var(--torinoko);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--person-accent, var(--yamabuki));
+  overflow: hidden;
+}
+body[data-section="memorials"] .bhm-slideshow__img-frame {
+  box-shadow: 4px 4px 0 rgba(28, 31, 51, 0.25);
+}
+.bhm-slideshow__img,
+.bhm-slideshow__img--wide {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 360px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+.bhm-slideshow__img-frame--portrait .bhm-slideshow__img {
+  max-block-size: 380px;
+  object-position: center top;
+}
+.bhm-slideshow__zoom-pill {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 4;
+  min-block-size: 38px;
+  padding: 0.34rem 0.78rem;
+  background: rgba(250, 247, 240, 0.95);
+  backdrop-filter: blur(6px);
+  font-size: 0.8rem;
+}
+.bhm-slideshow__img-col .photo-credit {
+  margin-top: 0.65rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--torinoko);
+  border: 1.5px solid var(--torinoko-deep);
+  border-radius: 10px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+@media (max-width: 760px) {
+  .bhm-slideshow__slide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .bhm-slideshow__img,
+  .bhm-slideshow__img--wide {
+    max-block-size: 300px;
+  }
+}
