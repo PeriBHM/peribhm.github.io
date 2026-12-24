@@ -1,6 +1,6 @@
 {
   "algorithm": "ZENSOR-3V",
-  "audited_at": "2026-12-22T23:35:32Z",
+  "audited_at": "2026-12-23T14:33:26Z",
   "reference_year": 2026,
   "jetztzeit": {
     "total_profiles": 44,
@@ -225,7 +225,7 @@
       "events_30_extra.json": 30,
       "gedenken_30.json": 30,
       "quiz-katalog-100.json": 100,
-      "photo_sources.json": 79
+      "photo_sources.json": 80
     },
     "issues_count": 0,
     "issues": []

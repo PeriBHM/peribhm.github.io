@@ -15,7 +15,7 @@
     "internationalTotal": 19,
     "podcastsTotal": 17,
     "dachCollectivesTotal": 7,
-    "verifiedWikimediaPhotos": 31
+    "verifiedWikimediaPhotos": 32
   },
   "dach_raum": [
     {
@@ -206,10 +206,12 @@
         "https://www.musicaustria.at/mwita-mataro-at-pavillon-im-mica-interview/"
       ],
       "photo": {
-        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
-        "reference_url": "https://www.lasvegasrecords.at/fileadmin/_processed_/5/4/csm_Mwita_by_Gabriel_Hyden_2__small___c28a9e0e66.jpeg",
-        "source": "Las Vegas Records / Gabriel Hyden",
-        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "01_Verifizierte_Fotos/mwita-mataro.jpg",
+        "wikimedia_file": "File:Mwita_Mataro_(2026).jpg",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Mwita_Mataro_(2026).jpg",
+        "license": "CC0",
+        "credit": "Ellior Sopper",
         "fsk": "FSK 0"
       }
     },

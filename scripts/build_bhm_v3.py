@@ -1655,7 +1655,8 @@ def render_slideshow_html(
                 f'''        <figure class="bhm-slideshow__slide bhm-slideshow__slide--photo" data-slide-index="{idx}">
           <div class="bhm-slideshow__img-col">
             <div class="bhm-slideshow__img-frame">
-              <img class="bhm-slideshow__img bhm-slideshow__img--wide" src="{esc(img_src)}" alt="{esc(img_alt)}" data-source-url="{esc(src_url)}" data-source-label="{esc(src_label)}" width="240" height="170" {img_prio} decoding="async">
+              <img class="bhm-slideshow__img bhm-slideshow__img--wide" src="{esc(img_src)}" alt="{esc(img_alt)}" data-source-url="{esc(src_url)}" data-source-label="{esc(src_label)}" width="640" height="440" {img_prio} decoding="async">
+              <button type="button" class="portrait-zoom-btn bhm-slideshow__zoom-pill" data-cyborg-zoom aria-label="Bild im Vollbild öffnen und zoomen">{POSTER_UI_ICONS["expand"]}<span>Vollbild</span></button>
             </div>{credit_html}
           </div>
           <figcaption class="bhm-slideshow__meta">
@@ -1686,8 +1687,9 @@ def render_slideshow_html(
         slides.append(
             f'''        <figure class="bhm-slideshow__slide" data-slide-index="{idx}">
           <div class="bhm-slideshow__img-col">
-            <div class="bhm-slideshow__img-frame">
-              <img class="bhm-slideshow__img" src="{asset_prefix}assets/portraits/{esc(ps)}.jpg" alt="Porträt von {esc(person['name'])}" data-source-url="{esc(src_url)}" data-source-label="{esc(src_label)}" width="180" height="240" {img_prio} decoding="async">
+            <div class="bhm-slideshow__img-frame bhm-slideshow__img-frame--portrait">
+              <img class="bhm-slideshow__img" src="{asset_prefix}assets/portraits/{esc(ps)}.jpg" alt="Porträt von {esc(person['name'])}" data-source-url="{esc(src_url)}" data-source-label="{esc(src_label)}" width="320" height="420" {img_prio} decoding="async">
+              <button type="button" class="portrait-zoom-btn bhm-slideshow__zoom-pill" data-cyborg-zoom aria-label="Porträt von {esc(person['name'])} im Vollbild öffnen und zoomen">{POSTER_UI_ICONS["expand"]}<span>Vollbild</span></button>
             </div>{credit_html}
           </div>
           <figcaption class="bhm-slideshow__meta">
@@ -1863,7 +1865,7 @@ def render_index_page(
         ev_photo = ev.get("photo")
         if ev_photo:
             ev_img_html = f'''          <figure class="event-card__media">
-            <img class="event-card__photo" src="{esc(ev_photo['photo_rel'])}" alt="{esc(ev['title'])}" data-source-url="{esc(ev_photo['url'])}" data-source-label="{esc(ev_photo['label'])}" width="420" height="236" loading="lazy" decoding="async">
+            <img class="event-card__photo{' event-card__photo--tall' if ev_photo.get('height', 0) > ev_photo.get('width', 0) else ''}" src="{esc(ev_photo['photo_rel'])}" alt="{esc(ev['title'])}" data-source-url="{esc(ev_photo['url'])}" data-source-label="{esc(ev_photo['label'])}" width="420" height="236" loading="lazy" decoding="async">
             <figcaption class="photo-credit photo-credit--card">Quelle: <a href="{esc(ev_photo['url'])}" target="_blank" rel="noopener noreferrer">{esc(ev_photo['license'])} ↗</a></figcaption>
           </figure>'''
         elif ev["related_people"] and ev["related_people"][0] in people_by_slug:
@@ -2251,7 +2253,7 @@ def render_events_index_page(
         ev_photo = ev.get("photo")
         if ev_photo:
             ev_img_html = f'''        <figure class="event-card__media">
-          <img class="event-card__photo" src="../{esc(ev_photo['photo_rel'])}" alt="{esc(ev['title'])}" data-source-url="{esc(ev_photo['url'])}" data-source-label="{esc(ev_photo['label'])}" width="420" height="236" {img_prio} decoding="async">
+          <img class="event-card__photo{' event-card__photo--tall' if ev_photo.get('height', 0) > ev_photo.get('width', 0) else ''}" src="../{esc(ev_photo['photo_rel'])}" alt="{esc(ev['title'])}" data-source-url="{esc(ev_photo['url'])}" data-source-label="{esc(ev_photo['label'])}" width="420" height="236" {img_prio} decoding="async">
           <figcaption class="photo-credit photo-credit--card">Quelle: <a href="{esc(ev_photo['url'])}" target="_blank" rel="noopener noreferrer">{esc(ev_photo['license'])} ↗</a></figcaption>
         </figure>'''
         elif ev["related_people"]:
@@ -2619,7 +2621,7 @@ def render_memorials_index_page(
         m_photo = m.get("photo")
         if m_photo:
             m_img_html = f'''        <figure class="event-card__media">
-          <img class="event-card__photo" src="../{esc(m_photo['photo_rel'])}" alt="{esc(m['title'])}" data-source-url="{esc(m_photo['url'])}" data-source-label="{esc(m_photo['label'])}" width="420" height="236" {img_prio} decoding="async">
+          <img class="event-card__photo{' event-card__photo--tall' if m_photo.get('height', 0) > m_photo.get('width', 0) else ''}" src="../{esc(m_photo['photo_rel'])}" alt="{esc(m['title'])}" data-source-url="{esc(m_photo['url'])}" data-source-label="{esc(m_photo['label'])}" width="420" height="236" {img_prio} decoding="async">
           <figcaption class="photo-credit photo-credit--card">Quelle: <a href="{esc(m_photo['url'])}" target="_blank" rel="noopener noreferrer">{esc(m_photo['license'])} ↗</a></figcaption>
         </figure>'''
         elif m["related_people"]:
@@ -5649,7 +5651,7 @@ def verify_site(people: list, events: list, memorials: list, sri: dict[str, str]
     portrait_files = list((REPO_DIR / "assets" / "portraits").glob("*.jpg"))
     jz_files = list((REPO_DIR / "assets" / "jetztzeit").glob("*.jpg"))
     assert len(portrait_files) == 56, f"Erwartet 56 Portraits, gefunden {len(portrait_files)}"
-    assert len(jz_files) == 31, f"Erwartet 31 Jetztzeit-JPGs, gefunden {len(jz_files)}"
+    assert len(jz_files) == 32, f"Erwartet 32 Jetztzeit-JPGs, gefunden {len(jz_files)}"
 
     audio_wcs = [len(p["audio_script"].split()) for p in people]
     print(f"VERIFIED {len(html_files)} generated HTML files (+ {len(manifest_lines)} files in SHA-256 manifest):")
@@ -5666,7 +5668,7 @@ def verify_site(people: list, events: list, memorials: list, sri: dict[str, str]
     print(f"  CYBORG security issues: {len(security_issues)}")
     print(f"  QR PNGs intact        : {len(qr_files)}/26 + {len(qr_ext_files)}/30 erweitert + {len(qr_spec_files)}/5 spezial")
     print(f"  Portrait JPGs intact  : {len(portrait_files)}/56")
-    print(f"  Jetztzeit JPGs intact : {len(jz_files)}/31")
+    print(f"  Jetztzeit JPGs intact : {len(jz_files)}/32")
 
     if broken_links:
         raise RuntimeError(f"Broken links found: {broken_links[:10]}")
