@@ -40,7 +40,7 @@ CSP_POLICY = (
     "style-src 'self' 'unsafe-inline'; "
     "img-src 'self' data:; "
     "font-src 'self'; "
-    "connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; "
+    "connect-src 'self'; "
     "object-src 'none'; "
     "base-uri 'none'; "
     "form-action 'none'; "
@@ -2964,8 +2964,8 @@ def render_privacy_page(n_people: int, n_events: int, sri: dict[str, str], n_mem
           <p class="privacy-badge-card__desc">Verschlüsselte Übertragung, strikte Skript-Sperre &amp; kryptografische Asset-Prüfung.</p>
         </div>
         <div class="privacy-badge-card">
-          <p class="privacy-badge-card__title">Regionaler Schutz (Wien &amp; Umgebung)</p>
-          <p class="privacy-badge-card__desc">Datensparsame Geo-IP-Prüfung (65-km-Radius um Wien, AT) ohne IP-Speicherung.</p>
+          <p class="privacy-badge-card__title">Weltweit frei zugänglich</p>
+          <p class="privacy-badge-card__desc">Kein Standort- oder Geo-IP-Gate – 0 externe API-Abfragen, 100&nbsp;% lokal im Browser.</p>
         </div>
         <div class="privacy-badge-card">
           <p class="privacy-badge-card__title">24/7-Integritätsmonitoring</p>
@@ -2988,7 +2988,7 @@ def render_privacy_page(n_people: int, n_events: int, sri: dict[str, str], n_mem
       </p>
       <ul>
         <li><strong>Durchgängige HTTPS-Verschlüsselung (TLS):</strong> Sämtliche Seiten und Assets werden ausschließlich verschlüsselt ausgeliefert; unverschlüsselte HTTP-Anfragen werden automatisch auf HTTPS umgeleitet.</li>
-        <li><strong>Content Security Policy (CSP):</strong> Verhindert die Ausführung nicht autorisierter Skripte (<code>script-src 'self'</code>), sperrt Plugins (<code>object-src 'none'</code>), schützt gegen Base-Tag-Manipulation (<code>base-uri 'none'</code>) sowie Formular-Datenabfluss (<code>form-action 'none'</code>) und erzwingt HTTPS.</li>
+        <li><strong>Content Security Policy (CSP):</strong> Verhindert die Ausführung nicht autorisierter Skripte (<code>script-src 'self'</code>), sperrt externe Hintergrundverbindungen (<code>connect-src 'self'</code>), sperrt Plugins (<code>object-src 'none'</code>), schützt gegen Base-Tag-Manipulation (<code>base-uri 'none'</code>) sowie Formular-Datenabfluss (<code>form-action 'none'</code>) und erzwingt HTTPS.</li>
         <li><strong>Subresource Integrity (SHA-384):</strong> Alle Stylesheets und Skripte tragen kryptografische SHA-384-Prüfsummen, damit der Browser manipulierte Dateien sofort blockiert.</li>
         <li><strong>Referrer-Schutz (<code>no-referrer</code>):</strong> Beim Klick auf externe Quellen-, Podcast- oder Vereinslinks wird deine Herkunftsadresse nicht an Drittseiten übermittelt; externe Links öffnen sicher mit <code>rel="noopener noreferrer"</code>.</li>
       </ul>
@@ -3010,20 +3010,15 @@ def render_privacy_page(n_people: int, n_events: int, sri: dict[str, str], n_mem
       </p>
     </section>
 
-    <section class="privacy-section" aria-labelledby="sec-geolocation">
-      <h2 id="sec-geolocation">3. Regionaler Zugangsschutz (Österreich – Wien &amp; Umgebung)</h2>
+    <section class="privacy-section" aria-labelledby="sec-access">
+      <h2 id="sec-access">3. Weltweit offener Zugang ohne Standortprüfung</h2>
       <p>
-        Diese digitale Ausstellung ist gezielt für Besucher:innen in <strong>Wien und Umgebung (Österreich,
-        Radius 65&nbsp;km um das Wiener Stadtzentrum)</strong> freigeschaltet (Stand: Dezember 2026). Zur Umsetzung dieses regionalen
-        Zugangsschutzes prüft das lokale Schutzmodul (<code>assets/cyborg-guard.js</code>) beim Aufruf einer
-        Ausstellungsseite über eine verschlüsselte HTTPS-Abfrage die ungefähre geografische Region deiner
-        Verbindung (Rechtsgrundlage: berechtigtes Interesse an Zugriffsschutz und Missbrauchsabwehr gemäß
-        Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO).
+        Diese digitale Ausstellung ist <strong>weltweit frei zugänglich</strong>. Es gibt kein standortbezogenes
+        Zugangsgate, keine Geo-IP-Abfragen und keinerlei automatische Verbindungen zu externen Drittservern.
       </p>
       <ul>
-        <li><strong>Parallele Abfrage (<code>Promise.any</code>, ohne Cookies &amp; ohne Referrer):</strong> <code>get.geojs.io</code>, <code>ipwho.is</code> und <code>ipapi.co</code> werden parallel mit kurzem Timeout (2,5&nbsp;s) abgefragt; sobald der erste Dienst ein gültiges Ergebnis liefert, werden die übrigen Abfragen sofort abgebrochen.</li>
-        <li><strong>Keine dauerhafte IP-Speicherung:</strong> Deine IP-Adresse wird von unserer Webseite zu keinem Zeitpunkt gespeichert oder protokolliert. Lediglich das Prüfergebnis (Zulassungsstatus und grober Regionscode, z.&nbsp;B. <code>AT · Vienna</code>) wird für 30&nbsp;Minuten im flüchtigen <code>sessionStorage</code> (Schlüssel <code>cyborg_geo_v1</code>) zwischengespeichert und beim Schließen des Tabs automatisch gelöscht.</li>
-        <li><strong>Immer zugängliche Datenschutzseite:</strong> Diese Seite (<code>datenschutz/</code>) ist bewusst von der regionalen Sperre ausgenommen, damit die Datenschutzinformationen jederzeit weltweit abrufbar bleiben.</li>
+        <li><strong>Strikte Verbindungs-Isolation (<code>connect-src 'self'</code>):</strong> Die Content Security Policy blockiert jegliche Hintergrund-Netzwerkanfragen an fremde Domains direkt im Browser.</li>
+        <li><strong>Keine Standort- oder IP-Auswertung:</strong> Das Schutzmodul (<code>assets/cyborg-guard.js</code>) prüft ausschließlich die verschlüsselte HTTPS-Verbindung und liest weder Standortdaten noch IP-Adressen aus.</li>
       </ul>
     </section>
 
@@ -3041,10 +3036,9 @@ def render_privacy_page(n_people: int, n_events: int, sri: dict[str, str], n_mem
       </ul>
       <p>
         Zusätzlich speichert dein Browser ein rein <strong>lokales, datensparsames Sitzungsprotokoll</strong>
-        (<code>cyborg_visit_log</code> im <code>localStorage</code>: Zeitstempel, besuchter Seitenpfad,
-        Prüfstatus <code>allowed</code>/<code>blocked</code> und grober Regionscode – <strong>keine IP-Adresse,
-        keine personenbezogenen Daten</strong>). Diese Daten verbleiben ausschließlich auf deinem Gerät und
-        können hier jederzeit eingesehen und vollständig gelöscht werden:
+        (<code>cyborg_visit_log</code> im <code>localStorage</code>: Zeitstempel und besuchter Seitenpfad –
+        <strong>keine IP-Adresse, kein Standort, keine personenbezogenen Daten</strong>). Diese Daten verbleiben
+        ausschließlich auf deinem Gerät und können hier jederzeit eingesehen und vollständig gelöscht werden:
       </p>
       <div id="cyborg-local-log-summary" class="privacy-log-box" aria-live="polite">
         <p class="privacy-log-box__stats">Lokales Browser-Protokoll wird geladen …</p>

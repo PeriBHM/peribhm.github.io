@@ -166,7 +166,7 @@ const jetztzeitHtml = `<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://get.geojs.io https://ipwho.is https://ipapi.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <title>Jetztzeit: 44 Stimmen, 17 Podcasts &amp; 7 Kollektive – Black History Month</title>
   <meta name="description" content="Black History Month in der Jetztzeit: 44 zeitgenössische Schwarze Persönlichkeiten, Aktivist:innen &amp; Creator aus Österreich, Deutschland, der Schweiz und weltweit, plus 17 Podcasts und 7 DACH-Kollektive (FSK 0).">

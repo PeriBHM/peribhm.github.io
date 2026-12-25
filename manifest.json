@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T14:33:28Z",
+  "generated_at": "2026-12-24T22:47:09Z",
   "base_url": "https://peribhm.github.io",
   "pages": {
     "explore_url": "https://peribhm.github.io/entdecken/",
@@ -16,8 +16,8 @@
     "privacy_url": "https://peribhm.github.io/datenschutz/",
     "integrity_manifest": "security/integrity-manifest.sha256",
     "sri_sha384": {
-      "style": "sha384-+vHBe1W3ftd8tyoNqfeg/xqZ/uZaph+ZaNRI2Mkm2jOxwyullm/EbvJo9qgqPNij",
-      "guard": "sha384-6u9Lhz6+3p78qU++HosPuSgG7CAMADuzUneZJYvrk07n+tVaFhh5Dm0MmDdhrTXK",
+      "style": "sha384-UD+Fyf+GgeiLP7ToFiU9J++VeQEtlh57EL6bSWfTJxeL8zwT4F5G93h7inS/sSCm",
+      "guard": "sha384-NrSkPHroW6y2MBDA0uv/hnDMAKCcp7TPSxPrDvC80uYS714l0crwJBoF2oh7tDia",
       "app": "sha384-UVvoukydPtNjiSQfMeQbMthWCz/sx8jOn8hSyOREgD2fxK3LHktjiFqZvorlzy8W",
       "interactive": "sha384-JSB+Sd6vwSoYrE5qYMxtALvia3Nb1LulmAymshAjxjNjVzbIPIEWQ5OIdCb9JCDR",
       "worldmap3d": "sha384-+9ZeNvNyieB2Ezoup0wZoZCOkmKwUQZE1YTjMaYcJMGPGe+SBwuLZvIWMiMnd+gJ",
