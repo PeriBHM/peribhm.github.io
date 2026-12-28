@@ -15,7 +15,7 @@
     "internationalTotal": 19,
     "podcastsTotal": 17,
     "dachCollectivesTotal": 7,
-    "verifiedWikimediaPhotos": 32
+    "verifiedWikimediaPhotos": 33
   },
   "dach_raum": [
     {
@@ -196,7 +196,7 @@
       ],
       "key_works": [
         "Co-Regisseur & Hauptprotagonist der Erfolgs-Dokumentation „Austroschwarz“ (2025, über 10.000 Kinobesucher:innen in Österreich)",
-        "Frontmann der Wiener Indie-Band At Pavillon & Solo-Debütalbum „Austrodrama“ (Herbst 2026)",
+        "Frontmann der Wiener Indie-Band At Pavillon & Solo-Debütalbum „Austrodrama“ (Oktober 2026)",
         "Mitglied im Diversity-Beirat von Waves Vienna & Co-Initiator für Diversität auf österreichischen Bühnen"
       ],
       "summary": "Verbindet mit der gefeierten Doku „Austroschwarz“ (2025) und seiner Musik Schwarze österreichische Lebensrealitäten mit Popkultur und macht strukturellen Alltagsrassismus einem breiten Publikum zugänglich.",
@@ -397,7 +397,7 @@
       "key_works": [
         "YouTube-Kanal Tariks Genderkrise (Satire & Aufklärung zu Rassismus, Feminismus, Queerfeindlichkeit)",
         "Host bei Jäger & Sammler (funk) und deep und deutlich (NDR)",
-        "ARD-Dokuformat A Glamorous Takeover (seit 2022) über queere Subkulturen"
+        "ARD-Dokuformat A Glamorous Takeover (2022, Miniserie) über queere Subkulturen"
       ],
       "summary": "Sichtbare Schwarze queere Medienpersönlichkeit im deutschsprachigen Raum (studierte Publizistik & Gender Studies an der Uni Wien), die mit Humor und Haltung gegen Rassismus und Hass im Netz antritt.",
       "sources": [
@@ -460,7 +460,7 @@
       "region": "DACH – Deutschland (Schleswig-Holstein)",
       "country": "DE",
       "born": "15.11.1992 (Neumünster; malische Eltern)",
-      "role": "Politikerin (Bündnis 90/Die Grünen), Autorin & Antirassismus-Stimme",
+      "role": "Sozialministerin (seit Juni 2022) & stellv. Ministerpräsidentin von Schleswig-Holstein (seit Aug. 2024)",
       "categories": [
         "Politik & Repräsentation",
         "Antirassismus",
@@ -472,6 +472,7 @@
         "Bücher"
       ],
       "key_works": [
+        "Seit August 2024 stellvertretende Ministerpräsidentin von Schleswig-Holstein (seit Juni 2022 Sozialministerin)",
         "Erste afrodeutsche Landtagsvizepräsidentin (2019) und erste Schwarze Ministerin in Deutschland (seit Juni 2022, Sozialministerin Schleswig-Holstein)",
         "Schwerpunkte: Antirassismus, Gleichstellung, Jugend-, Migrations- und Queerpolitik"
       ],
@@ -1246,10 +1247,12 @@
         "https://conceptuallyspeaking.buzzsprout.com/1073776/episodes/11158110-f-d-signifier-talks-pop-culture-sociology-and-the-pedagogy-of-youtube"
       ],
       "photo": {
-        "status": "OFFICIAL_PRESS_REFERENCE_ONLY",
-        "reference_url": "https://news.thepublishpress.com/p/a-convo-with-fd-signifier",
-        "source": "The Publish Press / YouTube",
-        "license_note": "Offizielle Presse-/Profilquelle; vor Web-Veröffentlichung Rechte prüfen bzw. CC-Foto ergänzen.",
+        "status": "VERIFIED_WIKIMEDIA_DOWNLOADED",
+        "local_file": "assets/jetztzeit/fd-signifier.jpg",
+        "wikimedia_file": "File:F.D_Signifier_2021.png",
+        "description_url": "https://commons.wikimedia.org/wiki/File:F.D_Signifier_2021.png",
+        "license": "CC BY 3.0",
+        "credit": "Joe Lewis",
         "fsk": "FSK 0"
       }
     },
@@ -1272,7 +1275,7 @@
       ],
       "key_works": [
         "Why I'm No Longer Talking to White People About Race (2017; über 1 Mio. verkaufte Exemplare; erste Schwarze britische Autorin auf Platz 1 der UK-Buchcharts)",
-        "Preisgekrönter Podcast About Race with Reni Eddo-Lodge (seit 2018)",
+        "Preisgekrönter Podcast About Race with Reni Eddo-Lodge (2018, Archiv)",
         "Projekt City of Women London (2020/2022) & Gründung des Verlagsimprints Monument Books (2024)"
       ],
       "summary": "Meilenstein-Autorin und Podcasterin des modernen europäischen Antirassismus und Feminismus.",
@@ -1953,7 +1956,7 @@
       "name": "Bla*Sh – Netzwerk Schwarzer Frauen Schweiz",
       "region": "CH",
       "focus": "Vernetzung, Empowerment & Sichtbarkeit Schwarzer Frauen in der Schweiz",
-      "url": "https://histnoire.ch/material/blash/",
+      "url": "https://blash-netzwerk.ch/",
       "slug": "blash",
       "member_slugs": []
     },

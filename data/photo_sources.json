@@ -720,5 +720,33 @@
       "url": "https://commons.wikimedia.org/wiki/File:Silent_Parade,_28_July_28,_1917,_New_York_City.jpg",
       "caption": "Silent Protest Parade (NAACP, New York 1917 – gewaltfreier Protest gegen rassistische Gewalt)"
     }
+  },
+  "red-summer-1919": {
+    "file": "assets/photos/red-summer-1919.jpg",
+    "wikimedia_file": "File:Red_Summer_1919.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Red_Summer_1919.jpg",
+    "author": "Chicago Tribune staff 1919",
+    "license": "Public domain"
+  },
+  "tulsa-greenwood-1921": {
+    "file": "assets/photos/tulsa-greenwood-1921.jpg",
+    "wikimedia_file": "File:Tulsariotpostcard2.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tulsariotpostcard2.jpg",
+    "author": "Undetermined",
+    "license": "Public domain"
+  },
+  "tuskegee-medizin-unrecht-1932": {
+    "file": "assets/photos/tuskegee-medizin-unrecht-1932.jpg",
+    "wikimedia_file": "File:Tuskegee_syphilis_experiment_venipuncture.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tuskegee_syphilis_experiment_venipuncture.jpg",
+    "author": "Centers for Disease Control and Prevention",
+    "license": "Public domain"
+  },
+  "un-gedenktag-und-ark-of-return-mahnmal": {
+    "file": "assets/photos/un-gedenktag-und-ark-of-return-mahnmal.jpg",
+    "wikimedia_file": "File:United_Nations_slavery_memorial.png",
+    "source_url": "https://commons.wikimedia.org/wiki/File:United_Nations_slavery_memorial.png",
+    "author": "DinoSoupCanada",
+    "license": "CC BY-SA 4.0"
   }
 }

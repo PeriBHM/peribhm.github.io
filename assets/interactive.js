@@ -1,5 +1,5 @@
 /* Interaktive Museums-Erlebnismodule (Progressive Enhancement & CSP-sicher):
-   - Feature A: Zeitreise – Gesamt-Zeitstrahl mit gemeinsamem Epoche×Ort-Filter (76 Stationen)
+   - Feature A: Zeitreise – Gesamt-Zeitstrahl mit gemeinsamem Epoche×Ort-Filter (136 Stationen)
    (Das Ausstellungs-Quiz lebt seit Dezember 2026 als eigene Quiz-App in assets/quizapp.js.)
 */
 

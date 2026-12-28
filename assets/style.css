@@ -11095,3 +11095,186 @@ svg.poster-emblem {
   right: 0.75rem !important;
   bottom: 0.75rem !important;
 }
+
+/* --- 20. MA-Upgrade: Mobbin-Karten-Polish (/jetztzeit/), Audio-Speed/Transkript & Scroll-Komfort --- */
+html {
+  scroll-padding-top: 84px;
+}
+
+/* Kombinierter Themen-Filter unter den Regions-Pills (/jetztzeit/) */
+.filter-pills--topics {
+  margin-top: 0.5rem;
+  padding-top: 0.55rem;
+  border-top: 1.5px dashed var(--torinoko-deep);
+}
+.filter-pill--sub {
+  min-block-size: 36px;
+  padding: 0.26rem 0.78rem;
+  font-size: 0.78rem;
+  background: var(--washi-bright);
+  border-width: 1.5px;
+}
+.filter-pill--sub[aria-pressed="true"] {
+  background: var(--kachi);
+  border-color: var(--kachi);
+  color: var(--washi);
+  box-shadow: 2px 2px 0 var(--karashi);
+}
+
+/* Aufgeräumte /jetztzeit/-Karten: 2-Zeilen-Clamp, kompakte Tags & klappbare Werke/Quellen */
+.jz-card__summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.jz-tag--more {
+  background: var(--ink);
+  color: var(--washi);
+  border-color: var(--ink);
+  font-weight: 800;
+}
+.jz-more {
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1.5px dashed var(--torinoko-deep);
+}
+.jz-more__sum {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  cursor: pointer;
+  padding: 0.32rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--kachi);
+  background: var(--torinoko);
+  color: var(--kachi);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.jz-more__sum::-webkit-details-marker {
+  display: none;
+}
+.jz-more__sum:hover {
+  background: var(--washi-bright);
+  transform: translateY(-1px);
+}
+.jz-more__sum:focus-visible {
+  outline: 3px solid var(--card-primary, var(--bengara));
+  outline-offset: 2px;
+}
+.jz-more[open] > .jz-more__sum {
+  background: var(--kachi);
+  color: var(--washi);
+}
+.jz-more__body {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.jz-card__foot {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1.5px solid var(--torinoko-deep);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* Veredelte Washi-Editorial-Porträtkarten für Profile ohne freies CC-Foto */
+.jz-card__stage--monogram {
+  background: radial-gradient(circle at 22% 18%, #FFFDF8 0%, var(--torinoko) 66%, #E6DBC2 100%) !important;
+  border-bottom: 2px solid var(--torinoko-deep);
+}
+.jz-card__stage--monogram .jz-monogram-seal__ring {
+  background: var(--washi-bright);
+  border: 2.5px solid var(--card-primary, var(--kachi));
+  box-shadow: 0 0 0 4px var(--card-accent, var(--yamabuki)), 0 8px 20px rgba(28, 31, 51, 0.12);
+}
+.jz-card__stage--monogram .jz-monogram-seal__letters {
+  color: var(--kachi);
+}
+.jz-card__stage--monogram .jz-monogram-seal__code {
+  color: var(--card-primary, var(--tokiwa));
+  font-weight: 900;
+}
+
+/* Audio-Dock: Speed, ±15s Skip & klappbares Live-Transkript (Spotify + SuperHi Pattern) */
+.tl-audio__skip,
+.tl-audio__speed {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tl-transcript {
+  margin-top: 0.15rem;
+  padding-top: 0.4rem;
+  border-top: 1.5px dashed var(--torinoko-deep);
+}
+.tl-transcript__sum {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink);
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-badge);
+  border: 1.5px solid var(--ink);
+  background: var(--torinoko);
+  list-style: none;
+}
+.tl-transcript__sum::-webkit-details-marker {
+  display: none;
+}
+.tl-transcript[open] > .tl-transcript__sum {
+  background: var(--ink);
+  color: var(--washi);
+}
+.tl-transcript__list {
+  margin-top: 0.5rem;
+  max-block-size: 205px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-inline-end: 0.25rem;
+}
+.tl-transcript__cue {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: baseline;
+  text-align: left;
+  padding: 0.36rem 0.55rem;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.tl-transcript__cue:hover {
+  background: var(--torinoko);
+}
+.tl-transcript__cue.is-current {
+  background: #FFF7DE;
+  border-color: var(--torinoko-deep);
+  border-left-color: var(--enji);
+  font-weight: 700;
+}
+.tl-transcript__time {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--kachi-soft);
+  font-variant-numeric: tabular-nums;
+}

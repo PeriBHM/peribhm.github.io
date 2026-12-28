@@ -341,6 +341,8 @@
   let audioEl = null;
   let autoFollow = true;
   let showCaptions = true;
+  const SPEED_STEPS = [1, 1.25, 1.5, 0.8];
+  let speedIdx = 0;
   let currentSegKey = "";
   let currentNarratedIdx = -1;
   let lastCueText = "";
@@ -353,6 +355,8 @@
   let audioErrorMessage = "";
   let lastRetryTime = 0;
   const audioStopChipEls = [];
+  const transcriptCueEls = [];
+  let activeTranscriptCueIdx = -1;
 
   function getActiveTrack() {
     if (!tourAudio) return null;
@@ -476,6 +480,11 @@
       if (audioDockRefs.retryBtn) {
         audioDockRefs.retryBtn.textContent = isEn ? "Retry" : "Erneut laden";
       }
+      if (audioDockRefs.transcriptSum) {
+        audioDockRefs.transcriptSum.textContent = isEn
+          ? "Show transcript"
+          : "Transkript anzeigen";
+      }
     }
 
     if (audioDockRefs.heroAudioBtn) {
@@ -510,6 +519,29 @@
       } else if (hideCap && lastCueText !== "") {
         lastCueText = "";
         audioDockRefs.captionTextEl.textContent = "";
+      }
+    }
+
+    // Aktiven Cue im klappbaren Transkript synchron hervorheben
+    if (transcriptCueEls.length && Array.isArray(track.cues)) {
+      let nextCueIdx = -1;
+      for (let i = 0; i < track.cues.length; i++) {
+        const c = track.cues[i];
+        if (cur >= c[0] && cur <= c[1]) {
+          nextCueIdx = i;
+          break;
+        }
+      }
+      if (nextCueIdx !== activeTranscriptCueIdx) {
+        if (activeTranscriptCueIdx >= 0 && transcriptCueEls[activeTranscriptCueIdx]) {
+          transcriptCueEls[activeTranscriptCueIdx].classList.remove("is-current");
+          transcriptCueEls[activeTranscriptCueIdx].removeAttribute("aria-current");
+        }
+        activeTranscriptCueIdx = nextCueIdx;
+        if (nextCueIdx >= 0 && transcriptCueEls[nextCueIdx]) {
+          transcriptCueEls[nextCueIdx].classList.add("is-current");
+          transcriptCueEls[nextCueIdx].setAttribute("aria-current", "true");
+        }
       }
     }
 
@@ -619,6 +651,7 @@
     currentSegKey = "";
     lastCueText = "";
     audioEl.src = nextTrack.src;
+    audioEl.playbackRate = SPEED_STEPS[speedIdx];
 
     if (audioDockRefs) {
       audioDockRefs.langBtns.forEach((b) => {
@@ -627,6 +660,7 @@
         b.classList.toggle("is-active", active);
       });
       rebuildStopChips();
+      rebuildTranscript();
     }
 
     const targetTime = ratio > 0.01 ? ratio * (nextTrack.duration || 50) : 0;
@@ -657,6 +691,34 @@
       chip.addEventListener("click", () => jumpAudioTo(seg.start, true));
       audioStopChipEls.push(chip);
       audioDockRefs.stopsWrap.append(chip);
+    });
+  }
+
+  function rebuildTranscript() {
+    if (!audioDockRefs || !audioDockRefs.transcriptList || !audioDockRefs.transcriptDetails) return;
+    const track = getActiveTrack();
+    transcriptCueEls.length = 0;
+    activeTranscriptCueIdx = -1;
+    audioDockRefs.transcriptList.replaceChildren();
+    if (!track || !Array.isArray(track.cues) || !track.cues.length) {
+      audioDockRefs.transcriptDetails.hidden = true;
+      return;
+    }
+    audioDockRefs.transcriptDetails.hidden = false;
+    track.cues.forEach((cue, idx) => {
+      const startSec = Number(cue[0]) || 0;
+      const cueLine = String(cue[2] || "").trim();
+      if (!cueLine) return;
+      const btn = el("button", {
+        type: "button",
+        class: "tl-transcript__cue",
+        "data-cue-idx": String(idx),
+      },
+        el("span", { class: "tl-transcript__time" }, formatTime(startSec)),
+        el("span", { class: "tl-transcript__text" }, cueLine));
+      btn.addEventListener("click", () => jumpAudioTo(startSec, true));
+      transcriptCueEls[idx] = btn;
+      audioDockRefs.transcriptList.append(btn);
     });
   }
 
@@ -724,6 +786,47 @@
       syncAudioUI(false);
     });
 
+    const skipBackBtn = el("button", {
+      type: "button",
+      class: "tl-audio__pill tl-audio__skip",
+      title: "15 Sekunden zurückspringen",
+      "aria-label": "15 Sekunden zurück",
+    }, "↺ 15s");
+    skipBackBtn.addEventListener("click", () => {
+      const nextT = Math.max(0, (audioEl.currentTime || 0) - 15);
+      jumpAudioTo(nextT, !audioEl.paused && !audioEl.ended);
+    });
+
+    const skipFwdBtn = el("button", {
+      type: "button",
+      class: "tl-audio__pill tl-audio__skip",
+      title: "15 Sekunden vorspringen",
+      "aria-label": "15 Sekunden vor",
+    }, "15s ↻");
+    skipFwdBtn.addEventListener("click", () => {
+      const tr = getActiveTrack();
+      const maxD = Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : (tr?.duration || 60);
+      const nextT = Math.min(maxD, (audioEl.currentTime || 0) + 15);
+      jumpAudioTo(nextT, !audioEl.paused && !audioEl.ended);
+    });
+
+    const formatSpeedLabel = (rate) => `${String(rate).replace(".", ",")}×`;
+    const speedBtn = el("button", {
+      type: "button",
+      class: "tl-audio__pill tl-audio__speed",
+      title: "Abspielgeschwindigkeit wechseln (1× / 1,25× / 1,5× / 0,8×)",
+      "aria-label": "Abspielgeschwindigkeit: 1×",
+    }, formatSpeedLabel(SPEED_STEPS[speedIdx]));
+    speedBtn.addEventListener("click", () => {
+      speedIdx = (speedIdx + 1) % SPEED_STEPS.length;
+      const rate = SPEED_STEPS[speedIdx];
+      audioEl.playbackRate = rate;
+      const lbl = formatSpeedLabel(rate);
+      speedBtn.textContent = lbl;
+      speedBtn.setAttribute("aria-label", `Abspielgeschwindigkeit: ${lbl}`);
+      speedBtn.classList.toggle("is-active", rate !== 1);
+    });
+
     const firstSeg = Array.isArray(initTrack.segments) ? initTrack.segments[0] : null;
     const focusYear = el("span", { class: "tl-audio__focus-year" }, firstSeg?.year || tour.span || "");
     const focusLabel = el("span", { class: "tl-audio__focus-label" }, firstSeg?.label || tour.title);
@@ -785,6 +888,10 @@
       retryBtn
     );
 
+    const transcriptSum = el("summary", { class: "tl-transcript__sum" }, "Transkript anzeigen");
+    const transcriptList = el("div", { class: "tl-transcript__list", role: "list" });
+    const transcriptDetails = el("details", { class: "tl-transcript" }, transcriptSum, transcriptList);
+
     const dock = el("section", {
       id: "tl-audio-dock",
       class: "tl-audio-dock",
@@ -794,10 +901,11 @@
         playBtn,
         el("div", { class: "tl-audio__progress-row" }, scrub, timeEl),
         el("div", { class: "tl-audio__pills", role: "group", "aria-label": "Audio-Optionen" },
-          langDeBtn, langEnBtn, followBtn, ccBtn)),
+          skipBackBtn, skipFwdBtn, speedBtn, langDeBtn, langEnBtn, followBtn, ccBtn)),
       el("div", { class: "tl-audio__subrow" }, focusBtn, stopsWrap),
       errorBox,
-      captionEl);
+      captionEl,
+      transcriptDetails);
 
     audioDockRefs = {
       dock,
@@ -805,6 +913,7 @@
       heroAudioBtn,
       followBtn,
       ccBtn,
+      speedBtn,
       langBtns: [langDeBtn, langEnBtn],
       focusBtn,
       focusYear,
@@ -817,13 +926,21 @@
       errorBox,
       errorText,
       retryBtn,
+      transcriptDetails,
+      transcriptSum,
+      transcriptList,
     };
 
     rebuildStopChips();
+    rebuildTranscript();
 
     audioEl.addEventListener("timeupdate", () => syncAudioUI(false));
-    audioEl.addEventListener("loadedmetadata", () => syncAudioUI(false));
+    audioEl.addEventListener("loadedmetadata", () => {
+      audioEl.playbackRate = SPEED_STEPS[speedIdx];
+      syncAudioUI(false);
+    });
     audioEl.addEventListener("play", () => {
+      audioEl.playbackRate = SPEED_STEPS[speedIdx];
       setAudioError("");
       syncAudioUI(false);
     });

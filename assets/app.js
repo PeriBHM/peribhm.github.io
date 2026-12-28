@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initActiveNavCentering();
   initFilterPillsScrollAffordance();
   initOverviewFilters();
+  initGlobalSearchShortcut();
   initShareButton();
   initScrollProgressFallback();
   initPrintButton();
@@ -252,7 +253,8 @@ function initPrintButton() {
 function initOverviewFilters() {
   const searchInput = document.getElementById("search-input");
   const clearBtn = document.getElementById("search-clear-btn");
-  const filterButtons = Array.from(document.querySelectorAll(".filter-pill"));
+  const filterButtons = Array.from(document.querySelectorAll(".filter-pill[data-filter]"));
+  const topicButtons = Array.from(document.querySelectorAll(".filter-pill[data-topic-filter]"));
   const grid = document.querySelector("[data-filter-grid]");
   const statusEl = document.getElementById("results-status");
   const emptyEl = document.getElementById("empty-state");
@@ -268,9 +270,23 @@ function initOverviewFilters() {
   );
   allowedCategories.add("alle");
 
+  const allowedTopics = new Set(
+    topicButtons.map((btn) => btn.dataset.topicFilter || "").filter(Boolean)
+  );
+  allowedTopics.add("alle");
+
+  const TOPIC_PATTERNS = {
+    antirassismus: /antirassism|rassismuskrit|black lives|black voices|empowerment|dekolonial/i,
+    feminismus: /feminism|intersektional|queer|frauen|womanism/i,
+    podcast: /podcast|radio|audio|youtube|video-essay|stream|moderation/i,
+    politik: /politik|bundestag|landtag|parlament|abgeordnete|verfassungsgericht|bürgerrecht|menschenrecht|aktivis/i,
+    kultur: /buch|literatur|autor|musik|kunst|kultur|film|schauspiel|kabarett|comedy|journalis|kolumn/i,
+  };
+
   const itemPlural = grid.dataset.itemPlural || "Einträge";
   const itemOf = grid.dataset.itemOf || itemPlural;
   let activeCategory = "alle";
+  let activeTopic = "alle";
   let searchDebounceTimer = null;
 
   function syncUrlState(rawQuery) {
@@ -281,6 +297,11 @@ function initOverviewFilters() {
         url.searchParams.set("kategorie", activeCategory);
       } else {
         url.searchParams.delete("kategorie");
+      }
+      if (activeTopic && activeTopic !== "alle") {
+        url.searchParams.set("thema", activeTopic);
+      } else {
+        url.searchParams.delete("thema");
       }
       if (rawQuery) {
         url.searchParams.set("q", rawQuery);
@@ -301,10 +322,15 @@ function initOverviewFilters() {
     try {
       const params = new URLSearchParams(window.location.search);
       const qCat = params.get("kategorie") || "";
+      const qTopic = params.get("thema") || "";
       const qText = (params.get("q") || "").trim().slice(0, 120);
       let changed = false;
       if (qCat && allowedCategories.has(qCat)) {
         activeCategory = qCat;
+        changed = true;
+      }
+      if (qTopic && allowedTopics.has(qTopic)) {
+        activeTopic = qTopic;
         changed = true;
       }
       if (qText && searchInput) {
@@ -314,6 +340,9 @@ function initOverviewFilters() {
       if (changed) {
         for (const btn of filterButtons) {
           btn.setAttribute("aria-pressed", String((btn.dataset.filter || "alle") === activeCategory));
+        }
+        for (const btn of topicButtons) {
+          btn.setAttribute("aria-pressed", String((btn.dataset.topicFilter || "alle") === activeTopic));
         }
       }
       return changed;
@@ -337,9 +366,12 @@ function initOverviewFilters() {
       const cat = card.dataset.category || "";
       const hay = (card.dataset.search || "").toLowerCase();
       const matchesCat = activeCategory === "alle" || cat === activeCategory;
+      const matchesTopic =
+        activeTopic === "alle" ||
+        (TOPIC_PATTERNS[activeTopic] ? TOPIC_PATTERNS[activeTopic].test(hay) : hay.includes(activeTopic));
       const matchesQuery =
         tokens.length === 0 || tokens.every((tok) => hay.includes(tok));
-      const show = matchesCat && matchesQuery;
+      const show = matchesCat && matchesTopic && matchesQuery;
       card.hidden = !show;
       if (show) visibleCount++;
     }
@@ -372,6 +404,17 @@ function initOverviewFilters() {
       cancelDebounce();
       activeCategory = btn.dataset.filter || "alle";
       for (const other of filterButtons) {
+        other.setAttribute("aria-pressed", String(other === btn));
+      }
+      applyFilter(true);
+    });
+  }
+
+  for (const btn of topicButtons) {
+    btn.addEventListener("click", () => {
+      cancelDebounce();
+      activeTopic = btn.dataset.topicFilter || "alle";
+      for (const other of topicButtons) {
         other.setAttribute("aria-pressed", String(other === btn));
       }
       applyFilter(true);
@@ -414,9 +457,13 @@ function initOverviewFilters() {
     resetBtn.addEventListener("click", () => {
       cancelDebounce();
       activeCategory = "alle";
+      activeTopic = "alle";
       if (searchInput) searchInput.value = "";
       for (const btn of filterButtons) {
         btn.setAttribute("aria-pressed", String(btn.dataset.filter === "alle"));
+      }
+      for (const btn of topicButtons) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.topicFilter === "alle"));
       }
       applyFilter(true);
       searchInput?.focus();
@@ -426,6 +473,29 @@ function initOverviewFilters() {
   if (restoreUrlState()) {
     applyFilter(false);
   }
+}
+
+function initGlobalSearchShortcut() {
+  const searchInput = document.getElementById("search-input");
+  if (!searchInput) return;
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+    const active = document.activeElement;
+    if (
+      active &&
+      (active.tagName === "INPUT" ||
+        active.tagName === "TEXTAREA" ||
+        active.tagName === "SELECT" ||
+        active.isContentEditable)
+    ) {
+      return;
+    }
+    event.preventDefault();
+    searchInput.focus();
+    if (typeof searchInput.select === "function") searchInput.select();
+    searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
 }
 
 function initShareButton() {

@@ -1,7 +1,7 @@
 /* Interaktive 3D-Relief-Weltkarte (/weltkarte/) – 100 % lokal, 0 externe CDNs, CYBORG-CSP- & SRI-sicher.
    Funktionen:
    - 3D-Topografie-Relief-Ebene (CSS 3D preserve-3d + schaltbare 3D-Neigung: 34° / 48° / 0°)
-   - Alle 56 Persönlichkeiten (mit echten Porträtfotos & Namen) + 20 historische Momente
+   - Alle 56 Persönlichkeiten (mit echten Porträtfotos & Namen) + 50 historische Momente & 30 Gedenk-Kapitel (136 Stationen)
    - Gemeinsame Live-Filterung: Epoche × Ort/Region × Typ + aufklappbare Lupen-Suche (ohne permanente Leiste)
    - Klick/Tap auf Marker -> geschmeidiger Fly-To-Zoom + einhändiges Bottom-Sheet + „Zurück rauszoomen“
    - 1-Finger-Drag/Pan, 2-Finger-Pinch-Zoom, Mausrad-Zoom, Tastatur-Steuerung (ESC zum Rauszoomen)

@@ -9,7 +9,7 @@ Eine statische, barrierearme und datensparsame digitale Ausstellung zum **Black 
 - **56 Persönlichkeiten** (`/p/<slug>/`) mit Porträts, Biografien, individuellen Postern, 56 kuratierten SVG-Symbolen, Zeitstrahlen, verifizierten Zitaten & Quellen
 - **50 historische Momente & Ereignisse** (`/ereignisse/`) von 1235 bis heute
 - **30 Mahnmale & Gedenken** (`/gedenken/`) – sachlich, würdevoll und FSK-0-aufbereitet
-- **44 Stimmen der Jetztzeit** (`/jetztzeit/`) aus Österreich, Deutschland, der Schweiz und international (inkl. **31 verifizierter Creative-Commons-Porträts**)
+- **44 Stimmen der Jetztzeit** (`/jetztzeit/`) aus Österreich, Deutschland, der Schweiz und international (inkl. **33 verifizierter Creative-Commons-Porträts**)
 - **17 Podcasts & 7 DACH-Kollektive** (`/podcasts/`) – bidirektional vernetzt mit den Profilen der Jetztzeit
 - **7 kuratierte Themen-Touren mit DE/EN-Audio-Guides** (`/touren/`, 14 MP3s, 68 Stationen, **56/56 Persönlichkeiten** abgedeckt)
 - **Interaktive Zeitreise** (`/entdecken/`) & **3D-Relief-Weltkarte** (`/weltkarte/`, 136 Stationen)
