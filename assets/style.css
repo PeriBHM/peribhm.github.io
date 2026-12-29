@@ -11780,3 +11780,112 @@ html {
     max-block-size: 220px;
   }
 }
+
+/* --- 22. 18-Sprachen-Dropdown (Wien-Fokus, Flagge + Muttersprache + RTL-Support) --- */
+.lang-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  z-index: 60;
+}
+.lang-switcher__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 40px;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  border: 2px solid var(--kachi);
+  background: var(--washi-bright);
+  color: var(--kachi);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--karashi);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  white-space: nowrap;
+}
+.lang-switcher__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 var(--karashi);
+  background: #FFFDF6;
+}
+.lang-switcher__btn:focus-visible {
+  outline: 3px solid var(--bengara);
+  outline-offset: 2px;
+}
+.lang-switcher__flag {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.lang-switcher__caret {
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+.lang-switcher__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  min-inline-size: 228px;
+  max-block-size: min(72vh, 460px);
+  overflow-y: auto;
+  padding: 0.4rem;
+  border-radius: 16px;
+  background: var(--washi-bright);
+  border: 2.5px solid var(--kachi);
+  box-shadow: 6px 6px 0 var(--karashi), 0 16px 36px rgba(16, 22, 38, 0.28);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.2rem;
+  z-index: 120;
+}
+.lang-switcher__menu[hidden] {
+  display: none !important;
+}
+.lang-switcher__item {
+  display: flex;
+  align-items: center;
+  gap: 0.62rem;
+  inline-size: 100%;
+  min-block-size: 40px;
+  padding: 0.4rem 0.7rem;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--kachi);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+.lang-switcher__item:hover {
+  background: var(--torinoko);
+  border-color: var(--torinoko-deep);
+}
+.lang-switcher__item.is-active {
+  background: var(--kachi);
+  color: var(--washi);
+  font-weight: 900;
+}
+.lang-switcher__item-flag {
+  font-size: 1.15rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.lang-switcher__item-name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* RTL-Feinschliff für Persisch (fa) & Syrisches Arabisch (ar) */
+body.is-rtl {
+  text-align: right;
+}
+body.is-rtl .site-header__inner,
+body.is-rtl .ta-appbar {
+  direction: rtl;
+}
