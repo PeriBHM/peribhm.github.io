@@ -11815,9 +11815,20 @@ html {
   outline: 3px solid var(--bengara);
   outline-offset: 2px;
 }
-.lang-switcher__flag {
-  font-size: 1.05rem;
+.lang-switcher__flag,
+.lang-switcher__item-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   line-height: 1;
+}
+.lang-flag-svg {
+  display: block;
+  inline-size: 22px;
+  block-size: 15px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(28, 36, 64, 0.28);
 }
 .lang-switcher__caret {
   font-size: 0.72rem;
