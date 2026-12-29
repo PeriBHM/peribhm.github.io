@@ -112,7 +112,7 @@
           if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT" || tag === "CODE" || tag === "PRE") {
             return NodeFilter.FILTER_REJECT;
           }
-          if (parent.closest(".lang-switcher")) return NodeFilter.FILTER_REJECT;
+          if (parent.closest(".lang-switcher, [data-audio-lang]")) return NodeFilter.FILTER_REJECT;
           const txt = node.nodeValue || "";
           if (!txt.trim()) return NodeFilter.FILTER_REJECT;
           return NodeFilter.FILTER_ACCEPT;
@@ -329,13 +329,13 @@
 
   function mountSwitcher() {
     const switcher = buildSwitcher();
-    // Standard site header (insert right before Menü button)
-    const headerActions = document.querySelector(".site-header__actions") || document.querySelector(".site-header__inner");
+    // Standard site header (insert directly into menuBtn's actual parent, e.g. .header-controls)
     const menuBtn = document.getElementById("nav-drawer-open");
-    if (headerActions && menuBtn && headerActions.contains(menuBtn)) {
-      headerActions.insertBefore(switcher, menuBtn);
+    if (menuBtn && menuBtn.parentElement) {
+      menuBtn.parentElement.insertBefore(switcher, menuBtn);
       return;
     }
+    const headerActions = document.querySelector(".header-controls") || document.querySelector(".site-header__actions") || document.querySelector(".site-header__inner");
     if (headerActions) {
       headerActions.append(switcher);
       return;

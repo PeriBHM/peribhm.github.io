@@ -579,13 +579,13 @@
   }
 
   function getVideoSrc(lang) {
-    return `../../assets/videos/${tour.id}_${lang}.mp4`;
+    return `../../assets/videos/${tour.id}_${lang}.mp4?v=1080p`;
   }
   function getVttSrc(lang) {
-    return `../../assets/videos/${tour.id}_${lang}.vtt`;
+    return `../../assets/videos/${tour.id}_${lang}.vtt?v=1080p`;
   }
   function getPosterSrc() {
-    return `../../assets/videos/posters/${tour.id}.jpg`;
+    return `../../assets/videos/posters/${tour.id}.jpg?v=1080p`;
   }
 
   function switchAudioLang(newLang) {
