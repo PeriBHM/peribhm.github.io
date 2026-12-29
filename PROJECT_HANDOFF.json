@@ -1,0 +1,30 @@
+{
+    "schemaVersion":  "1.0.0",
+    "projectId":  "peribhm.github.io",
+    "family":  "BHM_Black_History_Month_Suite",
+    "title":  "PeriBHM — Digitale Black History Month Ausstellung",
+    "status":  "active",
+    "lastOrigin":  "local-windows-pc",
+    "updatedAt":  "2026-12-29T13:55:27Z",
+    "localPath":  "C:\\Users\\tobia\\.gemini\\antigravity\\scratch\\peribhm.github.io",
+    "driveFolderId":  "1tfflMMRfYyKuJ79B54TxGblQ6t-1nq2r",
+    "driveFolderUrl":  "https://drive.google.com/drive/folders/1tfflMMRfYyKuJ79B54TxGblQ6t-1nq2r",
+    "githubUrl":  "https://github.com/PeriBHM/peribhm.github.io",
+    "liveUrl":  "https://peribhm.github.io/",
+    "consolidatedWith":  "BHM_Black_History_Month/05_BHM_Webseite_und_Digitalausstellung",
+    "handoffNote":  "Synchronisiert im Peri Universal Sync Mesh (Lokal \u003c-\u003e Peri_Datenbank \u003c-\u003e Remote).",
+    "recentlyModifiedFiles":  [
+                                  "404.html",
+                                  "qr-uebersicht.html",
+                                  "index.html",
+                                  "manifest.json",
+                                  "README.md",
+                                  "site.webmanifest",
+                                  "sitemap.xml",
+                                  "robots.txt"
+                              ],
+    "nextSteps":  [
+                      "Vor Arbeitsbeginn: Pull aus Peri_Datenbank ausfuehren (peri-workspace-sync.ps1 -Action PullProjects oder peri_universal_sync.py pull-all)",
+                      "Nach Arbeitsende: Push nach Peri_Datenbank ausfuehren, damit Lokal \u0026 Remote exakt synchron bleiben"
+                  ]
+}

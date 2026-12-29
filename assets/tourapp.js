@@ -461,22 +461,10 @@
     const isPlaying = !audioEl.paused && !audioEl.ended;
     const isEn = audioLang === "en";
 
-    audioDockRefs.dock.classList.toggle("is-playing", isPlaying);
-    audioDockRefs.playBtn.setAttribute("aria-pressed", String(isPlaying));
+    if (audioDockRefs.dock) audioDockRefs.dock.classList.toggle("is-playing", isPlaying);
 
-    const playKey = `${audioLang}:${isPlaying}`;
-    if (playKey !== lastPlayStateKey) {
-      lastPlayStateKey = playKey;
-      setButtonIconLabel(
-        audioDockRefs.playBtn,
-        isPlaying ? "pause" : "play",
-        isPlaying ? "Pause" : (isEn ? "Listen" : "Anhören")
-      );
-    }
-
-    if (audioDockRefs.followBtn && audioLang !== lastFollowLang) {
+    if (audioLang !== lastFollowLang) {
       lastFollowLang = audioLang;
-      setButtonIconLabel(audioDockRefs.followBtn, "compass", isEn ? "Follow" : "Folgen");
       if (audioDockRefs.retryBtn) {
         audioDockRefs.retryBtn.textContent = isEn ? "Retry" : "Erneut laden";
       }
@@ -485,40 +473,8 @@
           ? "Show transcript"
           : "Transkript anzeigen";
       }
-    }
-
-    if (audioDockRefs.heroAudioBtn) {
-      const heroKey = `${audioLang}:${isPlaying}`;
-      if (heroKey !== lastHeroStateKey) {
-        lastHeroStateKey = heroKey;
-        setButtonIconLabel(
-          audioDockRefs.heroAudioBtn,
-          isPlaying ? "pause" : "headphones",
-          isPlaying
-            ? (isEn ? "Pause audio tour" : "Audio-Tour pausieren")
-            : (isEn ? "Start audio tour" : "Audio-Tour starten")
-        );
-      }
-    }
-
-    audioDockRefs.scrub.max = String(Math.round(dur * 10) / 10);
-    audioDockRefs.scrub.value = String(Math.round(cur * 10) / 10);
-    const timeText = `${formatTime(cur)} / ${formatTime(dur)}`;
-    if (audioDockRefs.timeEl.textContent !== timeText) {
-      audioDockRefs.timeEl.textContent = timeText;
-    }
-
-    // Live-Untertitel aus WebVTT-Cues (bei 0:00 Pause sauber ausgeblendet!)
-    const cueText = findCueAt(track, cur);
-    if (audioDockRefs.captionEl) {
-      const hideCap = !showCaptions || !cueText || (!isPlaying && cur < 0.2);
-      audioDockRefs.captionEl.hidden = hideCap;
-      if (!hideCap && cueText !== lastCueText) {
-        lastCueText = cueText;
-        audioDockRefs.captionTextEl.textContent = cueText;
-      } else if (hideCap && lastCueText !== "") {
-        lastCueText = "";
-        audioDockRefs.captionTextEl.textContent = "";
+      if (audioDockRefs.chaptersHead) {
+        audioDockRefs.chaptersHead.textContent = isEn ? "Chapters" : "Kapitel";
       }
     }
 
@@ -545,7 +501,7 @@
       }
     }
 
-    // Aktives Segment + animierte Rahmen-Hervorhebung direkt auf dem Zeitstrahl
+    // Aktives Kapitel + Karten-Highlight synchronisieren
     const found = findSegmentAt(track, cur);
     if (!found) return;
     const { seg, index } = found;
@@ -560,18 +516,11 @@
         : -1;
       currentNarratedIdx = targetIdx;
 
-      audioDockRefs.focusYear.textContent = seg.year;
-      audioDockRefs.focusLabel.textContent = seg.label;
-      audioDockRefs.focusBtn.disabled = targetIdx < 0;
-
       nodeEls.forEach((node, i) => {
         if (!node) return;
         const activeHere = i === targetIdx;
         node.classList.toggle("is-narrating", activeHere);
         syncListenButton(node.querySelector(".tl-node__listen"), activeHere, isPlaying, isEn);
-      });
-      pillEls.forEach((pill, i) => {
-        if (pill) pill.classList.toggle("is-narrating", i === targetIdx);
       });
       audioStopChipEls.forEach((chip) => {
         const chipIdx = Number(chip.getAttribute("data-seg-idx"));
@@ -580,10 +529,6 @@
         if (isActive) chip.setAttribute("aria-current", "true");
         else chip.removeAttribute("aria-current");
       });
-
-      if (targetIdx >= 0 && ((isPlaying && autoFollow && !popup.open) || forceScroll)) {
-        scrollNodeIntoView(targetIdx);
-      }
     } else if (currentNarratedIdx >= 0 && nodeEls[currentNarratedIdx]) {
       syncListenButton(nodeEls[currentNarratedIdx].querySelector(".tl-node__listen"), true, isPlaying, isEn);
     }
@@ -633,6 +578,16 @@
     }
   }
 
+  function getVideoSrc(lang) {
+    return `../../assets/videos/${tour.id}_${lang}.mp4`;
+  }
+  function getVttSrc(lang) {
+    return `../../assets/videos/${tour.id}_${lang}.vtt`;
+  }
+  function getPosterSrc() {
+    return `../../assets/videos/posters/${tour.id}.jpg`;
+  }
+
   function switchAudioLang(newLang) {
     if (!tourAudio || !tourAudio[newLang] || newLang === audioLang) return;
     const prevTrack = getActiveTrack();
@@ -650,8 +605,13 @@
     const nextTrack = getActiveTrack();
     currentSegKey = "";
     lastCueText = "";
-    audioEl.src = nextTrack.src;
+    audioEl.src = getVideoSrc(audioLang);
     audioEl.playbackRate = SPEED_STEPS[speedIdx];
+    if (audioDockRefs && audioDockRefs.vttTrack) {
+      audioDockRefs.vttTrack.src = getVttSrc(audioLang);
+      audioDockRefs.vttTrack.srclang = audioLang;
+      audioDockRefs.vttTrack.label = audioLang === "en" ? "English" : "Deutsch";
+    }
 
     if (audioDockRefs) {
       audioDockRefs.langBtns.forEach((b) => {
@@ -678,16 +638,21 @@
     audioDockRefs.stopsWrap.replaceChildren();
     if (!track || !Array.isArray(track.segments)) return;
 
+    let chNum = 0;
     track.segments.forEach((seg, segIdx) => {
       if (!seg.stationSlug) return;
+      chNum++;
       const chip = el("button", {
         type: "button",
-        class: "tl-audio__stop-chip",
+        class: "vt-chapter",
         "data-seg-idx": String(segIdx),
-        "aria-label": `${seg.year}: ${seg.label} ab ${formatTime(seg.start)} anhören`,
+        "aria-label": `${seg.year}: ${seg.label} ab ${formatTime(seg.start)} im Video abspielen`,
       },
-        el("span", { class: "tl-audio__stop-year" }, seg.year),
-        el("span", { class: "tl-audio__stop-name" }, seg.label));
+        el("span", { class: "vt-chapter__num" }, String(chNum).padStart(2, "0")),
+        el("span", { class: "vt-chapter__info" },
+          el("span", { class: "vt-chapter__name" }, seg.label),
+          el("span", { class: "vt-chapter__year" }, seg.year)),
+        el("span", { class: "vt-chapter__time" }, formatTime(seg.start)));
       chip.addEventListener("click", () => jumpAudioTo(seg.start, true));
       audioStopChipEls.push(chip);
       audioDockRefs.stopsWrap.append(chip);
@@ -722,28 +687,26 @@
     });
   }
 
-  function createAudioDock(heroAudioBtn) {
+  function createVideoTheater() {
     if (!tourAudio) return null;
-    const initTrack = getActiveTrack();
-    audioEl = new Audio();
-    audioEl.preload = "none";
-    audioEl.src = initTrack.src;
+    const vttTrack = el("track", {
+      kind: "subtitles",
+      srclang: "de",
+      label: "Deutsch",
+      src: getVttSrc("de"),
+    });
 
-    const playBtn = el("button", {
-      type: "button",
-      class: "qa-btn qa-btn--go tl-audio__play",
-      "aria-pressed": "false",
-    });
-    setButtonIconLabel(playBtn, "play", "Anhören");
-    playBtn.addEventListener("click", () => {
-      if (audioEl.paused || audioEl.ended) {
-        if (audioEl.ended && audioEl.readyState >= 1) audioEl.currentTime = 0;
-        attemptPlay(audioEl.currentTime || 0);
-      } else {
-        audioEl.pause();
-      }
-      syncAudioUI(false);
-    });
+    const videoEl = el("video", {
+      id: "vt-video",
+      class: "vt-video",
+      controls: true,
+      playsinline: true,
+      preload: "metadata",
+      poster: getPosterSrc(),
+      src: getVideoSrc("de"),
+      "aria-label": `Tour-Video: ${tour.title}`,
+    }, vttTrack);
+    audioEl = videoEl;
 
     const langDeBtn = el("button", {
       type: "button",
@@ -759,32 +722,6 @@
     }, "EN");
     langDeBtn.addEventListener("click", () => switchAudioLang("de"));
     langEnBtn.addEventListener("click", () => switchAudioLang("en"));
-
-    const followBtn = el("button", {
-      type: "button",
-      class: "tl-audio__pill is-active",
-      "aria-pressed": "true",
-      title: "Zeitstrahl automatisch zum Erzähler mitscrollen",
-    });
-    setButtonIconLabel(followBtn, "compass", "Folgen");
-    followBtn.addEventListener("click", () => {
-      autoFollow = !autoFollow;
-      followBtn.setAttribute("aria-pressed", String(autoFollow));
-      followBtn.classList.toggle("is-active", autoFollow);
-    });
-
-    const ccBtn = el("button", {
-      type: "button",
-      class: "tl-audio__pill is-active",
-      "aria-pressed": "true",
-      title: "Untertitel ein-/ausblenden",
-    }, "CC");
-    ccBtn.addEventListener("click", () => {
-      showCaptions = !showCaptions;
-      ccBtn.setAttribute("aria-pressed", String(showCaptions));
-      ccBtn.classList.toggle("is-active", showCaptions);
-      syncAudioUI(false);
-    });
 
     const skipBackBtn = el("button", {
       type: "button",
@@ -827,56 +764,11 @@
       speedBtn.classList.toggle("is-active", rate !== 1);
     });
 
-    const firstSeg = Array.isArray(initTrack.segments) ? initTrack.segments[0] : null;
-    const focusYear = el("span", { class: "tl-audio__focus-year" }, firstSeg?.year || tour.span || "");
-    const focusLabel = el("span", { class: "tl-audio__focus-label" }, firstSeg?.label || tour.title);
-    const focusBtn = el("button", {
-      type: "button",
-      class: "tl-audio__focus",
-      disabled: true,
-      title: "Direkt zur aktuellen Station am Zeitstrahl springen",
-    },
-      el("span", { class: "tl-audio__eq", "aria-hidden": "true" }, el("i"), el("i"), el("i")),
-      focusYear,
-      focusLabel);
-    focusBtn.addEventListener("click", () => {
-      if (currentNarratedIdx >= 0) scrollNodeIntoView(currentNarratedIdx);
-    });
-
-    const scrub = el("input", {
-      type: "range",
-      class: "tl-audio__scrub",
-      min: "0",
-      max: String(initTrack.duration || 60),
-      step: "0.1",
-      value: "0",
-      "aria-label": "Position in der Tour-Tonspur",
-    });
-    scrub.addEventListener("input", () => {
-      const t = parseFloat(scrub.value);
-      if (!Number.isFinite(t)) return;
-      if (audioEl.readyState >= 1) {
-        try { audioEl.currentTime = t; } catch { /* ignorieren */ }
-        syncAudioUI(false);
-      } else {
-        jumpAudioTo(t, false);
-      }
-    });
-
-    const timeEl = el("span", { class: "tl-audio__time" }, `0:00 / ${formatTime(initTrack.duration || 60)}`);
-    const stopsWrap = el("div", { class: "tl-audio__stops", role: "group", "aria-label": "Direkt zu einer Person in der Tonspur springen" });
-
-    // Untertitel während Wiedergabe mit aria-live="off", Status/Fehler separat mit role="status"
-    const captionTextEl = el("span", { class: "tl-audio__caption-text" }, "");
-    const captionEl = el("p", { class: "tl-audio__caption", "aria-live": "off", hidden: true }, captionTextEl);
-
     const errorText = el("span", { class: "tl-audio__error-text" }, "");
     const retryBtn = el("button", { type: "button", class: "tl-audio__error-btn" }, "Erneut laden");
     retryBtn.addEventListener("click", () => {
-      const track = getActiveTrack();
-      if (!track) return;
       setAudioError("");
-      audioEl.src = track.src;
+      audioEl.src = getVideoSrc(audioLang);
       audioEl.load();
       jumpAudioTo(lastRetryTime, true);
     });
@@ -892,37 +784,32 @@
     const transcriptList = el("div", { class: "tl-transcript__list", role: "list" });
     const transcriptDetails = el("details", { class: "tl-transcript" }, transcriptSum, transcriptList);
 
-    const dock = el("section", {
-      id: "tl-audio-dock",
-      class: "tl-audio-dock",
-      "aria-label": "Kompakte Audio-Tour am Zeitstrahl",
+    const chaptersHead = el("h3", { class: "vt-chapters__head" }, "Kapitel");
+    const stopsWrap = el("div", { class: "vt-chapters__list", role: "group", "aria-label": "Direkt zu einem Kapitel im Video springen" });
+
+    const theater = el("section", {
+      id: "vt-theater",
+      class: "vt-theater",
+      "aria-label": "Tour-Video & Kapitel",
     },
-      el("div", { class: "tl-audio__bar" },
-        playBtn,
-        el("div", { class: "tl-audio__progress-row" }, scrub, timeEl),
-        el("div", { class: "tl-audio__pills", role: "group", "aria-label": "Audio-Optionen" },
-          skipBackBtn, skipFwdBtn, speedBtn, langDeBtn, langEnBtn, followBtn, ccBtn)),
-      el("div", { class: "tl-audio__subrow" }, focusBtn, stopsWrap),
-      errorBox,
-      captionEl,
-      transcriptDetails);
+      el("div", { class: "vt-player-col" },
+        el("div", { class: "vt-video-wrap" }, videoEl),
+        el("div", { class: "vt-controls-row" },
+          el("div", { class: "tl-audio__pills", role: "group", "aria-label": "Sprache" }, langDeBtn, langEnBtn),
+          el("div", { class: "tl-audio__pills", role: "group", "aria-label": "Wiedergabe" }, skipBackBtn, skipFwdBtn, speedBtn)),
+        errorBox,
+        transcriptDetails),
+      el("aside", { class: "vt-chapters", "aria-label": "Kapitel dieser Tour" },
+        chaptersHead,
+        stopsWrap));
 
     audioDockRefs = {
-      dock,
-      playBtn,
-      heroAudioBtn,
-      followBtn,
-      ccBtn,
+      dock: theater,
+      vttTrack,
       speedBtn,
       langBtns: [langDeBtn, langEnBtn],
-      focusBtn,
-      focusYear,
-      focusLabel,
-      scrub,
-      timeEl,
       stopsWrap,
-      captionEl,
-      captionTextEl,
+      chaptersHead,
       errorBox,
       errorText,
       retryBtn,
@@ -951,13 +838,13 @@
       if (!audioEl.getAttribute("src")) return;
       setAudioError(
         audioLang === "en"
-          ? "Audio track could not be loaded. Check your connection and retry."
-          : "Die Tonspur konnte nicht geladen werden. Bitte erneut versuchen."
+          ? "Video could not be loaded. Check your connection and retry."
+          : "Das Video konnte nicht geladen werden. Bitte erneut versuchen."
       );
       syncAudioUI(false);
     });
 
-    return dock;
+    return theater;
   }
 
   function syncTimelineUI() {
@@ -1004,125 +891,74 @@
     });
   }
 
-  /* ======================= 1. ZEITSTRAHL-SEITE ======================= */
+  /* ======================= 1. SIMPLE VIDEO-TOUR SEITE (MOBBIN) ======================= */
   function renderTimelinePage() {
     if (stepLabel) stepLabel.textContent = tour.span ? `${tour.num} · ${tour.span}` : tour.num;
 
     stampCounterEl = el("span", { class: "ta-chip ta-chip--stamp", "aria-live": "polite" });
     setButtonIconLabel(stampCounterEl, "medal", `${tState.stamped.length}/${total} Stempel`);
-    visitedCounterEl = el("span", { class: "ta-chip" });
-    setButtonIconLabel(visitedCounterEl, "compass", `${tState.visited.length}/${total} Stationen geöffnet`);
 
-    const startBtn = el("button", { type: "button", class: "qa-btn qa-btn--go tl-hero__btn" });
-    setButtonIconLabel(startBtn, "play", `Zeitreise starten (ab ${tour.stations[0].yearLabel})`);
-    startBtn.addEventListener("click", () => openStationPopup(0));
+    const videoTheater = createVideoTheater();
 
-    let heroAudioBtn = null;
-    if (tourAudio) {
-      heroAudioBtn = el("button", { type: "button", class: "qa-btn qa-btn--ghost tl-hero__audio-btn" });
-      setButtonIconLabel(heroAudioBtn, "headphones", "Audio-Tour starten");
-      heroAudioBtn.addEventListener("click", () => {
-        if (!audioEl) return;
-        if (audioEl.paused || audioEl.ended) {
-          if (audioEl.ended && audioEl.readyState >= 1) audioEl.currentTime = 0;
-          attemptPlay(audioEl.currentTime || 0);
-          document.getElementById("tl-audio-dock")?.scrollIntoView({
-            behavior: prefersReducedMotion.matches ? "auto" : "smooth",
-            block: "nearest",
-          });
-        } else {
-          audioEl.pause();
-        }
-        syncAudioUI(false);
-      });
-    }
+    const hero = el("section", { class: "vt-hero", "aria-labelledby": "tl-tour-title" },
+      el("div", { class: "vt-hero__top" },
+        el("span", { class: "vt-hero__pill" }, `${tour.num} · ${tour.span}`),
+        stampCounterEl),
+      el("h2", { id: "tl-tour-title", class: "vt-hero__title" }, tour.title),
+      el("p", { class: "vt-hero__sub" }, "Schau das kurze Video oder tippe auf eine Station für Fakten & Mini-Check."));
 
-    const audioDock = createAudioDock(heroAudioBtn);
+    // Kompaktes 2-Spalten-Stationsraster (simpel, übersichtlich, jugendfreundlich)
+    const stationsSection = el("section", { class: "vt-stations-wrap", "aria-labelledby": "vt-stations-head" },
+      el("div", { class: "vt-stations-head" },
+        el("h3", { id: "vt-stations-head" }, `Alle ${total} Stationen`),
+        el("span", { class: "vt-stations-hint" }, "Tippen für Infos & Stempel")));
 
-    // Kompakte Jahres-Sprungleiste oben
-    const yearBar = el("nav", { class: "tl-years", "aria-label": "Direkt zu einem Jahr springen" });
-    tour.stations.forEach((st, i) => {
-      const pill = el("button", {
-        type: "button",
-        class: "tl-year-pill",
-        "aria-label": `${st.yearLabel}: ${st.name} öffnen`,
-      },
-        el("span", { class: "tl-year-pill__y" }, st.yearLabel),
-        el("span", { class: "tl-year-pill__n" }, st.name));
-      pill.addEventListener("click", () => openStationPopup(i));
-      pillEls[i] = pill;
-      yearBar.append(pill);
-    });
-
-    const hero = el("section", { class: "tl-hero", "aria-labelledby": "tl-tour-title" },
-      el("div", { class: "tl-hero__top" },
-        el("div", { class: "tl-hero__chips" }, visitedCounterEl, stampCounterEl)),
-      el("h2", { id: "tl-tour-title", class: "tl-hero__title" }, tour.title),
-      el("p", { class: "tl-hero__desc" }, tour.description),
-      el("p", { class: "tl-hero__hint" },
-        tourAudio
-          ? "Starte die Audio-Tour direkt am Zeitstrahl (ohne Video, nur Tonspur) – die jeweils erzählte Station leuchtet live auf. Tippe auf eine Station für das Foto-Pop-up mit Biografie, Fakten & Mini-Check."
-          : "Tippe auf eine Station am Zeitstrahl: Es öffnet sich ein Pop-up mit Foto & Infos. Mit einem Klick im Pop-up klappst du die ganze Geschichte, Fakten, Lebens-Zeitstrahl & den Mini-Check auf."),
-      el("div", { class: "tl-hero__actions" }, startBtn, heroAudioBtn),
-      yearBar);
-
-    // Visueller chronologischer Zeitstrahl (WCAG 4.1.2 Vertrag 0.3.1: <article> mit Geschwister-Buttons!)
-    const track = el("ol", { class: "tl-track", role: "list" });
+    const grid = el("ol", { class: "vt-stations", role: "list" });
     const trackForBtns = getActiveTrack();
     const hasSegments = trackForBtns && Array.isArray(trackForBtns.segments);
 
     tour.stations.forEach((st, i) => {
       const thumb = st.portraitSrc
         ? el("img", {
-            class: "tl-node__img",
+            class: "vt-station__img",
             src: st.portraitSrc,
             alt: st.portraitAlt || st.name,
-            width: "72",
-            height: "92",
-            loading: i < 3 ? "eager" : "lazy",
+            width: "64",
+            height: "80",
+            loading: i < 4 ? "eager" : "lazy",
             decoding: "async",
           })
-        : el("span", { class: "tl-node__emblem", "aria-hidden": "true" }, posterIcon("star", "ta-icon--lg"));
+        : el("span", { class: "vt-station__emblem", "aria-hidden": "true" }, posterIcon("star", "ta-icon--lg"));
 
-      const rawStory = typeof st.story === "string" ? st.story : "";
-      const teaser = rawStory.length > 135 ? `${rawStory.slice(0, 132).trim()} …` : rawStory;
-
-      // Nullsafe für neu aufgenommene Stationen ohne eigenes Audio-Segment (z. B. carter-g-woodson, marsha-p-johnson)
       const firstSeg = hasSegments
         ? trackForBtns.segments.find((s) => s.stationSlug === st.slug)
         : null;
 
       const openBtn = el("button", {
         type: "button",
-        class: "tl-node__open",
-        "aria-label": `${st.yearLabel} – ${st.name}: Pop-up mit Foto und Infos öffnen`,
+        class: "vt-station__open",
+        "aria-label": `${st.yearLabel} – ${st.name}: Steckbrief & Mini-Check öffnen`,
       },
-        el("div", { class: "tl-node__media" },
-          thumb,
-          st.type === "event"
-            ? el("span", { class: "tl-node__ev-tag", "aria-hidden": "true" }, posterIcon("star", "ta-icon--xs"), " Moment")
-            : null),
-        el("div", { class: "tl-node__body" },
-          el("div", { class: "tl-node__meta" },
-            el("span", { class: "tl-node__year" }, st.yearLabel),
-            el("span", { class: "tl-node__type" }, st.type === "event" ? "Historischer Moment" : "Persönlichkeit"),
+        thumb,
+        el("div", { class: "vt-station__body" },
+          el("div", { class: "vt-station__meta" },
+            el("span", { class: "vt-station__year" }, st.yearLabel),
             el("span", { class: "tl-node__status" }, "Antippen →")),
-          el("h3", { class: "tl-node__title" }, st.name),
-          st.subtitle ? el("p", { class: "tl-node__sub" }, st.subtitle) : null,
-          el("p", { class: "tl-node__teaser" }, teaser)));
+          el("h4", { class: "vt-station__name" }, st.name),
+          st.subtitle ? el("p", { class: "vt-station__sub" }, st.subtitle) : null));
 
       openBtn.addEventListener("click", () => openStationPopup(i));
 
       const listenBtn = firstSeg
         ? el("button", {
             type: "button",
-            class: "tl-node__listen",
+            class: "tl-node__listen vt-station__play",
             "data-station-slug": st.slug,
             "aria-pressed": "false",
-            "aria-label": `Audio-Tour ab ${st.name} abspielen`,
+            "aria-label": `Video ab ${st.name} abspielen`,
           },
-            posterIcon("speaker", "ta-icon--sm"),
-            el("span", { class: "tl-node__listen-label" }, "Ab hier hören"))
+            posterIcon("play", "ta-icon--xs"),
+            el("span", { class: "tl-node__listen-label" }, "Ab hier im Video"))
         : null;
 
       if (listenBtn) {
@@ -1132,24 +968,28 @@
           const segMatch = activeTr && Array.isArray(activeTr.segments)
             ? activeTr.segments.find((s) => s.stationSlug === st.slug)
             : null;
-          if (segMatch) jumpAudioTo(segMatch.start, true);
+          if (segMatch) {
+            jumpAudioTo(segMatch.start, true);
+            document.getElementById("vt-theater")?.scrollIntoView({
+              behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+              block: "start",
+            });
+          }
         });
       }
 
-      const card = el("article", { class: "tl-node__card" }, openBtn, listenBtn);
-
       const li = el("li", {
         id: `station-${st.slug}`,
-        class: `tl-node ${i % 2 === 0 ? "tl-node--left" : "tl-node--right"}`,
+        class: "vt-station",
         "data-station-slug": st.slug,
       },
-        el("span", { class: "tl-node__dot", "aria-hidden": "true" }, String(i + 1)),
-        card);
+        el("article", { class: "vt-station__card" }, openBtn, listenBtn));
       nodeEls[i] = li;
-      track.append(li);
+      grid.append(li);
     });
+    stationsSection.append(grid);
 
-    // Tour-Pass & Merkliste am Ende des Zeitstrahls
+    // Kompakter Tour-Pass am Ende
     const pct = Math.round((tState.stamped.length / total) * 100);
     ringEl = el("progress", {
       class: "qa-ring",
@@ -1161,35 +1001,22 @@
     ringEl.style.setProperty("--value", String(pct));
     ringNumEl = el("strong", null, `${tState.stamped.length}/${total}`);
 
-    const takeaways = tour.stations.slice(0, 4);
-    const takeList = el("ul", { class: "ta-takeaways", role: "list" },
-      ...takeaways.map((st, i) => {
-        const li = el("li", { class: "ta-takeaway" },
-          el("strong", null, `${st.yearLabel} · ${st.name}`),
-          el("p", null, st.wowFact || st.story));
-        const openTakeawayBtn = el("button", { type: "button", class: "tl-takeaway__btn ta-takeaway__btn" }, "Im Pop-up öffnen →");
-        openTakeawayBtn.addEventListener("click", () => openStationPopup(i));
-        li.append(openTakeawayBtn);
-        return li;
-      }));
-
-    const summaryCard = el("section", { id: "tl-tour-pass", class: "ta-card ta-summary tl-pass", "aria-labelledby": "tl-pass-title" },
-      el("div", { class: "qa-ring-wrap" },
-        ringEl,
-        el("div", { class: "qa-ring__content", "aria-hidden": "true" },
-          ringNumEl,
-          el("span", null, "Stempel"))),
-      el("h2", { id: "tl-pass-title", class: "ta-summary__title" }, `Dein Fortschritt: ${tour.title}`),
-      el("p", { class: "ta-summary__msg" },
-        "Sammle Stempel über die Mini-Checks in den Pop-ups – oder springe direkt weiter zur nächsten Tour und in die Quiz-App."),
-      el("h3", { class: "ta-summary__sub" }, "Merkliste – das nimmst du mit"),
-      takeList,
-      el("div", { class: "ta-summary__actions" },
-        tour.nextId ? el("a", { class: "qa-btn qa-btn--go", href: `../${tour.nextId}/` }, `Weiter: ${tour.nextTitle} →`) : null,
-        el("a", { class: "qa-btn qa-btn--ghost", href: "../../quiz/" }, "Wissen in der Quiz-App testen →"),
+    const summaryCard = el("section", { id: "tl-tour-pass", class: "vt-pass", "aria-labelledby": "tl-pass-title" },
+      el("div", { class: "vt-pass__left" },
+        el("div", { class: "qa-ring-wrap" },
+          ringEl,
+          el("div", { class: "qa-ring__content", "aria-hidden": "true" },
+            ringNumEl,
+            el("span", null, "Stempel"))),
+        el("div", null,
+          el("h3", { id: "tl-pass-title", class: "vt-pass__title" }, "Dein Tour-Fortschritt"),
+          el("p", { class: "vt-pass__msg" }, "Tippe oben auf jede Station für den Mini-Check."))),
+      el("div", { class: "vt-pass__actions" },
+        tour.nextId ? el("a", { class: "qa-btn qa-btn--go", href: `../${tour.nextId}/` }, `Nächste Tour →`) : null,
+        el("a", { class: "qa-btn qa-btn--ghost", href: "../../quiz/" }, "Quiz starten"),
         el("a", { class: "qa-btn qa-btn--ghost", href: "../" }, "Alle 7 Touren")));
 
-    screen.replaceChildren(hero, audioDock, track, summaryCard);
+    screen.replaceChildren(hero, videoTheater, stationsSection, summaryCard);
     syncTimelineUI();
     syncAudioUI(false);
     handleDeepLink();
