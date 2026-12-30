@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initShareButton();
   initScrollProgressFallback();
   initPrintButton();
+  initImageResilience();
 });
 
 function initNavDrawer() {
@@ -351,7 +352,50 @@ function initOverviewFilters() {
     }
   }
 
-  function applyFilter(updateUrl = true) {
+  const section = document.body?.dataset?.section || "";
+  const PAGE_SIZES = { people: 16, events: 18, memorials: 18, jetztzeit: 20 };
+  const pageSize = cards.length > 24 ? (PAGE_SIZES[section] || 20) : cards.length;
+  let visibleLimit = pageSize;
+
+  // Deep-link hash support (e.g. #jz-tupoka-ogette) automatically reveals all cards
+  if (window.location.hash && window.location.hash.length > 1) {
+    visibleLimit = cards.length;
+  }
+
+  let loadMoreBar = null;
+  let loadMoreMeta = null;
+  let loadMoreBtn = null;
+  let showAllBtn = null;
+
+  if (cards.length > pageSize) {
+    loadMoreBar = document.createElement("div");
+    loadMoreBar.className = "bhm-loadmore";
+    loadMoreBar.hidden = true;
+    loadMoreMeta = document.createElement("p");
+    loadMoreMeta.className = "bhm-loadmore__meta";
+    const actions = document.createElement("div");
+    actions.className = "bhm-loadmore__actions";
+    loadMoreBtn = document.createElement("button");
+    loadMoreBtn.type = "button";
+    loadMoreBtn.className = "btn btn--primary";
+    showAllBtn = document.createElement("button");
+    showAllBtn.type = "button";
+    showAllBtn.className = "btn btn--ghost";
+    actions.append(loadMoreBtn, showAllBtn);
+    loadMoreBar.append(loadMoreMeta, actions);
+    grid.insertAdjacentElement("afterend", loadMoreBar);
+
+    loadMoreBtn.addEventListener("click", () => {
+      visibleLimit += pageSize;
+      applyFilter(false, false);
+    });
+    showAllBtn.addEventListener("click", () => {
+      visibleLimit = cards.length;
+      applyFilter(false, false);
+    });
+  }
+
+  function applyFilter(updateUrl = true, resetLimit = true) {
     const rawQuery = (searchInput?.value || "").trim();
     if (clearBtn) {
       clearBtn.hidden = rawQuery.length === 0;
@@ -360,8 +404,12 @@ function initOverviewFilters() {
       .toLowerCase()
       .split(/\s+/)
       .filter(Boolean);
-    let visibleCount = 0;
+    const isFiltering = activeCategory !== "alle" || activeTopic !== "alle" || tokens.length > 0;
+    if (resetLimit) {
+      visibleLimit = isFiltering ? cards.length : pageSize;
+    }
 
+    const matched = [];
     for (const card of cards) {
       const cat = card.dataset.category || "";
       const hay = (card.dataset.search || "").toLowerCase();
@@ -372,8 +420,29 @@ function initOverviewFilters() {
       const matchesQuery =
         tokens.length === 0 || tokens.every((tok) => hay.includes(tok));
       const show = matchesCat && matchesTopic && matchesQuery;
-      card.hidden = !show;
-      if (show) visibleCount++;
+      if (show) {
+        matched.push(card);
+      } else {
+        card.hidden = true;
+      }
+    }
+
+    const visibleCount = matched.length;
+    const shownCount = Math.min(visibleCount, visibleLimit);
+    for (let i = 0; i < matched.length; i++) {
+      matched[i].hidden = i >= visibleLimit;
+    }
+
+    if (loadMoreBar && loadMoreMeta && loadMoreBtn && showAllBtn) {
+      const remaining = visibleCount - shownCount;
+      if (remaining > 0) {
+        loadMoreBar.hidden = false;
+        loadMoreMeta.textContent = `${shownCount} von ${visibleCount} ${itemOf} sichtbar`;
+        loadMoreBtn.textContent = `Weitere ${Math.min(pageSize, remaining)} laden`;
+        showAllBtn.textContent = `Alle ${visibleCount} anzeigen`;
+      } else {
+        loadMoreBar.hidden = true;
+      }
     }
 
     if (statusEl) {
@@ -470,9 +539,8 @@ function initOverviewFilters() {
     });
   }
 
-  if (restoreUrlState()) {
-    applyFilter(false);
-  }
+  const restored = restoreUrlState();
+  applyFilter(false, restored);
 }
 
 function initGlobalSearchShortcut() {
@@ -554,3 +622,29 @@ function initScrollProgressFallback() {
   window.addEventListener("scroll", onScroll, { passive: true });
   update();
 }
+
+function initImageResilience() {
+  document.addEventListener(
+    "error",
+    (event) => {
+      const img = event.target;
+      if (!(img instanceof HTMLImageElement)) return;
+      if (img.dataset.bhmRetried === "1") {
+        img.classList.add("is-img-fallback");
+        return;
+      }
+      img.dataset.bhmRetried = "1";
+      const origSrc = img.getAttribute("src");
+      if (!origSrc || origSrc.startsWith("data:")) {
+        img.classList.add("is-img-fallback");
+        return;
+      }
+      const sep = origSrc.includes("?") ? "&" : "?";
+      window.setTimeout(() => {
+        img.src = `${origSrc}${sep}retry=1`;
+      }, 600);
+    },
+    true
+  );
+}
+

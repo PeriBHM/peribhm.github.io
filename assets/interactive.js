@@ -154,7 +154,40 @@
       }
     }
 
-    function applyFilters() {
+    const PAGE_SIZE = 24;
+    let visibleLimit = PAGE_SIZE;
+
+    const loadMoreBar = document.createElement("div");
+    loadMoreBar.className = "bhm-loadmore";
+    loadMoreBar.hidden = true;
+    const loadMoreMeta = document.createElement("p");
+    loadMoreMeta.className = "bhm-loadmore__meta";
+    const loadMoreActions = document.createElement("div");
+    loadMoreActions.className = "bhm-loadmore__actions";
+    const loadMoreBtn = document.createElement("button");
+    loadMoreBtn.type = "button";
+    loadMoreBtn.className = "btn btn--primary";
+    const showAllBtn = document.createElement("button");
+    showAllBtn.type = "button";
+    showAllBtn.className = "btn btn--ghost";
+    showAllBtn.textContent = "Alle anzeigen";
+    loadMoreActions.append(loadMoreBtn, showAllBtn);
+    loadMoreBar.append(loadMoreMeta, loadMoreActions);
+    timelineList.insertAdjacentElement("afterend", loadMoreBar);
+
+    loadMoreBtn.addEventListener("click", () => {
+      visibleLimit += PAGE_SIZE;
+      applyFilters(false);
+    });
+    showAllBtn.addEventListener("click", () => {
+      visibleLimit = stations.length;
+      applyFilters(false);
+    });
+
+    function applyFilters(resetLimit = true) {
+      if (resetLimit) {
+        visibleLimit = PAGE_SIZE;
+      }
       const tokens = (searchInput?.value || "")
         .trim()
         .toLowerCase()
@@ -174,6 +207,7 @@
         if (rid !== "alle") liveRegionCounts[rid] = 0;
       });
 
+      const matched = [];
       for (const item of stations) {
         const regions = (item.dataset.regions || "").split(",").filter(Boolean);
         const type = item.dataset.type || "";
@@ -195,13 +229,30 @@
         }
 
         const show = matchRegion && matchType && matchEpoch && matchQuery;
-        item.hidden = !show;
         if (show) {
+          matched.push(item);
           visibleTotal++;
           if (type === "person") visiblePeople++;
           else if (type === "memorial") visibleMemorials++;
           else if (type === "event") visibleEvents++;
+        } else {
+          item.hidden = true;
         }
+      }
+
+      const shownCount = Math.min(matched.length, visibleLimit);
+      for (let i = 0; i < matched.length; i++) {
+        matched[i].hidden = i >= visibleLimit;
+      }
+
+      const remaining = matched.length - shownCount;
+      if (remaining > 0) {
+        loadMoreBar.hidden = false;
+        loadMoreMeta.textContent = `${shownCount} von ${matched.length} Stationen sichtbar`;
+        loadMoreBtn.textContent = `Weitere ${Math.min(PAGE_SIZE, remaining)} Stationen laden`;
+        showAllBtn.textContent = `Alle ${matched.length} anzeigen`;
+      } else {
+        loadMoreBar.hidden = true;
       }
 
       // SVG-Weltkarte dynamisch aktualisieren (Zahlen + Hervorhebung leerer/aktiver Regionen)

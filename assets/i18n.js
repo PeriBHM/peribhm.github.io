@@ -483,6 +483,16 @@
       } else {
         taBar.append(switcher);
       }
+      return;
+    }
+    const qaBar = document.querySelector(".qa-appbar");
+    if (qaBar) {
+      const soundBtn = document.getElementById("qa-sound");
+      if (soundBtn && soundBtn.parentElement === qaBar) {
+        qaBar.insertBefore(switcher, soundBtn);
+      } else {
+        qaBar.append(switcher);
+      }
     }
   }
 
